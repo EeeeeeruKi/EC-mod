@@ -39,7 +39,9 @@ public final class ToastsConfig {
                     if (o.has("headerMode")) headerMode = HeaderMode.parse(o.get("headerMode").getAsString());
                 }
             } catch (Exception e) {
-                CompactToasts.LOGGER.warn("Could not read {}", f, e);
+                // 読めないファイルは上書きしない（書き間違いを直せば次の起動で読み込まれる）
+                CompactToasts.LOGGER.warn("Could not read {}, using defaults", f, e);
+                return;
             }
         }
         write();

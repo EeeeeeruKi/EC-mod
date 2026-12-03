@@ -44,6 +44,12 @@ public class CompactToastComponent extends ToastComponent {
 
     @Override
     public void addToast(Toast toast) {
+        // Forge の ToastAddEvent（ほかのMODがトーストを止めるのに使う）をバニラと同じように流す
+        try {
+            if (net.minecraftforge.client.ForgeHooksClient.onToastAdd(toast)) return;
+        } catch (LinkageError ignored) {
+            // 古い Forge にはこのイベントが無い
+        }
         this.queuedToasts.add(toast);
     }
 
@@ -52,12 +58,12 @@ public class CompactToastComponent extends ToastComponent {
     @SuppressWarnings("unchecked")
     public <T extends Toast> T getToast(Class<? extends T> cls, Object token) {
         for (Entry e : this.visibleEntries) {
-            if (cls.isAssignableFrom(e.toast.getClass()) && e.toast.getToken().equals(token)) {
+            if (cls.isAssignableFrom(e.toast.getClass()) && java.util.Objects.equals(e.toast.getToken(), token)) {
                 return (T) e.toast;
             }
         }
         for (Toast t : this.queuedToasts) {
-            if (cls.isAssignableFrom(t.getClass()) && t.getToken().equals(token)) {
+            if (cls.isAssignableFrom(t.getClass()) && java.util.Objects.equals(t.getToken(), token)) {
                 return (T) t;
             }
         }

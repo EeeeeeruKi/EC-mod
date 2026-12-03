@@ -52,12 +52,12 @@ public class CompactToastComponent extends ToastComponent {
     @SuppressWarnings("unchecked")
     public <T extends Toast> T getToast(Class<? extends T> cls, Object token) {
         for (Entry e : this.visibleEntries) {
-            if (cls.isAssignableFrom(e.toast.getClass()) && e.toast.getToken().equals(token)) {
+            if (cls.isAssignableFrom(e.toast.getClass()) && java.util.Objects.equals(e.toast.getToken(), token)) {
                 return (T) e.toast;
             }
         }
         for (Toast t : this.queuedToasts) {
-            if (cls.isAssignableFrom(t.getClass()) && t.getToken().equals(token)) {
+            if (cls.isAssignableFrom(t.getClass()) && java.util.Objects.equals(t.getToken(), token)) {
                 return (T) t;
             }
         }

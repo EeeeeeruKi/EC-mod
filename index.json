@@ -1442,6 +1442,36 @@
       "summary": "画面右上のトースト（進捗・レシピ解除などの通知）をコンパクトにするMOD。たくさん出たときは1件ずつ1行にまとめ、同時に表示できる数も 5 から 20 に増えます。",
       "versions": [
         {
+          "version": "1.2.1",
+          "mc": "1.21.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/compacttoasts/1.21.1-fabric/compacttoasts-fabric-1.21.1-1.2.1.jar",
+          "fileName": "compacttoasts-fabric-1.21.1-1.2.1.jar",
+          "sha256": "72d1ebabb854b6725170f7d5f2fa7928f30ca791f50c712ef5b2514e3a9d9712",
+          "changelog": "不具合を直しました。ほかのMODがトーストを出さないようにする仕組み（Forge の ToastAddEvent）が効かなかったのを直しました（Forge 版）。トーストの種類によってはまれにゲームが落ちることがあったのを直しました。Fabric 版で、書き間違いのある設定ファイルを初期設定で上書きしないようにしました。",
+          "released": "2026-12-03"
+        },
+        {
+          "version": "1.2.1",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/compacttoasts/1.21.1-neoforge/compacttoasts-neoforge-1.21.1-1.2.1.jar",
+          "fileName": "compacttoasts-neoforge-1.21.1-1.2.1.jar",
+          "sha256": "c9a258cac01676db5810699946aadbae5b734bfd4520f03a412c2d22f72069d9",
+          "changelog": "不具合を直しました。ほかのMODがトーストを出さないようにする仕組み（Forge の ToastAddEvent）が効かなかったのを直しました（Forge 版）。トーストの種類によってはまれにゲームが落ちることがあったのを直しました。Fabric 版で、書き間違いのある設定ファイルを初期設定で上書きしないようにしました。",
+          "released": "2026-12-03"
+        },
+        {
+          "version": "1.2.1",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/compacttoasts/1.20.1-forge/compacttoasts-forge-1.20.1-1.2.1.jar",
+          "fileName": "compacttoasts-forge-1.20.1-1.2.1.jar",
+          "sha256": "948550cd1c87a0ae889d400468c5d79d93abb14443638aec0cb71adccbba5915",
+          "changelog": "不具合を直しました。ほかのMODがトーストを出さないようにする仕組み（Forge の ToastAddEvent）が効かなかったのを直しました（Forge 版）。トーストの種類によってはまれにゲームが落ちることがあったのを直しました。Fabric 版で、書き間違いのある設定ファイルを初期設定で上書きしないようにしました。",
+          "released": "2026-12-03"
+        },
+        {
           "version": "1.2.0",
           "mc": "1.18.2",
           "loader": "forge",
