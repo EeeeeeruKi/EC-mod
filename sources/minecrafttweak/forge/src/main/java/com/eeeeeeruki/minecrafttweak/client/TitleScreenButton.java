@@ -5,6 +5,8 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.events.GuiEventListener;
+import com.eeeeeeruki.minecrafttweak.feature.client.HideSettingsButtonFeature;
+import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.network.chat.Component;
@@ -18,7 +20,9 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import java.util.List;
 
 /**
- * タイトル画面に、Quark の「q」ボタンと同じような小さいボタンを足す。押すと設定のホームが開く。
+ * タイトル画面とポーズ画面に、Quark の「q」ボタンと同じような小さいボタンを足す。押すと設定のホームが開く。
+ * 「設定ボタンを隠す」がオンなら出さない（MOD一覧の「設定」と Quark のメニューからは開ける）。
+ * ポーズ画面では「設定…」の段のいちばん右の横に置く。
  * まず「Mod」ボタンの段のいちばん右の横に置く（Essential などがタイトル画面の左下や左右に出すものと重ならないように）。
  * そこがあいていなければ、言語ボタンの左か、アクセシビリティのボタンの右の、あいているほうに置く（Quark のボタンとは重ならない）。
  */
@@ -32,7 +36,13 @@ public final class TitleScreenButton {
 
     private static void onInit(ScreenEvent.Init.Post event) {
         Screen screen = event.getScreen();
-        if (!(screen instanceof TitleScreen)) {
+        if (screen instanceof PauseScreen) {
+            if (!HideSettingsButtonFeature.hidden()) {
+                addToPause(event, screen);
+            }
+            return;
+        }
+        if (!(screen instanceof TitleScreen) || HideSettingsButtonFeature.hidden()) {
             return;
         }
         List<? extends GuiEventListener> children = screen.children();
@@ -55,6 +65,50 @@ public final class TitleScreenButton {
                 return;
             }
         }
+    }
+
+    /** ポーズ画面: 「設定…」の段のいちばん右の横、だめなら「ゲームに戻る」の左か右。 */
+    private static void addToPause(ScreenEvent.Init.Post event, Screen screen) {
+        List<? extends GuiEventListener> children = screen.children();
+        AbstractWidget options = find(children, "menu.options");
+        AbstractWidget back = find(children, "menu.returnToGame");
+        if (options == null && back == null) {
+            return; // F3+Esc の、ボタンのないポーズ画面
+        }
+        int[][] candidates = {
+                options == null ? null : rightOfRow(children, options),
+                back == null ? null : new int[]{back.getX() - 24, back.getY()},
+                back == null ? null : new int[]{back.getX() + back.getWidth() + 4, back.getY()},
+        };
+        for (int[] c : candidates) {
+            if (c != null && free(children, c[0], c[1])) {
+                Button button = new IconButton(c[0], c[1], 20, 20, Component.empty(), new ItemStack(Items.COMPARATOR),
+                        b -> Minecraft.getInstance().setScreen(new TweakConfigScreen(screen)));
+                button.setTooltip(Tooltip.create(Component.translatable("minecrafttweak.title_button")));
+                event.addListener(button);
+                return;
+            }
+        }
+    }
+
+    private static AbstractWidget find(List<? extends GuiEventListener> children, String key) {
+        for (GuiEventListener child : children) {
+            if (child instanceof AbstractWidget w && w.visible
+                    && w.getMessage().getContents() instanceof TranslatableContents t && t.getKey().equals(key)) {
+                return w;
+            }
+        }
+        return null;
+    }
+
+    private static int[] rightOfRow(List<? extends GuiEventListener> children, AbstractWidget anchor) {
+        int right = anchor.getX() + anchor.getWidth();
+        for (GuiEventListener child : children) {
+            if (child instanceof AbstractWidget w && w.visible && w.getY() == anchor.getY()) {
+                right = Math.max(right, w.getX() + w.getWidth());
+            }
+        }
+        return new int[]{right + 4, anchor.getY()};
     }
 
     /** 「Mod」ボタンと同じ段にあるボタンの、いちばん右の横の場所（見つからなければ null）。 */

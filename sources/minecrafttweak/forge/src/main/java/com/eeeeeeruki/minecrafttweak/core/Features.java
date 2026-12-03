@@ -8,6 +8,7 @@ import com.eeeeeeruki.minecrafttweak.feature.fixes.DeepAetherEotsFixFeature;
 import com.eeeeeeruki.minecrafttweak.feature.fixes.RecipeViewerFtbFixFeature;
 import com.eeeeeeruki.minecrafttweak.feature.tweaks.CustomCooldownFeature;
 import com.eeeeeeruki.minecrafttweak.feature.world.CustomSpawnFeature;
+import com.eeeeeeruki.minecrafttweak.feature.client.HideSettingsButtonFeature;
 import com.eeeeeeruki.minecrafttweak.feature.client.MenuMusicFeature;
 import com.eeeeeeruki.minecrafttweak.feature.client.ModSafetyFeature;
 import com.eeeeeeruki.minecrafttweak.feature.client.EnglishSearchFeature;
@@ -61,6 +62,8 @@ public final class Features {
         add(new CustomCooldownFeature());
         // 16
         add(new CustomSpawnFeature());
+        // 17
+        add(new HideSettingsButtonFeature());
     }
 
     private Features() {
