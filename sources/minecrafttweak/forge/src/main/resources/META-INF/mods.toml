@@ -7,6 +7,8 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 authors="EeeeeeruKi"
+# サーバーにこのMODがなくても入れる（クライアントだけの機能はそのまま使える）。サーバーだけにあっても、サーバーの機能は動く
+displayTest="IGNORE_ALL_VERSION"
 description='''
 Quark を前提にして、Quark にない小さな改善をたくさん詰め込むためのMODです。
 機能は最初はすべてオフです。MOD一覧の「設定」、または設定コード（例: 1-t,1a-0）のインポートで変更できます。

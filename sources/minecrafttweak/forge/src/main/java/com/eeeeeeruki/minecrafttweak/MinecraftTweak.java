@@ -31,6 +31,10 @@ public class MinecraftTweak {
     public MinecraftTweak() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, TweakConfig.SPEC, MODID + ".toml");
+        // サーバーにこのMODがなくても入れる（サーバーの一覧で「合わない」と出さない）
+        ModLoadingContext.get().registerExtensionPoint(net.minecraftforge.fml.IExtensionPoint.DisplayTest.class,
+                () -> new net.minecraftforge.fml.IExtensionPoint.DisplayTest(
+                        () -> net.minecraftforge.network.NetworkConstants.IGNORESERVERONLY, (remote, isServer) -> true));
 
         for (Feature feature : Features.all()) {
             feature.register(modBus);

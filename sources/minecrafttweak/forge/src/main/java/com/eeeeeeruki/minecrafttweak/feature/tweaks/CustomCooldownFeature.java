@@ -13,6 +13,11 @@ import net.minecraftforge.common.ForgeConfigSpec;
  */
 public class CustomCooldownFeature extends Feature {
     public static CustomCooldownFeature INSTANCE;
+    /**
+     * クライアントで、つないでいるサーバーにこのMODがあるか（クライアントの設定のときに差しかえる）。
+     * サーバーにないときは、武器の溜めをクライアントだけ変えると見た目がずれるので、クライアントでは変えない。
+     */
+    public static java.util.function.BooleanSupplier clientServerHasMod = () -> true;
     public ForgeConfigSpec.DoubleValue item;
     public ForgeConfigSpec.DoubleValue weapon;
     public ForgeConfigSpec.DoubleValue mob;
@@ -21,6 +26,11 @@ public class CustomCooldownFeature extends Feature {
         super("custom_cooldown", FeatureCategory.TWEAKS,
                 "Multiplies cooldowns by type (0.0 to 50.9; 1.0 = unchanged, 0.0 = none): player item cooldowns, player weapon attack cooldown, and mob attack intervals.");
         INSTANCE = this;
+    }
+
+    @Override
+    public void registerClient(net.minecraftforge.eventbus.api.IEventBus modBus) {
+        clientServerHasMod = com.eeeeeeruki.minecrafttweak.client.feature.LongChat::serverSupports;
     }
 
     @Override

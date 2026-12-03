@@ -13,6 +13,10 @@ public abstract class PlayerAttackDelayMixin {
     @Inject(method = "getCurrentItemAttackStrengthDelay", at = @At("RETURN"), cancellable = true)
     private void minecrafttweak$scale(CallbackInfoReturnable<Float> cir) {
         double m = CustomCooldownFeature.weaponMultiplier();
+        // つないでいるサーバーにこのMODがないときは、サーバーはふつうの溜めで計算するので、クライアントも変えない
+        if (m != 1.0 && ((Player) (Object) this).level().isClientSide() && !CustomCooldownFeature.clientServerHasMod.getAsBoolean()) {
+            return;
+        }
         if (m != 1.0) {
             cir.setReturnValue((float) (cir.getReturnValue() * m));
         }

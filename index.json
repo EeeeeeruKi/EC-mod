@@ -1982,6 +1982,26 @@
       "summary": "Quark を前提MODにして、Quark にない小さな改善をたくさん詰め込んでいくためのMODです。機能は最初はすべてオフで、ひとつずつオンにできます。このMOD・Quark・バニラ・Sodium の設定を、短い設定コードでまとめてやりとりできます。",
       "versions": [
         {
+          "version": "1.19.1",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-neoforge/minecrafttweak-neoforge-1.21.1-1.19.1.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.1-1.19.1.jar",
+          "sha256": "9d80e2a177c4ab382f234c89b29d49c89d9ecf7e5789a7c1ff408229945220e3",
+          "changelog": "サーバーにこのmodが入っていなくても入れるようにしました（サーバーの一覧で「合わない」と出なくなります）。クライアントだけで動く機能はそのまま使えます。サーバーにこのmodがないときは、「カスタムクールダウン」の武器の溜めをクライアントでは変えないようにしました（見た目のずれを防ぐため）。",
+          "released": "2026-12-03"
+        },
+        {
+          "version": "1.19.1",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-forge/minecrafttweak-forge-1.20.1-1.19.1.jar",
+          "fileName": "minecrafttweak-forge-1.20.1-1.19.1.jar",
+          "sha256": "4ad012d6d97b7fc8161ff491605b75ff18cc3e0ecca789f7893e601ffa38c061",
+          "changelog": "サーバーにこのmodが入っていなくても入れるようにしました（サーバーの一覧で「合わない」と出なくなります）。クライアントだけで動く機能はそのまま使えます。サーバーにこのmodがないときは、「カスタムクールダウン」の武器の溜めをクライアントでは変えないようにしました（見た目のずれを防ぐため）。",
+          "released": "2026-12-03"
+        },
+        {
           "version": "1.19.0",
           "mc": "1.21.1",
           "loader": "neoforge",
