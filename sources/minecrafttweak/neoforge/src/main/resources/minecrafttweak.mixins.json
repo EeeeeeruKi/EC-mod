@@ -13,6 +13,14 @@
   },
   "mixins": [
     "mekanism.EnergyCubeContainerMixin",
-    "compat.DeepAetherEotsGoalMixin"
+    "compat.DeepAetherEotsGoalMixin",
+    "cooldown.ItemCooldownsMixin",
+    "cooldown.PlayerAttackDelayMixin",
+    "cooldown.MeleeAttackGoalMixin",
+    "cooldown.RangedAttackGoalAccessor",
+    "cooldown.RangedAttackGoalMixin",
+    "cooldown.RangedBowAttackGoalMixin",
+    "spawn.SpawnStateMixin",
+    "spawn.MobCountsMixin"
   ]
 }

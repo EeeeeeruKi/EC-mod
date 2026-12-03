@@ -6,6 +6,8 @@ import com.eeeeeeruki.minecrafttweak.feature.client.DiceBotFeature;
 import com.eeeeeeruki.minecrafttweak.feature.client.McreatorFinderFeature;
 import com.eeeeeeruki.minecrafttweak.feature.fixes.DeepAetherEotsFixFeature;
 import com.eeeeeeruki.minecrafttweak.feature.fixes.RecipeViewerFtbFixFeature;
+import com.eeeeeeruki.minecrafttweak.feature.tweaks.CustomCooldownFeature;
+import com.eeeeeeruki.minecrafttweak.feature.world.CustomSpawnFeature;
 import com.eeeeeeruki.minecrafttweak.feature.client.MenuMusicFeature;
 import com.eeeeeeruki.minecrafttweak.feature.client.ModSafetyFeature;
 import com.eeeeeeruki.minecrafttweak.feature.client.EnglishSearchFeature;
@@ -55,6 +57,10 @@ public final class Features {
         add(new McreatorFinderFeature());
         // 14
         add(new RecipeViewerFtbFixFeature());
+        // 15
+        add(new CustomCooldownFeature());
+        // 16
+        add(new CustomSpawnFeature());
     }
 
     private Features() {

@@ -13,6 +13,14 @@
     "defaultRequire": 0
   },
   "mixins": [
-    "mekanism.EnergyCubeContainerMixin"
+    "mekanism.EnergyCubeContainerMixin",
+    "cooldown.ItemCooldownsMixin",
+    "cooldown.PlayerAttackDelayMixin",
+    "cooldown.MeleeAttackGoalMixin",
+    "cooldown.RangedAttackGoalAccessor",
+    "cooldown.RangedAttackGoalMixin",
+    "cooldown.RangedBowAttackGoalMixin",
+    "spawn.SpawnStateMixin",
+    "spawn.MobCountsMixin"
   ]
 }
