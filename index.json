@@ -1443,6 +1443,16 @@
       "versions": [
         {
           "version": "1.2.0",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/compacttoasts/1.18.2-forge/compacttoasts-forge-1.18.2-1.2.0.jar",
+          "fileName": "compacttoasts-forge-1.18.2-1.2.0.jar",
+          "sha256": "5618e4cb890efa8226bd259aba560dc57e47e5aa01aa4fdbbc6fbc1bb4f39a93",
+          "changelog": "Forge 1.18.2 版の最初の版です。中身は 1.20.1 版の v1.2.0 と同じです（コンパクト表示・表示数・見出しの表示・FTB Quests と Patchouli のトースト対応）。",
+          "released": "2026-12-03"
+        },
+        {
+          "version": "1.2.0",
           "mc": "1.21.1",
           "loader": "fabric",
           "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/compacttoasts/1.21.1-fabric/compacttoasts-fabric-1.21.1-1.2.0.jar",
