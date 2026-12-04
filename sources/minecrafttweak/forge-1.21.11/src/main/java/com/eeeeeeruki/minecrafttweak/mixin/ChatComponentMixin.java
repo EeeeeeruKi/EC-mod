@@ -41,46 +41,5 @@ public abstract class ChatComponentMixin {
         }
     }
 
-    @Redirect(method = "render", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/GuiGraphics;drawString(Lnet/minecraft/client/gui/Font;Lnet/minecraft/util/FormattedCharSequence;III)I"))
-    private int minecrafttweak$drawImageLine(GuiGraphics graphics, Font font, FormattedCharSequence text, int x, int y, int color) {
-        if (text instanceof ChatImages.ImageLine line) {
-            ChatImages.draw(graphics, line, x, y, color);
-            return 0;
-        }
-        return graphics.drawString(font, text, x, y, color);
-    }
 
-    @Shadow
-    private double screenToChatX(double x) {
-        throw new AssertionError();
-    }
-
-    @Shadow
-    private double screenToChatY(double y) {
-        throw new AssertionError();
-    }
-
-    @Shadow
-    private int getMessageLineIndexAt(double chatX, double chatY) {
-        throw new AssertionError();
-    }
-
-    /** PicPop 連携: チャットの画像にマウスを乗せると説明が出て、クリックすると画面の中央に大きく表示する。 */
-    @Inject(method = "getClickedComponentStyleAt", at = @At("RETURN"), cancellable = true)
-    private void minecrafttweak$picpopImageStyle(double x, double y, CallbackInfoReturnable<Style> cir) {
-        if (cir.getReturnValue() != null || !(Minecraft.getInstance().screen instanceof ChatScreen)) {
-            return;
-        }
-        double chatX = screenToChatX(x);
-        double chatY = screenToChatY(y);
-        int index = getMessageLineIndexAt(chatX, chatY);
-        if (index < 0 || index >= trimmedMessages.size()) {
-            return;
-        }
-        Style style = ChatImages.picpopStyle(trimmedMessages.get(index).content(), chatX);
-        if (style != null) {
-            cir.setReturnValue(style);
-        }
-    }
 }

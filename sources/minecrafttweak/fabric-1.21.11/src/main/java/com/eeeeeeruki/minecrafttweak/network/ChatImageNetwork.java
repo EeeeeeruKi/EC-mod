@@ -5,7 +5,7 @@ import com.eeeeeeruki.minecrafttweak.server.ChatImageServer;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import com.eeeeeeruki.minecrafttweak.platform.IEventBus;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
@@ -24,8 +24,8 @@ public final class ChatImageNetwork {
     private ChatImageNetwork() {
     }
 
-    private static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(MinecraftTweak.MODID, path);
+    private static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MinecraftTweak.MODID, path);
     }
 
     /** 画像ファイルの一部（プレイヤー → サーバー）。 */
@@ -87,11 +87,11 @@ public final class ChatImageNetwork {
         PayloadTypeRegistry.playS2C().register(Data.TYPE, Data.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(Upload.TYPE, (p, ctx) -> {
             ServerPlayer player = ctx.player();
-            player.server.execute(() -> ChatImageServer.onUpload(player, p.index(), p.total(), p.caption(), p.data()));
+            player.level().getServer().execute(() -> ChatImageServer.onUpload(player, p.index(), p.total(), p.caption(), p.data()));
         });
         ServerPlayNetworking.registerGlobalReceiver(Request.TYPE, (p, ctx) -> {
             ServerPlayer player = ctx.player();
-            player.server.execute(() -> ChatImageServer.onRequest(player, p.imageId()));
+            player.level().getServer().execute(() -> ChatImageServer.onRequest(player, p.imageId()));
         });
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> ChatImageServer.onLogout(handler.getPlayer().getUUID()));
     }

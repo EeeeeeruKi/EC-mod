@@ -10,7 +10,7 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -56,7 +56,7 @@ public final class MenuMusic {
     private static boolean reloadWhenReady;
 
     // ポーズ画面のBGM
-    private static ResourceLocation titleMusic;
+    private static Identifier titleMusic;
     private static boolean pauseWanted;
     private static SoundInstance pauseSound;
     private static int pauseDelay;
@@ -267,7 +267,7 @@ public final class MenuMusic {
             return true; // ほかの音楽は止めておく
         }
         if (Minecraft.getInstance().level == null) {
-            titleMusic = sound.getLocation(); // タイトル画面で流れた曲を覚える（Aether などの曲も）
+            titleMusic = sound.getIdentifier(); // タイトル画面で流れた曲を覚える（Aether などの曲も）
         }
         return false;
     }
@@ -275,7 +275,7 @@ public final class MenuMusic {
     private static void onRender(GuiGraphics g) {
         if (status != null && customEnabled()) {
             Component text = Component.translatable("minecrafttweak.menu_music.status").append(status);
-            g.drawString(Minecraft.getInstance().font, text, 2, 2, 0xFFFFFF);
+            com.eeeeeeruki.minecrafttweak.compat.Draw.drawString(g, Minecraft.getInstance().font, text, 2, 2, 0xFFFFFF);
         }
     }
 }

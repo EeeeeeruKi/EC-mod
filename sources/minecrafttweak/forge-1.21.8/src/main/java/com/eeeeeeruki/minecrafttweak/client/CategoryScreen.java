@@ -87,20 +87,20 @@ public class CategoryScreen extends Screen {
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
         graphics.renderItem(TweakConfigScreen.icon(category), width / 2 - font.width(title) / 2 - 20, 10);
-        graphics.drawCenteredString(font, title, width / 2, 15, 0xFFFFFF);
+        com.eeeeeeruki.minecrafttweak.compat.Draw.drawCenteredString(graphics, font, title, width / 2, 15, 0xFFFFFF);
         for (Row row : rows) {
             Component label = Component.literal(row.feature().number() + ". ").withStyle(ChatFormatting.YELLOW)
                     .append(Component.translatable(row.feature().nameKey()).withStyle(ChatFormatting.WHITE));
             if (!row.feature().available()) {
                 label = label.copy().append(Component.translatable("minecrafttweak.feature.unavailable").withStyle(ChatFormatting.DARK_GRAY));
             }
-            graphics.drawString(font, label, row.x(), row.y() + 6, 0xFFFFFF);
+            com.eeeeeeruki.minecrafttweak.compat.Draw.drawString(graphics, font, label, row.x(), row.y() + 6, 0xFFFFFF);
         }
         if (rows.isEmpty()) {
-            graphics.drawCenteredString(font, Component.translatable("minecrafttweak.config.empty"), width / 2, LIST_TOP + 10, 0xAAAAAA);
+            com.eeeeeeruki.minecrafttweak.compat.Draw.drawCenteredString(graphics, font, Component.translatable("minecrafttweak.config.empty"), width / 2, LIST_TOP + 10, 0xAAAAAA);
         }
         if (pageCount > 1) {
-            graphics.drawCenteredString(font, (page + 1) + " / " + pageCount, width / 2, height - 50, 0xFFFFFF);
+            com.eeeeeeruki.minecrafttweak.compat.Draw.drawCenteredString(graphics, font, (page + 1) + " / " + pageCount, width / 2, height - 50, 0xFFFFFF);
         }
     }
 

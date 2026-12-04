@@ -41,15 +41,6 @@ public abstract class ChatComponentMixin {
         }
     }
 
-    @Redirect(method = "render", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/GuiGraphics;drawString(Lnet/minecraft/client/gui/Font;Lnet/minecraft/util/FormattedCharSequence;III)I"))
-    private int minecrafttweak$drawImageLine(GuiGraphics graphics, Font font, FormattedCharSequence text, int x, int y, int color) {
-        if (text instanceof ChatImages.ImageLine line) {
-            ChatImages.draw(graphics, line, x, y, color);
-            return 0;
-        }
-        return graphics.drawString(font, text, x, y, color);
-    }
 
     @Shadow
     private double screenToChatX(double x) {

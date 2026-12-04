@@ -13,6 +13,12 @@ Quark にある機能は入れません。機能は最初はすべてオフで�
 
 | フォルダ | Minecraft | ローダー | Java |
 |---|---|---|---|
+| `neoforge-1.21.11/` | 1.21.11 | NeoForge 21.11 | 21 |
+| `forge-1.21.11/` | 1.21.11 | Forge 61 | 21 |
+| `fabric-1.21.11/` | 1.21.11 | Fabric | 21 |
+| `neoforge-1.21.8/` | 1.21.8 | NeoForge 21.8 | 21 |
+| `forge-1.21.8/` | 1.21.8 | Forge 58 | 21 |
+| `fabric-1.21.8/` | 1.21.8 | Fabric | 21 |
 | `neoforge-1.21.4/` | 1.21.4 | NeoForge 21.4 | 21 |
 | `forge-1.21.4/` | 1.21.4 | Forge 54 | 21 |
 | `fabric-1.21.4/` | 1.21.4 | Fabric | 21 |
@@ -37,7 +43,11 @@ Quark にある機能は入れません。機能は最初はすべてオフで�
 - Fabric 版は Loom 1.19（難読化された版は `net.fabricmc.fabric-loom-remap`）で、Gradle は Java 25 で動かし、表の Java 向けに作ります。
 - Forge 1.20.4 以前は SRG の名前なので、MixinGradle で refmap を作って reobf します。Forge 1.21 以降は Mojang の名前のまま（`reobf = false`）です。
 
-これから足す予定: 1.21.11 / 26.1.2 / 26.2 / 26.3（Forge・NeoForge・Fabric）、1.16.5（Forge・Fabric）、1.12.2（Forge）。
+- Forge 1.21.6 以降は ForgeGradle 7 と EventBus 7 です。`tools/gen.py` の `eb7()` が、`MinecraftForge.EVENT_BUS.addListener(X::y)` を「y が受け取るイベントの `BUS`」への登録に自動で書きかえます（`FEB7` = Forge 1.21.6 以降）。
+- 1.21.6 以降は、文字の色に透明度が要るので `compat/Draw` を通して描きます。チャットの画像は、1.21.6〜1.21.10 は `mixin/chat/GuiGraphicsTextMixin`、1.21.11 からは `mixin/chat/ChatDrawAccessMixin`・`ChatClickAccessMixin` で描きます。
+- 移植の作業用に、`TWK_REPORT=1 python3 tools/gen.py …` で作ると、javac のエラーを全部 `build/libs/javac-report.jar` に書き出すようになります（公開する jar は、これを付けずに作ります）。
+
+これから足す予定: 26.1.2 / 26.2 / 26.3（Forge・NeoForge・Fabric）、1.16.5（Forge・Fabric）、1.12.2（Forge）。
 
 ### 版ごとのちがい
 

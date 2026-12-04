@@ -1,6 +1,5 @@
 package com.eeeeeeruki.minecrafttweak.core;
 
-import net.minecraft.util.OptionEnum;
 
 import java.math.BigDecimal;
 import java.util.Locale;
@@ -22,9 +21,6 @@ public final class CodeValues {
             return trim(f.doubleValue());
         }
         if (value instanceof Enum<?> e) {
-            if (e instanceof OptionEnum oe) {
-                return String.valueOf(oe.getId());
-            }
             return String.valueOf(e.ordinal());
         }
         return String.valueOf(value);
@@ -58,12 +54,7 @@ public final class CodeValues {
             if (enumType != null) {
                 Object[] constants = enumType.getEnumConstants();
                 for (Object c : constants) {
-                    if (c instanceof OptionEnum oe && String.valueOf(oe.getId()).equals(raw)) {
-                        return c;
-                    }
-                }
-                for (Object c : constants) {
-                    if (!(c instanceof OptionEnum) && String.valueOf(((Enum<?>) c).ordinal()).equals(raw)) {
+                    if (String.valueOf(((Enum<?>) c).ordinal()).equals(raw)) {
                         return c;
                     }
                 }

@@ -29,7 +29,7 @@ public final class VanillaCodes implements CodeProvider {
         add(1, Options::renderDistance);
         add(2, Options::simulationDistance);
         add(3, Options::framerateLimit);
-        add(4, Options::graphicsMode);
+        add(4, Options::graphicsPreset);
         add(5, Options::ambientOcclusion);
         add(6, Options::prioritizeChunkUpdates);
         add(7, Options::guiScale);
@@ -54,7 +54,7 @@ public final class VanillaCodes implements CodeProvider {
         add(26, Options::fullscreen);
         // 操作
         add(27, Options::sensitivity);
-        add(28, Options::invertYMouse);
+        add(28, Options::invertMouseY);
         add(29, Options::autoJump);
         add(30, Options::toggleCrouch);
         add(31, Options::toggleSprint);

@@ -80,7 +80,7 @@ public final class ModSafety {
             if (screen instanceof TitleScreen) {
                 onTitleInit(screen);
                 ScreenEvents.afterRender(screen).register((s, g, mx, my, delta) -> onRender(g));
-                ScreenMouseEvents.allowMouseClick(screen).register((s, mx, my, button) -> !onClick(s, mx, my));
+                ScreenMouseEvents.allowMouseClick(screen).register((s, click) -> !onClick(s, click.x(), click.y()));
             }
         });
     }
@@ -446,7 +446,7 @@ public final class ModSafety {
         Component line = statusLine();
         if (line != null) {
             Component text = Component.translatable("minecrafttweak.mod_safety.prefix").append(line);
-            g.drawString(Minecraft.getInstance().font, text, 2, LINE_Y, 0xFFFFFF);
+            com.eeeeeeruki.minecrafttweak.compat.Draw.drawString(g, Minecraft.getInstance().font, text, 2, LINE_Y, 0xFFFFFF);
             lineWidth = Minecraft.getInstance().font.width(text);
         } else {
             lineWidth = 0;

@@ -28,7 +28,7 @@ public class XpPickupFeature extends Feature {
     }
 
     private void onPlayerTick(TickEvent.PlayerTickEvent.Post event) {
-        Player player = event.player();
+        Player player = event.player;
         if (!isEnabled() || player.level().isClientSide()) {
             return;
         }

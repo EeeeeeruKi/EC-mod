@@ -8,7 +8,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 
 import java.util.List;
@@ -29,7 +29,7 @@ public final class EnglishNames {
     }
 
     private static void onRegisterReloadListeners(AddClientReloadListenersEvent event) {
-        event.addListener(ResourceLocation.fromNamespaceAndPath(MinecraftTweak.MODID, "english_names"),
+        event.addListener(Identifier.fromNamespaceAndPath(MinecraftTweak.MODID, "english_names"),
                 (ResourceManagerReloadListener) EnglishNames::reload);
     }
 

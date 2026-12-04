@@ -14,9 +14,16 @@ public class IconButton extends Button {
         this.icon = icon;
     }
 
+//#if MC>=12111
+    @Override
+    protected void renderContents(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        this.renderDefaultSprite(graphics);
+        this.renderDefaultLabel(graphics.textRendererForWidget(this, GuiGraphics.HoveredTextEffects.NONE));
+//#else
     @Override
     protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.renderWidget(graphics, mouseX, mouseY, partialTick);
+//#endif
         if (!icon.isEmpty()) {
 //#if MC>=11903
             graphics.renderItem(icon, getX() + 2, getY() + (getHeight() - 16) / 2);

@@ -27,6 +27,36 @@ def mc_code(v):
 
 
 
+REPORT_GRADLE = '''
+
+// ---- 移植の作業用: javac のエラーを全部 build/libs/javac-report.jar に書き出す（TWK_REPORT=1 のときだけ入る） ----
+tasks.named('compileJava', JavaCompile).configure {
+    options.failOnError = false
+    finalizedBy 'javacReport'
+}
+tasks.register('javacReport') {
+    def cp = sourceSets.main.compileClasspath
+    def srcs = sourceSets.main.java
+    def outDir = layout.buildDirectory
+    doLast {
+        def jc = javax.tools.ToolProvider.getSystemJavaCompiler()
+        def baos = new ByteArrayOutputStream()
+        def tmp = outDir.dir('tmp/javacReport').get().asFile
+        tmp.mkdirs()
+        def files = srcs.files.findAll { it.name.endsWith('.java') }*.path
+        def args = ['-proc:none', '-encoding', 'UTF-8', '-Xmaxerrs', '5000', '-d', tmp.path, '-cp', cp.asPath] + files
+        jc.run(null, baos, baos, args as String[])
+        def zf = outDir.file('libs/javac-report.jar').get().asFile
+        zf.parentFile.mkdirs()
+        new java.util.zip.ZipOutputStream(new FileOutputStream(zf)).withCloseable { z ->
+            z.putNextEntry(new java.util.zip.ZipEntry('report.txt'))
+            z.write(baos.toByteArray())
+            z.closeEntry()
+        }
+    }
+}
+'''
+
 def eb7(out):
     """Forge 1.21.6 から（EventBus 7）: MinecraftForge.EVENT_BUS.addListener(X::y) を、y が受け取るイベントの BUS への登録に書きかえる。"""
     files = {}
@@ -89,9 +119,10 @@ def gen(t):
     if os.path.isdir(out):
         shutil.rmtree(out)
     rules = []
+    post = []
     for r in CONF.get('rules', []):
         if eval(r['if'], {'__builtins__': {}}, env):
-            rules += [(re.compile(a), b) for a, b in r['java']]
+            (post if r.get('post') else rules).extend((re.compile(a), b) for a, b in r['java'])
     tvars = dict(CONF.get('vars', {}))
     tvars.update(t.get('vars', {}))
     tvars.setdefault('JAVA', str(t['java']))
@@ -112,8 +143,21 @@ def gen(t):
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             open(dst, 'w', encoding='utf-8').write(text)
             count += 1
+    if os.environ.get('TWK_REPORT') == '1':
+        open(os.path.join(out, 'build.gradle'), 'a', encoding='utf-8').write(REPORT_GRADLE)
     if env.get('FEB7'):
         eb7(out)
+    if post:
+        for dp, dn, fn in os.walk(out):
+            for f in fn:
+                if f.endswith('.java'):
+                    fp = os.path.join(dp, f)
+                    t0 = open(fp, encoding='utf-8').read()
+                    t1 = t0
+                    for pat, rep in post:
+                        t1 = pat.sub(rep, t1)
+                    if t1 != t0:
+                        open(fp, 'w', encoding='utf-8').write(t1)
     props = dict(CONF['common_props'])
     props['mod_version'] = CONF['mod_version']
     props['minecraft_version'] = t['mc']

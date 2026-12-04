@@ -5,6 +5,8 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "ChatComponentMixin",
+    "chat.ChatDrawAccessMixin",
+    "chat.ChatClickAccessMixin",
     "ChatScreenMixin"
   ],
   "injectors": {

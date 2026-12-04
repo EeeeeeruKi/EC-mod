@@ -29,7 +29,7 @@ public final class VanillaCodes implements CodeProvider {
         add(1, Options::renderDistance);
         add(2, Options::simulationDistance);
         add(3, Options::framerateLimit);
-        add(4, Options::graphicsMode);
+        add(4, Options::graphicsPreset);
         add(5, Options::ambientOcclusion);
         add(6, Options::prioritizeChunkUpdates);
         add(7, Options::guiScale);
@@ -54,7 +54,7 @@ public final class VanillaCodes implements CodeProvider {
         add(26, Options::fullscreen);
         // 操作
         add(27, Options::sensitivity);
-        add(28, Options::invertYMouse);
+        add(28, Options::invertMouseY);
         add(29, Options::autoJump);
         add(30, Options::toggleCrouch);
         add(31, Options::toggleSprint);
@@ -193,7 +193,24 @@ public final class VanillaCodes implements CodeProvider {
             if (parsed == null) {
                 return Component.translatable("minecrafttweak.code.error.invalid", key, raw);
             }
-            Optional<T> valid = option.values().validateValue((T) parsed);
+            // Forge 1.21.6 から（ForgeGradle 7）は AT を使わないので、OptionInstance.ValueSet はリフレクションで呼ぶ
+            Optional<T> valid;
+            try {
+                Object values = option.values();
+                java.lang.reflect.Method m = null;
+                for (java.lang.reflect.Method cand : values.getClass().getMethods()) {
+                    if (cand.getName().equals("validateValue") && cand.getParameterCount() == 1) {
+                        m = cand;
+                    }
+                }
+                if (m == null) {
+                    return Component.translatable("minecrafttweak.code.error.invalid", key, raw);
+                }
+                m.setAccessible(true);
+                valid = (Optional<T>) m.invoke(values, parsed);
+            } catch (ReflectiveOperationException | RuntimeException e) {
+                return Component.translatable("minecrafttweak.code.error.invalid", key, raw);
+            }
             if (valid.isEmpty()) {
                 return Component.translatable("minecrafttweak.code.error.invalid", key, raw);
             }

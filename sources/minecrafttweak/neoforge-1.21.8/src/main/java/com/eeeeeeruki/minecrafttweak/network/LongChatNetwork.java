@@ -52,6 +52,6 @@ public final class LongChatNetwork {
     }
 
     public static void send(boolean command, String text) {
-        PacketDistributor.sendToServer(new Message(command, text));
+        net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new Message(command, text));
     }
 }

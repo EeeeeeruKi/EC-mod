@@ -986,6 +986,17 @@ public final class ChatImages {
                 .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.translatable("minecrafttweak.chat_images.picpop")));
     }
 
+//#if MC>=12111
+    /** PicPop 連携（1.21.11 から）: 画像の行の上に置く、見えない当たり判定（空白に PicPop のクリックと説明を付けたもの）。 */
+    public static FormattedCharSequence picpopHitbox(ImageLine line) {
+        Style style = picpopStyle(line, 0);
+        if (style == null) {
+            return null;
+        }
+        return FormattedCharSequence.forward(" ".repeat(Math.max(1, line.dispWidth / 4)), style);
+    }
+
+//#endif
     /** PicPop 連携: このリンクの画像をチャットの中に表示するか（表示するなら PicPop はボタンを付けない）。 */
     public static boolean showsLinkInChat(String url) {
         if (!enabled() || url == null || !isImageUrl(url)) {

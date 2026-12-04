@@ -1,7 +1,7 @@
 package com.eeeeeeruki.minecrafttweak.mixin.cooldown;
 
 import com.eeeeeeruki.minecrafttweak.feature.tweaks.CustomCooldownFeature;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemCooldowns;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -21,10 +21,10 @@ public abstract class ItemCooldownsMixin {
 
     // 1.21.2 から、クールダウンは「グループ」（アイテムの ID など）ごと
     @Shadow
-    public abstract void addCooldown(ResourceLocation item, int ticks);
+    public abstract void addCooldown(Identifier item, int ticks);
 
-    @Inject(method = "addCooldown(Lnet/minecraft/resources/ResourceLocation;I)V", at = @At("HEAD"), cancellable = true)
-    private void minecrafttweak$scale(ResourceLocation item, int ticks, CallbackInfo ci) {
+    @Inject(method = "addCooldown(Lnet/minecraft/resources/Identifier;I)V", at = @At("HEAD"), cancellable = true)
+    private void minecrafttweak$scale(Identifier item, int ticks, CallbackInfo ci) {
         if (minecrafttweak$scaling || !((Object) this instanceof net.minecraft.world.item.ServerItemCooldowns)) {
             return;
         }

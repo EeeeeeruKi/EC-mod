@@ -1,6 +1,6 @@
 package com.eeeeeeruki.minecrafttweak.core;
 
-//#if MC>=11900
+//#if MC>=11900 and MC<12111
 import net.minecraft.util.OptionEnum;
 //#endif
 
@@ -24,7 +24,7 @@ public final class CodeValues {
             return trim(f.doubleValue());
         }
         if (value instanceof Enum<?> e) {
-//#if MC>=11900
+//#if MC>=11900 and MC<12111
             if (e instanceof OptionEnum oe) {
                 return String.valueOf(oe.getId());
             }
@@ -61,7 +61,7 @@ public final class CodeValues {
                     : current instanceof Enum<?> e ? e.getDeclaringClass() : null;
             if (enumType != null) {
                 Object[] constants = enumType.getEnumConstants();
-//#if MC>=11900
+//#if MC>=11900 and MC<12111
                 for (Object c : constants) {
                     if (c instanceof OptionEnum oe && String.valueOf(oe.getId()).equals(raw)) {
                         return c;

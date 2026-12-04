@@ -87,11 +87,11 @@ public final class ChatImageNetwork {
         PayloadTypeRegistry.playS2C().register(Data.TYPE, Data.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(Upload.TYPE, (p, ctx) -> {
             ServerPlayer player = ctx.player();
-            player.server.execute(() -> ChatImageServer.onUpload(player, p.index(), p.total(), p.caption(), p.data()));
+            player.level().getServer().execute(() -> ChatImageServer.onUpload(player, p.index(), p.total(), p.caption(), p.data()));
         });
         ServerPlayNetworking.registerGlobalReceiver(Request.TYPE, (p, ctx) -> {
             ServerPlayer player = ctx.player();
-            player.server.execute(() -> ChatImageServer.onRequest(player, p.imageId()));
+            player.level().getServer().execute(() -> ChatImageServer.onRequest(player, p.imageId()));
         });
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> ChatImageServer.onLogout(handler.getPlayer().getUUID()));
     }

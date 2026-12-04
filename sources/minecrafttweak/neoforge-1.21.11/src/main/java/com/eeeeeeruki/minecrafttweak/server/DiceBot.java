@@ -86,7 +86,7 @@ public final class DiceBot {
             return;
         }
         String command = text.split("\\s+", 2)[0];
-        MinecraftServer server = player.getServer();
+        MinecraftServer server = player.level().getServer();
         if (server == null) {
             return;
         }

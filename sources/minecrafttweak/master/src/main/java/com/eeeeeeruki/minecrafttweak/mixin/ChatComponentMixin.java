@@ -1,7 +1,7 @@
 package com.eeeeeeruki.minecrafttweak.mixin;
 
 import com.eeeeeeruki.minecrafttweak.client.feature.ChatImages;
-//#if not FORGELIKE and MC>=12100
+//#if not FORGELIKE and MC>=12100 and MC<12106
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 //#endif
@@ -76,6 +76,7 @@ public abstract class ChatComponentMixin {
         }
     }
 
+//#if MC<12106
 //#if MC<12000
     // 1.20 より前: チャットの行は Font.drawShadow で描かれる
     @Redirect(method = "render", at = @At(value = "INVOKE",
@@ -110,8 +111,9 @@ public abstract class ChatComponentMixin {
         return graphics.drawString(font, text, x, y, color);
     }
 //#endif
+//#endif
 
-//#if MC>=11900
+//#if MC>=11900 and MC<12111
     @Shadow
     private double screenToChatX(double x) {
         throw new AssertionError();

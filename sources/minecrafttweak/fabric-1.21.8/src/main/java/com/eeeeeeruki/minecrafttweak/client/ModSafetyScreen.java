@@ -112,7 +112,7 @@ public class ModSafetyScreen extends Screen {
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
-        graphics.drawCenteredString(font, title, width / 2, 10, 0xFFFFFF);
+        com.eeeeeeruki.minecrafttweak.compat.Draw.drawCenteredString(graphics, font, title, width / 2, 10, 0xFFFFFF);
         Component summary;
         if (ModSafety.state() == ModSafety.State.CHECKING) {
             summary = Component.translatable("minecrafttweak.mod_safety.checking");
@@ -126,29 +126,29 @@ public class ModSafetyScreen extends Screen {
                     ModSafety.count(ModSafety.Status.PASSED), ModSafety.count(ModSafety.Status.PARTLY) + ModSafety.count(ModSafety.Status.NOT_CHECKED),
                     ModSafety.count(ModSafety.Status.UNKNOWN));
         }
-        graphics.drawCenteredString(font, summary, width / 2, 24, 0xFFFFFF);
-        graphics.drawCenteredString(font, Component.translatable("minecrafttweak.mod_safety.notice").withStyle(ChatFormatting.DARK_GRAY),
+        com.eeeeeeruki.minecrafttweak.compat.Draw.drawCenteredString(graphics, font, summary, width / 2, 24, 0xFFFFFF);
+        com.eeeeeeruki.minecrafttweak.compat.Draw.drawCenteredString(graphics, font, Component.translatable("minecrafttweak.mod_safety.notice").withStyle(ChatFormatting.DARK_GRAY),
                 width / 2, 36, 0xFFFFFF);
         int rowWidth = Math.min(420, width - 20);
         int left = (width - rowWidth) / 2;
         for (Row r : rows) {
             ModSafety.Entry e = r.entry();
             Component status = statusText(e.status());
-            graphics.drawString(font, status, left, r.y() + 6, 0xFFFFFF);
+            com.eeeeeeruki.minecrafttweak.compat.Draw.drawString(graphics, font, status, left, r.y() + 6, 0xFFFFFF);
             int x = left + 90;
             String name = e.title().isEmpty() ? e.fileName() : e.title() + "  (" + e.fileName() + ")";
             int max = rowWidth - 90 - 62;
             if (font.width(name) > max) {
                 name = font.plainSubstrByWidth(name, max - font.width("...")) + "...";
             }
-            graphics.drawString(font, Component.literal(name), x, r.y() + 2, 0xFFFFFF);
+            com.eeeeeeruki.minecrafttweak.compat.Draw.drawString(graphics, font, Component.literal(name), x, r.y() + 2, 0xFFFFFF);
             if (!e.reasons().isEmpty()) {
-                graphics.drawString(font, Component.literal(String.join(", ", e.reasons())).withStyle(ChatFormatting.GRAY),
+                com.eeeeeeruki.minecrafttweak.compat.Draw.drawString(graphics, font, Component.literal(String.join(", ", e.reasons())).withStyle(ChatFormatting.GRAY),
                         x, r.y() + 12, 0xFFFFFF);
             }
         }
         if (pageCount > 1) {
-            graphics.drawCenteredString(font, (page + 1) + " / " + pageCount, width / 2, height - 46, 0xFFFFFF);
+            com.eeeeeeruki.minecrafttweak.compat.Draw.drawCenteredString(graphics, font, (page + 1) + " / " + pageCount, width / 2, height - 46, 0xFFFFFF);
         }
     }
 

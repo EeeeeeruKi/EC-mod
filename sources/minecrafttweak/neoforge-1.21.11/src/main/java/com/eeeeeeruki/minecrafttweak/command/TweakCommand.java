@@ -20,7 +20,7 @@ public final class TweakCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("minecrafttweak")
-                .requires(s -> s.hasPermission(2))
+                .requires(net.minecraft.commands.Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("list").executes(ctx -> {
                     CommandSourceStack source = ctx.getSource();
                     source.sendSuccess(() -> Component.translatable("minecrafttweak.command.list_header")
@@ -31,9 +31,8 @@ public final class TweakCommand {
                     String now = TextSettings.currentText();
                     source.sendSuccess(() -> Component.translatable("minecrafttweak.command.current",
                             Component.literal(now).withStyle(s -> s.withColor(ChatFormatting.WHITE)
-                                    .withClickEvent(new ClickEvent(ClickEvent.Action.COPY_TO_CLIPBOARD, now))
-                                    .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,
-                                            Component.translatable("minecrafttweak.command.click_copy")))))
+                                    .withClickEvent(new ClickEvent.CopyToClipboard(now))
+                                    .withHoverEvent(new HoverEvent.ShowText(Component.translatable("minecrafttweak.command.click_copy")))))
                             .withStyle(ChatFormatting.GRAY), false);
                     return 1;
                 }))

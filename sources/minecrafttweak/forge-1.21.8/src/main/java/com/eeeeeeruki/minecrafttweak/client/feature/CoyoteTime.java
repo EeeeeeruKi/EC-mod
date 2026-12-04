@@ -34,7 +34,7 @@ public final class CoyoteTime {
     }
 
     private static void onTickPost(TickEvent.PlayerTickEvent.Post event) {
-        if (!(event.player() instanceof LocalPlayer player)) {
+        if (!(event.player instanceof LocalPlayer player)) {
             return;
         }
         if (player.onGround()) {
@@ -49,7 +49,7 @@ public final class CoyoteTime {
     }
 
     private static void onTickPre(TickEvent.PlayerTickEvent.Pre event) {
-        if (!(event.player() instanceof LocalPlayer player) || !enabled()) {
+        if (!(event.player instanceof LocalPlayer player) || !enabled()) {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
@@ -65,7 +65,7 @@ public final class CoyoteTime {
         }
         used = true;
         double power = player.getAttributeValue(Attributes.JUMP_STRENGTH);
-        MobEffectInstance jump = player.getEffect(MobEffects.JUMP);
+        MobEffectInstance jump = player.getEffect(MobEffects.JUMP_BOOST);
         if (jump != null) {
             power += 0.1 * (jump.getAmplifier() + 1);
         }

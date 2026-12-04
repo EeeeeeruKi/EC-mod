@@ -5,7 +5,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.language.I18n;
 import org.lwjgl.PointerBuffer;
 import org.lwjgl.system.MemoryStack;
+//#if MC<260100
 import org.lwjgl.util.tinyfd.TinyFileDialogs;
+//#endif
 
 import java.io.File;
 import java.util.function.Consumer;
@@ -36,7 +38,14 @@ public final class FilePicker {
                     filters.put(stack.UTF8(p));
                 }
                 filters.flip();
+//#if MC>=260100
+                // 26.1 からは LWJGL の tinyfd がコンパイルのときに見えないので、あるときだけリフレクションで呼ぶ
+                Class<?> dialogs = Class.forName("org.lwjgl.util.tinyfd.TinyFileDialogs");
+                String result = (String) dialogs.getMethod("tinyfd_openFileDialog", CharSequence.class, CharSequence.class,
+                        PointerBuffer.class, CharSequence.class, boolean.class).invoke(null, title, start, filters, description, false);
+//#else
                 String result = TinyFileDialogs.tinyfd_openFileDialog(title, start, filters, description, false);
+//#endif
                 if (result != null && !result.isEmpty()) {
                     Minecraft.getInstance().execute(() -> onPicked.accept(result));
                 }

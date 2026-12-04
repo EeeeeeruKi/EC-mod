@@ -111,11 +111,11 @@ public class ChatAttachScreen extends Screen {
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
         int y = height / 2 - 62;
-        graphics.drawCenteredString(font, title, width / 2, y - 24, 0xFFFFFF);
-        graphics.drawString(font, Component.translatable("minecrafttweak.chat_images.attach.link_label"), width / 2 - 100, y + 24, 0xA0A0A0);
-        graphics.drawCenteredString(font, Component.translatable("minecrafttweak.chat_images.attach.note"), width / 2, y + 114, 0x808080);
+        com.eeeeeeruki.minecrafttweak.compat.Draw.drawCenteredString(graphics, font, title, width / 2, y - 24, 0xFFFFFF);
+        com.eeeeeeruki.minecrafttweak.compat.Draw.drawString(graphics, font, Component.translatable("minecrafttweak.chat_images.attach.link_label"), width / 2 - 100, y + 24, 0xA0A0A0);
+        com.eeeeeeruki.minecrafttweak.compat.Draw.drawCenteredString(graphics, font, Component.translatable("minecrafttweak.chat_images.attach.note"), width / 2, y + 114, 0x808080);
         if (!message.getString().isEmpty()) {
-            graphics.drawCenteredString(font, message, width / 2, y + 128, messageColor);
+            com.eeeeeeruki.minecrafttweak.compat.Draw.drawCenteredString(graphics, font, message, width / 2, y + 128, messageColor);
         }
     }
 }

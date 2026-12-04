@@ -19,6 +19,13 @@
     "TooltipMixin",
 //#endif
     "ChatComponentMixin",
+//#if MC>=12106 and MC<12111
+    "chat.GuiGraphicsTextMixin",
+//#endif
+//#if MC>=12111
+    "chat.ChatDrawAccessMixin",
+    "chat.ChatClickAccessMixin",
+//#endif
     "ChatScreenMixin"
   ],
   "injectors": {

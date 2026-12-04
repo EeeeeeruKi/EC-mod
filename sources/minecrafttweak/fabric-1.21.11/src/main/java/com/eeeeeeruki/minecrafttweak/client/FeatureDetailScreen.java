@@ -189,7 +189,8 @@ public class FeatureDetailScreen extends Screen {
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+    public boolean keyPressed(net.minecraft.client.input.KeyEvent keyEvent) {
+        int keyCode = keyEvent.key(), scanCode = keyEvent.scancode(), modifiers = keyEvent.modifiers();
         if (keyCode == 257 || keyCode == 335) {
             for (EditBox box : boxes.values()) {
                 if (box.isFocused()) {
@@ -202,25 +203,25 @@ public class FeatureDetailScreen extends Screen {
                 }
             }
         }
-        return super.keyPressed(keyCode, scanCode, modifiers);
+        return super.keyPressed(keyEvent);
     }
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
-        graphics.drawCenteredString(font, title, width / 2, 12, 0xFFFFFF);
+        com.eeeeeeruki.minecrafttweak.compat.Draw.drawCenteredString(graphics, font, title, width / 2, 12, 0xFFFFFF);
         int y = 30;
         for (FormattedCharSequence line : description) {
-            graphics.drawCenteredString(font, line, width / 2, y, 0xAAAAAA);
+            com.eeeeeeruki.minecrafttweak.compat.Draw.drawCenteredString(graphics, font, line, width / 2, y, 0xAAAAAA);
             y += 10;
         }
         for (RowLabel label : labels) {
-            graphics.drawString(font, label.text(), label.x(), label.y(), 0xFFFFFF);
+            com.eeeeeeruki.minecrafttweak.compat.Draw.drawString(graphics, font, label.text(), label.x(), label.y(), 0xFFFFFF);
         }
         if (pageCount > 1) {
-            graphics.drawCenteredString(font, (page + 1) + " / " + pageCount, width / 2, height - 44, 0xFFFFFF);
+            com.eeeeeeruki.minecrafttweak.compat.Draw.drawCenteredString(graphics, font, (page + 1) + " / " + pageCount, width / 2, height - 44, 0xFFFFFF);
         }
-        graphics.drawCenteredString(font, message, width / 2, height - 38 - (pageCount > 1 ? 24 : 0), 0xFFFFFF);
+        com.eeeeeeruki.minecrafttweak.compat.Draw.drawCenteredString(graphics, font, message, width / 2, height - 38 - (pageCount > 1 ? 24 : 0), 0xFFFFFF);
     }
 
     @Override

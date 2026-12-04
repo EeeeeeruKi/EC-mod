@@ -3,7 +3,7 @@ package com.eeeeeeruki.minecrafttweak.network;
 import com.eeeeeeruki.minecrafttweak.MinecraftTweak;
 import com.eeeeeeruki.minecrafttweak.server.LongChatServer;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -17,7 +17,7 @@ import net.minecraftforge.network.SimpleChannel;
 public final class LongChatNetwork {
     public static final int MAX = 8000;
     public static final SimpleChannel CHANNEL = ChannelBuilder
-            .named(ResourceLocation.fromNamespaceAndPath(MinecraftTweak.MODID, "long_chat"))
+            .named(Identifier.fromNamespaceAndPath(MinecraftTweak.MODID, "long_chat"))
             .networkProtocolVersion(1)
             .optional()
             .simpleChannel();

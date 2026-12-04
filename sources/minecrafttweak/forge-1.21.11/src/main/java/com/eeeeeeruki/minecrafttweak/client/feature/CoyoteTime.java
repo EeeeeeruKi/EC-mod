@@ -65,7 +65,7 @@ public final class CoyoteTime {
         }
         used = true;
         double power = player.getAttributeValue(Attributes.JUMP_STRENGTH);
-        MobEffectInstance jump = player.getEffect(MobEffects.JUMP);
+        MobEffectInstance jump = player.getEffect(MobEffects.JUMP_BOOST);
         if (jump != null) {
             power += 0.1 * (jump.getAmplifier() + 1);
         }
@@ -78,7 +78,7 @@ public final class CoyoteTime {
             vz += Mth.cos(rad) * 0.2;
         }
         player.setDeltaMovement(vx, power, vz);
-        player.hasImpulse = true;
+        player.needsSync = true;
         player.resetFallDistance();
     }
 }

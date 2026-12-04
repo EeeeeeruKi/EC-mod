@@ -3,7 +3,7 @@ package com.eeeeeeruki.minecrafttweak.network;
 import com.eeeeeeruki.minecrafttweak.MinecraftTweak;
 import com.eeeeeeruki.minecrafttweak.server.ChatImageServer;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
@@ -23,7 +23,7 @@ public final class ChatImageNetwork {
     public static final int UPLOAD_CHUNK = 30000;
     public static final int DATA_CHUNK = 512 * 1024;
     public static final SimpleChannel CHANNEL = ChannelBuilder
-            .named(ResourceLocation.fromNamespaceAndPath(MinecraftTweak.MODID, "chat_image"))
+            .named(Identifier.fromNamespaceAndPath(MinecraftTweak.MODID, "chat_image"))
             .networkProtocolVersion(1)
             .optional()
             .simpleChannel();

@@ -37,7 +37,7 @@ public class MinecraftTweak {
         TextSettings.registerProvider(new QuarkCodes());
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> TweakCommand.register(e.getDispatcher()));
 
-        if (FMLEnvironment.dist == Dist.CLIENT) {
+        if (FMLEnvironment.getDist() == Dist.CLIENT) {
             com.eeeeeeruki.minecrafttweak.client.ClientSetup.init(container, modBus);
         }
 

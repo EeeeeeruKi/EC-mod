@@ -1,0 +1,89 @@
+// Forge 1.21.6 から（ForgeGradle 7）
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[7.0.3,8)'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = "${mod_id}-forge-${minecraft_version}"
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+minecraft {
+    mappings channel: 'official', version: minecraft_version
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    var replaceProperties = [
+            mod_id     : mod_id,
+            mod_name   : mod_name,
+            mod_license: mod_license,
+            mod_version: mod_version,
+    ]
+    inputs.properties replaceProperties
+    filteringCharset = 'UTF-8'
+    filesMatching(['META-INF/mods.toml']) {
+        expand replaceProperties
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+                'Specification-Title'     : mod_id,
+                'Specification-Vendor'    : 'EeeeeeruKi',
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.version,
+                'Implementation-Vendor'   : 'EeeeeeruKi',
+                'MixinConfigs'            : 'minecrafttweak.mixins.json',
+        ])
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+
+// ---- 移植の作業用: javac のエラーを全部 build/libs/javac-report.jar に書き出す（TWK_REPORT=1 のときだけ入る） ----
+tasks.named('compileJava', JavaCompile).configure {
+    options.failOnError = false
+    finalizedBy 'javacReport'
+}
+tasks.register('javacReport') {
+    def cp = sourceSets.main.compileClasspath
+    def srcs = sourceSets.main.java
+    def outDir = layout.buildDirectory
+    doLast {
+        def jc = javax.tools.ToolProvider.getSystemJavaCompiler()
+        def baos = new ByteArrayOutputStream()
+        def tmp = outDir.dir('tmp/javacReport').get().asFile
+        tmp.mkdirs()
+        def files = srcs.files.findAll { it.name.endsWith('.java') }*.path
+        def args = ['-proc:none', '-encoding', 'UTF-8', '-Xmaxerrs', '5000', '-d', tmp.path, '-cp', cp.asPath] + files
+        jc.run(null, baos, baos, args as String[])
+        def zf = outDir.file('libs/javac-report.jar').get().asFile
+        zf.parentFile.mkdirs()
+        new java.util.zip.ZipOutputStream(new FileOutputStream(zf)).withCloseable { z ->
+            z.putNextEntry(new java.util.zip.ZipEntry('report.txt'))
+            z.write(baos.toByteArray())
+            z.closeEntry()
+        }
+    }
+}

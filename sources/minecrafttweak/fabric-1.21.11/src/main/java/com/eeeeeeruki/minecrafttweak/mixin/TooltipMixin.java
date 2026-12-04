@@ -14,13 +14,20 @@ import java.util.List;
  */
 @Mixin(net.minecraft.client.gui.GuiGraphics.class)
 public abstract class TooltipMixin {
-    @ModifyVariable(method = "renderTooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;Ljava/util/Optional;IILnet/minecraft/resources/ResourceLocation;)V",
+    // 1.21.6 から、説明は「次の描画で出す」形（setTooltipForNextFrame）になった
+    @ModifyVariable(method = "setTooltipForNextFrame(Lnet/minecraft/client/gui/Font;Ljava/util/List;Ljava/util/Optional;Lnet/minecraft/world/item/ItemStack;IILnet/minecraft/resources/Identifier;)V",
+            at = @At("HEAD"), argsOnly = true, ordinal = 0, require = 0)
+    private List<Component> minecrafttweak$hideEnglishItem(List<Component> lines) {
+        return EnglishSearch.hideMarked(lines);
+    }
+
+    @ModifyVariable(method = "setTooltipForNextFrame(Lnet/minecraft/client/gui/Font;Ljava/util/List;Ljava/util/Optional;IILnet/minecraft/resources/Identifier;)V",
             at = @At("HEAD"), argsOnly = true, ordinal = 0, require = 0)
     private List<Component> minecrafttweak$hideEnglish(List<Component> lines) {
         return EnglishSearch.hideMarked(lines);
     }
 
-    @ModifyVariable(method = "renderComponentTooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;II)V",
+    @ModifyVariable(method = "setComponentTooltipForNextFrame(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/resources/Identifier;)V",
             at = @At("HEAD"), argsOnly = true, ordinal = 0, require = 0)
     private List<Component> minecrafttweak$hideEnglish2(List<Component> lines) {
         return EnglishSearch.hideMarked(lines);

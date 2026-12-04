@@ -30,7 +30,7 @@ public final class LongChatServer {
     }
 
     public static void onMessage(ServerPlayer player, boolean command, String text) {
-        MinecraftServer server = player.getServer();
+        MinecraftServer server = player.level().getServer();
         if (server == null) {
             return;
         }

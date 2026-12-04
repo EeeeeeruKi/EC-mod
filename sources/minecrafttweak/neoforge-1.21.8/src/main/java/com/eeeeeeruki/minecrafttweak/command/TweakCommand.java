@@ -31,9 +31,8 @@ public final class TweakCommand {
                     String now = TextSettings.currentText();
                     source.sendSuccess(() -> Component.translatable("minecrafttweak.command.current",
                             Component.literal(now).withStyle(s -> s.withColor(ChatFormatting.WHITE)
-                                    .withClickEvent(new ClickEvent(ClickEvent.Action.COPY_TO_CLIPBOARD, now))
-                                    .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,
-                                            Component.translatable("minecrafttweak.command.click_copy")))))
+                                    .withClickEvent(new ClickEvent.CopyToClipboard(now))
+                                    .withHoverEvent(new HoverEvent.ShowText(Component.translatable("minecrafttweak.command.click_copy")))))
                             .withStyle(ChatFormatting.GRAY), false);
                     return 1;
                 }))

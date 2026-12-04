@@ -64,7 +64,7 @@ public final class CoyoteTime {
         }
         used = true;
         double power = player.getAttributeValue(Attributes.JUMP_STRENGTH);
-        MobEffectInstance jump = player.getEffect(MobEffects.JUMP);
+        MobEffectInstance jump = player.getEffect(MobEffects.JUMP_BOOST);
         if (jump != null) {
             power += 0.1 * (jump.getAmplifier() + 1);
         }

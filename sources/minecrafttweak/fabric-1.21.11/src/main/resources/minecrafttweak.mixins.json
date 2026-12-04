@@ -7,6 +7,8 @@
     "SoundEngineMixin",
     "TooltipMixin",
     "ChatComponentMixin",
+    "chat.ChatDrawAccessMixin",
+    "chat.ChatClickAccessMixin",
     "ChatScreenMixin"
   ],
   "injectors": {

@@ -23,7 +23,7 @@ import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.FormattedCharSink;
 import com.eeeeeeruki.minecrafttweak.platform.Platform;
@@ -113,7 +113,7 @@ public final class ChatImages {
         Object[] reasonArgs = new Object[0];
         int width;
         int height;
-        ResourceLocation[] frames = new ResourceLocation[0];
+        Identifier[] frames = new Identifier[0];
         int[] delays = new int[0];
         int totalDelay;
 
@@ -121,7 +121,7 @@ public final class ChatImages {
             this.key = key;
         }
 
-        ResourceLocation frameAt(long millis) {
+        Identifier frameAt(long millis) {
             if (frames.length == 1 || totalDelay <= 0) {
                 return frames[0];
             }
@@ -185,8 +185,8 @@ public final class ChatImages {
         return ChatImageFeature.INSTANCE != null && ChatImageFeature.INSTANCE.isEnabled();
     }
 
-    private static ResourceLocation texture(String path) {
-        return ResourceLocation.fromNamespaceAndPath(MinecraftTweak.MODID, path);
+    private static Identifier texture(String path) {
+        return Identifier.fromNamespaceAndPath(MinecraftTweak.MODID, path);
     }
 
     /** サーバーにこのmodがあって、ファイルを送れるか。 */
@@ -207,8 +207,8 @@ public final class ChatImages {
         }
         Minecraft mc = Minecraft.getInstance();
         int lineHeight = Math.max(1, (int) (9.0 * (mc.options.chatLineSpacing().get() + 1.0)));
-        double scale = chat.getScale();
-        int maxWidth = Math.max(16, (int) Math.floor(chat.getWidth() / (scale <= 0 ? 1.0 : scale)) - 4);
+        double scale = mc.options.chatScale().get();
+        int maxWidth = Math.max(16, (int) Math.floor(net.minecraft.client.gui.components.ChatComponent.getWidth(mc.options.chatWidth().get()) / (scale <= 0 ? 1.0 : scale)) - 4);
         int maxHeight = 60;
         try {
             maxHeight = ChatImageFeature.INSTANCE.maxHeight.get();
@@ -236,9 +236,9 @@ public final class ChatImages {
         Set<String> keys = new LinkedHashSet<>();
         content.<Object>visit((Style style, String text) -> {
             ClickEvent click = style.getClickEvent();
-            if (click != null && click.getAction() == ClickEvent.Action.COPY_TO_CLIPBOARD
-                    && click.getValue().startsWith(ChatImageFormat.TAG_PREFIX)) {
-                String id = click.getValue().substring(ChatImageFormat.TAG_PREFIX.length());
+            if (click != null && click instanceof ClickEvent.CopyToClipboard copyEvent
+                    && copyEvent.value().startsWith(ChatImageFormat.TAG_PREFIX)) {
+                String id = copyEvent.value().substring(ChatImageFormat.TAG_PREFIX.length());
                 if (ChatImageFormat.validId(id)) {
                     keys.add("id:" + id);
                 }
@@ -307,7 +307,7 @@ public final class ChatImages {
                 text = I18n.get("minecrafttweak.chat_images.loading");
                 rgb = 0xAAAAAA;
             }
-            graphics.drawString(mc.font, text, x, y, rgb | (alpha << 24));
+            com.eeeeeeruki.minecrafttweak.compat.Draw.drawString(graphics, mc.font, text, x, y, rgb | (alpha << 24));
             return;
         }
         int top = line.row * line.lineHeight;
@@ -316,7 +316,7 @@ public final class ChatImages {
             return;
         }
         // 1.21.2 からは、まとめて描くので色（透明度）は引数で渡す
-        graphics.blit(net.minecraft.client.renderer.RenderType::guiTextured, img.frameAt(System.currentTimeMillis()), x, y,
+        graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, img.frameAt(System.currentTimeMillis()), x, y,
                 0f, (float) top, line.dispWidth, h, line.dispWidth, h, line.dispWidth, line.dispHeight, (alpha << 24) | 0xFFFFFF);
     }
 
@@ -343,10 +343,10 @@ public final class ChatImages {
     }
 
     private static void release(Img img) {
-        for (ResourceLocation rl : img.frames) {
+        for (Identifier rl : img.frames) {
             Minecraft.getInstance().getTextureManager().release(rl);
         }
-        img.frames = new ResourceLocation[0];
+        img.frames = new Identifier[0];
     }
 
     private static void start(Img img) {
@@ -435,10 +435,10 @@ public final class ChatImages {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
-        ResourceLocation[] frames = new ResourceLocation[d.frames.size()];
+        Identifier[] frames = new Identifier[d.frames.size()];
         for (int i = 0; i < frames.length; i++) {
-            ResourceLocation rl = texture("chat_image/" + (textureCounter++));
-            mc.getTextureManager().register(rl, new DynamicTexture(d.frames.get(i)));
+            Identifier rl = texture("chat_image/" + (textureCounter++));
+            mc.getTextureManager().register(rl, new DynamicTexture(() -> "minecrafttweak", d.frames.get(i)));
             frames[i] = rl;
         }
         int total = 0;
@@ -836,7 +836,7 @@ public final class ChatImages {
         String text = I18n.get("minecrafttweak.chat_images.attached", name);
         int w = mc.font.width(text);
         g.fill(2, screen.height - 27, 2 + w + 4, screen.height - 15, 0xC0000000);
-        g.drawString(mc.font, text, 4, screen.height - 25, 0x55FF55);
+        com.eeeeeeruki.minecrafttweak.compat.Draw.drawString(g, mc.font, text, 4, screen.height - 25, 0x55FF55);
     }
 
     private static void onScreenClosing(Screen screen) {
@@ -896,8 +896,17 @@ public final class ChatImages {
             return null;
         }
         return Style.EMPTY
-                .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/imageview " + arg))
-                .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.translatable("minecrafttweak.chat_images.picpop")));
+                .withClickEvent(new ClickEvent.RunCommand("/imageview " + arg))
+                .withHoverEvent(new HoverEvent.ShowText(Component.translatable("minecrafttweak.chat_images.picpop")));
+    }
+
+    /** PicPop 連携（1.21.11 から）: 画像の行の上に置く、見えない当たり判定（空白に PicPop のクリックと説明を付けたもの）。 */
+    public static FormattedCharSequence picpopHitbox(ImageLine line) {
+        Style style = picpopStyle(line, 0);
+        if (style == null) {
+            return null;
+        }
+        return FormattedCharSequence.forward(" ".repeat(Math.max(1, line.dispWidth / 4)), style);
     }
 
     /** PicPop 連携: このリンクの画像をチャットの中に表示するか（表示するなら PicPop はボタンを付けない）。 */
@@ -912,7 +921,7 @@ public final class ChatImages {
         }
     }
 
-    /** PicPop 連携: ファイルで送られた画像のコマ {ResourceLocation[] コマ, int[] 待ち時間(ms), 幅, 高さ}。まだ無ければ null。 */
+    /** PicPop 連携: ファイルで送られた画像のコマ {Identifier[] コマ, int[] 待ち時間(ms), 幅, 高さ}。まだ無ければ null。 */
     public static Object[] picpopFrames(String id) {
         Img img = CACHE.get("id:" + id);
         if (img == null || img.state != LoadState.READY || img.frames.length == 0) {

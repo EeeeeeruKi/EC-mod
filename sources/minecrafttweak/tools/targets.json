@@ -400,7 +400,7 @@
     ],
     [
      "private void onPlayerTick\\(TickEvent\\.PlayerTickEvent event\\) \\{\\s*if \\(event\\.phase != TickEvent\\.Phase\\.END\\) \\{\\s*return;\\s*\\}\\s*Player player = event\\.player;",
-     "private void onPlayerTick(TickEvent.PlayerTickEvent.Post event) {\n        Player player = event.player();"
+     "private void onPlayerTick(TickEvent.PlayerTickEvent.Post event) {\n        Player player = event.player;"
     ],
     [
      "MinecraftForge\\.EVENT_BUS\\.addListener\\(CoyoteTime::onTick\\);",
@@ -419,16 +419,340 @@
      "onTickPre(TickEvent.PlayerTickEvent.Pre event)"
     ],
     [
-     "event\\.player instanceof",
-     "event.player() instanceof"
-    ],
-    [
      "private static void onClick\\(ScreenEvent\\.MouseButtonPressed\\.Pre event\\) \\{(\\s*)if \\(([^\\n]*)\\) \\{(\\s*)return;",
      "private static boolean onClick(ScreenEvent.MouseButtonPressed.Pre event) {\\1if (\\2) {\\3return false;"
     ],
     [
      "event\\.setCanceled\\(true\\);\\n        \\}\\n    \\}",
      "return true;\n        }\n        return false;\n    }"
+    ]
+   ]
+  },
+  {
+   "if": "MC>=12105",
+   "java": [
+    [
+     "new ClickEvent\\(ClickEvent\\.Action\\.COPY_TO_CLIPBOARD, ",
+     "new ClickEvent.CopyToClipboard("
+    ],
+    [
+     "new ClickEvent\\(ClickEvent\\.Action\\.RUN_COMMAND, ",
+     "new ClickEvent.RunCommand("
+    ],
+    [
+     "new HoverEvent\\(HoverEvent\\.Action\\.SHOW_TEXT,\\s*",
+     "new HoverEvent.ShowText("
+    ],
+    [
+     "click\\.getAction\\(\\) == ClickEvent\\.Action\\.COPY_TO_CLIPBOARD",
+     "click instanceof ClickEvent.CopyToClipboard copyEvent"
+    ],
+    [
+     "click\\.getValue\\(\\)",
+     "copyEvent.value()"
+    ],
+    [
+     "new DynamicTexture\\(",
+     "new DynamicTexture(() -> \"minecrafttweak\", "
+    ],
+    [
+     "MobEffects\\.JUMP\\b",
+     "MobEffects.JUMP_BOOST"
+    ],
+    [
+     "copy\\.moveTo\\(",
+     "copy.snapTo("
+    ]
+   ]
+  },
+  {
+   "if": "MC>=12105 and MC<12111",
+   "java": [
+    [
+     "SimpleSoundInstance\\.forMusic\\(([^;]*)\\);",
+     "SimpleSoundInstance.forMusic(\\1, 1.0f);"
+    ]
+   ]
+  },
+  {
+   "if": "MC>=12106",
+   "java": [
+    [
+     "\\bplayer\\.server\\b",
+     "player.level().getServer()"
+    ],
+    [
+     "net\\.minecraft\\.client\\.renderer\\.RenderType::guiTextured",
+     "net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED"
+    ],
+    [
+     "\\b(graphics|g|event\\.getGuiGraphics\\(\\))\\.(drawString|drawCenteredString)\\(",
+     "com.eeeeeeruki.minecrafttweak.compat.Draw.\\2(\\1, "
+    ]
+   ]
+  },
+  {
+   "if": "NEOFORGE and MC>=12106",
+   "java": [
+    [
+     "\\bPacketDistributor\\.sendToServer\\(",
+     "net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer("
+    ]
+   ]
+  },
+  {
+   "if": "MC>=12111",
+   "java": [
+    [
+     "\\bnet\\.minecraft\\.resources\\.ResourceLocation\\b",
+     "net.minecraft.resources.Identifier"
+    ],
+    [
+     "\\bResourceLocation\\b",
+     "Identifier"
+    ],
+    [
+     "import net\\.minecraft\\.Util;",
+     "import net.minecraft.util.Util;"
+    ],
+    [
+     "\\bnet\\.minecraft\\.Util\\.",
+     "net.minecraft.util.Util."
+    ],
+    [
+     "\\.requires\\(s -> s\\.hasPermission\\(2\\)\\)",
+     ".requires(net.minecraft.commands.Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS))"
+    ],
+    [
+     "\\bplayer\\.getServer\\(\\)",
+     "player.level().getServer()"
+    ],
+    [
+     "\\.hasImpulse\\b",
+     ".needsSync"
+    ],
+    [
+     "(\\bsound\\w*)\\.getLocation\\(\\)",
+     "\\1.getIdentifier()"
+    ],
+    [
+     "Options::graphicsMode\\b",
+     "Options::graphicsPreset"
+    ],
+    [
+     "Options::invertYMouse\\b",
+     "Options::invertMouseY"
+    ],
+    [
+     "\\bchat\\.getScale\\(\\)",
+     "mc.options.chatScale().get()"
+    ],
+    [
+     "\\bchat\\.getWidth\\(\\)",
+     "net.minecraft.client.gui.components.ChatComponent.getWidth(mc.options.chatWidth().get())"
+    ]
+   ]
+  },
+  {
+   "if": "MC>=12109",
+   "java": [
+    [
+     "new ChatScreen\\(([^()]*)\\)",
+     "new ChatScreen(\\1, false)"
+    ],
+    [
+     "public boolean keyPressed\\(int keyCode, int scanCode, int modifiers\\) \\{",
+     "public boolean keyPressed(net.minecraft.client.input.KeyEvent keyEvent) {\n        int keyCode = keyEvent.key(), scanCode = keyEvent.scancode(), modifiers = keyEvent.modifiers();"
+    ],
+    [
+     "(\\w+)\\.keyPressed\\(keyCode, scanCode, modifiers\\)",
+     "\\1.keyPressed(keyEvent)"
+    ]
+   ]
+  },
+  {
+   "if": "FABRIC and MC>=12109",
+   "java": [
+    [
+     "\\(s, mx, my, button\\) -> !onClick\\(s, mx, my\\)",
+     "(s, click) -> !onClick(s, click.x(), click.y())"
+    ]
+   ]
+  },
+  {
+   "if": "NEOFORGE and MC>=12111",
+   "java": [
+    [
+     "FMLEnvironment\\.dist\\b",
+     "FMLEnvironment.getDist()"
+    ]
+   ]
+  },
+  {
+   "if": "FORGE and MC>=12111",
+   "java": [
+    [
+     "\\bevent\\.player\\b(?!\\()",
+     "event.player()"
+    ]
+   ]
+  },
+  {
+   "if": "MC>=260100",
+   "java": [
+    [
+     "\\bGuiGraphics\\b",
+     "GuiGraphicsExtractor"
+    ],
+    [
+     "public void render\\(GuiGraphicsExtractor (\\w+), int (\\w+), int (\\w+), float (\\w+)\\)",
+     "public void extractRenderState(GuiGraphicsExtractor \\1, int \\2, int \\3, float \\4)"
+    ],
+    [
+     "\\bsuper\\.render\\((\\w+), ",
+     "super.extractRenderState(\\1, "
+    ],
+    [
+     "\\brenderBackground\\(",
+     "extractBackground("
+    ],
+    [
+     "\\brenderWidget\\(",
+     "extractWidgetRenderState("
+    ],
+    [
+     "\\brenderContents\\(",
+     "extractContents("
+    ],
+    [
+     "\\brenderDefaultSprite\\(",
+     "extractDefaultSprite("
+    ],
+    [
+     "\\brenderDefaultLabel\\(",
+     "extractDefaultLabel("
+    ],
+    [
+     "\\bout\\.drawString\\(",
+     "out.text("
+    ],
+    [
+     "\\bout\\.drawCenteredString\\(",
+     "out.centeredText("
+    ],
+    [
+     "\\.renderItem\\(",
+     ".item("
+    ],
+    [
+     "\\bnet\\.minecraft\\.client\\.GuiMessage\\b",
+     "net.minecraft.client.multiplayer.chat.GuiMessage"
+    ],
+    [
+     "new GuiMessage\\.Line\\(message\\.addedTime\\(\\), line, null, false\\)",
+     "new GuiMessage.Line(message, line, false)"
+    ],
+    [
+     "getChat\\(\\)\\.addMessage\\(",
+     "getChat().addClientSystemMessage("
+    ]
+   ]
+  },
+  {
+   "if": "FABRIC and MC>=260100",
+   "java": [
+    [
+     "ScreenEvents\\.afterRender\\(",
+     "ScreenEvents.afterExtract("
+    ],
+    [
+     "ScreenEvents\\.beforeRender\\(",
+     "ScreenEvents.beforeExtract("
+    ],
+    [
+     "Screens\\.getButtons\\(",
+     "Screens.getWidgets("
+    ],
+    [
+     "\\bClientCommandManager\\b",
+     "ClientCommands"
+    ],
+    [
+     "PayloadTypeRegistry\\.playC2S\\(\\)",
+     "PayloadTypeRegistry.serverboundPlay()"
+    ],
+    [
+     "PayloadTypeRegistry\\.playS2C\\(\\)",
+     "PayloadTypeRegistry.clientboundPlay()"
+    ]
+   ]
+  },
+  {
+   "if": "MC>=260200",
+   "java": [
+    [
+     "(\\bminecraft|\\bmc|Minecraft\\.getInstance\\(\\)|this\\.minecraft)\\.setScreen\\(",
+     "\\1.gui.setScreen("
+    ],
+    [
+     "(\\bminecraft|\\bmc|Minecraft\\.getInstance\\(\\)|this\\.minecraft)\\.screen\\b(?!\\()",
+     "\\1.gui.screen()"
+    ],
+    [
+     "(\\bminecraft|\\bmc|Minecraft\\.getInstance\\(\\)|this\\.minecraft)\\.getOverlay\\(\\)",
+     "\\1.gui.overlay()"
+    ],
+    [
+     "\\.gui\\.getChat\\(\\)",
+     ".gui.hud.getChat()"
+    ],
+    [
+     "\\.levelRenderer\\.allChanged\\(\\)",
+     ".levelExtractor.allChanged()"
+    ],
+    [
+     "\\bI18n\\.exists\\(",
+     "net.minecraft.locale.Language.getInstance().has("
+    ]
+   ]
+  },
+  {
+   "if": "MC>=260300",
+   "java": [
+    [
+     "\\s*add\\(33, Options::rawMouseInput\\);",
+     ""
+    ],
+    [
+     "\\}, e\\.url\\(\\), true\\)\\);",
+     "}, java.net.URI.create(e.url()), true));"
+    ],
+    [
+     "keyEvent\\.scancode\\(\\)",
+     "keyEvent.keycode()"
+    ],
+    [
+     "Util\\.getPlatform\\(\\)\\.openUri\\(e\\.url\\(\\)\\);",
+     "com.mojang.blaze3d.Blaze3D.openUri(java.net.URI.create(e.url()));"
+    ]
+   ]
+  },
+  {
+   "if": "FORGE and MC>=260100",
+   "java": [
+    [
+     "\\bModList\\.get\\(\\)\\.",
+     "ModList."
+    ]
+   ]
+  },
+  {
+   "if": "FORGE and MC>=260100",
+   "post": true,
+   "java": [
+    [
+     "RegisterClientReloadListenersEvent\\.getBus\\(modBus\\)",
+     "RegisterClientReloadListenersEvent.BUS"
     ]
    ]
   }
@@ -1064,7 +1388,7 @@
    "mc": "1.21.8",
    "java": 21,
    "run_java": 21,
-   "gradle": "9.2.1",
+   "gradle": "9.8.2",
    "flags": {
     "REFMAP": false,
     "MEKANISM": false,
@@ -1149,8 +1473,8 @@
    "loader": "forge",
    "mc": "1.21.11",
    "java": 21,
-   "run_java": 21,
-   "gradle": "9.2.1",
+   "run_java": 25,
+   "gradle": "9.8.2",
    "flags": {
     "REFMAP": false,
     "MEKANISM": false,
@@ -1199,6 +1523,264 @@
    },
    "vars": {
     "MIXIN_JAVA": 21
+   }
+  },
+  {
+   "id": "neoforge-26.1.2",
+   "loader": "neoforge",
+   "mc": "26.1.2",
+   "java": 25,
+   "run_java": 25,
+   "gradle": "9.2.1",
+   "flags": {
+    "MEKANISM": false,
+    "DEEP_AETHER": false,
+    "AE2_SEARCH": false,
+    "JEI": false,
+    "EMI": false,
+    "MODMENU": false,
+    "REFMAP": false
+   },
+   "props": {
+    "org.gradle.jvmargs": "-Xmx2G",
+    "neo_version": "26.1.2.130",
+    "mdg_version": "2.0.149",
+    "minecraft_version_range": "[26.1.2]",
+    "loader_version_range": "[1,)"
+   },
+   "vars": {
+    "NEO_MIN": "26.1.2",
+    "MIXIN_JAVA": 25,
+    "FOOJAY": "1.0.0"
+   }
+  },
+  {
+   "id": "forge-26.1.2",
+   "loader": "forge",
+   "mc": "26.1.2",
+   "java": 25,
+   "run_java": 25,
+   "gradle": "9.8.2",
+   "flags": {
+    "REFMAP": false,
+    "MEKANISM": false,
+    "DEEP_AETHER": false,
+    "AE2_SEARCH": false,
+    "JEI": false,
+    "EMI": false,
+    "MODMENU": false
+   },
+   "props": {
+    "org.gradle.jvmargs": "-Xmx3G",
+    "org.gradle.daemon": "false",
+    "forge_version": "64.1.6",
+    "net.minecraftforge.gradle.merge-source-sets": "true"
+   },
+   "vars": {
+    "FORGE_MAJOR": 64,
+    "MC_RANGE": "[26.1.2]",
+    "MIXIN_JAVA": 25,
+    "FOOJAY": "1.0.0",
+    "PACK_FORMAT": 0
+   }
+  },
+  {
+   "id": "fabric-26.1.2",
+   "loader": "fabric",
+   "mc": "26.1.2",
+   "java": 25,
+   "run_java": 25,
+   "gradle": "9.8.2",
+   "flags": {
+    "MODMENU": true,
+    "MEKANISM": false,
+    "DEEP_AETHER": false,
+    "AE2_SEARCH": false,
+    "JEI": false,
+    "EMI": false,
+    "REFMAP": false
+   },
+   "props": {
+    "org.gradle.jvmargs": "-Xmx2G",
+    "loader_version": "0.20.1",
+    "loom_version": "1.19.7",
+    "fabric_version": "0.155.3+26.1.2",
+    "compile_only": "com.terraformersmc:modmenu:18.0.2"
+   },
+   "vars": {
+    "MIXIN_JAVA": 25
+   }
+  },
+  {
+   "id": "neoforge-26.2",
+   "loader": "neoforge",
+   "mc": "26.2",
+   "java": 25,
+   "run_java": 25,
+   "gradle": "9.2.1",
+   "flags": {
+    "MEKANISM": false,
+    "DEEP_AETHER": false,
+    "AE2_SEARCH": false,
+    "JEI": false,
+    "EMI": false,
+    "MODMENU": false,
+    "REFMAP": false
+   },
+   "props": {
+    "org.gradle.jvmargs": "-Xmx2G",
+    "neo_version": "26.2.0.95",
+    "mdg_version": "2.0.149",
+    "minecraft_version_range": "[26.2]",
+    "loader_version_range": "[1,)"
+   },
+   "vars": {
+    "NEO_MIN": "26.2.0",
+    "MIXIN_JAVA": 25,
+    "FOOJAY": "1.0.0"
+   }
+  },
+  {
+   "id": "forge-26.2",
+   "loader": "forge",
+   "mc": "26.2",
+   "java": 25,
+   "run_java": 25,
+   "gradle": "9.8.2",
+   "flags": {
+    "REFMAP": false,
+    "MEKANISM": false,
+    "DEEP_AETHER": false,
+    "AE2_SEARCH": false,
+    "JEI": false,
+    "EMI": false,
+    "MODMENU": false
+   },
+   "props": {
+    "org.gradle.jvmargs": "-Xmx3G",
+    "org.gradle.daemon": "false",
+    "forge_version": "65.1.6",
+    "net.minecraftforge.gradle.merge-source-sets": "true"
+   },
+   "vars": {
+    "FORGE_MAJOR": 65,
+    "MC_RANGE": "[26.2]",
+    "MIXIN_JAVA": 25,
+    "FOOJAY": "1.0.0",
+    "PACK_FORMAT": 0
+   }
+  },
+  {
+   "id": "fabric-26.2",
+   "loader": "fabric",
+   "mc": "26.2",
+   "java": 25,
+   "run_java": 25,
+   "gradle": "9.8.2",
+   "flags": {
+    "MODMENU": true,
+    "MEKANISM": false,
+    "DEEP_AETHER": false,
+    "AE2_SEARCH": false,
+    "JEI": false,
+    "EMI": false,
+    "REFMAP": false
+   },
+   "props": {
+    "org.gradle.jvmargs": "-Xmx2G",
+    "loader_version": "0.20.1",
+    "loom_version": "1.19.7",
+    "fabric_version": "0.161.0+26.2",
+    "compile_only": "com.terraformersmc:modmenu:20.0.4"
+   },
+   "vars": {
+    "MIXIN_JAVA": 25
+   }
+  },
+  {
+   "id": "neoforge-26.3",
+   "loader": "neoforge",
+   "mc": "26.3",
+   "java": 25,
+   "run_java": 25,
+   "gradle": "9.2.1",
+   "flags": {
+    "MEKANISM": false,
+    "DEEP_AETHER": false,
+    "AE2_SEARCH": false,
+    "JEI": false,
+    "EMI": false,
+    "MODMENU": false,
+    "REFMAP": false
+   },
+   "props": {
+    "org.gradle.jvmargs": "-Xmx2G",
+    "neo_version": "26.3.0.119",
+    "mdg_version": "2.0.149",
+    "minecraft_version_range": "[26.3]",
+    "loader_version_range": "[1,)"
+   },
+   "vars": {
+    "NEO_MIN": "26.3.0",
+    "MIXIN_JAVA": 25,
+    "FOOJAY": "1.0.0"
+   }
+  },
+  {
+   "id": "forge-26.3",
+   "loader": "forge",
+   "mc": "26.3",
+   "java": 25,
+   "run_java": 25,
+   "gradle": "9.8.2",
+   "flags": {
+    "REFMAP": false,
+    "MEKANISM": false,
+    "DEEP_AETHER": false,
+    "AE2_SEARCH": false,
+    "JEI": false,
+    "EMI": false,
+    "MODMENU": false
+   },
+   "props": {
+    "org.gradle.jvmargs": "-Xmx3G",
+    "org.gradle.daemon": "false",
+    "forge_version": "66.1.9",
+    "net.minecraftforge.gradle.merge-source-sets": "true"
+   },
+   "vars": {
+    "FORGE_MAJOR": 66,
+    "MC_RANGE": "[26.3]",
+    "MIXIN_JAVA": 25,
+    "FOOJAY": "1.0.0",
+    "PACK_FORMAT": 0
+   }
+  },
+  {
+   "id": "fabric-26.3",
+   "loader": "fabric",
+   "mc": "26.3",
+   "java": 25,
+   "run_java": 25,
+   "gradle": "9.8.2",
+   "flags": {
+    "MODMENU": true,
+    "MEKANISM": false,
+    "DEEP_AETHER": false,
+    "AE2_SEARCH": false,
+    "JEI": false,
+    "EMI": false,
+    "REFMAP": false
+   },
+   "props": {
+    "org.gradle.jvmargs": "-Xmx2G",
+    "loader_version": "0.20.1",
+    "loom_version": "1.19.7",
+    "fabric_version": "0.168.0+26.3",
+    "compile_only": "com.terraformersmc:modmenu:21.0.2"
+   },
+   "vars": {
+    "MIXIN_JAVA": 25
    }
   }
  ]

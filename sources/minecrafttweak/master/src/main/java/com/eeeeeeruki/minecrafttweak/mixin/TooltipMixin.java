@@ -19,7 +19,17 @@ import java.util.List;
 @Mixin(net.minecraft.client.gui.screens.Screen.class)
 //#endif
 public abstract class TooltipMixin {
-//#if MC>=12102
+//#if MC>=12106
+    // 1.21.6 から、説明は「次の描画で出す」形（setTooltipForNextFrame）になった
+    @ModifyVariable(method = "setTooltipForNextFrame(Lnet/minecraft/client/gui/Font;Ljava/util/List;Ljava/util/Optional;Lnet/minecraft/world/item/ItemStack;IILnet/minecraft/resources/ResourceLocation;)V",
+            at = @At("HEAD"), argsOnly = true, ordinal = 0, require = 0)
+    private List<Component> minecrafttweak$hideEnglishItem(List<Component> lines) {
+        return EnglishSearch.hideMarked(lines);
+    }
+
+    @ModifyVariable(method = "setTooltipForNextFrame(Lnet/minecraft/client/gui/Font;Ljava/util/List;Ljava/util/Optional;IILnet/minecraft/resources/ResourceLocation;)V",
+            at = @At("HEAD"), argsOnly = true, ordinal = 0, require = 0)
+//#elif MC>=12102
     @ModifyVariable(method = "renderTooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;Ljava/util/Optional;IILnet/minecraft/resources/ResourceLocation;)V",
             at = @At("HEAD"), argsOnly = true, ordinal = 0, require = 0)
 //#elif MC>=12000
@@ -33,7 +43,10 @@ public abstract class TooltipMixin {
         return EnglishSearch.hideMarked(lines);
     }
 
-//#if MC>=12000
+//#if MC>=12106
+    @ModifyVariable(method = "setComponentTooltipForNextFrame(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/resources/ResourceLocation;)V",
+            at = @At("HEAD"), argsOnly = true, ordinal = 0, require = 0)
+//#elif MC>=12000
     @ModifyVariable(method = "renderComponentTooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;II)V",
             at = @At("HEAD"), argsOnly = true, ordinal = 0, require = 0)
 //#else

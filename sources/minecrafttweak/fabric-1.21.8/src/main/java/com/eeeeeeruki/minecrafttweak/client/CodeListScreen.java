@@ -125,21 +125,21 @@ public class CodeListScreen extends Screen {
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
-        graphics.drawCenteredString(font, title, width / 2, 10, 0xFFFFFF);
+        com.eeeeeeruki.minecrafttweak.compat.Draw.drawCenteredString(graphics, font, title, width / 2, 10, 0xFFFFFF);
         int rowWidth = Math.min(360, width - 40);
         int left = (width - rowWidth) / 2;
         int y = TOP;
         if (!note.getString().isEmpty()) {
-            graphics.drawCenteredString(font, note, width / 2, TOP - 4, 0xAAAAAA);
+            com.eeeeeeruki.minecrafttweak.compat.Draw.drawCenteredString(graphics, font, note, width / 2, TOP - 4, 0xAAAAAA);
             y += LINE_HEIGHT;
         }
         for (Component[] line : lines) {
-            graphics.drawString(font, line[0], left, y, 0xFFFFFF);
-            graphics.drawString(font, line[1], left + rowWidth - font.width(line[1]), y, 0xFFFFFF);
+            com.eeeeeeruki.minecrafttweak.compat.Draw.drawString(graphics, font, line[0], left, y, 0xFFFFFF);
+            com.eeeeeeruki.minecrafttweak.compat.Draw.drawString(graphics, font, line[1], left + rowWidth - font.width(line[1]), y, 0xFFFFFF);
             y += LINE_HEIGHT;
         }
         if (pageCount > 1) {
-            graphics.drawCenteredString(font, (page + 1) + " / " + pageCount, width / 2, height - 38, 0xAAAAAA);
+            com.eeeeeeruki.minecrafttweak.compat.Draw.drawCenteredString(graphics, font, (page + 1) + " / " + pageCount, width / 2, height - 38, 0xAAAAAA);
         }
     }
 

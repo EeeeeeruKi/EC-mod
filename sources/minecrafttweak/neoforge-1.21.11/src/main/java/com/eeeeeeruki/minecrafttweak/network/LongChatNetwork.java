@@ -5,7 +5,7 @@ import com.eeeeeeruki.minecrafttweak.server.LongChatServer;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
@@ -23,7 +23,7 @@ public final class LongChatNetwork {
 
     /** 長いチャットかコマンド（プレイヤー → サーバー）。 */
     public record Message(boolean command, String text) implements CustomPacketPayload {
-        public static final Type<Message> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(MinecraftTweak.MODID, "long_chat"));
+        public static final Type<Message> TYPE = new Type<>(Identifier.fromNamespaceAndPath(MinecraftTweak.MODID, "long_chat"));
         public static final StreamCodec<FriendlyByteBuf, Message> CODEC = StreamCodec.of(
                 (buf, p) -> {
                     buf.writeBoolean(p.command);
@@ -52,6 +52,6 @@ public final class LongChatNetwork {
     }
 
     public static void send(boolean command, String text) {
-        PacketDistributor.sendToServer(new Message(command, text));
+        net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new Message(command, text));
     }
 }

@@ -44,7 +44,7 @@ public final class LongChatNetwork {
         PayloadTypeRegistry.playC2S().register(Message.TYPE, Message.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(Message.TYPE, (p, ctx) -> {
             ServerPlayer player = ctx.player();
-            player.server.execute(() -> LongChatServer.onMessage(player, p.command(), p.text()));
+            player.level().getServer().execute(() -> LongChatServer.onMessage(player, p.command(), p.text()));
         });
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> LongChatServer.onLogout(handler.getPlayer().getUUID()));
     }

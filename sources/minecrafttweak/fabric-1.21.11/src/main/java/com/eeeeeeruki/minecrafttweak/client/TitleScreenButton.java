@@ -16,7 +16,7 @@ import net.minecraft.world.item.Items;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.fabricmc.fabric.api.event.Event;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.List;
 
@@ -33,7 +33,7 @@ public final class TitleScreenButton {
 
     public static void register() {
         // ほかのMOD（Essential など）がボタンを足し終わってから置く
-        ResourceLocation late = ResourceLocation.fromNamespaceAndPath("minecrafttweak", "late");
+        Identifier late = Identifier.fromNamespaceAndPath("minecrafttweak", "late");
         ScreenEvents.AFTER_INIT.addPhaseOrdering(Event.DEFAULT_PHASE, late);
         ScreenEvents.AFTER_INIT.register(late, (client, screen, w, h) -> onInit(screen));
     }

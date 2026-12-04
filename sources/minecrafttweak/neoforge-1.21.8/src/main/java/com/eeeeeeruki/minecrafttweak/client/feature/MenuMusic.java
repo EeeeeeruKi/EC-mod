@@ -242,7 +242,7 @@ public final class MenuMusic {
                     SoundEvent event2 = titleMusic != null
                             ? SoundEvent.createVariableRangeEvent(titleMusic)
                             : SoundEvents.MUSIC_MENU.value();
-                    pauseSound = SimpleSoundInstance.forMusic(event2);
+                    pauseSound = SimpleSoundInstance.forMusic(event2, 1.0f);
                     mc.getSoundManager().play(pauseSound);
                     pauseDelay = 100; // 次の曲までの間
                 }
@@ -272,7 +272,7 @@ public final class MenuMusic {
     private static void onRender(ScreenEvent.Render.Post event) {
         if (status != null && customEnabled() && event.getScreen() instanceof TitleScreen) {
             Component text = Component.translatable("minecrafttweak.menu_music.status").append(status);
-            event.getGuiGraphics().drawString(Minecraft.getInstance().font, text, 2, 2, 0xFFFFFF);
+            com.eeeeeeruki.minecrafttweak.compat.Draw.drawString(event.getGuiGraphics(), Minecraft.getInstance().font, text, 2, 2, 0xFFFFFF);
         }
     }
 }

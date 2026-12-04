@@ -116,7 +116,7 @@ public final class ChatImageServer {
         MutableComponent body = text.isEmpty() ? Component.empty() : Component.literal(text + " ");
         body.append(imageTag(id));
         Component message = Component.translatable("chat.type.text", player.getDisplayName(), body);
-        MinecraftServer server = player.getServer();
+        MinecraftServer server = player.level().getServer();
         if (server != null) {
             server.getPlayerList().broadcastSystemMessage(message, false);
         }
@@ -133,8 +133,8 @@ public final class ChatImageServer {
     /** チャットに入れる「[画像]」。このmodが入っていない人には、ただの文字に見える。 */
     public static Component imageTag(String id) {
         return Component.literal("[画像]").withStyle(s -> s.withColor(ChatFormatting.AQUA)
-                .withClickEvent(new ClickEvent(ClickEvent.Action.COPY_TO_CLIPBOARD, ChatImageFormat.TAG_PREFIX + id))
-                .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal("minEcraft twEEk image"))));
+                .withClickEvent(new ClickEvent.CopyToClipboard(ChatImageFormat.TAG_PREFIX + id))
+                .withHoverEvent(new HoverEvent.ShowText(Component.literal("minEcraft twEEk image"))));
     }
 
     private static void store(String id, byte[] bytes) {

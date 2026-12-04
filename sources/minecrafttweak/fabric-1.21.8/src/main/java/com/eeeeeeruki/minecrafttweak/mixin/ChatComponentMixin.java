@@ -1,8 +1,6 @@
 package com.eeeeeeruki.minecrafttweak.mixin;
 
 import com.eeeeeeruki.minecrafttweak.client.feature.ChatImages;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.GuiMessage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.ChatScreen;
@@ -43,16 +41,6 @@ public abstract class ChatComponentMixin {
         }
     }
 
-    @WrapOperation(method = "render", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/GuiGraphics;drawString(Lnet/minecraft/client/gui/Font;Lnet/minecraft/util/FormattedCharSequence;III)I"))
-    private int minecrafttweak$drawImageLine(GuiGraphics graphics, Font font, FormattedCharSequence text, int x, int y, int color,
-                                            Operation<Integer> original) {
-        if (text instanceof ChatImages.ImageLine line) {
-            ChatImages.draw(graphics, line, x, y, color);
-            return 0;
-        }
-        return original.call(graphics, font, text, x, y, color);
-    }
 
     @Shadow
     private double screenToChatX(double x) {

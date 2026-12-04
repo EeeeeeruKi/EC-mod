@@ -128,9 +128,9 @@ public class CustomSpawnFeature extends Feature {
         }
         double dx = x + (random.nextDouble() - 0.5) * 2.0;
         double dz = z + (random.nextDouble() - 0.5) * 2.0;
-        copy.moveTo(dx, y, dz, random.nextFloat() * 360f, 0f);
+        copy.snapTo(dx, y, dz, random.nextFloat() * 360f, 0f);
         if (!level.noCollision(copy)) {
-            copy.moveTo(x, y, z, copy.getYRot(), 0f);
+            copy.snapTo(x, y, z, copy.getYRot(), 0f);
             if (!level.noCollision(copy)) {
                 return;
             }

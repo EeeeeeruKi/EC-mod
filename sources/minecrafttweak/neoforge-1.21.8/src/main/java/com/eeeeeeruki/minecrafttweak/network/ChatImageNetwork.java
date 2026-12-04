@@ -114,10 +114,10 @@ public final class ChatImageNetwork {
     }
 
     public static void sendUpload(int index, int total, String caption, byte[] data) {
-        PacketDistributor.sendToServer(new Upload(index, total, caption, data));
+        net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new Upload(index, total, caption, data));
     }
 
     public static void sendRequest(String imageId) {
-        PacketDistributor.sendToServer(new Request(imageId));
+        net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new Request(imageId));
     }
 }

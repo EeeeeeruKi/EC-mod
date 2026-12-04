@@ -236,9 +236,9 @@ public final class ChatImages {
         Set<String> keys = new LinkedHashSet<>();
         content.<Object>visit((Style style, String text) -> {
             ClickEvent click = style.getClickEvent();
-            if (click != null && click.getAction() == ClickEvent.Action.COPY_TO_CLIPBOARD
-                    && click.getValue().startsWith(ChatImageFormat.TAG_PREFIX)) {
-                String id = click.getValue().substring(ChatImageFormat.TAG_PREFIX.length());
+            if (click != null && click instanceof ClickEvent.CopyToClipboard copyEvent
+                    && copyEvent.value().startsWith(ChatImageFormat.TAG_PREFIX)) {
+                String id = copyEvent.value().substring(ChatImageFormat.TAG_PREFIX.length());
                 if (ChatImageFormat.validId(id)) {
                     keys.add("id:" + id);
                 }
@@ -307,7 +307,7 @@ public final class ChatImages {
                 text = I18n.get("minecrafttweak.chat_images.loading");
                 rgb = 0xAAAAAA;
             }
-            graphics.drawString(mc.font, text, x, y, rgb | (alpha << 24));
+            com.eeeeeeruki.minecrafttweak.compat.Draw.drawString(graphics, mc.font, text, x, y, rgb | (alpha << 24));
             return;
         }
         int top = line.row * line.lineHeight;
@@ -316,7 +316,7 @@ public final class ChatImages {
             return;
         }
         // 1.21.2 からは、まとめて描くので色（透明度）は引数で渡す
-        graphics.blit(net.minecraft.client.renderer.RenderType::guiTextured, img.frameAt(System.currentTimeMillis()), x, y,
+        graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, img.frameAt(System.currentTimeMillis()), x, y,
                 0f, (float) top, line.dispWidth, h, line.dispWidth, h, line.dispWidth, line.dispHeight, (alpha << 24) | 0xFFFFFF);
     }
 
@@ -438,7 +438,7 @@ public final class ChatImages {
         ResourceLocation[] frames = new ResourceLocation[d.frames.size()];
         for (int i = 0; i < frames.length; i++) {
             ResourceLocation rl = texture("chat_image/" + (textureCounter++));
-            mc.getTextureManager().register(rl, new DynamicTexture(d.frames.get(i)));
+            mc.getTextureManager().register(rl, new DynamicTexture(() -> "minecrafttweak", d.frames.get(i)));
             frames[i] = rl;
         }
         int total = 0;
@@ -836,7 +836,7 @@ public final class ChatImages {
         String text = I18n.get("minecrafttweak.chat_images.attached", name);
         int w = mc.font.width(text);
         g.fill(2, screen.height - 27, 2 + w + 4, screen.height - 15, 0xC0000000);
-        g.drawString(mc.font, text, 4, screen.height - 25, 0x55FF55);
+        com.eeeeeeruki.minecrafttweak.compat.Draw.drawString(g, mc.font, text, 4, screen.height - 25, 0x55FF55);
     }
 
     private static void onScreenClosing(Screen screen) {
@@ -896,8 +896,8 @@ public final class ChatImages {
             return null;
         }
         return Style.EMPTY
-                .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/imageview " + arg))
-                .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.translatable("minecrafttweak.chat_images.picpop")));
+                .withClickEvent(new ClickEvent.RunCommand("/imageview " + arg))
+                .withHoverEvent(new HoverEvent.ShowText(Component.translatable("minecrafttweak.chat_images.picpop")));
     }
 
     /** PicPop 連携: このリンクの画像をチャットの中に表示するか（表示するなら PicPop はボタンを付けない）。 */

@@ -5,7 +5,7 @@ import com.eeeeeeruki.minecrafttweak.server.LongChatServer;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import com.eeeeeeruki.minecrafttweak.platform.IEventBus;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
@@ -22,7 +22,7 @@ public final class LongChatNetwork {
 
     /** 長いチャットかコマンド（プレイヤー → サーバー）。 */
     public record Message(boolean command, String text) implements CustomPacketPayload {
-        public static final Type<Message> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(MinecraftTweak.MODID, "long_chat"));
+        public static final Type<Message> TYPE = new Type<>(Identifier.fromNamespaceAndPath(MinecraftTweak.MODID, "long_chat"));
         public static final StreamCodec<FriendlyByteBuf, Message> CODEC = StreamCodec.of(
                 (buf, p) -> {
                     buf.writeBoolean(p.command);
@@ -44,7 +44,7 @@ public final class LongChatNetwork {
         PayloadTypeRegistry.playC2S().register(Message.TYPE, Message.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(Message.TYPE, (p, ctx) -> {
             ServerPlayer player = ctx.player();
-            player.server.execute(() -> LongChatServer.onMessage(player, p.command(), p.text()));
+            player.level().getServer().execute(() -> LongChatServer.onMessage(player, p.command(), p.text()));
         });
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> LongChatServer.onLogout(handler.getPlayer().getUUID()));
     }

@@ -135,22 +135,23 @@ public class CodeScreen extends Screen {
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+    public boolean keyPressed(net.minecraft.client.input.KeyEvent keyEvent) {
+        int keyCode = keyEvent.key(), scanCode = keyEvent.scancode(), modifiers = keyEvent.modifiers();
         if (textBox != null && textBox.isFocused() && (keyCode == 257 || keyCode == 335)) {
             applyText();
             return true;
         }
-        return super.keyPressed(keyCode, scanCode, modifiers);
+        return super.keyPressed(keyEvent);
     }
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
-        graphics.drawCenteredString(font, title, width / 2, 12, 0xFFFFFF);
+        com.eeeeeeruki.minecrafttweak.compat.Draw.drawCenteredString(graphics, font, title, width / 2, 12, 0xFFFFFF);
 
-        graphics.drawCenteredString(font, Component.translatable("minecrafttweak.config.text_help"),
+        com.eeeeeeruki.minecrafttweak.compat.Draw.drawCenteredString(graphics, font, Component.translatable("minecrafttweak.config.text_help"),
                 width / 2, height / 2 - 34, 0xAAAAAA);
-        graphics.drawCenteredString(font, resultMessage, width / 2, height / 2 + 6, 0xFFFFFF);
+        com.eeeeeeruki.minecrafttweak.compat.Draw.drawCenteredString(graphics, font, resultMessage, width / 2, height / 2 + 6, 0xFFFFFF);
     }
 
     @Override

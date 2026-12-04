@@ -9,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import com.eeeeeeruki.minecrafttweak.platform.IEventBus;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 
 import java.util.List;
@@ -28,8 +28,8 @@ public final class EnglishNames {
     public static void register(IEventBus modBus) {
         ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(new SimpleSynchronousResourceReloadListener() {
             @Override
-            public ResourceLocation getFabricId() {
-                return ResourceLocation.fromNamespaceAndPath(MinecraftTweak.MODID, "english_names");
+            public Identifier getFabricId() {
+                return Identifier.fromNamespaceAndPath(MinecraftTweak.MODID, "english_names");
             }
 
             @Override

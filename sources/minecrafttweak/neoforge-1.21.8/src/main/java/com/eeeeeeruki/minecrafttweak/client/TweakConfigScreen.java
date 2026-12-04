@@ -105,8 +105,8 @@ public class TweakConfigScreen extends Screen {
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
-        graphics.drawCenteredString(font, title, width / 2, 15, 0xFFFFFF);
-        graphics.drawCenteredString(font, Component.translatable("minecrafttweak.config.home_help"), width / 2, 40, 0xAAAAAA);
+        com.eeeeeeruki.minecrafttweak.compat.Draw.drawCenteredString(graphics, font, title, width / 2, 15, 0xFFFFFF);
+        com.eeeeeeruki.minecrafttweak.compat.Draw.drawCenteredString(graphics, font, Component.translatable("minecrafttweak.config.home_help"), width / 2, 40, 0xAAAAAA);
     }
 
     Screen parentScreen() {
