@@ -126,6 +126,7 @@ def gen(t):
     tvars = dict(CONF.get('vars', {}))
     tvars.update(t.get('vars', {}))
     tvars.setdefault('JAVA', str(t['java']))
+    tvars.setdefault('MIN_JAVA', tvars['JAVA'])
     tvars.setdefault('MC_VERSION', t['mc'])
     count = 0
     for dp, dn, fn in os.walk(MASTER):

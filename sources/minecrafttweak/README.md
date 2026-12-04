@@ -48,6 +48,7 @@ Quark にある機能は入れません。機能は最初はすべてオフで�
 | `fabric-1.19.2/` | 1.19.2 | Fabric | 17 |
 | `forge-1.18.2/` | 1.18.2 | Forge 40 | 17 |
 | `fabric-1.18.2/` | 1.18.2 | Fabric | 17 |
+| `fabric-1.16.5/` | 1.16.5 | Fabric | 8 |
 
 - Fabric 版は Loom 1.19（難読化された版は `net.fabricmc.fabric-loom-remap`）で、Gradle は Java 25 で動かし、表の Java 向けに作ります。
 - Forge 1.20.4 以前は SRG の名前なので、MixinGradle で refmap を作って reobf します。Forge 1.21 以降は Mojang の名前のまま（`reobf = false`）です。

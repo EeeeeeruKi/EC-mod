@@ -755,6 +755,68 @@
      "RegisterClientReloadListenersEvent.BUS"
     ]
    ]
+  },
+  {
+   "if": "MC<11800",
+   "java": [
+    [
+     "import com\\.mojang\\.logging\\.LogUtils;\\n",
+     ""
+    ],
+    [
+     "import org\\.slf4j\\.Logger;",
+     "import org.apache.logging.log4j.Logger;"
+    ],
+    [
+     "\\bLogUtils\\.getLogger\\(\\)",
+     "org.apache.logging.log4j.LogManager.getLogger()"
+    ]
+   ]
+  },
+  {
+   "if": "MC<11700",
+   "java": [
+    [
+     "\\baddRenderableWidget\\(",
+     "addButton("
+    ],
+    [
+     "RenderSystem\\.setShaderColor\\(",
+     "RenderSystem.color4f("
+    ],
+    [
+     "RenderSystem\\.setShaderTexture\\(0, (\\w+)\\);",
+     "net.minecraft.client.Minecraft.getInstance().getTextureManager().bind(\\1);"
+    ],
+    [
+     "\\.getAbilities\\(\\)",
+     ".abilities"
+    ],
+    [
+     "\\b(\\w+)\\.getYRot\\(\\)",
+     "\\1.yRot"
+    ],
+    [
+     "\\b(\\w+)\\.resetFallDistance\\(\\);",
+     "\\1.fallDistance = 0;"
+    ],
+    [
+     "\\bJsonParser\\.parseString\\(",
+     "new com.google.gson.JsonParser().parse("
+    ],
+    [
+     "\\bNative\\.load\\(",
+     "Native.loadLibrary("
+    ],
+    [
+     "\\bhandler\\.getPlayer\\(\\)",
+     "handler.player"
+    ],
+    [
+     "\\bMth\\.DEG_TO_RAD\\b",
+     "((float) Math.PI / 180F)"
+    ]
+   ]
   }
  ],
  "targets": [
@@ -772,7 +834,9 @@
     "JEI": true,
     "EMI": true,
     "MODMENU": false,
-    "REFMAP": false
+    "REFMAP": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx2G",
@@ -804,7 +868,9 @@
     "EMI": true,
     "REFMAP": true,
     "DEEP_AETHER": false,
-    "MODMENU": false
+    "MODMENU": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx3G",
@@ -837,7 +903,9 @@
     "MEKANISM": false,
     "DEEP_AETHER": false,
     "AE2_SEARCH": false,
-    "MODMENU": false
+    "MODMENU": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx3G",
@@ -870,7 +938,9 @@
     "MEKANISM": false,
     "DEEP_AETHER": false,
     "AE2_SEARCH": false,
-    "REFMAP": false
+    "REFMAP": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx2G",
@@ -897,7 +967,9 @@
     "MEKANISM": false,
     "DEEP_AETHER": false,
     "AE2_SEARCH": false,
-    "REFMAP": false
+    "REFMAP": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx2G",
@@ -924,7 +996,9 @@
     "JEI": false,
     "EMI": false,
     "MODMENU": false,
-    "REFMAP": false
+    "REFMAP": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx2G",
@@ -955,7 +1029,9 @@
     "AE2_SEARCH": false,
     "JEI": false,
     "EMI": false,
-    "MODMENU": false
+    "MODMENU": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx3G",
@@ -987,7 +1063,9 @@
     "AE2_SEARCH": false,
     "JEI": false,
     "EMI": false,
-    "REFMAP": false
+    "REFMAP": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx2G",
@@ -1014,7 +1092,9 @@
     "AE2_SEARCH": false,
     "JEI": false,
     "EMI": false,
-    "MODMENU": false
+    "MODMENU": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx3G",
@@ -1046,7 +1126,9 @@
     "AE2_SEARCH": false,
     "JEI": false,
     "EMI": false,
-    "REFMAP": false
+    "REFMAP": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx2G",
@@ -1073,7 +1155,9 @@
     "AE2_SEARCH": false,
     "JEI": false,
     "EMI": false,
-    "MODMENU": false
+    "MODMENU": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx3G",
@@ -1105,7 +1189,9 @@
     "AE2_SEARCH": false,
     "JEI": false,
     "EMI": false,
-    "REFMAP": false
+    "REFMAP": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx2G",
@@ -1132,7 +1218,9 @@
     "AE2_SEARCH": false,
     "JEI": false,
     "EMI": false,
-    "MODMENU": false
+    "MODMENU": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx3G",
@@ -1164,7 +1252,9 @@
     "AE2_SEARCH": false,
     "JEI": false,
     "EMI": false,
-    "REFMAP": false
+    "REFMAP": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx2G",
@@ -1191,7 +1281,9 @@
     "JEI": false,
     "EMI": false,
     "MODMENU": false,
-    "REFMAP": false
+    "REFMAP": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx2G",
@@ -1220,7 +1312,9 @@
     "AE2_SEARCH": false,
     "JEI": false,
     "EMI": false,
-    "MODMENU": false
+    "MODMENU": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx3G",
@@ -1252,7 +1346,9 @@
     "AE2_SEARCH": false,
     "JEI": false,
     "EMI": false,
-    "REFMAP": false
+    "REFMAP": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx2G",
@@ -1279,7 +1375,9 @@
     "JEI": false,
     "EMI": false,
     "MODMENU": false,
-    "REFMAP": false
+    "REFMAP": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx2G",
@@ -1308,7 +1406,9 @@
     "AE2_SEARCH": false,
     "JEI": false,
     "EMI": false,
-    "MODMENU": false
+    "MODMENU": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx3G",
@@ -1340,7 +1440,9 @@
     "AE2_SEARCH": false,
     "JEI": false,
     "EMI": false,
-    "REFMAP": false
+    "REFMAP": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx2G",
@@ -1367,7 +1469,9 @@
     "JEI": false,
     "EMI": false,
     "MODMENU": false,
-    "REFMAP": false
+    "REFMAP": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx2G",
@@ -1396,7 +1500,9 @@
     "AE2_SEARCH": false,
     "JEI": false,
     "EMI": false,
-    "MODMENU": false
+    "MODMENU": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx3G",
@@ -1426,7 +1532,9 @@
     "AE2_SEARCH": false,
     "JEI": false,
     "EMI": false,
-    "REFMAP": false
+    "REFMAP": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx2G",
@@ -1453,7 +1561,9 @@
     "JEI": false,
     "EMI": false,
     "MODMENU": false,
-    "REFMAP": false
+    "REFMAP": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx2G",
@@ -1482,7 +1592,9 @@
     "AE2_SEARCH": false,
     "JEI": false,
     "EMI": false,
-    "MODMENU": false
+    "MODMENU": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx3G",
@@ -1512,7 +1624,9 @@
     "AE2_SEARCH": false,
     "JEI": false,
     "EMI": false,
-    "REFMAP": false
+    "REFMAP": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx2G",
@@ -1539,7 +1653,9 @@
     "JEI": false,
     "EMI": false,
     "MODMENU": false,
-    "REFMAP": false
+    "REFMAP": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx2G",
@@ -1568,7 +1684,9 @@
     "AE2_SEARCH": false,
     "JEI": false,
     "EMI": false,
-    "MODMENU": false
+    "MODMENU": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx3G",
@@ -1598,7 +1716,9 @@
     "AE2_SEARCH": false,
     "JEI": false,
     "EMI": false,
-    "REFMAP": false
+    "REFMAP": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx2G",
@@ -1625,7 +1745,9 @@
     "JEI": false,
     "EMI": false,
     "MODMENU": false,
-    "REFMAP": false
+    "REFMAP": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx2G",
@@ -1654,7 +1776,9 @@
     "AE2_SEARCH": false,
     "JEI": false,
     "EMI": false,
-    "MODMENU": false
+    "MODMENU": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx3G",
@@ -1684,7 +1808,9 @@
     "AE2_SEARCH": false,
     "JEI": false,
     "EMI": false,
-    "REFMAP": false
+    "REFMAP": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx2G",
@@ -1711,7 +1837,9 @@
     "JEI": false,
     "EMI": false,
     "MODMENU": false,
-    "REFMAP": false
+    "REFMAP": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx2G",
@@ -1740,7 +1868,9 @@
     "AE2_SEARCH": false,
     "JEI": false,
     "EMI": false,
-    "MODMENU": false
+    "MODMENU": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx3G",
@@ -1770,7 +1900,9 @@
     "AE2_SEARCH": false,
     "JEI": false,
     "EMI": false,
-    "REFMAP": false
+    "REFMAP": false,
+    "DOWNGRADE": false,
+    "ARCHLOOM": false
    },
    "props": {
     "org.gradle.jvmargs": "-Xmx2G",
@@ -1781,6 +1913,68 @@
    },
    "vars": {
     "MIXIN_JAVA": 25
+   }
+  },
+  {
+   "id": "forge-1.16.5",
+   "loader": "forge",
+   "mc": "1.16.5",
+   "java": 17,
+   "run_java": 21,
+   "gradle": "8.14.3",
+   "flags": {
+    "REFMAP": true,
+    "DOWNGRADE": true,
+    "MEKANISM": false,
+    "DEEP_AETHER": false,
+    "AE2_SEARCH": false,
+    "JEI": false,
+    "EMI": false,
+    "MODMENU": false,
+    "ARCHLOOM": true
+   },
+   "props": {
+    "org.gradle.jvmargs": "-Xmx3G",
+    "loom.platform": "forge",
+    "forge_version": "36.2.42"
+   },
+   "vars": {
+    "FORGE_MAJOR": 36,
+    "MC_RANGE": "[1.16.5]",
+    "MIXIN_JAVA": 8,
+    "MIN_JAVA": 8,
+    "FOOJAY": "0.7.0",
+    "PACK_FORMAT": 6
+   }
+  },
+  {
+   "id": "fabric-1.16.5",
+   "loader": "fabric",
+   "mc": "1.16.5",
+   "java": 17,
+   "run_java": 25,
+   "gradle": "9.8.2",
+   "flags": {
+    "MODMENU": true,
+    "DOWNGRADE": true,
+    "MEKANISM": false,
+    "DEEP_AETHER": false,
+    "AE2_SEARCH": false,
+    "JEI": false,
+    "EMI": false,
+    "REFMAP": false,
+    "ARCHLOOM": false
+   },
+   "props": {
+    "org.gradle.jvmargs": "-Xmx2G",
+    "loader_version": "0.16.14",
+    "loom_version": "1.19.7",
+    "fabric_version": "0.42.0+1.16",
+    "compile_only": "com.terraformersmc:modmenu:1.16.23"
+   },
+   "vars": {
+    "MIXIN_JAVA": 8,
+    "MIN_JAVA": 8
    }
   }
  ]

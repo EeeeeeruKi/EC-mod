@@ -69,6 +69,116 @@ neoForge.ideSyncTask generateModMetadata
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
+//#elif FORGE and ARCHLOOM
+// Forge 1.16.5（Architectury Loom: Mojang の名前で作って、ゲームの名前（SRG）に付け替える）
+plugins {
+    id 'dev.architectury.loom' version '1.11.458'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = "${mod_id}-forge-${minecraft_version}"
+}
+
+loom {
+    forge {
+        mixinConfig 'minecrafttweak.mixins.json'
+    }
+    mixin {
+        defaultRefmapName = 'minecrafttweak.refmap.json'
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    forge "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = @@JAVA@@
+}
+
+java {
+    sourceCompatibility = JavaVersion.toVersion(@@JAVA@@)
+    targetCompatibility = JavaVersion.toVersion(@@JAVA@@)
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    var replaceProperties = [
+            mod_id     : mod_id,
+            mod_name   : mod_name,
+            mod_license: mod_license,
+            mod_version: mod_version,
+    ]
+    inputs.properties replaceProperties
+    filteringCharset = 'UTF-8'
+    filesMatching(['META-INF/mods.toml']) {
+        expand replaceProperties
+    }
+}
+
+jar {
+    manifest {
+        attributes([
+                'Specification-Title'     : mod_id,
+                'Specification-Vendor'    : 'EeeeeeruKi',
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.version,
+                'Implementation-Vendor'   : 'EeeeeeruKi',
+        ])
+    }
+}
+//#if DOWNGRADE
+
+// Java 17 の書き方で作ったものを、Java 8 の Minecraft でも動くように直す（JvmDowngrader の CLI を使う。
+// Gradle のプラグインだと、中の古い Gson が Architectury Loom とぶつかるため）
+repositories {
+    maven { name = 'wagyourtail'; url = 'https://maven.wagyourtail.xyz/releases' }
+    mavenCentral()
+}
+configurations { jvmdg }
+dependencies { jvmdg 'xyz.wagyourtail.jvmdowngrader:jvmdowngrader:2.0.1:all' }
+
+def downgradedFile = layout.buildDirectory.file('jvmdg/downgraded.jar')
+tasks.register('downgradeJar8', JavaExec) {
+    dependsOn 'jar'
+    def input = tasks.named('jar', Jar).flatMap { it.archiveFile }
+    def cp = sourceSets.main.compileClasspath
+    inputs.file(input)
+    outputs.file(downgradedFile)
+    classpath = configurations.jvmdg
+    mainClass = 'xyz.wagyourtail.jvmdg.cli.Main'
+    doFirst {
+        downgradedFile.get().asFile.parentFile.mkdirs()
+        def a = ['-c', '52', 'downgrade', '-t', input.get().asFile.path, downgradedFile.get().asFile.path]
+        cp.files.each { a += ['-cp', it.path] }
+        args = a
+    }
+}
+remapJar {
+    dependsOn 'downgradeJar8'
+    inputFile = downgradedFile
+    archiveClassifier = 'dev-mapped'
+}
+tasks.register('shadeJar8', JavaExec) {
+    dependsOn 'remapJar'
+    def input = remapJar.archiveFile
+    def output = layout.buildDirectory.file("libs/${mod_id}-forge-${minecraft_version}-${mod_version}.jar")
+    inputs.file(input)
+    outputs.file(output)
+    classpath = configurations.jvmdg
+    mainClass = 'xyz.wagyourtail.jvmdg.cli.Main'
+    doFirst {
+        args = ['-c', '52', 'shade', '-p', 'com/eeeeeeruki/minecrafttweak/jvmdg/', '-t', input.get().asFile.path, output.get().asFile.path]
+    }
+}
+tasks.named('build') { dependsOn 'shadeJar8' }
+//#endif
 //#elif FORGE and MC>=12106
 // Forge 1.21.6 から（ForgeGradle 7）
 plugins {
@@ -139,6 +249,9 @@ plugins {
     id 'net.minecraftforge.gradle' version "${fg_version}"
 //#if REFMAP
     id 'org.spongepowered.mixin' version '0.7.+'
+//#endif
+//#if DOWNGRADE
+    id 'xyz.wagyourtail.jvmdowngrader' version '2.0.1'
 //#endif
 }
 
@@ -240,6 +353,23 @@ tasks.named('jar', Jar).configure {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
+//#if DOWNGRADE
+
+// Java 17 の書き方で作ったものを、Java 8 の Minecraft でも動くように直す（JvmDowngrader）。reobf した後の jar を直す
+tasks.named('jar', Jar).configure { archiveClassifier = 'dev-raw' }
+downgradeJar {
+    inputFile = tasks.named('jar', Jar).flatMap { it.archiveFile }
+    dependsOn 'reobfJar'
+    downgradeTo = JavaVersion.VERSION_1_8
+    archiveClassifier = 'dev-downgraded'
+}
+shadeDowngradedApi {
+    downgradeTo = JavaVersion.VERSION_1_8
+    archiveClassifier = ''
+    shadePath = 'com/eeeeeeruki/minecrafttweak/jvmdg/'
+}
+tasks.named('build') { dependsOn 'shadeDowngradedApi' }
+//#endif
 //#else
 // Fabric（Loom）
 plugins {
@@ -247,6 +377,9 @@ plugins {
     id 'net.fabricmc.fabric-loom' version "${loom_version}"
 //#else
     id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+//#endif
+//#if DOWNGRADE
+    id 'xyz.wagyourtail.jvmdowngrader' version '2.0.1'
 //#endif
 }
 
@@ -312,4 +445,20 @@ java {
 jar {
     from('LICENSE') { rename { "${it}_${project.base.archivesName.get()}" } }
 }
+//#if DOWNGRADE
+
+// Java 17 の書き方で作ったものを、Java 8 の Minecraft でも動くように直す（JvmDowngrader）
+remapJar { archiveClassifier = 'dev-mapped' }
+downgradeJar {
+    inputFile = remapJar.archiveFile
+    downgradeTo = JavaVersion.VERSION_1_8
+    archiveClassifier = 'dev-downgraded'
+}
+shadeDowngradedApi {
+    downgradeTo = JavaVersion.VERSION_1_8
+    archiveClassifier = ''
+    shadePath = 'com/eeeeeeruki/minecrafttweak/jvmdg/'
+}
+tasks.named('build') { dependsOn 'shadeDowngradedApi' }
+//#endif
 //#endif

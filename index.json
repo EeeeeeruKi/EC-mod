@@ -1983,6 +1983,16 @@
       "versions": [
         {
           "version": "1.22.0",
+          "mc": "1.16.5",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.16.5-fabric/minecrafttweak-fabric-1.16.5-1.22.0.jar",
+          "fileName": "minecrafttweak-fabric-1.16.5-1.22.0.jar",
+          "sha256": "f2afb9c8339346d4d1fc0ed1497c9e1ef56b38bef3d6ac3b1ee982f238efc057",
+          "changelog": "この版を新しく出しました。Java 8 でも動くように作っています。1つのソースから全部の版を作っているので、機能の番号と設定コードはどの版でも同じです。前提のmodがない版では、使えない機能に「この版では使えません」と出ます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.22.0",
           "mc": "26.3",
           "loader": "neoforge",
           "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-neoforge/minecrafttweak-neoforge-26.3-1.22.0.jar",

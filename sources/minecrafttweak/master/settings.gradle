@@ -4,6 +4,11 @@ pluginManagement {
         gradlePluginPortal()
 //#elif FORGE
         gradlePluginPortal()
+//#if ARCHLOOM
+        maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
+        maven { name = 'Architectury'; url = 'https://maven.architectury.dev/' }
+        mavenCentral()
+//#endif
         maven {
             name = 'MinecraftForge'
             url = 'https://maven.minecraftforge.net/'
@@ -25,7 +30,7 @@ pluginManagement {
     }
 }
 
-//#if not FABRIC
+//#if not FABRIC and not ARCHLOOM
 plugins {
     id 'org.gradle.toolchains.foojay-resolver-convention' version '@@FOOJAY@@'
 }

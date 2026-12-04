@@ -61,9 +61,16 @@ public final class GuiGraphics {
         GuiComponent.drawCenteredString(pose, font, text, x, y, color);
     }
 
+//#if MC>=11700
     public void drawCenteredString(Font font, FormattedCharSequence text, int x, int y, int color) {
         GuiComponent.drawCenteredString(pose, font, text, x, y, color);
     }
+//#else
+    public void drawCenteredString(Font font, FormattedCharSequence text, int x, int y, int color) {
+        // 1.16 には FormattedCharSequence を真ん中に描くメソッドがない
+        font.drawShadow(pose, text, (float) (x - font.width(text) / 2), (float) y, color);
+    }
+//#endif
 
     public void renderItem(ItemStack stack, int x, int y) {
 //#if MC>=11904
