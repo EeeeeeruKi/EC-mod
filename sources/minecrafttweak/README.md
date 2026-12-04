@@ -48,6 +48,7 @@ Quark にある機能は入れません。機能は最初はすべてオフで�
 | `fabric-1.19.2/` | 1.19.2 | Fabric | 17 |
 | `forge-1.18.2/` | 1.18.2 | Forge 40 | 17 |
 | `fabric-1.18.2/` | 1.18.2 | Fabric | 17 |
+| `forge-1.16.5/` | 1.16.5 | Forge 36 | 8 |
 | `fabric-1.16.5/` | 1.16.5 | Fabric | 8 |
 
 - Fabric 版は Loom 1.19（難読化された版は `net.fabricmc.fabric-loom-remap`）で、Gradle は Java 25 で動かし、表の Java 向けに作ります。
@@ -59,7 +60,9 @@ Quark にある機能は入れません。機能は最初はすべてオフで�
 
 - 26.1 からは Java 25 で、難読化されていないので、Fabric は `net.fabricmc.fabric-loom`（名前の付け替えなし）、アクセスワイドナーは `official` の名前で書きます。`GuiGraphics` は `GuiGraphicsExtractor`、`render` は `extractRenderState` になるので、`rules` で書きかえています。
 
-これから足す予定: 1.16.5（Forge・Fabric）、1.12.2（Forge）。
+- 1.16.5 は Java 17 の書き方のまま作って、[JvmDowngrader](https://github.com/unimined/JvmDowngrader) で Java 8 向けに直しています（必要な部品はMODの中に入れています）。Forge 1.16.5 は ForgeGradle だとクラス名が MCP のままなので、Architectury Loom（`ARCHLOOM`）で Mojang の名前のまま作り、SRG の名前に付け替えています。
+
+これから足す予定: 1.12.2（Forge）。
 
 ### 版ごとのちがい
 

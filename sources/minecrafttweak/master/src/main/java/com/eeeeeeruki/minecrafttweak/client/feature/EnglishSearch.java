@@ -74,7 +74,14 @@ public final class EnglishSearch {
         }
     }
 
-//#if not FABRIC
+//#if FORGE and MC<11700
+    // 1.16 の Forge には GatherComponents がないので、描く直前（Pre）の行から消す
+    private static void onGatherTooltip(RenderTooltipEvent.Pre event) {
+        try {
+            event.getLines().removeIf(EnglishSearch::isMarked);
+        } catch (UnsupportedOperationException ignored) {
+        }
+//#elif not FABRIC
     private static void onGatherTooltip(RenderTooltipEvent.GatherComponents event) {
         event.getTooltipElements().removeIf(e -> e.left().map(EnglishSearch::isMarked).orElse(false));
 //#else

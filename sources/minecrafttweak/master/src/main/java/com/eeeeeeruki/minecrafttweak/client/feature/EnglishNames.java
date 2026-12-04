@@ -17,7 +17,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 //#elif NEO21
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
-//#elif FORGELIKE and MC<12100
+//#elif FORGELIKE and MC<12100 and MC>=11700
 import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
 //#endif
 //#if FORGELIKE
@@ -47,7 +47,12 @@ public final class EnglishNames {
     }
 
     public static void register(IEventBus modBus) {
-//#if not FABRIC
+//#if FORGE and MC<11700
+        // 1.16 の Forge には登録のイベントがないので、リソースの読み込みに直接つなぐ
+        ((net.minecraft.server.packs.resources.ReloadableResourceManager) net.minecraft.client.Minecraft.getInstance().getResourceManager())
+                .registerReloadListener((ResourceManagerReloadListener) EnglishNames::reload);
+    }
+//#elif not FABRIC
         modBus.addListener(EnglishNames::onRegisterReloadListeners);
     }
 //#else
@@ -68,9 +73,11 @@ public final class EnglishNames {
     private static void onRegisterReloadListeners(AddClientReloadListenersEvent event) {
         event.addListener(ResourceLocation.fromNamespaceAndPath(MinecraftTweak.MODID, "english_names"),
                 (ResourceManagerReloadListener) EnglishNames::reload);
-//#elif not FABRIC
+//#elif not FABRIC and not (FORGE and MC<11700)
     private static void onRegisterReloadListeners(RegisterClientReloadListenersEvent event) {
         event.registerReloadListener((ResourceManagerReloadListener) EnglishNames::reload);
+//#elif FORGE and MC<11700
+    private static void unusedReloadHook() {
 //#else
             @Override
             public void onResourceManagerReload(ResourceManager resources) {

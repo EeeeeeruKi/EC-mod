@@ -59,6 +59,15 @@ public final class McreatorFinder {
         registered = true;
 //#if NEO21
         NeoForge.EVENT_BUS.addListener((RegisterClientCommandsEvent e) -> registerCommand(e.getDispatcher()));
+//#elif FORGE and MC<11700
+        // 1.16 の Forge にはクライアントのコマンドがないので、チャットに打った「/mcreator」を先に受け取る
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.client.event.ClientChatEvent e) -> {
+            String m = e.getMessage().trim();
+            if (m.equals("/mcreator") || m.equals("/mcreator check")) {
+                e.setCanceled(true);
+                run(m.equals("/mcreator"));
+            }
+        });
 //#elif FORGELIKE
         MinecraftForge.EVENT_BUS.addListener((RegisterClientCommandsEvent e) -> registerCommand(e.getDispatcher()));
 //#else
