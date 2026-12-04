@@ -55,31 +55,3 @@ java {
 jar {
     from('LICENSE') { rename { "${it}_${project.base.archivesName.get()}" } }
 }
-
-
-// ---- 移植の作業用: javac のエラーを全部 build/libs/javac-report.jar に書き出す（TWK_REPORT=1 のときだけ入る） ----
-tasks.named('compileJava', JavaCompile).configure {
-    options.failOnError = false
-    finalizedBy 'javacReport'
-}
-tasks.register('javacReport') {
-    def cp = sourceSets.main.compileClasspath
-    def srcs = sourceSets.main.java
-    def outDir = layout.buildDirectory
-    doLast {
-        def jc = javax.tools.ToolProvider.getSystemJavaCompiler()
-        def baos = new ByteArrayOutputStream()
-        def tmp = outDir.dir('tmp/javacReport').get().asFile
-        tmp.mkdirs()
-        def files = srcs.files.findAll { it.name.endsWith('.java') }*.path
-        def args = ['-proc:none', '-encoding', 'UTF-8', '-Xmaxerrs', '5000', '-d', tmp.path, '-cp', cp.asPath] + files
-        jc.run(null, baos, baos, args as String[])
-        def zf = outDir.file('libs/javac-report.jar').get().asFile
-        zf.parentFile.mkdirs()
-        new java.util.zip.ZipOutputStream(new FileOutputStream(zf)).withCloseable { z ->
-            z.putNextEntry(new java.util.zip.ZipEntry('report.txt'))
-            z.write(baos.toByteArray())
-            z.closeEntry()
-        }
-    }
-}

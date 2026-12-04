@@ -13,6 +13,15 @@ Quark にある機能は入れません。機能は最初はすべてオフで�
 
 | フォルダ | Minecraft | ローダー | Java |
 |---|---|---|---|
+| `neoforge-26.3/` | 26.3 | NeoForge 26.3 | 25 |
+| `forge-26.3/` | 26.3 | Forge 66 | 25 |
+| `fabric-26.3/` | 26.3 | Fabric | 25 |
+| `neoforge-26.2/` | 26.2 | NeoForge 26.2 | 25 |
+| `forge-26.2/` | 26.2 | Forge 65 | 25 |
+| `fabric-26.2/` | 26.2 | Fabric | 25 |
+| `neoforge-26.1.2/` | 26.1.2 | NeoForge 26.1.2 | 25 |
+| `forge-26.1.2/` | 26.1.2 | Forge 64 | 25 |
+| `fabric-26.1.2/` | 26.1.2 | Fabric | 25 |
 | `neoforge-1.21.11/` | 1.21.11 | NeoForge 21.11 | 21 |
 | `forge-1.21.11/` | 1.21.11 | Forge 61 | 21 |
 | `fabric-1.21.11/` | 1.21.11 | Fabric | 21 |
@@ -47,7 +56,9 @@ Quark にある機能は入れません。機能は最初はすべてオフで�
 - 1.21.6 以降は、文字の色に透明度が要るので `compat/Draw` を通して描きます。チャットの画像は、1.21.6〜1.21.10 は `mixin/chat/GuiGraphicsTextMixin`、1.21.11 からは `mixin/chat/ChatDrawAccessMixin`・`ChatClickAccessMixin` で描きます。
 - 移植の作業用に、`TWK_REPORT=1 python3 tools/gen.py …` で作ると、javac のエラーを全部 `build/libs/javac-report.jar` に書き出すようになります（公開する jar は、これを付けずに作ります）。
 
-これから足す予定: 26.1.2 / 26.2 / 26.3（Forge・NeoForge・Fabric）、1.16.5（Forge・Fabric）、1.12.2（Forge）。
+- 26.1 からは Java 25 で、難読化されていないので、Fabric は `net.fabricmc.fabric-loom`（名前の付け替えなし）、アクセスワイドナーは `official` の名前で書きます。`GuiGraphics` は `GuiGraphicsExtractor`、`render` は `extractRenderState` になるので、`rules` で書きかえています。
+
+これから足す予定: 1.16.5（Forge・Fabric）、1.12.2（Forge）。
 
 ### 版ごとのちがい
 
