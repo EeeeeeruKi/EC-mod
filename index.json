@@ -1983,6 +1983,36 @@
       "versions": [
         {
           "version": "1.22.0",
+          "mc": "1.20.6",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-neoforge/minecrafttweak-neoforge-1.20.6-1.22.0.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.6-1.22.0.jar",
+          "sha256": "c939e761032e70fad3f518a8a74c596e36389bdf91fb0f163226ee3908be36ff",
+          "changelog": "この版を新しく出しました。1つのソースから全部の版を作っているので、機能の番号と設定コードはどの版でも同じです。前提のmodがない版では、使えない機能に「この版では使えません」と出ます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.22.0",
+          "mc": "1.20.6",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-forge/minecrafttweak-forge-1.20.6-1.22.0.jar",
+          "fileName": "minecrafttweak-forge-1.20.6-1.22.0.jar",
+          "sha256": "29407a7a8a5752007bc7bed3a8f6c55b728373eeaf53146b51cdf3effaac62e4",
+          "changelog": "この版を新しく出しました。1つのソースから全部の版を作っているので、機能の番号と設定コードはどの版でも同じです。前提のmodがない版では、使えない機能に「この版では使えません」と出ます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.22.0",
+          "mc": "1.20.6",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-fabric/minecrafttweak-fabric-1.20.6-1.22.0.jar",
+          "fileName": "minecrafttweak-fabric-1.20.6-1.22.0.jar",
+          "sha256": "ba8afdc017d301c9ae12e2152cc56e533f0fdf35683130cdfe649f120efb1f84",
+          "changelog": "この版を新しく出しました。1つのソースから全部の版を作っているので、機能の番号と設定コードはどの版でも同じです。前提のmodがない版では、使えない機能に「この版では使えません」と出ます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.22.0",
           "mc": "1.21.4",
           "loader": "neoforge",
           "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-neoforge/minecrafttweak-neoforge-1.21.4-1.22.0.jar",

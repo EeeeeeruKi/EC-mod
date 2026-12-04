@@ -10,6 +10,7 @@ def make_env(t):
     env['NEO21'] = env['NEOFORGE'] and env['MC'] >= 12005
     env['FORGELIKE'] = env['FORGE'] or (env['NEOFORGE'] and env['MC'] < 12005)
     # SPAWN_MIXIN: 自然スポーンのイベントがない版（Fabric と、MobSpawnEvent より前の Forge）は mixin で見る
+    env['FEB7'] = env['FORGE'] and env['MC'] >= 12106
     env['SPAWN_MIXIN'] = env['FABRIC'] or (env['FORGE'] and env['MC'] < 11904)
     return env
 

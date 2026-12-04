@@ -386,6 +386,51 @@
      ".getSpawnReason()"
     ]
    ]
+  },
+  {
+   "if": "FEB7",
+   "java": [
+    [
+     "MinecraftForge\\.EVENT_BUS\\.addListener\\(\\((?:net\\.minecraftforge\\.event\\.)?TickEvent\\.ClientTickEvent e\\) -> \\{\\s*if \\(e\\.phase == (?:net\\.minecraftforge\\.event\\.)?TickEvent\\.Phase\\.END\\)\\s*\\{?\\s*onTick\\(\\);\\s*\\}?\\s*\\}\\);",
+     "net.minecraftforge.event.TickEvent.ClientTickEvent.Post.BUS.addListener(e -> onTick());"
+    ],
+    [
+     "private static void onTick\\(TickEvent\\.ClientTickEvent event\\) \\{\\s*if \\(event\\.phase != TickEvent\\.Phase\\.END\\) \\{\\s*return;\\s*\\}",
+     "private static void onTick(TickEvent.ClientTickEvent.Post event) {"
+    ],
+    [
+     "private void onPlayerTick\\(TickEvent\\.PlayerTickEvent event\\) \\{\\s*if \\(event\\.phase != TickEvent\\.Phase\\.END\\) \\{\\s*return;\\s*\\}\\s*Player player = event\\.player;",
+     "private void onPlayerTick(TickEvent.PlayerTickEvent.Post event) {\n        Player player = event.player();"
+    ],
+    [
+     "MinecraftForge\\.EVENT_BUS\\.addListener\\(CoyoteTime::onTick\\);",
+     "TickEvent.PlayerTickEvent.Pre.BUS.addListener(CoyoteTime::onTickPre);\n        TickEvent.PlayerTickEvent.Post.BUS.addListener(CoyoteTime::onTickPost);"
+    ],
+    [
+     "(?s)    private static void onTick\\(TickEvent\\.PlayerTickEvent event\\) \\{.*?\\n    \\}\\n",
+     ""
+    ],
+    [
+     "onTickPost\\(TickEvent\\.PlayerTickEvent event\\)",
+     "onTickPost(TickEvent.PlayerTickEvent.Post event)"
+    ],
+    [
+     "onTickPre\\(TickEvent\\.PlayerTickEvent event\\)",
+     "onTickPre(TickEvent.PlayerTickEvent.Pre event)"
+    ],
+    [
+     "event\\.player instanceof",
+     "event.player() instanceof"
+    ],
+    [
+     "private static void onClick\\(ScreenEvent\\.MouseButtonPressed\\.Pre event\\) \\{(\\s*)if \\(([^\\n]*)\\) \\{(\\s*)return;",
+     "private static boolean onClick(ScreenEvent.MouseButtonPressed.Pre event) {\\1if (\\2) {\\3return false;"
+    ],
+    [
+     "event\\.setCanceled\\(true\\);\\n        \\}\\n    \\}",
+     "return true;\n        }\n        return false;\n    }"
+    ]
+   ]
   }
  ],
  "targets": [
@@ -979,6 +1024,178 @@
     "loom_version": "1.19.7",
     "fabric_version": "0.100.8+1.20.6",
     "compile_only": "com.terraformersmc:modmenu:10.0.0"
+   },
+   "vars": {
+    "MIXIN_JAVA": 21
+   }
+  },
+  {
+   "id": "neoforge-1.21.8",
+   "loader": "neoforge",
+   "mc": "1.21.8",
+   "java": 21,
+   "run_java": 21,
+   "gradle": "9.2.1",
+   "flags": {
+    "MEKANISM": false,
+    "DEEP_AETHER": false,
+    "AE2_SEARCH": false,
+    "JEI": false,
+    "EMI": false,
+    "MODMENU": false,
+    "REFMAP": false
+   },
+   "props": {
+    "org.gradle.jvmargs": "-Xmx2G",
+    "neo_version": "21.8.57",
+    "mdg_version": "2.0.149",
+    "minecraft_version_range": "[1.21.8]",
+    "loader_version_range": "[1,)"
+   },
+   "vars": {
+    "NEO_MIN": "21.8",
+    "MIXIN_JAVA": 21,
+    "FOOJAY": "1.0.0"
+   }
+  },
+  {
+   "id": "forge-1.21.8",
+   "loader": "forge",
+   "mc": "1.21.8",
+   "java": 21,
+   "run_java": 21,
+   "gradle": "9.2.1",
+   "flags": {
+    "REFMAP": false,
+    "MEKANISM": false,
+    "DEEP_AETHER": false,
+    "AE2_SEARCH": false,
+    "JEI": false,
+    "EMI": false,
+    "MODMENU": false
+   },
+   "props": {
+    "org.gradle.jvmargs": "-Xmx3G",
+    "org.gradle.daemon": "false",
+    "forge_version": "58.1.26",
+    "net.minecraftforge.gradle.merge-source-sets": "true"
+   },
+   "vars": {
+    "FORGE_MAJOR": 58,
+    "MC_RANGE": "[1.21.8]",
+    "MIXIN_JAVA": 21,
+    "FOOJAY": "1.0.0",
+    "PACK_FORMAT": 0
+   }
+  },
+  {
+   "id": "fabric-1.21.8",
+   "loader": "fabric",
+   "mc": "1.21.8",
+   "java": 21,
+   "run_java": 25,
+   "gradle": "9.8.2",
+   "flags": {
+    "MODMENU": true,
+    "MEKANISM": false,
+    "DEEP_AETHER": false,
+    "AE2_SEARCH": false,
+    "JEI": false,
+    "EMI": false,
+    "REFMAP": false
+   },
+   "props": {
+    "org.gradle.jvmargs": "-Xmx2G",
+    "loader_version": "0.16.14",
+    "loom_version": "1.19.7",
+    "fabric_version": "0.136.1+1.21.8",
+    "compile_only": "com.terraformersmc:modmenu:15.0.0"
+   },
+   "vars": {
+    "MIXIN_JAVA": 21
+   }
+  },
+  {
+   "id": "neoforge-1.21.11",
+   "loader": "neoforge",
+   "mc": "1.21.11",
+   "java": 21,
+   "run_java": 21,
+   "gradle": "9.2.1",
+   "flags": {
+    "MEKANISM": false,
+    "DEEP_AETHER": false,
+    "AE2_SEARCH": false,
+    "JEI": false,
+    "EMI": false,
+    "MODMENU": false,
+    "REFMAP": false
+   },
+   "props": {
+    "org.gradle.jvmargs": "-Xmx2G",
+    "neo_version": "21.11.48",
+    "mdg_version": "2.0.149",
+    "minecraft_version_range": "[1.21.11]",
+    "loader_version_range": "[1,)"
+   },
+   "vars": {
+    "NEO_MIN": "21.11",
+    "MIXIN_JAVA": 21,
+    "FOOJAY": "1.0.0"
+   }
+  },
+  {
+   "id": "forge-1.21.11",
+   "loader": "forge",
+   "mc": "1.21.11",
+   "java": 21,
+   "run_java": 21,
+   "gradle": "9.2.1",
+   "flags": {
+    "REFMAP": false,
+    "MEKANISM": false,
+    "DEEP_AETHER": false,
+    "AE2_SEARCH": false,
+    "JEI": false,
+    "EMI": false,
+    "MODMENU": false
+   },
+   "props": {
+    "org.gradle.jvmargs": "-Xmx3G",
+    "org.gradle.daemon": "false",
+    "forge_version": "61.2.5",
+    "net.minecraftforge.gradle.merge-source-sets": "true"
+   },
+   "vars": {
+    "FORGE_MAJOR": 61,
+    "MC_RANGE": "[1.21.11]",
+    "MIXIN_JAVA": 21,
+    "FOOJAY": "1.0.0",
+    "PACK_FORMAT": 0
+   }
+  },
+  {
+   "id": "fabric-1.21.11",
+   "loader": "fabric",
+   "mc": "1.21.11",
+   "java": 21,
+   "run_java": 25,
+   "gradle": "9.8.2",
+   "flags": {
+    "MODMENU": true,
+    "MEKANISM": false,
+    "DEEP_AETHER": false,
+    "AE2_SEARCH": false,
+    "JEI": false,
+    "EMI": false,
+    "REFMAP": false
+   },
+   "props": {
+    "org.gradle.jvmargs": "-Xmx2G",
+    "loader_version": "0.16.14",
+    "loom_version": "1.19.7",
+    "fabric_version": "0.141.6+1.21.11",
+    "compile_only": "com.terraformersmc:modmenu:17.0.0"
    },
    "vars": {
     "MIXIN_JAVA": 21

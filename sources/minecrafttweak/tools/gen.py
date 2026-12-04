@@ -26,6 +26,61 @@ def mc_code(v):
     return p[0] * 10000 + p[1] * 100 + p[2]
 
 
+
+def eb7(out):
+    """Forge 1.21.6 から（EventBus 7）: MinecraftForge.EVENT_BUS.addListener(X::y) を、y が受け取るイベントの BUS への登録に書きかえる。"""
+    files = {}
+    for dp, dn, fn in os.walk(out):
+        for f in fn:
+            if f.endswith('.java'):
+                files[os.path.join(dp, f)] = open(os.path.join(dp, f), encoding='utf-8').read()
+    # クラス名 → (import の対応, メソッド名 → 引数の型)
+    info = {}
+    for path, text in files.items():
+        cls = os.path.basename(path)[:-5]
+        imports = {m.group(2): m.group(1) + m.group(2) for m in re.finditer(r'^import ([\w.]+\.)(\w+);', text, re.M)}
+        pkg = re.search(r'^package ([\w.]+);', text, re.M)
+        methods = {}
+        for m in re.finditer(r'(?:private|public|protected)?\s*(?:static\s+)?(?:void|boolean)\s+(\w+)\(([\w.]+)\s+\w+\)\s*\{', text):
+            methods[m.group(1)] = m.group(2)
+        info[cls] = (imports, methods, pkg.group(1) if pkg else '')
+
+    def fqn(cls, typ):
+        imports = info[cls][0]
+        head = typ.split('.')[0]
+        if head in imports:
+            return imports[head] + typ[len(head):]
+        return typ
+
+    def handler_type(cur, ref):
+        c, m = ref.split('::')
+        if c == 'this':
+            c = cur
+        if c not in info or m not in info[c][1]:
+            raise SystemExit(f'EB7: {cur} の {ref} のイベントの型がわからない')
+        return fqn(c, info[c][1][m])
+
+    for path, text in files.items():
+        cur = os.path.basename(path)[:-5]
+        orig = text
+        text = re.sub(r'MinecraftForge\.EVENT_BUS\.addListener\(EventPriority\.(\w+), ([\w.]+::\w+)\)',
+                      lambda m: f'{handler_type(cur, m.group(2))}.BUS.addListener(net.minecraftforge.eventbus.api.listener.Priority.{m.group(1)}, {m.group(2)})', text)
+        text = re.sub(r'MinecraftForge\.EVENT_BUS\.addListener\(([\w.]+::\w+)\)',
+                      lambda m: f'{handler_type(cur, m.group(1))}.BUS.addListener({m.group(1)})', text)
+        text = re.sub(r'MinecraftForge\.EVENT_BUS\.addListener\(\(([\w.]+) (\w+)\) ->',
+                      lambda m: f'{fqn(cur, m.group(1))}.BUS.addListener(({m.group(1)} {m.group(2)}) ->', text)
+        text = re.sub(r'\bmodBus\.addListener\(([\w.]+::\w+)\)',
+                      lambda m: f'{handler_type(cur, m.group(1))}.getBus(modBus).addListener({m.group(1)})', text)
+        text = text.replace('import net.minecraftforge.eventbus.api.IEventBus;', 'import net.minecraftforge.eventbus.api.bus.BusGroup;')
+        text = text.replace('net.minecraftforge.eventbus.api.IEventBus', 'net.minecraftforge.eventbus.api.bus.BusGroup')
+        text = re.sub(r'\bIEventBus\b', 'BusGroup', text)
+        text = text.replace('import net.minecraftforge.eventbus.api.EventPriority;\n', '')
+        text = text.replace('context.getModEventBus()', 'context.getModBusGroup()')
+        if 'MinecraftForge.EVENT_BUS.addListener' in text:
+            raise SystemExit(f'EB7: {path} に書きかえられない登録が残っている')
+        if text != orig:
+            open(path, 'w', encoding='utf-8').write(text)
+
 def gen(t):
     t = dict(t)
     t['mc_code'] = mc_code(t['mc'])
@@ -57,6 +112,8 @@ def gen(t):
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             open(dst, 'w', encoding='utf-8').write(text)
             count += 1
+    if env.get('FEB7'):
+        eb7(out)
     props = dict(CONF['common_props'])
     props['mod_version'] = CONF['mod_version']
     props['minecraft_version'] = t['mc']

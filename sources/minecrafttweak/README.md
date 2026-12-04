@@ -19,6 +19,9 @@ Quark にある機能は入れません。機能は最初はすべてオフで�
 | `neoforge-1.21.1/` | 1.21.1 | NeoForge 21.1 | 21 |
 | `forge-1.21.1/` | 1.21.1 | Forge 52 | 21 |
 | `fabric-1.21.1/` | 1.21.1 | Fabric | 21 |
+| `neoforge-1.20.6/` | 1.20.6 | NeoForge 20.6 | 21 |
+| `forge-1.20.6/` | 1.20.6 | Forge 50 | 21 |
+| `fabric-1.20.6/` | 1.20.6 | Fabric | 21 |
 | `neoforge-1.20.4/` | 1.20.4 | NeoForge 20.4 | 17 |
 | `forge-1.20.4/` | 1.20.4 | Forge 49 | 17 |
 | `fabric-1.20.4/` | 1.20.4 | Fabric | 17 |

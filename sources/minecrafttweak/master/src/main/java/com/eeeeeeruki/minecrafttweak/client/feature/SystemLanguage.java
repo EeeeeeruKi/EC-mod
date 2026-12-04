@@ -7,7 +7,7 @@ import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
-//#if MC>=12005
+//#if MC>=12100
 import net.minecraft.client.gui.screens.options.LanguageSelectScreen;
 //#else
 import net.minecraft.client.gui.screens.LanguageSelectScreen;
