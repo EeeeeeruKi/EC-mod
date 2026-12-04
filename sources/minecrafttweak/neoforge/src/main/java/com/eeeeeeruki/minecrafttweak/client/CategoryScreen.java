@@ -91,6 +91,9 @@ public class CategoryScreen extends Screen {
         for (Row row : rows) {
             Component label = Component.literal(row.feature().number() + ". ").withStyle(ChatFormatting.YELLOW)
                     .append(Component.translatable(row.feature().nameKey()).withStyle(ChatFormatting.WHITE));
+            if (!row.feature().available()) {
+                label = label.copy().append(Component.translatable("minecrafttweak.feature.unavailable").withStyle(ChatFormatting.DARK_GRAY));
+            }
             graphics.drawString(font, label, row.x(), row.y() + 6, 0xFFFFFF);
         }
         if (rows.isEmpty()) {

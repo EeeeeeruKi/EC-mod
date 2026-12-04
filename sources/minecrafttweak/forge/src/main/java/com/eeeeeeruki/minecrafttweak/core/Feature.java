@@ -118,6 +118,11 @@ public abstract class Feature {
     public void registerClient(IEventBus modBus) {
     }
 
+    /** このバージョン・ローダーで使えるか（前提のmodがない版では false。番号をそろえるために機能は残す）。 */
+    public boolean available() {
+        return true;
+    }
+
     public final boolean enabledByDefault() {
         return enabledByDefault;
     }

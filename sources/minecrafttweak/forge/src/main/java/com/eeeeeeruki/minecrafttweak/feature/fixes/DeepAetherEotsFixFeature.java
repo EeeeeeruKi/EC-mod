@@ -18,6 +18,12 @@ public class DeepAetherEotsFixFeature extends Feature {
         INSTANCE = this;
     }
 
+    /** Forge 1.20.1 版には、この修正の中身（mixin）はない。 */
+    @Override
+    public boolean available() {
+        return false;
+    }
+
     public static boolean active() {
         return INSTANCE == null || INSTANCE.isEnabled();
     }

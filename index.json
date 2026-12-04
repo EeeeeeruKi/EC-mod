@@ -1979,8 +1979,58 @@
     },
     "minecrafttweak": {
       "name": "minEcraft twEEk",
-      "summary": "Quark を前提MODにして、Quark にない小さな改善をたくさん詰め込んでいくためのMODです。機能は最初はすべてオフで、ひとつずつオンにできます。このMOD・Quark・バニラ・Sodium の設定を、短い設定コードでまとめてやりとりできます。",
+      "summary": "Quark にない小さな改善をたくさん詰め込んでいくためのMODです（Quark があれば連携します。なくても動きます）。機能は最初はすべてオフで、ひとつずつオンにできます。このMOD・Quark・バニラ・Sodium の設定を、短い設定コードでまとめてやりとりできます。",
       "versions": [
+        {
+          "version": "1.21.0",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-neoforge/minecrafttweak-neoforge-1.21.1-1.21.0.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.1-1.21.0.jar",
+          "sha256": "55a00cb02787c3d125e885db238a0e50d1d1eedaed7fc647ffd8f595566a1351",
+          "changelog": "Quark がなくても動くようになりました（入っていれば今までどおり連携します）。前提のmodがない版で使えない機能は、設定画面に「この版では使えません」と出ます。Fabric 1.20.1・Fabric 1.21.1・Forge 1.21.1 版も出しました。",
+          "released": "2026-12-04"
+        },
+        {
+          "version": "1.21.0",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-forge/minecrafttweak-forge-1.20.1-1.21.0.jar",
+          "fileName": "minecrafttweak-forge-1.20.1-1.21.0.jar",
+          "sha256": "a33f94530a527a5b5f9f60948491bb8d2a374e5f3034077a26851776513fdd54",
+          "changelog": "Quark がなくても動くようになりました（入っていれば今までどおり連携します）。前提のmodがない版で使えない機能は、設定画面に「この版では使えません」と出ます。Fabric 1.20.1・Fabric 1.21.1・Forge 1.21.1 版も出しました。",
+          "released": "2026-12-04"
+        },
+        {
+          "version": "1.21.0",
+          "mc": "1.21.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-forge/minecrafttweak-forge-1.21.1-1.21.0.jar",
+          "fileName": "minecrafttweak-forge-1.21.1-1.21.0.jar",
+          "sha256": "6a4d2de3df6a853bda0bee6074f8e6298ad0e7840e774d9c0549d408858253a4",
+          "changelog": "Forge 1.21.1 版を新しく出しました（中身は NeoForge 1.21.1 版と同じ機能です。Fabric 版は Fabric API が必要です）。Quark がなくても動くようになりました（入っていれば今までどおり連携します）。前提のmodがない版で使えない機能は、設定画面に「この版では使えません」と出ます。この版では「エネルギーキューブを重ねる」と Deep Aether の修正は使えません。",
+          "released": "2026-12-04"
+        },
+        {
+          "version": "1.21.0",
+          "mc": "1.21.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-fabric/minecrafttweak-fabric-1.21.1-1.21.0.jar",
+          "fileName": "minecrafttweak-fabric-1.21.1-1.21.0.jar",
+          "sha256": "bbe2f0c5d4cc67142526423229d373922efc035d1e1ff885ce59bf99c0365d0f",
+          "changelog": "Fabric 1.21.1 版を新しく出しました（中身は NeoForge 1.21.1 版と同じ機能です。Fabric 版は Fabric API が必要です）。Quark がなくても動くようになりました（入っていれば今までどおり連携します）。前提のmodがない版で使えない機能は、設定画面に「この版では使えません」と出ます。この版では「エネルギーキューブを重ねる」と Deep Aether の修正は使えません。",
+          "released": "2026-12-04"
+        },
+        {
+          "version": "1.21.0",
+          "mc": "1.20.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-fabric/minecrafttweak-fabric-1.20.1-1.21.0.jar",
+          "fileName": "minecrafttweak-fabric-1.20.1-1.21.0.jar",
+          "sha256": "4e286618b8782d5d0d35984d096c41201d7b825635e82f30a36975c2f9973775",
+          "changelog": "Fabric 1.20.1 版を新しく出しました（中身は NeoForge 1.21.1 版と同じ機能です。Fabric 版は Fabric API が必要です）。Quark がなくても動くようになりました（入っていれば今までどおり連携します）。前提のmodがない版で使えない機能は、設定画面に「この版では使えません」と出ます。この版では「エネルギーキューブを重ねる」と Deep Aether の修正は使えません。",
+          "released": "2026-12-04"
+        },
         {
           "version": "1.20.0",
           "mc": "1.21.1",

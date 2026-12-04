@@ -305,5 +305,6 @@
   "minecrafttweak.feature.custom_spawn.near_player_radius": "Near distance",
   "minecrafttweak.feature.custom_spawn.near_player_radius.desc": "How many blocks from a player count as near.",
   "minecrafttweak.feature.hide_settings_button": "Hide Settings Button",
-  "minecrafttweak.feature.hide_settings_button.desc": "Hides this mod's settings button (the comparator icon) on the title screen and the pause screen. The settings can still be opened from the mod list and from Quark's menu (q)."
+  "minecrafttweak.feature.hide_settings_button.desc": "Hides this mod's settings button (the comparator icon) on the title screen and the pause screen. The settings can still be opened from the mod list and from Quark's menu (q).",
+  "minecrafttweak.feature.unavailable": " (not available in this version)"
 }

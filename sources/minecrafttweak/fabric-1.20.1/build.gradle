@@ -1,0 +1,57 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.mod_group_id
+
+base {
+    archivesName = "${mod_id}-fabric-${minecraft_version}"
+}
+
+repositories {
+    maven { name = 'TerraformersMC'; url = 'https://maven.terraformersmc.com/' }   // Mod Menu・EMI
+    maven { name = 'BlameJared'; url = 'https://maven.blamejared.com/' }          // JEI
+}
+
+loom {
+    accessWidenerPath = file('src/main/resources/minecrafttweak.accesswidener')
+    mixin {
+        defaultRefmapName = 'minecrafttweak.refmap.json'
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+
+    // 入っていれば使うMOD（コンパイルのときだけ）
+    modCompileOnly "com.terraformersmc:modmenu:7.2.2"
+    modCompileOnly "dev.emi:emi-fabric:1.1.22+1.20.1:api"
+    modCompileOnly "mezz.jei:jei-1.20.1-fabric-api:15.75.0.244"
+}
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'minecraft_version', project.minecraft_version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version, 'minecraft_version': project.minecraft_version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = 'UTF-8'
+    it.options.release = 17
+}
+
+java {
+    // Gradle は Java 21 で動かして、Minecraft 1.20.1 に合わせて Java 17 向けに作る
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+jar {
+    from('LICENSE') { rename { "${it}_${project.base.archivesName.get()}" } }
+}

@@ -1,10 +1,29 @@
 # minEcraft twEEk
 
-Quark を前提MODにして、Quark にない小さな改善をたくさん詰め込んでいくためのMODです。
+Quark にない小さな改善をたくさん詰め込んでいくためのMODです（v1.21.0 から Quark はなくても動きます。入っていれば Q メニューと設定コードで連携します）。
 Quark にある機能は入れません。機能は最初はすべてオフです。
 
-- `neoforge/` … Minecraft 1.21.1 / NeoForge
-- `forge/` … Minecraft 1.20.1 / Forge
+| フォルダ | Minecraft | ローダー | ビルドの Java |
+|---|---|---|---|
+| `neoforge/` | 1.21.1 | NeoForge 21.1 | 21 |
+| `forge/` | 1.20.1 | Forge 47 | 17 |
+| `forge-1.21.1/` | 1.21.1 | Forge 52（ForgeGradle 6、`reobf = false`） | 21 |
+| `fabric-1.21.1/` | 1.21.1 | Fabric（Loom 1.11、Mojang の名前） | 21 |
+| `fabric-1.20.1/` | 1.20.1 | Fabric（Loom 1.19 の `net.fabricmc.fabric-loom-remap`） | Gradle は 25 で動かし、17 向けに作る |
+
+これから足す予定: 26.1.2 / 26.3（Forge・NeoForge・Fabric）、1.19.2 / 1.18.2 / 1.16.5（Forge・Fabric）、1.12.2（Forge）。
+
+### 版ごとのちがい
+
+- 機能の番号と設定コードは、全部の版で同じです。前提のmodがない版では、その機能は残したまま `available()` が `false` になり、設定画面に「この版では使えません」と出ます。
+  - Fabric 版・Forge 1.21.1 版: 7（Mekanism）、11（Deep Aether の修正）
+  - Forge 1.20.1 版: 11（Deep Aether の修正）
+- Fabric 版は `platform/` に、ローダーごとにちがうところをまとめています。
+  - `ModConfigSpec` … NeoForge の ModConfigSpec と同じ使い方ができる設定ファイルの読み書き（`config/minecrafttweak.toml`、形も同じ）
+  - `IEventBus` … 機能のクラスの形を Forge / NeoForge 版とそろえるための入れ物
+  - `Platform` … 設定の場所・MODの一覧など
+- Fabric 版で NeoForge のイベントの代わりに使っている mixin: `SoundEngineMixin`（PlaySoundEvent）、`TooltipMixin`（RenderTooltipEvent.GatherComponents）、`spawn/NaturalSpawnerMixin`（FinalizeSpawnEvent）
+- Fabric 版の設定画面は Mod Menu から開けます（`client/ModMenuEntry`）。
 
 ## 機能の一覧
 
@@ -32,7 +51,7 @@ Quark にある機能は入れません。機能は最初はすべてオフで�
 
 ## 設定画面の開き方
 
-- MOD一覧の「設定」ボタン
+- MOD一覧の「設定」ボタン（Fabric 版は Mod Menu が入っているとき）
 - タイトル画面とポーズ画面にある小さいボタン（コンパレーターの絵）。タイトル画面では「Mod」の段の右、ポーズ画面では「設定…」の段の右に出ます（17番「設定ボタンを隠す」で出さないようにできます）
 - Quark の設定画面（Q メニュー）の、分類の並びのいちばん下にある「minEcraft twEEk」ボタン（v1.7.2 から）
 
