@@ -1,0 +1,7 @@
+//#file-if FORGE and MC<12005
+{
+  "pack": {
+    "description": "minEcraft twEEk resources",
+    "pack_format": @@PACK_FORMAT@@
+  }
+}

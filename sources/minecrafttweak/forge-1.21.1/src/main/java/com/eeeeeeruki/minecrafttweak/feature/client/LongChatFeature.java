@@ -4,7 +4,7 @@ import com.eeeeeeruki.minecrafttweak.core.Feature;
 import com.eeeeeeruki.minecrafttweak.core.FeatureCategory;
 import com.eeeeeeruki.minecrafttweak.network.LongChatNetwork;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.common.ForgeConfigSpec;
+import com.eeeeeeruki.minecrafttweak.platform.ModConfigSpec;
 
 /**
  * チャットの文字数を増やす。チャット欄に256文字より長く書けるようにする。
@@ -15,7 +15,7 @@ import net.minecraftforge.common.ForgeConfigSpec;
  */
 public class LongChatFeature extends Feature {
     public static LongChatFeature INSTANCE;
-    public ForgeConfigSpec.IntValue maxLength;
+    public ModConfigSpec.IntValue maxLength;
 
     public LongChatFeature() {
         super("longer_chat", FeatureCategory.CLIENT,
@@ -24,7 +24,7 @@ public class LongChatFeature extends Feature {
     }
 
     @Override
-    protected void addOptions(ForgeConfigSpec.Builder builder) {
+    protected void addOptions(ModConfigSpec.Builder builder) {
         maxLength = intOption(builder, "max_length", "Longest chat message or command (characters). The server uses its own value too.", 2048, 256, 8000);
     }
 

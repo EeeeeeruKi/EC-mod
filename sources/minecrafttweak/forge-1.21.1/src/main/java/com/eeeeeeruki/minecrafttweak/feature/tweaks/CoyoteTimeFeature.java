@@ -3,7 +3,7 @@ package com.eeeeeeruki.minecrafttweak.feature.tweaks;
 import com.eeeeeeruki.minecrafttweak.core.Feature;
 import com.eeeeeeruki.minecrafttweak.core.FeatureCategory;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.common.ForgeConfigSpec;
+import com.eeeeeeruki.minecrafttweak.platform.ModConfigSpec;
 
 /**
  * コヨーテタイム。足場から歩いて落ちたあと、少しのあいだならまだジャンプできる。
@@ -11,7 +11,7 @@ import net.minecraftforge.common.ForgeConfigSpec;
  */
 public class CoyoteTimeFeature extends Feature {
     public static CoyoteTimeFeature INSTANCE;
-    public ForgeConfigSpec.IntValue ticks;
+    public ModConfigSpec.IntValue ticks;
 
     public CoyoteTimeFeature() {
         super("coyote_time", FeatureCategory.TWEAKS,
@@ -20,7 +20,7 @@ public class CoyoteTimeFeature extends Feature {
     }
 
     @Override
-    protected void addOptions(ForgeConfigSpec.Builder builder) {
+    protected void addOptions(ModConfigSpec.Builder builder) {
         ticks = intOption(builder, "ticks", "How long you can still jump after leaving the ground (ticks, 20 = 1 second).", 5, 1, 20);
     }
 

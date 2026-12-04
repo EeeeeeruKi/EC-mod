@@ -3,26 +3,49 @@
 Quark にない小さな改善をたくさん詰め込んでいくためのMODです（v1.21.0 から Quark はなくても動きます。入っていれば Q メニューと設定コードで連携します）。
 Quark にある機能は入れません。機能は最初はすべてオフです。
 
-| フォルダ | Minecraft | ローダー | ビルドの Java |
-|---|---|---|---|
-| `neoforge/` | 1.21.1 | NeoForge 21.1 | 21 |
-| `forge/` | 1.20.1 | Forge 47 | 17 |
-| `forge-1.21.1/` | 1.21.1 | Forge 52（ForgeGradle 6、`reobf = false`） | 21 |
-| `fabric-1.21.1/` | 1.21.1 | Fabric（Loom 1.11、Mojang の名前） | 21 |
-| `fabric-1.20.1/` | 1.20.1 | Fabric（Loom 1.19 の `net.fabricmc.fabric-loom-remap`） | Gradle は 25 で動かし、17 向けに作る |
+## ソースの仕組み（1つのソースから全部の版を作る）
 
-これから足す予定: 26.1.2 / 26.3（Forge・NeoForge・Fabric）、1.19.2 / 1.18.2 / 1.16.5（Forge・Fabric）、1.12.2（Forge）。
+- `master/` … 全部の版のもとになる、1つのソースです。版やローダーでちがうところは、行の頭の `//#if 条件` 〜 `//#elif` 〜 `//#else` 〜 `//#endif` で書き分けます。ファイルの1行目が `//#file-if 条件` なら、条件に合う版にだけそのファイルを入れます。`@@名前@@` は版ごとの値に置きかわります。
+- `tools/targets.json` … 作る版の一覧です（ローダー・Minecraft の版・Java・Gradle・gradle.properties・`@@名前@@` の値・使うmod連携の印）。`rules` は、条件に合う版の .java にかける正規表現の置きかえです（古い版で名前がちがうクラスやメソッドなど）。
+- `tools/gen.py` … `python3 tools/gen.py [版のID ...]` で、`<ローダー>-<版>/`（例: `forge-1.19.2/`）のフォルダを作り直します。IDを書かなければ全部の版です。できたフォルダは、そのまま Gradle でビルドできます。
+- 条件に使える名前: `FABRIC` `FORGE` `NEOFORGE`、`MC`（1.21.1 → 12101、26.1.2 → 260102）、`JAVA`、mod連携の印（`MEKANISM` `DEEP_AETHER` `AE2_SEARCH` `JEI` `EMI` `MODMENU` `REFMAP`）、まとめた名前（`NEO21` = NeoForge 1.20.5 以降、`FORGELIKE` = Forge か NeoForge 1.20.4、`SPAWN_MIXIN` = 湧きを mixin で見る版）。
+- `compat/` には、古い版にないクラスの代わり（`GuiGraphics` `Tooltip` `Buttons` `Texts` `ForgeNet`）を置いています。新しい版と同じ書き方のまま、古い版でもビルドできます。
+
+| フォルダ | Minecraft | ローダー | Java |
+|---|---|---|---|
+| `neoforge-1.21.4/` | 1.21.4 | NeoForge 21.4 | 21 |
+| `forge-1.21.4/` | 1.21.4 | Forge 54 | 21 |
+| `fabric-1.21.4/` | 1.21.4 | Fabric | 21 |
+| `neoforge-1.21.1/` | 1.21.1 | NeoForge 21.1 | 21 |
+| `forge-1.21.1/` | 1.21.1 | Forge 52 | 21 |
+| `fabric-1.21.1/` | 1.21.1 | Fabric | 21 |
+| `neoforge-1.20.4/` | 1.20.4 | NeoForge 20.4 | 17 |
+| `forge-1.20.4/` | 1.20.4 | Forge 49 | 17 |
+| `fabric-1.20.4/` | 1.20.4 | Fabric | 17 |
+| `forge-1.20.1/` | 1.20.1 | Forge 47 | 17 |
+| `fabric-1.20.1/` | 1.20.1 | Fabric | 17 |
+| `forge-1.19.4/` | 1.19.4 | Forge 45 | 17 |
+| `fabric-1.19.4/` | 1.19.4 | Fabric | 17 |
+| `forge-1.19.2/` | 1.19.2 | Forge 43 | 17 |
+| `fabric-1.19.2/` | 1.19.2 | Fabric | 17 |
+| `forge-1.18.2/` | 1.18.2 | Forge 40 | 17 |
+| `fabric-1.18.2/` | 1.18.2 | Fabric | 17 |
+
+- Fabric 版は Loom 1.19（難読化された版は `net.fabricmc.fabric-loom-remap`）で、Gradle は Java 25 で動かし、表の Java 向けに作ります。
+- Forge 1.20.4 以前は SRG の名前なので、MixinGradle で refmap を作って reobf します。Forge 1.21 以降は Mojang の名前のまま（`reobf = false`）です。
+
+これから足す予定: 1.21.11 / 26.1.2 / 26.2 / 26.3（Forge・NeoForge・Fabric）、1.16.5（Forge・Fabric）、1.12.2（Forge）。
 
 ### 版ごとのちがい
 
 - 機能の番号と設定コードは、全部の版で同じです。前提のmodがない版では、その機能は残したまま `available()` が `false` になり、設定画面に「この版では使えません」と出ます。
-  - Fabric 版・Forge 1.21.1 版: 7（Mekanism）、11（Deep Aether の修正）
-  - Forge 1.20.1 版: 11（Deep Aether の修正）
-- Fabric 版は `platform/` に、ローダーごとにちがうところをまとめています。
-  - `ModConfigSpec` … NeoForge の ModConfigSpec と同じ使い方ができる設定ファイルの読み書き（`config/minecrafttweak.toml`、形も同じ）
-  - `IEventBus` … 機能のクラスの形を Forge / NeoForge 版とそろえるための入れ物
-  - `Platform` … 設定の場所・MODの一覧など
-- Fabric 版で NeoForge のイベントの代わりに使っている mixin: `SoundEngineMixin`（PlaySoundEvent）、`TooltipMixin`（RenderTooltipEvent.GatherComponents）、`spawn/NaturalSpawnerMixin`（FinalizeSpawnEvent）
+  - 7（エネルギーキューブを重ねる、Mekanism）: NeoForge 1.21.1・Forge 1.20.1 だけ
+  - 11（Deep Aether の修正）: NeoForge 1.21.1 だけ
+  - 14（EMI・JEI と FTB のボタンの重なり修正）・英語でも検索の JEI / EMI: 1.20.1・1.21.1 の版だけ
+  - 英語でも検索の AE2 の端末: NeoForge 1.21.1・Forge 1.20.1 だけ
+  - バニラの設定のコード（v）: 1.18.2 では使えません（1.19.2 では一部の項目だけ）
+- Fabric 版は `platform/` に、ローダーごとにちがうところをまとめています（`ModConfigSpec`・`IEventBus`・`Platform`）。
+- Fabric 版で NeoForge のイベントの代わりに使っている mixin: `SoundEngineMixin`（PlaySoundEvent）、`TooltipMixin`（RenderTooltipEvent.GatherComponents）、`spawn/NaturalSpawnerMixin`（FinalizeSpawnEvent）、`ServerChatMixin`（1.18.2 のチャット）
 - Fabric 版の設定画面は Mod Menu から開けます（`client/ModMenuEntry`）。
 
 ## 機能の一覧

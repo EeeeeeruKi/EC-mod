@@ -54,10 +54,10 @@ public class TweakConfigScreen extends Screen {
 
         // 1つ目: 設定コード（Quark の「一般設定」の場所）
         int x0 = xs.get(0);
-        addRenderableWidget(new IconButton(x0, FIRST_ROW_Y, BUTTON_WIDTH, BUTTON_HEIGHT,
+        IconButton codeButton = addRenderableWidget(new IconButton(x0, FIRST_ROW_Y, BUTTON_WIDTH, BUTTON_HEIGHT,
                 Component.translatable("minecrafttweak.config.code_screen"), new ItemStack(Items.WRITABLE_BOOK),
-                b -> open(new CodeScreen(this))))
-                .setTooltip(Tooltip.create(Component.translatable("minecrafttweak.config.code_screen.tooltip")));
+                b -> open(new CodeScreen(this))));
+        codeButton.setTooltip(Tooltip.create(Component.translatable("minecrafttweak.config.code_screen.tooltip")));
 
         // 分類
         FeatureCategory[] categories = FeatureCategory.values();

@@ -1,7 +1,8 @@
+// Forge（ForgeGradle）
 plugins {
     id 'eclipse'
     id 'idea'
-    id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
+    id 'net.minecraftforge.gradle' version "${fg_version}"
 }
 
 version = mod_version
@@ -11,7 +12,6 @@ base {
     archivesName = "${mod_id}-forge-${minecraft_version}"
 }
 
-// 1.20.5 から Minecraft は Java 21
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 minecraft {
@@ -43,13 +43,16 @@ repositories {
         url = "https://api.modrinth.com/maven"
         content { includeGroup "maven.modrinth" }
     }
+    maven { url = 'https://maven.blamejared.com/' }
+    maven { url = 'https://maven.terraformersmc.com/' }
 }
 
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
-    // JEI と EMI（英語でも検索・FTBのボタンとの重なりの修正）。ゲームに入っていなければ使われない
-    compileOnly "maven.modrinth:jei:kmb7KviL"
-    compileOnly "maven.modrinth:emi:5sIPA1To"
+    // 入っていれば使うMOD（JEI・EMI・Mekanism など）。コンパイルのときだけ使う
+    for (d in (project.findProperty('compile_only') ?: '').split(',')) {
+        if (d.trim()) compileOnly d.trim()
+    }
 }
 
 tasks.named('processResources', ProcessResources).configure {

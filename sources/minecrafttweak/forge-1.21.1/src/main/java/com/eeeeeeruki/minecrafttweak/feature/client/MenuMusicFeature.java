@@ -3,15 +3,15 @@ package com.eeeeeeruki.minecrafttweak.feature.client;
 import com.eeeeeeruki.minecrafttweak.core.Feature;
 import com.eeeeeeruki.minecrafttweak.core.FeatureCategory;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.common.ForgeConfigSpec;
+import com.eeeeeeruki.minecrafttweak.platform.ModConfigSpec;
 
 /** タイトル画面などのメニューで、URL（またはファイル）の曲を流す。 */
 public class MenuMusicFeature extends Feature {
     public static MenuMusicFeature INSTANCE;
-    public ForgeConfigSpec.ConfigValue<String> url;
-    public ForgeConfigSpec.IntValue volume;
-    public ForgeConfigSpec.BooleanValue loop;
-    public ForgeConfigSpec.BooleanValue keepPlaying;
+    public ModConfigSpec.ConfigValue<String> url;
+    public ModConfigSpec.IntValue volume;
+    public ModConfigSpec.BooleanValue loop;
+    public ModConfigSpec.BooleanValue keepPlaying;
 
     public MenuMusicFeature() {
         super("custom_menu_music", FeatureCategory.CLIENT,
@@ -20,7 +20,7 @@ public class MenuMusicFeature extends Feature {
     }
 
     @Override
-    protected void addOptions(ForgeConfigSpec.Builder builder) {
+    protected void addOptions(ModConfigSpec.Builder builder) {
         url = fileOption(builder, "url", "URL or file path of an .ogg / .mp3 / .wav file.", "", "*.ogg", "*.mp3", "*.wav");
         volume = intOption(builder, "volume", "Volume in percent (multiplied by the music volume).", 100, 0, 100);
         loop = boolOption(builder, "loop", "Play the music again when it ends.", true);

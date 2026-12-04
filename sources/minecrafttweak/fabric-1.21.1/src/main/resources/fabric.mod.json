@@ -9,7 +9,6 @@
   "environment": "*",
   "entrypoints": {
     "main": ["com.eeeeeeruki.minecrafttweak.MinecraftTweak"],
-    "client": ["com.eeeeeeruki.minecrafttweak.client.ClientSetup"],
     "modmenu": ["com.eeeeeeruki.minecrafttweak.client.ModMenuEntry"],
     "emi": [
       "com.eeeeeeruki.minecrafttweak.compat.emi.EnglishSearchEmi",
@@ -18,7 +17,8 @@
     "jei_mod_plugin": [
       "com.eeeeeeruki.minecrafttweak.compat.jei.EnglishSearchJei",
       "com.eeeeeeruki.minecrafttweak.compat.jei.FtbExclusionJei"
-    ]
+    ],
+    "client": ["com.eeeeeeruki.minecrafttweak.client.ClientSetup"]
   },
   "mixins": ["minecrafttweak.mixins.json"],
   "accessWidener": "minecrafttweak.accesswidener",

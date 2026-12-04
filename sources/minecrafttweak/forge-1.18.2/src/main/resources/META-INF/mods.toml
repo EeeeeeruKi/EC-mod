@@ -1,0 +1,36 @@
+modLoader="javafml"
+loaderVersion="[40,)"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="EeeeeeruKi"
+# サーバーにこのMODがなくても入れる（クライアントだけの機能はそのまま使える）。サーバーだけにあっても、サーバーの機能は動く
+displayTest="IGNORE_ALL_VERSION"
+description='''
+Quark にない小さな改善をたくさん詰め込むためのMODです（Quark があれば連携します。なくても動きます）。
+機能は最初はほとんどオフです。MOD一覧の「設定」、または設定コード（例: 1-t,1a-0）のインポートで変更できます。
+'''
+
+[[dependencies.${mod_id}]]
+    modId="forge"
+    mandatory=true
+    versionRange="[40,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.18.2]"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="quark"
+    mandatory=false
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"

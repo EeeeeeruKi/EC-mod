@@ -11,7 +11,7 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.common.ForgeConfigSpec;
+import com.eeeeeeruki.minecrafttweak.platform.ModConfigSpec;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.MobSpawnEvent;
 
@@ -23,10 +23,10 @@ import net.minecraftforge.event.entity.living.MobSpawnEvent;
  */
 public class CustomSpawnFeature extends Feature {
     public static CustomSpawnFeature INSTANCE;
-    public ForgeConfigSpec.BooleanValue hostileOnly;
-    public ForgeConfigSpec.DoubleValue multiplier;
-    public ForgeConfigSpec.DoubleValue nearMultiplier;
-    public ForgeConfigSpec.IntValue nearRadius;
+    public ModConfigSpec.BooleanValue hostileOnly;
+    public ModConfigSpec.DoubleValue multiplier;
+    public ModConfigSpec.DoubleValue nearMultiplier;
+    public ModConfigSpec.IntValue nearRadius;
 
     /** 自分で足した mob のときは、もう一度ふやさない。 */
     private static boolean adding;
@@ -38,7 +38,7 @@ public class CustomSpawnFeature extends Feature {
     }
 
     @Override
-    protected void addOptions(ForgeConfigSpec.Builder builder) {
+    protected void addOptions(ModConfigSpec.Builder builder) {
         hostileOnly = boolOption(builder, "hostile_only", "Apply the spawn multiplier to hostile mobs only (off = all mobs).", false);
         multiplier = doubleOption(builder, "multiplier", "Multiplier for how many mobs spawn (mob cap).", 1.0, 0.0, 50.9);
         nearMultiplier = doubleOption(builder, "near_player_multiplier", "Multiplier for hostile mobs spawning near players.", 1.0, 0.0, 50.9);

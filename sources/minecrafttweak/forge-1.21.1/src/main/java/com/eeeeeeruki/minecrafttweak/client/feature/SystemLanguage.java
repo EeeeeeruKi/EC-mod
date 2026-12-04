@@ -238,6 +238,9 @@ public final class SystemLanguage {
                 if (p.length == 3 && p[0].isInstance(list) && p[1] == String.class && Component.class.isAssignableFrom(p[2])) {
                     return c.newInstance(list, code, info.toComponent());
                 }
+                if (p.length == 2 && p[0].isInstance(list) && p[1] == LanguageInfo.class) {
+                    return c.newInstance(list, info);
+                }
                 if (p.length == 2 && p[0] == String.class && p[1] == LanguageInfo.class) {
                     return c.newInstance(code, info);
                 }

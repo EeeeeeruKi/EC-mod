@@ -4,7 +4,7 @@ import com.eeeeeeruki.minecrafttweak.core.Feature;
 import com.eeeeeeruki.minecrafttweak.core.FeatureCategory;
 import com.eeeeeeruki.minecrafttweak.network.ChatImageNetwork;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.common.ForgeConfigSpec;
+import com.eeeeeeruki.minecrafttweak.platform.ModConfigSpec;
 
 /**
  * チャットの画像。チャット欄のいちばん左に「＋」ボタンを足して、画像ファイルかリンクを添付して送れる。
@@ -16,9 +16,9 @@ import net.minecraftforge.common.ForgeConfigSpec;
  */
 public class ChatImageFeature extends Feature {
     public static ChatImageFeature INSTANCE;
-    public ForgeConfigSpec.IntValue maxHeight;
-    public ForgeConfigSpec.IntValue maxUploadKb;
-    public ForgeConfigSpec.BooleanValue loadLinks;
+    public ModConfigSpec.IntValue maxHeight;
+    public ModConfigSpec.IntValue maxUploadKb;
+    public ModConfigSpec.BooleanValue loadLinks;
 
     public ChatImageFeature() {
         super("chat_images", FeatureCategory.CLIENT,
@@ -27,7 +27,7 @@ public class ChatImageFeature extends Feature {
     }
 
     @Override
-    protected void addOptions(ForgeConfigSpec.Builder builder) {
+    protected void addOptions(ModConfigSpec.Builder builder) {
         maxHeight = intOption(builder, "max_height", "Largest height of an image in chat (GUI pixels).", 60, 20, 240);
         maxUploadKb = intOption(builder, "max_upload_kb", "Largest image file that can be sent (KB). The server uses its own value too.", 1024, 64, 4096);
         loadLinks = boolOption(builder, "load_links", "Load images from links in chat (.png .jpg .jpeg .gif .bmp).", true);

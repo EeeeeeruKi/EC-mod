@@ -4,15 +4,16 @@
   "package": "com.eeeeeeruki.minecrafttweak.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "ChatComponentMixin",
-    "ChatScreenMixin",
     "SoundEngineMixin",
-    "TooltipMixin"
+    "TooltipMixin",
+    "ChatComponentMixin",
+    "ChatScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 0
   },
   "mixins": [
+    "spawn.NaturalSpawnerMixin",
     "cooldown.ItemCooldownsMixin",
     "cooldown.PlayerAttackDelayMixin",
     "cooldown.MeleeAttackGoalMixin",
@@ -20,7 +21,6 @@
     "cooldown.RangedAttackGoalMixin",
     "cooldown.RangedBowAttackGoalMixin",
     "spawn.SpawnStateMixin",
-    "spawn.MobCountsMixin",
-    "spawn.NaturalSpawnerMixin"
+    "spawn.MobCountsMixin"
   ]
 }

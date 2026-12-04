@@ -1,7 +1,7 @@
 package com.eeeeeeruki.minecrafttweak.core;
 
 import net.minecraft.network.chat.Component;
-import net.minecraftforge.common.ForgeConfigSpec;
+import com.eeeeeeruki.minecrafttweak.platform.ModConfigSpec;
 
 /** 機能の追加設定1つ分（数値やオン/オフ）。 */
 public final class FeatureOption {
@@ -10,12 +10,12 @@ public final class FeatureOption {
     private final Feature feature;
     private final String id;
     private final Type type;
-    private final ForgeConfigSpec.ConfigValue<?> value;
+    private final ModConfigSpec.ConfigValue<?> value;
     private final double min;
     private final double max;
     private String[] filePatterns;
 
-    FeatureOption(Feature feature, String id, Type type, ForgeConfigSpec.ConfigValue<?> value, double min, double max) {
+    FeatureOption(Feature feature, String id, Type type, ModConfigSpec.ConfigValue<?> value, double min, double max) {
         this.feature = feature;
         this.id = id;
         this.type = type;
@@ -99,7 +99,7 @@ public final class FeatureOption {
         if (!loaded()) {
             return;
         }
-        ForgeConfigSpec.ConfigValue<Object> v = (ForgeConfigSpec.ConfigValue<Object>) value;
+        ModConfigSpec.ConfigValue<Object> v = (ModConfigSpec.ConfigValue<Object>) value;
         v.set(v.getDefault());
         v.save();
     }
@@ -138,7 +138,7 @@ public final class FeatureOption {
             if (!loaded()) {
                 return Component.translatable("minecrafttweak.text.error.not_loaded");
             }
-            ((ForgeConfigSpec.ConfigValue<String>) value).set(text.trim());
+            ((ModConfigSpec.ConfigValue<String>) value).set(text.trim());
             value.save();
             return null;
         }
@@ -180,14 +180,14 @@ public final class FeatureOption {
         }
         switch (type) {
             case STRING -> {
-                ((ForgeConfigSpec.ConfigValue<String>) value).set(CodeValues.decodeText(raw));
+                ((ModConfigSpec.ConfigValue<String>) value).set(CodeValues.decodeText(raw));
             }
             case BOOLEAN -> {
                 Boolean b = TextSettings.parseBool(raw);
                 if (b == null) {
                     return Component.translatable("minecrafttweak.text.error.bool", number(), raw);
                 }
-                ((ForgeConfigSpec.BooleanValue) value).set(b);
+                ((ModConfigSpec.BooleanValue) value).set(b);
             }
             case INT -> {
                 int v;
@@ -200,7 +200,7 @@ public final class FeatureOption {
                     return Component.translatable("minecrafttweak.text.error.range", number(), raw,
                             String.valueOf((int) min), String.valueOf((int) max));
                 }
-                ((ForgeConfigSpec.IntValue) value).set(v);
+                ((ModConfigSpec.IntValue) value).set(v);
             }
             case DOUBLE -> {
                 double v;
@@ -213,7 +213,7 @@ public final class FeatureOption {
                     return Component.translatable("minecrafttweak.text.error.range", number(), raw,
                             String.valueOf(min), String.valueOf(max));
                 }
-                ((ForgeConfigSpec.DoubleValue) value).set(v);
+                ((ModConfigSpec.DoubleValue) value).set(v);
             }
         }
         value.save();

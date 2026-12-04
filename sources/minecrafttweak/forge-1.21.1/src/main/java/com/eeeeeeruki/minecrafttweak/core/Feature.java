@@ -1,7 +1,7 @@
 package com.eeeeeeruki.minecrafttweak.core;
 
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.common.ForgeConfigSpec;
+import com.eeeeeeruki.minecrafttweak.platform.ModConfigSpec;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -26,7 +26,7 @@ public abstract class Feature {
     private final String comment;
     private final boolean enabledByDefault;
     private final List<FeatureOption> options = new ArrayList<>();
-    private ForgeConfigSpec.BooleanValue enabled;
+    private ModConfigSpec.BooleanValue enabled;
 
     protected Feature(String id, FeatureCategory category, String comment) {
         this(id, category, false, comment);
@@ -65,47 +65,47 @@ public abstract class Feature {
         return Collections.unmodifiableList(options);
     }
 
-    final void buildConfig(ForgeConfigSpec.Builder builder) {
+    final void buildConfig(ModConfigSpec.Builder builder) {
         enabled = builder.comment(comment).define("enabled", enabledByDefault);
         addOptions(builder);
     }
 
     /** 機能ごとの追加設定を作る（必要なときだけ上書き）。 */
-    protected void addOptions(ForgeConfigSpec.Builder builder) {
+    protected void addOptions(ModConfigSpec.Builder builder) {
     }
 
-    protected final ForgeConfigSpec.IntValue intOption(ForgeConfigSpec.Builder builder, String optionId,
+    protected final ModConfigSpec.IntValue intOption(ModConfigSpec.Builder builder, String optionId,
                                                      String comment, int def, int min, int max) {
-        ForgeConfigSpec.IntValue value = builder.comment(comment).defineInRange(optionId, def, min, max);
+        ModConfigSpec.IntValue value = builder.comment(comment).defineInRange(optionId, def, min, max);
         options.add(new FeatureOption(this, optionId, FeatureOption.Type.INT, value, min, max));
         return value;
     }
 
-    protected final ForgeConfigSpec.DoubleValue doubleOption(ForgeConfigSpec.Builder builder, String optionId,
+    protected final ModConfigSpec.DoubleValue doubleOption(ModConfigSpec.Builder builder, String optionId,
                                                            String comment, double def, double min, double max) {
-        ForgeConfigSpec.DoubleValue value = builder.comment(comment).defineInRange(optionId, def, min, max);
+        ModConfigSpec.DoubleValue value = builder.comment(comment).defineInRange(optionId, def, min, max);
         options.add(new FeatureOption(this, optionId, FeatureOption.Type.DOUBLE, value, min, max));
         return value;
     }
 
-    protected final ForgeConfigSpec.BooleanValue boolOption(ForgeConfigSpec.Builder builder, String optionId,
+    protected final ModConfigSpec.BooleanValue boolOption(ModConfigSpec.Builder builder, String optionId,
                                                           String comment, boolean def) {
-        ForgeConfigSpec.BooleanValue value = builder.comment(comment).define(optionId, def);
+        ModConfigSpec.BooleanValue value = builder.comment(comment).define(optionId, def);
         options.add(new FeatureOption(this, optionId, FeatureOption.Type.BOOLEAN, value, 0, 1));
         return value;
     }
 
-    protected final ForgeConfigSpec.ConfigValue<String> stringOption(ForgeConfigSpec.Builder builder, String optionId,
+    protected final ModConfigSpec.ConfigValue<String> stringOption(ModConfigSpec.Builder builder, String optionId,
                                                                    String comment, String def) {
-        ForgeConfigSpec.ConfigValue<String> value = builder.comment(comment).define(optionId, def);
+        ModConfigSpec.ConfigValue<String> value = builder.comment(comment).define(optionId, def);
         options.add(new FeatureOption(this, optionId, FeatureOption.Type.STRING, value, 0, 0));
         return value;
     }
 
     /** 文字の設定で、詳細設定の画面に「参照」ボタン（ファイルを選ぶ）を付けるもの。 */
-    protected final ForgeConfigSpec.ConfigValue<String> fileOption(ForgeConfigSpec.Builder builder, String optionId,
+    protected final ModConfigSpec.ConfigValue<String> fileOption(ModConfigSpec.Builder builder, String optionId,
                                                                  String comment, String def, String... patterns) {
-        ForgeConfigSpec.ConfigValue<String> value = stringOption(builder, optionId, comment, def);
+        ModConfigSpec.ConfigValue<String> value = stringOption(builder, optionId, comment, def);
         options.get(options.size() - 1).setFilePatterns(patterns);
         return value;
     }

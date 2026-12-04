@@ -1,0 +1,6 @@
+//#file-if FABRIC
+accessWidener v2 named
+//#if MC>=11900
+# OptionInstance.ValueSet を使うため（設定コードで値が正しいか確かめる）
+accessible class net/minecraft/client/OptionInstance$ValueSet
+//#endif

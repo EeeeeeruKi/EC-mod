@@ -1,0 +1,34 @@
+pluginManagement {
+    repositories {
+//#if NEOFORGE
+        gradlePluginPortal()
+//#elif FORGE
+        gradlePluginPortal()
+        maven {
+            name = 'MinecraftForge'
+            url = 'https://maven.minecraftforge.net/'
+        }
+//#if REFMAP
+        maven {
+            name = 'Sponge'
+            url = 'https://repo.spongepowered.org/repository/maven-public/'
+        }
+//#endif
+//#else
+        maven {
+            name = 'Fabric'
+            url = 'https://maven.fabricmc.net/'
+        }
+        mavenCentral()
+        gradlePluginPortal()
+//#endif
+    }
+}
+
+//#if not FABRIC
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '@@FOOJAY@@'
+}
+
+//#endif
+rootProject.name = 'minecrafttweak'

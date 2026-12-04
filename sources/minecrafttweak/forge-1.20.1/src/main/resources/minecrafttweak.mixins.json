@@ -1,0 +1,26 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "refmap": "minecrafttweak.refmap.json",
+  "package": "com.eeeeeeruki.minecrafttweak.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "AeNameSearchMixin",
+    "ChatComponentMixin",
+    "ChatScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  },
+  "mixins": [
+    "mekanism.EnergyCubeContainerMixin",
+    "cooldown.ItemCooldownsMixin",
+    "cooldown.PlayerAttackDelayMixin",
+    "cooldown.MeleeAttackGoalMixin",
+    "cooldown.RangedAttackGoalAccessor",
+    "cooldown.RangedAttackGoalMixin",
+    "cooldown.RangedBowAttackGoalMixin",
+    "spawn.SpawnStateMixin",
+    "spawn.MobCountsMixin"
+  ]
+}

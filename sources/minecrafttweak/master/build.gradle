@@ -1,0 +1,253 @@
+//#if NEOFORGE
+// NeoForge（ModDevGradle）
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version "${mdg_version}"
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = "${mod_id}-neoforge-${minecraft_version}"
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(@@JAVA@@)
+
+neoForge {
+    version = project.neo_version
+    if (project.hasProperty('parchment_mappings_version')) {
+        parchment {
+            mappingsVersion = project.parchment_mappings_version
+            minecraftVersion = project.parchment_minecraft_version
+        }
+    }
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+repositories {
+    maven {
+        name = "Modrinth"
+        url = "https://api.modrinth.com/maven"
+        content { includeGroup "maven.modrinth" }
+    }
+    maven { url = 'https://maven.blamejared.com/' }
+    maven { url = 'https://maven.terraformersmc.com/' }
+}
+
+dependencies {
+    // 入っていれば使うMOD（JEI・EMI・Mekanism など）。コンパイルのときだけ使う
+    for (d in (project.findProperty('compile_only') ?: '').split(',')) {
+        if (d.trim()) compileOnly d.trim()
+    }
+}
+
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+    ]
+    inputs.properties replaceProperties
+    filteringCharset = 'UTF-8'
+    expand replaceProperties
+    from "src/main/templates"
+    into "build/generated/sources/modMetadata"
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+//#elif FORGE
+// Forge（ForgeGradle）
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'net.minecraftforge.gradle' version "${fg_version}"
+//#if REFMAP
+    id 'org.spongepowered.mixin' version '0.7.+'
+//#endif
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = "${mod_id}-forge-${minecraft_version}"
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(@@JAVA@@)
+
+minecraft {
+    mappings channel: mapping_channel, version: mapping_version
+//#if not REFMAP
+    // 1.20.6 からの Forge はゲームの中でも Mojang の名前のままなので、名前の付け替え（reobf）はしない
+    reobf = false
+//#endif
+    copyIdeResources = true
+    accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
+
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+        client {}
+        server {
+            args '--nogui'
+        }
+    }
+}
+
+repositories {
+    maven {
+        name = "Modrinth"
+        url = "https://api.modrinth.com/maven"
+        content { includeGroup "maven.modrinth" }
+    }
+    maven { url = 'https://maven.blamejared.com/' }
+    maven { url = 'https://maven.terraformersmc.com/' }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+//#if REFMAP
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+//#endif
+    // 入っていれば使うMOD（JEI・EMI・Mekanism など）。コンパイルのときだけ使う
+    for (d in (project.findProperty('compile_only') ?: '').split(',')) {
+        if (d.trim()) compileOnly d.trim()
+    }
+}
+
+//#if REFMAP
+mixin {
+    add sourceSets.main, 'minecrafttweak.refmap.json'
+    config 'minecrafttweak.mixins.json'
+}
+
+//#endif
+tasks.named('processResources', ProcessResources).configure {
+    var replaceProperties = [
+            mod_id     : mod_id,
+            mod_name   : mod_name,
+            mod_license: mod_license,
+            mod_version: mod_version,
+    ]
+    inputs.properties replaceProperties
+    filteringCharset = 'UTF-8'
+    filesMatching(['META-INF/mods.toml']) {
+        expand replaceProperties
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+                'Specification-Title'     : mod_id,
+                'Specification-Vendor'    : 'EeeeeeruKi',
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.jar.archiveVersion,
+                'Implementation-Vendor'   : 'EeeeeeruKi',
+//#if not REFMAP
+                'MixinConfigs'            : 'minecrafttweak.mixins.json',
+//#endif
+        ])
+    }
+//#if REFMAP
+    finalizedBy 'reobfJar'
+//#endif
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+//#else
+// Fabric（Loom）
+plugins {
+//#if MC>=260000
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+//#else
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+//#endif
+}
+
+version = project.mod_version
+group = project.mod_group_id
+
+base {
+    archivesName = "${mod_id}-fabric-${minecraft_version}"
+}
+
+repositories {
+    maven { name = 'TerraformersMC'; url = 'https://maven.terraformersmc.com/' }   // Mod Menu・EMI
+    maven { name = 'BlameJared'; url = 'https://maven.blamejared.com/' }          // JEI
+    maven {
+        name = "Modrinth"
+        url = "https://api.modrinth.com/maven"
+        content { includeGroup "maven.modrinth" }
+    }
+}
+
+loom {
+    accessWidenerPath = file('src/main/resources/minecrafttweak.accesswidener')
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+//#if MC>=260000
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    for (d in (project.findProperty('compile_only') ?: '').split(',')) {
+        if (d.trim()) compileOnly d.trim()
+    }
+//#else
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    // 入っていれば使うMOD（Mod Menu・EMI・JEI）。コンパイルのときだけ使う
+    for (d in (project.findProperty('compile_only') ?: '').split(',')) {
+        if (d.trim()) modCompileOnly(d.trim()) { transitive = false }
+    }
+//#endif
+}
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'minecraft_version', project.minecraft_version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version, 'minecraft_version': project.minecraft_version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = 'UTF-8'
+    it.options.release = @@JAVA@@
+}
+
+java {
+    // Gradle は新しい Java で動かして、この Minecraft に合わせた Java 向けに作る
+    sourceCompatibility = JavaVersion.toVersion(@@JAVA@@)
+    targetCompatibility = JavaVersion.toVersion(@@JAVA@@)
+}
+
+jar {
+    from('LICENSE') { rename { "${it}_${project.base.archivesName.get()}" } }
+}
+//#endif

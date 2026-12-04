@@ -9,7 +9,7 @@ import com.mojang.logging.LogUtils;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.common.MinecraftForge;
@@ -29,7 +29,7 @@ public class MinecraftTweak {
 
     public MinecraftTweak(FMLJavaModLoadingContext context) {
         IEventBus modBus = context.getModEventBus();
-        context.registerConfig(ModConfig.Type.COMMON, TweakConfig.SPEC, MODID + ".toml");
+        TweakConfig.SPEC.load(FMLPaths.CONFIGDIR.get().resolve(MODID + ".toml"));
 
         for (Feature feature : Features.all()) {
             feature.register(modBus);

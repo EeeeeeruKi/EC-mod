@@ -6,7 +6,7 @@ import com.eeeeeeruki.minecrafttweak.core.FeatureCategory;
 /**
  * Deep Aether のボス「EOTS」のクラッシュ修正（最初からオン）。
  * 攻撃の途中で狙う相手がいなくなると、いない相手を動かそうとしてサーバーが止まるのをよける。
- * Deep Aether は Fabric にないので、この版では動かない（機能の番号をそろえるために残している）。
+ * 中身は mixin/compat/DeepAetherEotsGoalMixin（DEEP_AETHER の版だけ）。ほかの版では何もしない（機能の番号をそろえるために残している）。
  */
 public class DeepAetherEotsFixFeature extends Feature {
     public static DeepAetherEotsFixFeature INSTANCE;

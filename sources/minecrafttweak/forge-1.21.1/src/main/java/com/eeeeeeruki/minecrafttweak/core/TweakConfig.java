@@ -1,6 +1,6 @@
 package com.eeeeeeruki.minecrafttweak.core;
 
-import net.minecraftforge.common.ForgeConfigSpec;
+import com.eeeeeeruki.minecrafttweak.platform.ModConfigSpec;
 
 import java.util.List;
 
@@ -9,10 +9,10 @@ import java.util.List;
  * [分類.機能] ごとに enabled と、その機能の追加設定が並ぶ。
  */
 public final class TweakConfig {
-    public static final ForgeConfigSpec SPEC;
+    public static final ModConfigSpec SPEC;
 
     static {
-        ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
+        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
         builder.comment("minEcraft twEEk - turn each feature on/off here or from the in-game config screen.");
         for (FeatureCategory category : FeatureCategory.values()) {
             List<Feature> features = Features.inCategory(category);

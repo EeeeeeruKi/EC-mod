@@ -13,10 +13,10 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * 設定ファイル（config/minecrafttweak.toml）の読み書き。
+ * 設定ファイル（config/minecrafttweak.toml）の読み書き。全部の版・ローダーでこれを使う。
  * NeoForge の ModConfigSpec と同じ使い方（Builder / define / defineInRange / get / set / save）ができる小さな作り。
- * Fabric や古いバージョンでも同じ書き方で機能を作れるようにするため、このmodの中に持っている。
- * ファイルの形は NeoForge 版と同じ TOML なので、ローダーを変えても設定はそのまま使える。
+ * ファイルの形は NeoForge / Forge の設定と同じ TOML なので、前の版の設定もそのまま読める。
+ * 古い版（Java 8）でも使えるように、新しい Java の書き方は使わない。
  */
 public final class ModConfigSpec {
     private final List<ConfigValue<?>> values;
@@ -78,14 +78,14 @@ public final class ModConfigSpec {
                     if (table.equals(prefix) || table.startsWith(prefix + ".")) {
                         continue;
                     }
-                    String indent = "\t".repeat(i);
+                    String indent = tabs(i);
                     sb.append('\n');
                     appendComment(sb, indent, sectionComments.get(prefix));
                     sb.append(indent).append('[').append(prefix).append("]\n");
                 }
                 table = parent;
             }
-            String indent = "\t".repeat(table.isEmpty() ? 0 : table.split("\\.").length);
+            String indent = tabs(table.isEmpty() ? 0 : table.split("\\.").length);
             appendComment(sb, indent, v.comment);
             String range = v.rangeText();
             if (range != null) {
@@ -96,11 +96,19 @@ public final class ModConfigSpec {
         try {
             Files.createDirectories(file.getParent());
             Path tmp = file.resolveSibling(file.getFileName() + ".tmp");
-            Files.writeString(tmp, sb.toString().stripLeading(), StandardCharsets.UTF_8);
+            Files.write(tmp, sb.toString().replaceFirst("^\\s+", "").getBytes(StandardCharsets.UTF_8));
             Files.move(tmp, file, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException e) {
             MinecraftTweak.LOGGER.warn("minEcraft twEEk: could not save {}", file, e);
         }
+    }
+
+    private static String tabs(int n) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < n; i++) {
+            sb.append('\t');
+        }
+        return sb.toString();
     }
 
     private static void appendComment(StringBuilder sb, String indent, String comment) {
@@ -117,23 +125,23 @@ public final class ModConfigSpec {
     private static void parse(List<String> lines, Map<String, String> out) {
         String table = "";
         for (String rawLine : lines) {
-            String line = rawLine.strip();
+            String line = rawLine.trim();
             if (line.isEmpty() || line.startsWith("#")) {
                 continue;
             }
             if (line.startsWith("[") && line.endsWith("]")) {
-                table = line.substring(1, line.length() - 1).strip();
+                table = line.substring(1, line.length() - 1).trim();
                 continue;
             }
             int eq = line.indexOf('=');
             if (eq <= 0) {
                 continue;
             }
-            String key = line.substring(0, eq).strip();
+            String key = line.substring(0, eq).trim();
             if (key.length() >= 2 && key.startsWith("\"") && key.endsWith("\"")) {
                 key = key.substring(1, key.length() - 1);
             }
-            String value = stripComment(line.substring(eq + 1).strip());
+            String value = stripComment(line.substring(eq + 1).trim());
             out.put(table.isEmpty() ? key : table + "." + key, value);
         }
     }
@@ -154,26 +162,27 @@ public final class ModConfigSpec {
             return value;
         }
         int hash = value.indexOf('#');
-        return hash >= 0 ? value.substring(0, hash).strip() : value;
+        return hash >= 0 ? value.substring(0, hash).trim() : value;
     }
 
     static String quote(String s) {
         StringBuilder sb = new StringBuilder("\"");
         for (int i = 0; i < s.length(); i++) {
             char c = s.charAt(i);
-            switch (c) {
-                case '"' -> sb.append("\\\"");
-                case '\\' -> sb.append("\\\\");
-                case '\n' -> sb.append("\\n");
-                case '\r' -> sb.append("\\r");
-                case '\t' -> sb.append("\\t");
-                default -> {
-                    if (c < 0x20) {
-                        sb.append(String.format("\\u%04X", (int) c));
-                    } else {
-                        sb.append(c);
-                    }
-                }
+            if (c == '"') {
+                sb.append("\\\"");
+            } else if (c == '\\') {
+                sb.append("\\\\");
+            } else if (c == '\n') {
+                sb.append("\\n");
+            } else if (c == '\r') {
+                sb.append("\\r");
+            } else if (c == '\t') {
+                sb.append("\\t");
+            } else if (c < 0x20) {
+                sb.append(String.format("\\u%04X", (int) c));
+            } else {
+                sb.append(c);
             }
         }
         return sb.append('"').toString();
@@ -191,19 +200,23 @@ public final class ModConfigSpec {
             char c = s.charAt(i);
             if (c == '\\' && i + 1 < s.length() - 1) {
                 char n = s.charAt(++i);
-                switch (n) {
-                    case 'n' -> sb.append('\n');
-                    case 'r' -> sb.append('\r');
-                    case 't' -> sb.append('\t');
-                    case 'b' -> sb.append('\b');
-                    case 'f' -> sb.append('\f');
-                    case 'u' -> {
-                        if (i + 4 < s.length()) {
-                            sb.append((char) Integer.parseInt(s.substring(i + 1, i + 5), 16));
-                            i += 4;
-                        }
+                if (n == 'n') {
+                    sb.append('\n');
+                } else if (n == 'r') {
+                    sb.append('\r');
+                } else if (n == 't') {
+                    sb.append('\t');
+                } else if (n == 'b') {
+                    sb.append('\b');
+                } else if (n == 'f') {
+                    sb.append('\f');
+                } else if (n == 'u') {
+                    if (i + 4 < s.length()) {
+                        sb.append((char) Integer.parseInt(s.substring(i + 1, i + 5), 16));
+                        i += 4;
                     }
-                    default -> sb.append(n);
+                } else {
+                    sb.append(n);
                 }
             } else {
                 sb.append(c);

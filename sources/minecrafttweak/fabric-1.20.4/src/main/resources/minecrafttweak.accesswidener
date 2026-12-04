@@ -1,0 +1,3 @@
+accessWidener v2 named
+# OptionInstance.ValueSet を使うため（設定コードで値が正しいか確かめる）
+accessible class net/minecraft/client/OptionInstance$ValueSet

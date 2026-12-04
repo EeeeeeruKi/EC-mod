@@ -1,5 +1,6 @@
+// Fabric（Loom）
 plugins {
-    id 'fabric-loom' version "${loom_version}"
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
 }
 
 version = project.mod_version
@@ -12,13 +13,15 @@ base {
 repositories {
     maven { name = 'TerraformersMC'; url = 'https://maven.terraformersmc.com/' }   // Mod Menu・EMI
     maven { name = 'BlameJared'; url = 'https://maven.blamejared.com/' }          // JEI
+    maven {
+        name = "Modrinth"
+        url = "https://api.modrinth.com/maven"
+        content { includeGroup "maven.modrinth" }
+    }
 }
 
 loom {
     accessWidenerPath = file('src/main/resources/minecrafttweak.accesswidener')
-    mixin {
-        defaultRefmapName = 'minecrafttweak.refmap.json'
-    }
 }
 
 dependencies {
@@ -26,11 +29,10 @@ dependencies {
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
-
-    // 入っていれば使うMOD（コンパイルのときだけ）
-    modCompileOnly "com.terraformersmc:modmenu:11.0.3"
-    modCompileOnly "dev.emi:emi-fabric:1.1.22+1.21.1:api"
-    modCompileOnly "mezz.jei:jei-1.21.1-fabric-api:19.21.0.247"
+    // 入っていれば使うMOD（Mod Menu・EMI・JEI）。コンパイルのときだけ使う
+    for (d in (project.findProperty('compile_only') ?: '').split(',')) {
+        if (d.trim()) modCompileOnly(d.trim()) { transitive = false }
+    }
 }
 
 processResources {
@@ -47,7 +49,9 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 java {
-    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    // Gradle は新しい Java で動かして、この Minecraft に合わせた Java 向けに作る
+    sourceCompatibility = JavaVersion.toVersion(21)
+    targetCompatibility = JavaVersion.toVersion(21)
 }
 
 jar {

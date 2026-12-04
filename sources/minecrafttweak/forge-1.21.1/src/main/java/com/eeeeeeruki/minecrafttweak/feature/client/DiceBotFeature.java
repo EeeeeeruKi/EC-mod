@@ -4,7 +4,7 @@ import com.eeeeeeruki.minecrafttweak.core.Feature;
 import com.eeeeeeruki.minecrafttweak.core.FeatureCategory;
 import com.eeeeeeruki.minecrafttweak.server.DiceBot;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.common.ForgeConfigSpec;
+import com.eeeeeeruki.minecrafttweak.platform.ModConfigSpec;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.ServerChatEvent;
 
@@ -14,8 +14,8 @@ import net.minecraftforge.event.ServerChatEvent;
  */
 public class DiceBotFeature extends Feature {
     public static DiceBotFeature INSTANCE;
-    public ForgeConfigSpec.ConfigValue<String> gameSystem;
-    public ForgeConfigSpec.ConfigValue<String> apiUrl;
+    public ModConfigSpec.ConfigValue<String> gameSystem;
+    public ModConfigSpec.ConfigValue<String> apiUrl;
 
     public DiceBotFeature() {
         super("dice_bot", FeatureCategory.CLIENT,
@@ -24,7 +24,7 @@ public class DiceBotFeature extends Feature {
     }
 
     @Override
-    protected void addOptions(ForgeConfigSpec.Builder builder) {
+    protected void addOptions(ModConfigSpec.Builder builder) {
         gameSystem = stringOption(builder, "game_system", "BCDice game system ID (Cthulhu, Cthulhu7th, SwordWorld2.5, DiceBot ...).", "Cthulhu");
         apiUrl = stringOption(builder, "api_url", "BCDice-API server URL.", "https://bcdice.onlinesession.app");
     }

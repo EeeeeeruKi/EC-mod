@@ -1,0 +1,49 @@
+{
+//#if FABRIC
+  "required": true,
+//#else
+  "required": false,
+//#endif
+  "minVersion": "0.8",
+//#if REFMAP
+  "refmap": "minecrafttweak.refmap.json",
+//#endif
+  "package": "com.eeeeeeruki.minecrafttweak.mixin",
+  "compatibilityLevel": "JAVA_@@MIXIN_JAVA@@",
+  "client": [
+//#if AE2_SEARCH
+    "AeNameSearchMixin",
+//#endif
+//#if FABRIC
+    "SoundEngineMixin",
+    "TooltipMixin",
+//#endif
+    "ChatComponentMixin",
+    "ChatScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  },
+  "mixins": [
+//#if MEKANISM
+    "mekanism.EnergyCubeContainerMixin",
+//#endif
+//#if DEEP_AETHER
+    "compat.DeepAetherEotsGoalMixin",
+//#endif
+//#if SPAWN_MIXIN
+    "spawn.NaturalSpawnerMixin",
+//#endif
+//#if FABRIC and MC<11900
+    "ServerChatMixin",
+//#endif
+    "cooldown.ItemCooldownsMixin",
+    "cooldown.PlayerAttackDelayMixin",
+    "cooldown.MeleeAttackGoalMixin",
+    "cooldown.RangedAttackGoalAccessor",
+    "cooldown.RangedAttackGoalMixin",
+    "cooldown.RangedBowAttackGoalMixin",
+    "spawn.SpawnStateMixin",
+    "spawn.MobCountsMixin"
+  ]
+}

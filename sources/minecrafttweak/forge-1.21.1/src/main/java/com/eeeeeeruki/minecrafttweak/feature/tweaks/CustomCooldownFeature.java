@@ -2,7 +2,7 @@ package com.eeeeeeruki.minecrafttweak.feature.tweaks;
 
 import com.eeeeeeruki.minecrafttweak.core.Feature;
 import com.eeeeeeruki.minecrafttweak.core.FeatureCategory;
-import net.minecraftforge.common.ForgeConfigSpec;
+import com.eeeeeeruki.minecrafttweak.platform.ModConfigSpec;
 
 /**
  * カスタムクールダウン。クールダウンの長さを種類ごとに 0.0〜50.9 倍にする（1.0 でそのまま、0.0 でなし）。
@@ -18,9 +18,9 @@ public class CustomCooldownFeature extends Feature {
      * サーバーにないときは、武器の溜めをクライアントだけ変えると見た目がずれるので、クライアントでは変えない。
      */
     public static java.util.function.BooleanSupplier clientServerHasMod = () -> true;
-    public ForgeConfigSpec.DoubleValue item;
-    public ForgeConfigSpec.DoubleValue weapon;
-    public ForgeConfigSpec.DoubleValue mob;
+    public ModConfigSpec.DoubleValue item;
+    public ModConfigSpec.DoubleValue weapon;
+    public ModConfigSpec.DoubleValue mob;
 
     public CustomCooldownFeature() {
         super("custom_cooldown", FeatureCategory.TWEAKS,
@@ -34,13 +34,13 @@ public class CustomCooldownFeature extends Feature {
     }
 
     @Override
-    protected void addOptions(ForgeConfigSpec.Builder builder) {
+    protected void addOptions(ModConfigSpec.Builder builder) {
         item = doubleOption(builder, "item", "Multiplier for item cooldowns (ender pearl, chorus fruit, shield, ...).", 1.0, 0.0, 50.9);
         weapon = doubleOption(builder, "weapon", "Multiplier for the player's weapon attack cooldown.", 1.0, 0.0, 50.9);
         mob = doubleOption(builder, "mob", "Multiplier for the attack interval of mobs (melee, bow and ranged attacks).", 1.0, 0.0, 50.9);
     }
 
-    private static double get(ForgeConfigSpec.DoubleValue v) {
+    private static double get(ModConfigSpec.DoubleValue v) {
         if (INSTANCE == null || !INSTANCE.isEnabled() || v == null) {
             return 1.0;
         }

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "minecrafttweak",
+  "version": "${version}",
+  "name": "minEcraft twEEk",
+  "description": "Quark にない小さな改善をたくさん詰め込むためのMODです（Fabric 版は Quark なしで動きます）。\n機能は最初はほとんどオフです。Mod Menu の「設定」、または設定コード（例: 1-t,1a-0）のインポートで変更できます。",
+  "authors": ["EeeeeeruKi"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.eeeeeeruki.minecrafttweak.MinecraftTweak"],
+    "modmenu": ["com.eeeeeeruki.minecrafttweak.client.ModMenuEntry"],
+    "client": ["com.eeeeeeruki.minecrafttweak.client.ClientSetup"]
+  },
+  "mixins": ["minecrafttweak.mixins.json"],
+  "accessWidener": "minecrafttweak.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "${minecraft_version}",
+    "fabric-api": "*",
+    "java": ">=17"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}
