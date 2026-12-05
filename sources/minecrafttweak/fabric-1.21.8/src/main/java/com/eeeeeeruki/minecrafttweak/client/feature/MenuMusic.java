@@ -36,16 +36,15 @@ import java.util.concurrent.Executors;
 public final class MenuMusic {
     private static boolean registered;
 
-    private static final Executor LOADER = Executors.newSingleThreadExecutor(r -> {
-        Thread t = new Thread(r, "minEcraft twEEk music loader");
-        t.setDaemon(true);
-        return t;
-    });
+    private static final Executor LOADER = com.eeeeeeruki.minecrafttweak.core.Workers.pool("minEcraft twEEk music loader", 1);
 
     // カスタムメニューBGM
     private static String loadedSource = "";
     private static int generation;
     private static CompletableFuture<AudioLoader.Audio> pending;
+    /** 曲を流さない間の長さ（tick）と、そのために曲のデータを返したか。 */
+    private static int idleTicks;
+    private static boolean droppedWhileIdle;
     private static int pendingGeneration;
     private static AlMusic player;
     private static boolean started;
@@ -207,6 +206,20 @@ public final class MenuMusic {
         boolean customWanted = !source.isEmpty() && (keepPlaying || inMenu || (onPause && pauseEnabled()));
         if (!customWanted) {
             finished = false;
+        }
+        // メモリの方針: 曲を流さない間が30秒つづいたら、曲のデータ（OpenAL のバッファ）を返す。
+        // また流すときに、ダウンロードしてあるファイルから読み直す
+        if (customWanted) {
+            idleTicks = 0;
+            if (droppedWhileIdle && soundReady && player == null && pending == null) {
+                droppedWhileIdle = false;
+                startLoad(source);
+            }
+        } else if (player != null && soundReady && ++idleTicks > 600) {
+            release();
+            loadedSource = source;
+            droppedWhileIdle = true;
+            idleTicks = 0;
         }
         boolean wasCustomActive = customActive;
         customActive = soundReady && customWanted && player != null && !finished;

@@ -42,6 +42,8 @@ import java.util.Locale;
  */
 public final class EnglishNames {
     private static volatile Language english;
+    /** メモリの方針: 英語の名前は「英語でも検索」を使うときだけ読む。読み直しが要るか。 */
+    private static volatile boolean stale = true;
 
     private EnglishNames() {
     }
@@ -88,12 +90,27 @@ public final class EnglishNames {
     }
 
     private static void reload(ResourceManager resources) {
+        english = null;
+        stale = true;
+        if (EnglishSearch.active()) {
+            load(resources);
+        }
+    }
+
+    private static void load(ResourceManager resources) {
+        stale = false;
         try {
             english = ClientLanguage.loadFrom(resources, List.of("en_us"), false);
         } catch (RuntimeException e) {
             english = null;
             MinecraftTweak.LOGGER.warn("minEcraft twEEk: could not load the English names", e);
         }
+    }
+
+    /** 使わなくなったので捨てる（オフにしたとき）。 */
+    public static void release() {
+        english = null;
+        stale = true;
     }
 
     /** いまの言語が英語なら、足す必要はない。 */
@@ -104,6 +121,12 @@ public final class EnglishNames {
 
     /** 翻訳キーの英語。なければ null。 */
     public static String of(String translationKey) {
+        if (!EnglishSearch.active()) {
+            return null;
+        }
+        if (stale) {
+            load(Minecraft.getInstance().getResourceManager());
+        }
         Language en = english;
         if (en == null || translationKey == null || !en.has(translationKey)) {
             return null;

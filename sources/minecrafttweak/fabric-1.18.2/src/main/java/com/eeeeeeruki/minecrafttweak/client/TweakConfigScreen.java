@@ -33,7 +33,7 @@ public class TweakConfigScreen extends Screen {
     }
 
     public static ItemStack icon(FeatureCategory category) {
-        return new ItemStack(switch (category) {
+        return IconButton.stack(switch (category) {
             case TWEAKS -> Items.NAUTILUS_SHELL;
             case BUILDING -> Items.BRICKS;
             case TOOLS -> Items.IRON_PICKAXE;
@@ -55,7 +55,7 @@ public class TweakConfigScreen extends Screen {
         // 1つ目: 設定コード（Quark の「一般設定」の場所）
         int x0 = xs.get(0);
         IconButton codeButton = addRenderableWidget(new IconButton(x0, FIRST_ROW_Y, BUTTON_WIDTH, BUTTON_HEIGHT,
-                new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.config.code_screen"), new ItemStack(Items.WRITABLE_BOOK),
+                new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.config.code_screen"), IconButton.stack(Items.WRITABLE_BOOK),
                 b -> open(new CodeScreen(this))));
         com.eeeeeeruki.minecrafttweak.compat.Buttons.setTooltip(codeButton, Tooltip.create(new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.config.code_screen.tooltip")));
 

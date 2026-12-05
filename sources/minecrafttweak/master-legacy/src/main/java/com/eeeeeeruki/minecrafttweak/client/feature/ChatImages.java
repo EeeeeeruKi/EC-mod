@@ -81,7 +81,10 @@ public final class ChatImages {
     private static final Pattern URL = Pattern.compile("https?://[^\\s<>\"']+", Pattern.CASE_INSENSITIVE);
     private static final String[] IMAGE_EXT = {".png", ".jpg", ".jpeg", ".gif", ".bmp"};
     private static final int MAX_DOWNLOAD = 8 * 1024 * 1024;
-    private static final int MAX_CACHE = 320;
+    /** メモリの方針: 覚えておく画像は 48 個まで、テクスチャの大きさの合計は 48MB まで（古いものから捨てる）。 */
+    private static final int MAX_CACHE = 48;
+    private static final long MAX_BYTES = 48L * 1024 * 1024;
+    private static long cachedBytes;
     private static final int MAX_PER_MESSAGE = 3;
     private static final int LINE_HEIGHT = 9;
     /** 画像の行の目印（文字の insertion）。「目印 + 画像のキー + | + 行の番号」。 */
@@ -95,11 +98,7 @@ public final class ChatImages {
     private static final LinkedHashMap<String, Img> CACHE = new LinkedHashMap<>(16, 0.75f, true);
     private static final Map<String, ByteArrayOutputStream> INCOMING = new HashMap<>();
     private static final Set<String> REQUESTED = new java.util.HashSet<>();
-    private static final ExecutorService POOL = Executors.newFixedThreadPool(2, r -> {
-        Thread t = new Thread(r, "minEcraft twEEk chat images");
-        t.setDaemon(true);
-        return t;
-    });
+    private static final ExecutorService POOL = com.eeeeeeruki.minecrafttweak.core.Workers.pool("minEcraft twEEk chat images", 2);
     private static int textureCounter;
     private static boolean refreshQueued;
     private static boolean registered;
@@ -126,6 +125,8 @@ public final class ChatImages {
         ResourceLocation[] frames = new ResourceLocation[0];
         int[] delays = new int[0];
         int totalDelay;
+        /** テクスチャの大きさ（バイト）。 */
+        long bytes;
         /** この画像の行を入れたメッセージ（読み込みが終わったら行の数を直す）。 */
         final List<Holder> holders = new ArrayList<>();
 
@@ -184,6 +185,10 @@ public final class ChatImages {
         registered = true;
         MinecraftForge.EVENT_BUS.register(new Handler());
         ClientEvents.onSend(ChatImages::onSend);
+        // メモリの方針: オフにしたら、持っている画像を捨てる
+        if (ChatImageFeature.INSTANCE != null) {
+            ChatImageFeature.INSTANCE.onDisable(ChatImages::clearAll);
+        }
     }
 
     public static boolean enabled() {
@@ -256,12 +261,7 @@ public final class ChatImages {
         public void onLogout(FMLNetworkEvent.ClientDisconnectionFromServerEvent event) {
             // 通信のスレッドから呼ばれるので、テクスチャを消すのはメインスレッドで
             Minecraft.getMinecraft().addScheduledTask(() -> {
-                for (Img img : CACHE.values()) {
-                    release(img);
-                }
-                CACHE.clear();
-                INCOMING.clear();
-                REQUESTED.clear();
+                clearAll();
                 clearPending();
             });
         }
@@ -454,6 +454,10 @@ public final class ChatImages {
                 continue;
             }
             Img img = CACHE.get(row[0]);
+            if (img == null) {
+                // 覚えておく数を超えて捨てた画像が、まだチャットに出ている。読み直す
+                img = get(row[0]);
+            }
             int r;
             try {
                 r = Integer.parseInt(row[1]);
@@ -518,7 +522,7 @@ public final class ChatImages {
 
     private static void trimCache() {
         Iterator<Map.Entry<String, Img>> it = CACHE.entrySet().iterator();
-        while (CACHE.size() > MAX_CACHE && it.hasNext()) {
+        while ((CACHE.size() > MAX_CACHE || cachedBytes > MAX_BYTES) && CACHE.size() > 1 && it.hasNext()) {
             Img old = it.next().getValue();
             it.remove();
             release(old);
@@ -530,6 +534,22 @@ public final class ChatImages {
             Minecraft.getMinecraft().getTextureManager().deleteTexture(rl);
         }
         img.frames = new ResourceLocation[0];
+        cachedBytes = Math.max(0, cachedBytes - img.bytes);
+        img.bytes = 0;
+        if (img.key.startsWith("id:")) {
+            REQUESTED.remove(img.key.substring(3));
+        }
+    }
+
+    /** 持っている画像を全部捨てる（機能をオフにしたとき・抜けたとき）。 */
+    public static void clearAll() {
+        for (Img img : CACHE.values()) {
+            release(img);
+        }
+        CACHE.clear();
+        cachedBytes = 0;
+        INCOMING.clear();
+        REQUESTED.clear();
     }
 
     private static void start(Img img) {
@@ -636,7 +656,10 @@ public final class ChatImages {
         img.totalDelay = total;
         img.width = d.width;
         img.height = d.height;
+        img.bytes = (long) d.width * d.height * 4L * frames.length;
+        cachedBytes += img.bytes;
         img.state = LoadState.READY;
+        trimCache();
         relayout(img);
     }
 
@@ -649,6 +672,11 @@ public final class ChatImages {
 
     /** サーバーから届いた画像の一部。 */
     public static void onServerData(String id, int index, int total, byte[] data) {
+        if (com.eeeeeeruki.minecrafttweak.core.HostSettings.REQUEST_ID.equals(id)) {
+            // 画像ではなく、ホストの設定（HostSettings）
+            com.eeeeeeruki.minecrafttweak.core.HostSettings.apply(data);
+            return;
+        }
         Img img = CACHE.get("id:" + id);
         if (img == null) {
             return;
@@ -868,7 +896,9 @@ public final class ChatImages {
 
     public static int maxUploadBytes() {
         try {
-            return ChatImageFeature.INSTANCE.maxUploadKb.get() * 1024;
+            // ほかの人のサーバーでは、ホストの上限に合わせる（それより大きいとサーバーに断られる）
+            return (int) com.eeeeeeruki.minecrafttweak.core.HostSettings.number(ChatImageFeature.INSTANCE.id(), "max_upload_kb",
+                    ChatImageFeature.INSTANCE.maxUploadKb.get()) * 1024;
         } catch (Exception e) {
             return 1024 * 1024;
         }

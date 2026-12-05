@@ -32,7 +32,24 @@ public final class EnglishNames {
         }
     }
 
+    private static volatile boolean stale = true;
+
     private static void reload(IResourceManager resources) {
+        english = null;
+        stale = true;
+        if (EnglishSearch.active()) {
+            load(resources);
+        }
+    }
+
+    /** 使わなくなったので捨てる（オフにしたとき）。 */
+    public static void release() {
+        english = null;
+        stale = true;
+    }
+
+    private static void load(IResourceManager resources) {
+        stale = false;
         Map<String, String> map = new HashMap<>();
         try {
             for (String domain : resources.getResourceDomains()) {
@@ -62,12 +79,14 @@ public final class EnglishNames {
 
     /** 翻訳キーの英語。なければ null。 */
     public static String of(String translationKey) {
-        Map<String, String> en = english;
-        if (en == null) {
-            // 検索の一覧はリソースの読み直しより先に作られることがあるので、まだなら今読む
-            reload(Minecraft.getMinecraft().getResourceManager());
-            en = english;
+        if (!EnglishSearch.active()) {
+            return null;
         }
+        if (stale) {
+            // 検索の一覧はリソースの読み直しより先に作られることがあるので、まだなら今読む
+            load(Minecraft.getMinecraft().getResourceManager());
+        }
+        Map<String, String> en = english;
         if (en == null || translationKey == null) {
             return null;
         }

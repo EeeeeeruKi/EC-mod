@@ -38,12 +38,7 @@ public final class DiceBot {
             "^S?([+\\-(]*\\d+|\\d+B\\d+|\\d+R\\d+|\\d+U\\d+|C[+\\-(]*\\d+|CHOICE|D66|(REPEAT|REP|X)\\d+|CCB|CC|RESB|RES|CBRB|CBR)",
             Pattern.CASE_INSENSITIVE);
     private static final Random RANDOM = new Random();
-    private static final ExecutorService POOL = Executors.newSingleThreadExecutor(r -> {
-        Thread t = new Thread(r, "minEcraft twEEk BCDice");
-        t.setDaemon(true);
-        return t;
-    });
-    private static HttpClient http;
+    private static final ExecutorService POOL = com.eeeeeeruki.minecrafttweak.core.Workers.pool("minEcraft twEEk BCDice", 1);
     private static volatile Pattern pattern;
     private static volatile String patternKey = "";
     private static volatile boolean loadingPattern;
@@ -174,12 +169,10 @@ public final class DiceBot {
         server.getPlayerList().broadcastMessage(line, net.minecraft.network.chat.ChatType.SYSTEM, net.minecraft.Util.NIL_UUID);
     }
 
+    /** 通信のたびに作る（ずっと持っていると、使わない間もスレッドとメモリが残るため）。 */
     private static HttpClient client() {
-        if (http == null) {
-            http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(8))
-                    .followRedirects(HttpClient.Redirect.NORMAL).build();
-        }
-        return http;
+        return HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(8))
+                .followRedirects(HttpClient.Redirect.NORMAL).build();
     }
 
     private static JsonObject get(String url) throws Exception {

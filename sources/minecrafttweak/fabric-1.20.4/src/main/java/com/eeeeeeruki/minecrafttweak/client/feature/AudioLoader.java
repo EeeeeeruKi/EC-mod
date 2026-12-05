@@ -62,6 +62,11 @@ public final class AudioLoader {
         }
     }
 
+    /** OpenAL に渡せる（ダイレクトな）PCM の入れ物を作る。 */
+    private static ShortBuffer allocShort(int count) {
+        return MemoryUtil.memAllocShort(count);
+    }
+
     public static class LoadException extends Exception {
         public final String key;
         public final String detail;
@@ -203,7 +208,7 @@ public final class AudioLoader {
             if (bytes.length == 0 || rate <= 0) {
                 throw new LoadException("minecrafttweak.menu_music.error.decode", "mp3");
             }
-            ShortBuffer pcm = MemoryUtil.memAllocShort(bytes.length / 2);
+            ShortBuffer pcm = allocShort(bytes.length / 2);
             pcm.put(ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()).flip();
             return new Audio(pcm, channels, rate, false);
         } catch (LoadException e) {
@@ -239,7 +244,7 @@ public final class AudioLoader {
                     src.getSampleRate(), false);
             try (AudioInputStream converted = AudioSystem.getAudioInputStream(target, original)) {
                 byte[] bytes = converted.readAllBytes();
-                ShortBuffer pcm = MemoryUtil.memAllocShort(bytes.length / 2);
+                ShortBuffer pcm = allocShort(bytes.length / 2);
                 ShortBuffer view = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer();
                 pcm.put(view).flip();
                 return new Audio(pcm, ch, (int) src.getSampleRate(), false);

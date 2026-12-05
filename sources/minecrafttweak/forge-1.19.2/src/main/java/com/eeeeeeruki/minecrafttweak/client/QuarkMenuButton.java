@@ -54,7 +54,7 @@ public final class QuarkMenuButton {
         int x = screen.width / 2 - WIDTH / 2;
         Component label = Component.translatable("minecrafttweak.quark_menu.button");
         Button.OnPress open = b -> Minecraft.getInstance().setScreen(new TweakConfigScreen(screen));
-        Button button = categoryButton(x, y, label, new ItemStack(Items.COMPARATOR), open);
+        Button button = categoryButton(x, y, label, IconButton.stack(Items.COMPARATOR), open);
         if (button == null) {
             button = com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(label, open).bounds(x, y, WIDTH, HEIGHT).build();
         }

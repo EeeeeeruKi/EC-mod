@@ -69,8 +69,8 @@ public final class TextSettings {
         StringBuilder sb = new StringBuilder();
         if (group == Group.MOD) {
             for (Feature feature : Features.all()) {
-                if (!diffOnly || feature.isEnabled()) {
-                    append(sb, String.valueOf(feature.number()), feature.isEnabled() ? "t" : "f");
+                if (!diffOnly || feature.isEnabledLocally()) {
+                    append(sb, String.valueOf(feature.number()), feature.isEnabledLocally() ? "t" : "f");
                 }
                 for (FeatureOption option : feature.options()) {
                     String v = option.textValue();
@@ -367,7 +367,7 @@ public final class TextSettings {
             lines.add(Component.literal(feature.number() + ". ").withStyle(ChatFormatting.YELLOW)
                     .append(Component.translatable(feature.nameKey()).withStyle(ChatFormatting.WHITE))
                     .append(Component.literal(" : ").withStyle(ChatFormatting.GRAY))
-                    .append(onOff(feature.isEnabled())));
+                    .append(onOff(feature.isEnabledLocally())));
             for (FeatureOption option : feature.options()) {
                 lines.add(Component.literal("   " + option.number() + " ").withStyle(ChatFormatting.GOLD)
                         .append(Component.translatable(option.nameKey()).withStyle(ChatFormatting.GRAY))

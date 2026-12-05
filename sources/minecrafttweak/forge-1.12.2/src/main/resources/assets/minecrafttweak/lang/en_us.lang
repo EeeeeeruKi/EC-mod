@@ -307,3 +307,4 @@ minecrafttweak.feature.custom_spawn.near_player_radius.desc=How many blocks from
 minecrafttweak.feature.hide_settings_button=Hide Settings Button
 minecrafttweak.feature.hide_settings_button.desc=Hides this mod's settings button (the comparator icon) on the title screen and the pause screen. The settings can still be opened from the mod list and from Quark's menu (q).
 minecrafttweak.feature.unavailable= (not available in this version)
+minecrafttweak.config.host_controlled=This feature follows the server (host) settings while you are on this server (the button shows the host setting). Your own setting is used in your own worlds and on servers without this mod.

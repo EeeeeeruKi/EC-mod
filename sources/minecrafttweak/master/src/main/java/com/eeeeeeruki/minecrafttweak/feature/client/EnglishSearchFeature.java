@@ -27,5 +27,7 @@ public class EnglishSearchFeature extends Feature {
     public void registerClient(IEventBus modBus) {
         com.eeeeeeruki.minecrafttweak.client.feature.EnglishNames.register(modBus);
         com.eeeeeeruki.minecrafttweak.client.feature.EnglishSearch.register();
+        // メモリの方針: オフにしたら、読んだ英語の名前を捨てる
+        onDisable(com.eeeeeeruki.minecrafttweak.client.feature.EnglishNames::release);
     }
 }

@@ -2362,6 +2362,386 @@
       "summary": "Quark にない小さな改善をたくさん詰め込んでいくためのMODです（Quark があれば連携します。なくても動きます）。機能は最初はすべてオフで、ひとつずつオンにできます。このMOD・Quark・バニラ・Sodium の設定を、短い設定コードでまとめてやりとりできます。",
       "versions": [
         {
+          "version": "1.23.0",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-neoforge/minecrafttweak-neoforge-1.21.1-1.23.0.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.1-1.23.0.jar",
+          "sha256": "f7c2ae6eaf7d8ed76caf87598244517003a827afa6fda503c0f2dc2a5665831f",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-forge/minecrafttweak-forge-1.20.1-1.23.0.jar",
+          "fileName": "minecrafttweak-forge-1.20.1-1.23.0.jar",
+          "sha256": "d2cf88a72575baa8635664d3da11f9e1b9cace9084f9222aa27b60e679634e07",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "1.21.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-forge/minecrafttweak-forge-1.21.1-1.23.0.jar",
+          "fileName": "minecrafttweak-forge-1.21.1-1.23.0.jar",
+          "sha256": "ded9330d9c8f1d89c5e1366e8ff9d5ca9d3d4af4664838dc8adb7462f2c22d6a",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "1.21.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-fabric/minecrafttweak-fabric-1.21.1-1.23.0.jar",
+          "fileName": "minecrafttweak-fabric-1.21.1-1.23.0.jar",
+          "sha256": "85aa60dffffb7771a9a08ac04b36ddde08846a24fb091caca009fa582f3ba700",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "1.20.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-fabric/minecrafttweak-fabric-1.20.1-1.23.0.jar",
+          "fileName": "minecrafttweak-fabric-1.20.1-1.23.0.jar",
+          "sha256": "ede6214cfed0d9843c3daba84ac6b479d86c0db3dae91d0599c1d368dacaf172",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "1.20.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-neoforge/minecrafttweak-neoforge-1.20.4-1.23.0.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.4-1.23.0.jar",
+          "sha256": "7dce68991dd3a5477ccfa5f6a58d140dcbe5dff3567476b30a509a29847b79a2",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "1.20.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-forge/minecrafttweak-forge-1.20.4-1.23.0.jar",
+          "fileName": "minecrafttweak-forge-1.20.4-1.23.0.jar",
+          "sha256": "cb3bcc1fa3c84bda391131113a67d23f2cde6c21b2c45dce5e74fcc9c433f803",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "1.20.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-fabric/minecrafttweak-fabric-1.20.4-1.23.0.jar",
+          "fileName": "minecrafttweak-fabric-1.20.4-1.23.0.jar",
+          "sha256": "fef6c6b80e6a8797fe0c275a61afc571e90fa364a5fdd1ec29291c5de7aae664",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "1.19.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.4-forge/minecrafttweak-forge-1.19.4-1.23.0.jar",
+          "fileName": "minecrafttweak-forge-1.19.4-1.23.0.jar",
+          "sha256": "b5a7741e6d413a66979ade554cfbb8d47e5b3ad6fb90ef038db45bbda0f58d29",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "1.19.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.4-fabric/minecrafttweak-fabric-1.19.4-1.23.0.jar",
+          "fileName": "minecrafttweak-fabric-1.19.4-1.23.0.jar",
+          "sha256": "75d36000e7aab501d23d81896efe760cec4192bf4582967474ee834a49f4d165",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "1.19.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.2-forge/minecrafttweak-forge-1.19.2-1.23.0.jar",
+          "fileName": "minecrafttweak-forge-1.19.2-1.23.0.jar",
+          "sha256": "cc26f73fdfeb94655e731e8142c82174fa01c20893d27f5bb61279165b5111a8",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "1.19.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.2-fabric/minecrafttweak-fabric-1.19.2-1.23.0.jar",
+          "fileName": "minecrafttweak-fabric-1.19.2-1.23.0.jar",
+          "sha256": "f3eb98207854b4ca7f38b6b339e48f6a940d83cfc0c7f7803f5d50a4672f8ee9",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-forge/minecrafttweak-forge-1.18.2-1.23.0.jar",
+          "fileName": "minecrafttweak-forge-1.18.2-1.23.0.jar",
+          "sha256": "bec0cced5eb921526c79f684f1a70d21dec7a054ec65d4aab48e1d96d9a2c18d",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "1.18.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-fabric/minecrafttweak-fabric-1.18.2-1.23.0.jar",
+          "fileName": "minecrafttweak-fabric-1.18.2-1.23.0.jar",
+          "sha256": "92d779e936bcb2037d17c89f19d0478ff4ecfa446e1389458749f1b9cd11561a",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "1.21.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-neoforge/minecrafttweak-neoforge-1.21.4-1.23.0.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.4-1.23.0.jar",
+          "sha256": "05e9a362116ce9dcf25a38f28275e99f92ef55c9595d5e1d1f3a697ba466d3a8",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "1.21.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-forge/minecrafttweak-forge-1.21.4-1.23.0.jar",
+          "fileName": "minecrafttweak-forge-1.21.4-1.23.0.jar",
+          "sha256": "c0997c8afc1bb8c899285039426215ab15aa8f060f90b8b296609461473e0a2c",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "1.21.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-fabric/minecrafttweak-fabric-1.21.4-1.23.0.jar",
+          "fileName": "minecrafttweak-fabric-1.21.4-1.23.0.jar",
+          "sha256": "12eb928449b212927144aa46590d90fac466d0175b7facf0a97af09948f58d65",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "1.20.6",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-neoforge/minecrafttweak-neoforge-1.20.6-1.23.0.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.6-1.23.0.jar",
+          "sha256": "98a71e52d3fa1371e34c98b966ca26be1b56e6e36afe60030341ff2fde9dd237",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "1.20.6",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-forge/minecrafttweak-forge-1.20.6-1.23.0.jar",
+          "fileName": "minecrafttweak-forge-1.20.6-1.23.0.jar",
+          "sha256": "8858a3b63d65e47fe8c9b9c08973b624fa00b1b85b68fa0c49319aab96ef214e",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "1.20.6",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-fabric/minecrafttweak-fabric-1.20.6-1.23.0.jar",
+          "fileName": "minecrafttweak-fabric-1.20.6-1.23.0.jar",
+          "sha256": "26fdfae63d4a216dc3b26f19347ea50f99e835dc64ed6ca434fe08ee11431ab6",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "1.21.8",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-neoforge/minecrafttweak-neoforge-1.21.8-1.23.0.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.8-1.23.0.jar",
+          "sha256": "722beb8913dd4d0da5237d888f75d8a433eba0f3f9f9a22d80ff32e90d6f6d48",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "1.21.8",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-forge/minecrafttweak-forge-1.21.8-1.23.0.jar",
+          "fileName": "minecrafttweak-forge-1.21.8-1.23.0.jar",
+          "sha256": "01630634d0f54c8c94b147e5f50dfee5cf737d62312b9103b5fad68dbe077723",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "1.21.8",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-fabric/minecrafttweak-fabric-1.21.8-1.23.0.jar",
+          "fileName": "minecrafttweak-fabric-1.21.8-1.23.0.jar",
+          "sha256": "0a6290a5908c41aadf119a586ecaf604f434ae6832d2aad4d35ccd9220991e00",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "1.21.11",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-neoforge/minecrafttweak-neoforge-1.21.11-1.23.0.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.11-1.23.0.jar",
+          "sha256": "62b3288c4a915a7639c6205dc0bc97e740cc2a5747aa66bf2625a6ec4e84a235",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "1.21.11",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-forge/minecrafttweak-forge-1.21.11-1.23.0.jar",
+          "fileName": "minecrafttweak-forge-1.21.11-1.23.0.jar",
+          "sha256": "addd112aebd3bade2d72084cde91bc5b6c84113935ea9c6285e1401a3ca5bb7e",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "1.21.11",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-fabric/minecrafttweak-fabric-1.21.11-1.23.0.jar",
+          "fileName": "minecrafttweak-fabric-1.21.11-1.23.0.jar",
+          "sha256": "72c08d9f44798f6dd37fea6dfec7dc648c2fde582cf5535edec0a666709dc66b",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "26.1.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-neoforge/minecrafttweak-neoforge-26.1.2-1.23.0.jar",
+          "fileName": "minecrafttweak-neoforge-26.1.2-1.23.0.jar",
+          "sha256": "1d1a90e4c5f52d3595fbe50ad720ff87a4d8da320d32369dd3e0b1b00c63289e",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "26.1.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-forge/minecrafttweak-forge-26.1.2-1.23.0.jar",
+          "fileName": "minecrafttweak-forge-26.1.2-1.23.0.jar",
+          "sha256": "045a62cefa972089714a2c822fc897704d29dc1ccaca747b395e95eccc8e3dd7",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "26.1.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-fabric/minecrafttweak-fabric-26.1.2-1.23.0.jar",
+          "fileName": "minecrafttweak-fabric-26.1.2-1.23.0.jar",
+          "sha256": "5ab3fdadac459324cc8eb5c4b1806e68343da923b119bb964444eda94b6801ce",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "26.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-neoforge/minecrafttweak-neoforge-26.2-1.23.0.jar",
+          "fileName": "minecrafttweak-neoforge-26.2-1.23.0.jar",
+          "sha256": "bde14b24db5ad4e958de170af56ab7a002688997ce35cef4f54bde0bb770916d",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "26.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-forge/minecrafttweak-forge-26.2-1.23.0.jar",
+          "fileName": "minecrafttweak-forge-26.2-1.23.0.jar",
+          "sha256": "04c7342e7b5d94dccd64a12983ccafdc0cf05aa0af2b81c0bdc189de38fa5f8f",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "26.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-fabric/minecrafttweak-fabric-26.2-1.23.0.jar",
+          "fileName": "minecrafttweak-fabric-26.2-1.23.0.jar",
+          "sha256": "51a048966eec4e4908544d27dc2c7b063db599cf7338aaf52bac01b369710ca1",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "26.3",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-neoforge/minecrafttweak-neoforge-26.3-1.23.0.jar",
+          "fileName": "minecrafttweak-neoforge-26.3-1.23.0.jar",
+          "sha256": "eb060ff358b031752cd2dc6eed73f8055bc0458b293133d54e2d83032e9ca8a6",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "26.3",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-forge/minecrafttweak-forge-26.3-1.23.0.jar",
+          "fileName": "minecrafttweak-forge-26.3-1.23.0.jar",
+          "sha256": "78648b2cbb43e1a6b65bac7ed33a50d6597713fd99f26b645544c86b5f36bbf4",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "26.3",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-fabric/minecrafttweak-fabric-26.3-1.23.0.jar",
+          "fileName": "minecrafttweak-fabric-26.3-1.23.0.jar",
+          "sha256": "c55ea17088d6d43f0c3ec90d745c74cc2d839ab190840e0b86d0cf86ebfbc077",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "1.16.5",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.16.5-forge/minecrafttweak-forge-1.16.5-1.23.0.jar",
+          "fileName": "minecrafttweak-forge-1.16.5-1.23.0.jar",
+          "sha256": "dc006225d98806fdc849e821bc93cd1a889ffd1c691e786e4862e44e49ce1dd8",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "1.16.5",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.16.5-fabric/minecrafttweak-fabric-1.16.5-1.23.0.jar",
+          "fileName": "minecrafttweak-fabric-1.16.5-1.23.0.jar",
+          "sha256": "0c1e95dfae279913b40c9eed0ab706a04e9f177439283146e1276afbee522f5b",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.23.0",
+          "mc": "1.12.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.12.2-forge/minecrafttweak-forge-1.12.2-1.23.0.jar",
+          "fileName": "minecrafttweak-forge-1.12.2-1.23.0.jar",
+          "sha256": "7032e4bef5e5acce00eb3bb9b9f22eb0d0f17895e53a659a3e2b67c271f64459",
+          "changelog": "ほかの人のサーバー（このmodあり）に入っている間は、サーバーで動く機能（経験値オーブ・エネルギーキューブ・チャットの画像・長いチャット・Deep Aether の修正・ダイスボット・待ち時間の倍率・モブのわく数）を、ホストの設定に合わせるようにしました。設定画面では、その機能のボタンにホストでのオン/オフが出ます。また、使うメモリを減らしました（チャットの画像は48個・48MBまでにし、使わない間は曲のデータやスレッドを返します。英語でも検索は、使うときだけ英語の名前を読みます）。",
+          "released": "2026-12-06"
+        },
+        {
           "version": "1.22.2",
           "mc": "26.1.2",
           "loader": "fabric",

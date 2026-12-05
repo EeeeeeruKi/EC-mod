@@ -17,6 +17,12 @@ public class DeepAetherEotsFixFeature extends Feature {
         INSTANCE = this;
     }
 
+    /** サーバーで動く機能なので、ほかの人のサーバーではホストの設定に合わせる。 */
+    @Override
+    public boolean hostControlled() {
+        return true;
+    }
+
     @Override
     public boolean available() {
         return false;

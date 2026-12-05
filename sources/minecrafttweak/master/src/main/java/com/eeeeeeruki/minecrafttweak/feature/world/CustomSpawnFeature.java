@@ -52,6 +52,12 @@ public class CustomSpawnFeature extends Feature {
         INSTANCE = this;
     }
 
+    /** サーバーで動く機能なので、ほかの人のサーバーではホストの設定に合わせる。 */
+    @Override
+    public boolean hostControlled() {
+        return true;
+    }
+
     @Override
     protected void addOptions(ModConfigSpec.Builder builder) {
         hostileOnly = boolOption(builder, "hostile_only", "Apply the spawn multiplier to hostile mobs only (off = all mobs).", false);

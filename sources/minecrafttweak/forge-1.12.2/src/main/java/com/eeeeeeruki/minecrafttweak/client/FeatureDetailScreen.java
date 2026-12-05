@@ -71,10 +71,15 @@ public class FeatureDetailScreen extends LScreen {
         labels.add(new RowLabel(Component.literal(feature.number() + " ").withStyle(TextFormatting.YELLOW)
                 .append(Component.translatable("minecrafttweak.config.details.enabled").withStyle(TextFormatting.WHITE)),
                 left, y + 6));
-        addButton(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(TextSettings.onOff(feature.isEnabled()), b -> {
-            feature.setEnabled(!feature.isEnabled());
+        // ほかの人のサーバーでホストの設定に合わせている機能は、オン/オフをここでは変えられない
+        boolean host = feature.followingHost();
+        LButton toggle = addButton(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(TextSettings.onOff(feature.isEnabled()), b -> {
+            feature.setEnabled(!feature.isEnabledLocally());
             rebuild();
-        }).bounds(left + rowWidth - 80, y, 80, 20).build());
+        }).bounds(left + rowWidth - 80, y, 80, 20)
+                .tooltip(Tooltip.create(Component.translatable(host ? "minecrafttweak.config.host_controlled" : "minecrafttweak.config.details.enabled")))
+                .build());
+        toggle.enabled = !host;
         listTop = y + ROW_HEIGHT + 4;
 
         List<FeatureOption> options = feature.options();

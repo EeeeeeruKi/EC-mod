@@ -28,6 +28,12 @@ public class CustomCooldownFeature extends Feature {
         INSTANCE = this;
     }
 
+    /** サーバーで動く機能なので、ほかの人のサーバーではホストの設定に合わせる。 */
+    @Override
+    public boolean hostControlled() {
+        return true;
+    }
+
     @Override
 //#if NEO21
     public void registerClient(net.neoforged.bus.api.IEventBus modBus) {
@@ -46,27 +52,28 @@ public class CustomCooldownFeature extends Feature {
         mob = doubleOption(builder, "mob", "Multiplier for the attack interval of mobs (melee, bow and ranged attacks).", 1.0, 0.0, 50.9);
     }
 
-    private static double get(ModConfigSpec.DoubleValue v) {
+    /** 倍率。ほかの人のサーバーに入っている間は、ホストの値を使う。 */
+    private static double get(ModConfigSpec.DoubleValue v, String optionId) {
         if (INSTANCE == null || !INSTANCE.isEnabled() || v == null) {
             return 1.0;
         }
         try {
-            return v.get();
+            return com.eeeeeeruki.minecrafttweak.core.HostSettings.number(INSTANCE.id(), optionId, v.get());
         } catch (Exception e) {
             return 1.0;
         }
     }
 
     public static double itemMultiplier() {
-        return INSTANCE == null ? 1.0 : get(INSTANCE.item);
+        return INSTANCE == null ? 1.0 : get(INSTANCE.item, "item");
     }
 
     public static double weaponMultiplier() {
-        return INSTANCE == null ? 1.0 : get(INSTANCE.weapon);
+        return INSTANCE == null ? 1.0 : get(INSTANCE.weapon, "weapon");
     }
 
     public static double mobMultiplier() {
-        return INSTANCE == null ? 1.0 : get(INSTANCE.mob);
+        return INSTANCE == null ? 1.0 : get(INSTANCE.mob, "mob");
     }
 
     /** ティック数に倍率をかける（四捨五入。0 より大きい元の値は、0 倍のときだけ 0 にする）。 */

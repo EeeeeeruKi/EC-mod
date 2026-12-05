@@ -68,10 +68,15 @@ public class FeatureDetailScreen extends Screen {
         labels.add(new RowLabel(Component.literal(feature.number() + " ").withStyle(ChatFormatting.YELLOW)
                 .append(Component.translatable("minecrafttweak.config.details.enabled").withStyle(ChatFormatting.WHITE)),
                 left, y + 6));
-        addRenderableWidget(Button.builder(TextSettings.onOff(feature.isEnabled()), b -> {
-            feature.setEnabled(!feature.isEnabled());
+        // ほかの人のサーバーでホストの設定に合わせている機能は、オン/オフをここでは変えられない
+        boolean host = feature.followingHost();
+        Button toggle = addRenderableWidget(Button.builder(TextSettings.onOff(feature.isEnabled()), b -> {
+            feature.setEnabled(!feature.isEnabledLocally());
             rebuildWidgets();
-        }).bounds(left + rowWidth - 80, y, 80, 20).build());
+        }).bounds(left + rowWidth - 80, y, 80, 20)
+                .tooltip(Tooltip.create(Component.translatable(host ? "minecrafttweak.config.host_controlled" : "minecrafttweak.config.details.enabled")))
+                .build());
+        toggle.active = !host;
         listTop = y + ROW_HEIGHT + 4;
 
         List<FeatureOption> options = feature.options();

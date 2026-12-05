@@ -36,6 +36,12 @@ public class DiceBotFeature extends Feature {
         INSTANCE = this;
     }
 
+    /** サーバーで動く機能なので、ほかの人のサーバーではホストの設定に合わせる。 */
+    @Override
+    public boolean hostControlled() {
+        return true;
+    }
+
     @Override
     protected void addOptions(ModConfigSpec.Builder builder) {
         gameSystem = stringOption(builder, "game_system", "BCDice game system ID (Cthulhu, Cthulhu7th, SwordWorld2.5, DiceBot ...).", "Cthulhu");

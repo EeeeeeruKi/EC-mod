@@ -18,6 +18,12 @@ public class XpPickupFeature extends Feature {
         INSTANCE = this;
     }
 
+    /** サーバーで動く機能なので、ほかの人のサーバーではホストの設定に合わせる。 */
+    @Override
+    public boolean hostControlled() {
+        return true;
+    }
+
     @Override
     protected void addOptions(ModConfigSpec.Builder builder) {
         delay = intOption(builder, "delay", "Ticks to wait between orbs (vanilla: 2).", 0, 0, 2);

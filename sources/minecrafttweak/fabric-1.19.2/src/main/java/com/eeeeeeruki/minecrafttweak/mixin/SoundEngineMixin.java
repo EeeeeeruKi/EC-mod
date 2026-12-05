@@ -7,6 +7,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /** 音を鳴らす前に、カスタムBGMやポーズ中の音楽と重ならないか確かめる（NeoForge の PlaySoundEvent の代わり）。 */
 @Mixin(SoundEngine.class)

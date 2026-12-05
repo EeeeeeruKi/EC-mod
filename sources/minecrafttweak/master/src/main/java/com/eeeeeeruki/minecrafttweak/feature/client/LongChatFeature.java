@@ -29,6 +29,12 @@ public class LongChatFeature extends Feature {
         INSTANCE = this;
     }
 
+    /** サーバーで動く機能なので、ほかの人のサーバーではホストの設定に合わせる。 */
+    @Override
+    public boolean hostControlled() {
+        return true;
+    }
+
     @Override
     protected void addOptions(ModConfigSpec.Builder builder) {
         maxLength = intOption(builder, "max_length", "Longest chat message or command (characters). The server uses its own value too.", 2048, 256, 8000);

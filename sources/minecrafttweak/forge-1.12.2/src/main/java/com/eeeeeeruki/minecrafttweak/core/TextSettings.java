@@ -69,8 +69,8 @@ public final class TextSettings {
         StringBuilder sb = new StringBuilder();
         if (group == Group.MOD) {
             for (Feature feature : Features.all()) {
-                if (!diffOnly || feature.isEnabled()) {
-                    append(sb, String.valueOf(feature.number()), feature.isEnabled() ? "t" : "f");
+                if (!diffOnly || feature.isEnabledLocally()) {
+                    append(sb, String.valueOf(feature.number()), feature.isEnabledLocally() ? "t" : "f");
                 }
                 for (FeatureOption option : feature.options()) {
                     String v = option.textValue();
@@ -367,7 +367,7 @@ public final class TextSettings {
             lines.add(com.eeeeeeruki.minecrafttweak.legacy.Component.literal(feature.number() + ". ").withStyle(TextFormatting.YELLOW)
                     .append(com.eeeeeeruki.minecrafttweak.legacy.Component.translatable(feature.nameKey()).withStyle(TextFormatting.WHITE))
                     .append(com.eeeeeeruki.minecrafttweak.legacy.Component.literal(" : ").withStyle(TextFormatting.GRAY))
-                    .append(onOff(feature.isEnabled())));
+                    .append(onOff(feature.isEnabledLocally())));
             for (FeatureOption option : feature.options()) {
                 lines.add(com.eeeeeeruki.minecrafttweak.legacy.Component.literal("   " + option.number() + " ").withStyle(TextFormatting.GOLD)
                         .append(com.eeeeeeruki.minecrafttweak.legacy.Component.translatable(option.nameKey()).withStyle(TextFormatting.GRAY))

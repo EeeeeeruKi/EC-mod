@@ -69,8 +69,8 @@ public final class TextSettings {
         StringBuilder sb = new StringBuilder();
         if (group == Group.MOD) {
             for (Feature feature : Features.all()) {
-                if (!diffOnly || feature.isEnabled()) {
-                    append(sb, String.valueOf(feature.number()), feature.isEnabled() ? "t" : "f");
+                if (!diffOnly || feature.isEnabledLocally()) {
+                    append(sb, String.valueOf(feature.number()), feature.isEnabledLocally() ? "t" : "f");
                 }
                 for (FeatureOption option : feature.options()) {
                     String v = option.textValue();
@@ -367,7 +367,7 @@ public final class TextSettings {
             lines.add(new net.minecraft.network.chat.TextComponent(feature.number() + ". ").withStyle(ChatFormatting.YELLOW)
                     .append(new net.minecraft.network.chat.TranslatableComponent(feature.nameKey()).withStyle(ChatFormatting.WHITE))
                     .append(new net.minecraft.network.chat.TextComponent(" : ").withStyle(ChatFormatting.GRAY))
-                    .append(onOff(feature.isEnabled())));
+                    .append(onOff(feature.isEnabledLocally())));
             for (FeatureOption option : feature.options()) {
                 lines.add(new net.minecraft.network.chat.TextComponent("   " + option.number() + " ").withStyle(ChatFormatting.GOLD)
                         .append(new net.minecraft.network.chat.TranslatableComponent(option.nameKey()).withStyle(ChatFormatting.GRAY))

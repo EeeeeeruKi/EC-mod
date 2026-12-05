@@ -70,7 +70,8 @@ public final class LongChat {
             return VANILLA;
         }
         try {
-            return Math.max(VANILLA, Math.min(LongChatNetwork.MAX, LongChatFeature.INSTANCE.maxLength.get()));
+            return Math.max(VANILLA, Math.min(LongChatNetwork.MAX, (int) com.eeeeeeruki.minecrafttweak.core.HostSettings.number(
+                    LongChatFeature.INSTANCE.id(), "max_length", LongChatFeature.INSTANCE.maxLength.get())));
         } catch (Exception e) {
             return VANILLA;
         }
@@ -169,6 +170,13 @@ public final class LongChat {
 
     /** 分けたものを1秒に1つずつ送る（速く送りすぎるとサーバーにキックされる）。 */
     private static void onTick() {
+        // ほかの人のサーバー（このmodあり）に入っている間は、ときどきホストの設定をたずねる
+        Minecraft hostMc = Minecraft.getInstance();
+        boolean remote = hostMc.getConnection() != null && !hostMc.hasSingleplayerServer()
+                && ChatImages.serverSupportsFiles();
+        if (com.eeeeeeruki.minecrafttweak.core.HostSettings.shouldRequest(remote)) {
+            com.eeeeeeruki.minecrafttweak.network.ChatImageNetwork.sendRequest(com.eeeeeeruki.minecrafttweak.core.HostSettings.REQUEST_ID);
+        }
         if (cooldown > 0) {
             cooldown--;
             return;

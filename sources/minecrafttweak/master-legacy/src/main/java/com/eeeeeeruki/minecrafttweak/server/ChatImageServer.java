@@ -24,7 +24,7 @@ import java.util.UUID;
  */
 public final class ChatImageServer {
     /** 覚えておく画像の合計の大きさ（古いものから忘れる）。 */
-    private static final long MAX_STORE = 64L * 1024 * 1024;
+    private static final long MAX_STORE = 32L * 1024 * 1024; // メモリの方針: 送られた画像はサーバーに 32MB までしか持たない
 
     private static final Map<UUID, Pending> PENDING = new HashMap<>();
     private static final LinkedHashMap<String, byte[]> STORE = new LinkedHashMap<>(16, 0.75f, true);
@@ -170,6 +170,11 @@ public final class ChatImageServer {
     }
 
     public static void onRequest(EntityPlayerMP player, String id) {
+        if (com.eeeeeeruki.minecrafttweak.core.HostSettings.REQUEST_ID.equals(id)) {
+            // 画像ではなく、ホストの設定をたずねられた（サーバーで動く機能を、ホストの設定に合わせるため）
+            ChatImageNetwork.sendData(player, id, 0, 1, com.eeeeeeruki.minecrafttweak.core.HostSettings.build());
+            return;
+        }
         if (!ChatImageFormat.validId(id)) {
             return;
         }

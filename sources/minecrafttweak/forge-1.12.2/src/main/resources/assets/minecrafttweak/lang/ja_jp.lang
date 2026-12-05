@@ -307,3 +307,4 @@ minecrafttweak.feature.custom_spawn.near_player_radius.desc=プレイヤーか�
 minecrafttweak.feature.hide_settings_button=設定ボタンを隠す
 minecrafttweak.feature.hide_settings_button.desc=タイトル画面とポーズ画面に出る、このMODの設定ボタン（コンパレーターの絵）を隠します。隠しても、MOD一覧の「設定」と Quark のメニュー（q）から設定を開けます。
 minecrafttweak.feature.unavailable= (この版では使えません)
+minecrafttweak.config.host_controlled=この機能は、いま入っているサーバー（ホスト）の設定に合わせています（ボタンはホストでのオン/オフです）。自分の設定は、自分のワールドや、このmodがないサーバーで使われます。

@@ -127,8 +127,42 @@ public abstract class Feature {
         return enabledByDefault;
     }
 
+    /**
+     * いまこの機能が動くか。ほかの人のサーバーに入っている間は、{@link #hostControlled()} の機能はホストの設定に合わせる。
+     */
     public final boolean isEnabled() {
+        if (hostControlled() && HostSettings.active()) {
+            Boolean host = HostSettings.enabled(id);
+            if (host != null) {
+                return host;
+            }
+        }
+        return isEnabledLocally();
+    }
+
+    /** 自分の設定ファイルでのオン/オフ（ホストの設定は見ない）。 */
+    public final boolean isEnabledLocally() {
         return enabled != null && TweakConfig.SPEC.isLoaded() && enabled.get();
+    }
+
+    /**
+     * サーバーで動く機能か（または、サーバーとクライアントで同じ設定でないとずれる機能か）。
+     * true の機能は、ほかの人のサーバーに入っている間、ホストのオン/オフと詳細設定を使う。
+     */
+    public boolean hostControlled() {
+        return false;
+    }
+
+    /** ほかの人のサーバーに入っていて、いまホストの設定に合わせているか（設定画面で変えられないようにする）。 */
+    public final boolean followingHost() {
+        return hostControlled() && HostSettings.active() && HostSettings.enabled(id) != null;
+    }
+
+    /** オフにしたときに、持っているもの（キャッシュなど）を捨てる処理。クライアントの準備のときに登録する。 */
+    private Runnable onDisable;
+
+    public final void onDisable(Runnable action) {
+        this.onDisable = action;
     }
 
     public final void setEnabled(boolean value) {
@@ -137,5 +171,8 @@ public abstract class Feature {
         }
         enabled.set(value);
         enabled.save();
+        if (!value && onDisable != null) {
+            onDisable.run();
+        }
     }
 }

@@ -58,6 +58,12 @@ public class EnergyCubeStackFeature extends Feature {
         INSTANCE = this;
     }
 
+    /** サーバーで動く機能なので、ほかの人のサーバーではホストの設定に合わせる。 */
+    @Override
+    public boolean hostControlled() {
+        return true;
+    }
+
     @Override
     protected void addOptions(ModConfigSpec.Builder builder) {
         maxStack = intOption(builder, "max_stack", "How many energy cubes can be stacked (restart needed).", 64, 2, 64);
@@ -304,6 +310,12 @@ public class EnergyCubeStackFeature extends Feature {
         INSTANCE = this;
     }
 
+    /** サーバーで動く機能なので、ほかの人のサーバーではホストの設定に合わせる。 */
+    @Override
+    public boolean hostControlled() {
+        return true;
+    }
+
     @Override
     public boolean available() {
         return false;
@@ -375,6 +387,12 @@ public class EnergyCubeStackFeature extends Feature {
         super("energy_cube_stack", FeatureCategory.TWEAKS,
                 "Mekanism energy cubes of the same tier and the same energy stack. Picking up cubes that do not stack throws away energy so that they do (restart needed for the stack size).");
         INSTANCE = this;
+    }
+
+    /** サーバーで動く機能なので、ほかの人のサーバーではホストの設定に合わせる。 */
+    @Override
+    public boolean hostControlled() {
+        return true;
     }
 
     @Override

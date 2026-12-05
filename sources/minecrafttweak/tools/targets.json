@@ -1,5 +1,5 @@
 {
-  "mod_version": "1.22.2",
+  "mod_version": "1.23.0",
   "common_props": {
     "mod_id": "minecrafttweak",
     "mod_name": "minEcraft twEEk",
@@ -149,8 +149,8 @@
           "com.eeeeeeruki.minecrafttweak.compat.Buttons.setTooltip(\\1, "
         ],
         [
-          "super\\(x, y, width, height, message, onPress, DEFAULT_NARRATION\\);",
-          "super(x, y, width, height, message, onPress, com.eeeeeeruki.minecrafttweak.compat.Buttons::renderTip);"
+          "super\\(x, y, width, height, (message|label\\(message, icon\\)), onPress, DEFAULT_NARRATION\\);",
+          "super(x, y, width, height, \\1, onPress, com.eeeeeeruki.minecrafttweak.compat.Buttons::renderTip);"
         ],
         [
           "\\b(w|back|mods|anchor|input|options)\\.getX\\(\\)",

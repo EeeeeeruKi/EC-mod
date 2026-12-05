@@ -51,12 +51,15 @@ public class CategoryScreen extends Screen {
             Feature feature = all.get(i);
             int y = LIST_TOP + (i - start) * ROW_HEIGHT;
             rows.add(new Row(feature, rowLeft, y, rowWidth));
-            addButton(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(TextSettings.onOff(feature.isEnabled()), b -> {
-                        feature.setEnabled(!feature.isEnabled());
+            // ほかの人のサーバーでホストの設定に合わせている機能は、ここでは変えられない（ホストのオン/オフを出す）
+            boolean host = feature.followingHost();
+            Button toggle = addButton(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(TextSettings.onOff(feature.isEnabled()), b -> {
+                        feature.setEnabled(!feature.isEnabledLocally());
                         this.init(this.minecraft, this.width, this.height);
                     }).bounds(rowLeft + rowWidth - 60, y, 60, 20)
-                    .tooltip(Tooltip.create(new net.minecraft.network.chat.TranslatableComponent(feature.descriptionKey())))
+                    .tooltip(Tooltip.create(new net.minecraft.network.chat.TranslatableComponent(host ? "minecrafttweak.config.host_controlled" : feature.descriptionKey())))
                     .build());
+            toggle.active = !host;
             if (!feature.options().isEmpty()) {
                 addButton(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.config.details"), b -> {
                             if (minecraft != null) {

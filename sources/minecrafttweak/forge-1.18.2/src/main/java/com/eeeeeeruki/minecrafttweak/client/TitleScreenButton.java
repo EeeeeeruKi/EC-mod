@@ -58,7 +58,7 @@ public final class TitleScreenButton {
         };
         for (int[] c : candidates) {
             if (c != null && free(children, c[0], c[1])) {
-                Button button = new IconButton(c[0], c[1], 20, 20, net.minecraft.network.chat.TextComponent.EMPTY.copy(), new ItemStack(Items.COMPARATOR),
+                Button button = new IconButton(c[0], c[1], 20, 20, net.minecraft.network.chat.TextComponent.EMPTY.copy(), IconButton.stack(Items.COMPARATOR),
                         b -> Minecraft.getInstance().setScreen(new TweakConfigScreen(screen)));
                 com.eeeeeeruki.minecrafttweak.compat.Buttons.setTooltip(button, Tooltip.create(new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.title_button")));
                 event.addListener(button);
@@ -82,7 +82,7 @@ public final class TitleScreenButton {
         };
         for (int[] c : candidates) {
             if (c != null && free(children, c[0], c[1])) {
-                Button button = new IconButton(c[0], c[1], 20, 20, net.minecraft.network.chat.TextComponent.EMPTY.copy(), new ItemStack(Items.COMPARATOR),
+                Button button = new IconButton(c[0], c[1], 20, 20, net.minecraft.network.chat.TextComponent.EMPTY.copy(), IconButton.stack(Items.COMPARATOR),
                         b -> Minecraft.getInstance().setScreen(new TweakConfigScreen(screen)));
                 com.eeeeeeruki.minecrafttweak.compat.Buttons.setTooltip(button, Tooltip.create(new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.title_button")));
                 event.addListener(button);

@@ -158,7 +158,7 @@ public final class LegacyHandlers {
             return;
         }
         int now = Reflect.getInt(TRACKER_TICKS, tracker, 0);
-        List<Object[]> todo = new ArrayList<>();
+        List<Object[]> todo = null; // 直すものがあるときだけ作る（メモリの方針）
         for (Map.Entry<Item, Object> e : map.entrySet()) {
             Object cd = e.getValue();
             if (cd == null || SEEN_COOLDOWNS.containsKey(cd)) {
@@ -177,8 +177,14 @@ public final class LegacyHandlers {
             int duration = expire - create;
             int scaled = CustomCooldownFeature.scale(duration, m);
             if (scaled != duration) {
+                if (todo == null) {
+                    todo = new ArrayList<>();
+                }
                 todo.add(new Object[]{e.getKey(), scaled - Math.max(0, now - create)});
             }
+        }
+        if (todo == null) {
+            return;
         }
         for (Object[] t : todo) {
             Item item = (Item) t[0];
@@ -217,7 +223,13 @@ public final class LegacyHandlers {
         real = Math.min(real, 100000.0);
         int set = (int) Math.floor(real);
         Reflect.setInt(SWING, player, set);
-        SWINGS.put(player, new double[]{real, set});
+        if (state == null) {
+            state = new double[2];
+            SWINGS.put(player, state);
+        }
+        // 毎 tick 新しく作らずに使い回す（メモリの方針）
+        state[0] = real;
+        state[1] = set;
     }
 
     // ---------------------------------------------------------------- モブの攻撃の間
