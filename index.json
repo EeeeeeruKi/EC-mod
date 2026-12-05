@@ -1013,6 +1013,16 @@
       "versions": [
         {
           "version": "2.5.0",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.18.2-forge/callai-2.5.0.jar",
+          "fileName": "callai-2.5.0.jar",
+          "sha256": "e19833e4d9fa1d1c462f1cfdb236a621473a0d8253d6465e862b342df0a3b296",
+          "changelog": "1.18.2 Forge 版を追加しました。機能は 1.20.1 版の v2.5.0 と同じです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "2.5.0",
           "mc": "1.21.1",
           "loader": "neoforge",
           "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.21.1-neoforge/callai-neoforge-1.21.1-2.5.0.jar",
