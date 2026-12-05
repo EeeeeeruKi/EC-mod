@@ -220,10 +220,15 @@ public final class GeminiChat {
         synchronized (s) {
             turns = new ArrayList<>(s.history);
         }
+        boolean lite = Lite.enabled();
+        // かんたんモードでは、古い会話は短めに
+        while (lite && turns.size() > Lite.HISTORY_TURNS * 2) turns.remove(0);
         turns.add(new GeminiClient.Turn(true, message));
 
         String apiKey = useOpenAI() ? GeminiConfig.OPENAI_API_KEY.get().trim() : KeyStore.keyFor(player);
         boolean cmds = CommandRunner.allowed(viaDo);
+        // かんたんモードでコマンドを実行するのは /ai do の時だけ
+        boolean liteCmds = lite && viaDo && cmds;
         // 覚える: Gemini はツールで、OpenAI互換（ツールに対応していないモデルが多い）は返事の中の目印で
         boolean memoryTool = !useOpenAI();
         String prompt = GeminiConfig.SYSTEM_PROMPT.get().replace("{player}", player.getGameProfile().getName())
@@ -231,9 +236,10 @@ public final class GeminiChat {
         if (cmds) prompt = prompt + CommandRunner.promptAddendum(player);
         boolean auto = GeminiConfig.MEMORY_AUTO.get();
         prompt = prompt + GameInfo.promptFor(player) + Memory.promptFor(player) + (!auto ? "" : memoryTool ? Memory.toolAddendum() : Memory.tagAddendum());
+        if (lite) prompt = Lite.prompt(player, liteCmds, auto);
         JsonArray decls = new JsonArray();
-        if (memoryTool && auto) decls.add(Memory.declaration());
-        if (cmds) decls.addAll(CommandRunner.declarations());
+        if (!lite && memoryTool && auto) decls.add(Memory.declaration());
+        if (!lite && cmds) decls.addAll(CommandRunner.declarations());
         MinecraftServer server = player.getServer();
         UUID uuid = player.getUUID();
         String botName = GeminiConfig.BOT_NAME.get();
@@ -273,17 +279,21 @@ public final class GeminiChat {
                 t = new ArrayList<>(history);
                 t.set(t.size() - 1, new GeminiClient.Turn(true, message + "\n\n（添付の画像について）" + note));
             }
-            return GeminiClient.buildBody(systemPrompt, t, images, GeminiConfig.THINKING_LEVEL.get(),
+            JsonObject built = GeminiClient.buildBody(systemPrompt, t, images, GeminiConfig.THINKING_LEVEL.get(),
                     decls.isEmpty() ? null : decls);
+            if (lite) Lite.mark(built);
+            return built;
         }).thenCompose(body -> {
-            return converse(apiKey, body, server, uuid, botName, cmds, new int[]{0}, 0);
+            return converse(apiKey, body, server, uuid, botName, cmds && !lite, new int[]{0}, 0);
         }).whenComplete((reply, err) -> server.execute(() -> {
             if (err != null) {
                 CallAI.LOGGER.warn("AI request failed: {}", describe(err));
                 callback.accept(null, describe(err));
                 return;
             }
-            String text = cleanup(Memory.takeTags(player.getServer().getPlayerList().getPlayer(player.getUUID()), reply, botName));
+            ServerPlayer now = player.getServer().getPlayerList().getPlayer(player.getUUID());
+            String raw = lite ? Lite.afterReply(now, reply, liteCmds, botName) : reply;
+            String text = cleanup(Memory.takeTags(now, raw, botName));
             if (text.isEmpty()) text = "（返事がありませんでした）";
             synchronized (s) {
                 s.history.addLast(new GeminiClient.Turn(true, message));

@@ -96,4 +96,45 @@ public final class GameInfo {
     private static String fmt(float v) {
         return v == Math.floor(v) ? String.valueOf((int) v) : String.format(Locale.ROOT, "%.1f", v);
     }
+
+    /** かんたんモード用の、短い様子 */
+    public static String liteStatus(ServerPlayer player) {
+        net.minecraft.server.level.ServerLevel ow = player.getServer().overworld();
+        long t = Math.floorMod(ow.getDayTime(), 24000L);
+        long minutes = ((t + 6000L) % 24000L) * 1440L / 24000L;
+        String dim = dimension(player);
+        String dimJa = dim.equals("minecraft:overworld") ? "オーバーワールド"
+                : dim.equals("minecraft:the_nether") ? "ネザー"
+                : dim.equals("minecraft:the_end") ? "エンド" : dim;
+        List<String> others = new ArrayList<>();
+        for (ServerPlayer p : player.getServer().getPlayerList().getPlayers()) others.add(p.getGameProfile().getName());
+        return "- いる場所: " + dimJa + "（x " + player.getBlockX() + ", y " + player.getBlockY() + ", z " + player.getBlockZ() + "）\n"
+                + "- 体力 " + fmt(player.getHealth()) + "/" + fmt(player.getMaxHealth())
+                + "、空腹度 " + player.getFoodData().getFoodLevel() + "/20、レベル " + player.experienceLevel + "\n"
+                + "- エフェクト: " + effects(player) + "\n"
+                + "- 時間: " + (t < 12000 ? "昼" : t < 13000 ? "夕方" : t < 23000 ? "夜" : "明け方")
+                + String.format(Locale.ROOT, "（%02d:%02d）", minutes / 60, minutes % 60)
+                + "、天気: " + (ow.isThundering() ? "雷雨" : ow.isRaining() ? "雨" : "晴れ") + "\n"
+                + "- サーバーにいる人: " + String.join("、", others) + "\n";
+    }
+
+    private static final String[] LITE_COMMANDS = {
+            "time", "weather", "give", "tp", "effect", "gamemode", "summon", "kill", "clear",
+            "xp", "experience", "enchant", "setblock", "fill", "locate", "spawnpoint", "difficulty",
+            "say", "title", "particle", "playsound", "heal"
+    };
+
+    /** かんたんモードで見せる、よく使うコマンドのうち実行できるもの */
+    public static String liteCommands(ServerPlayer player) {
+        int level = CommandRunner.levelFor(player);
+        CommandSourceStack src = player.createCommandSourceStack().withPermission(level).withSuppressedOutput();
+        Set<String> blocked = CommandRunner.blocked();
+        List<String> names = new ArrayList<>();
+        for (String n : LITE_COMMANDS) {
+            if (blocked.contains(n)) continue;
+            var node = player.getServer().getCommands().getDispatcher().getRoot().getChild(n);
+            if (node != null && node.canUse(src)) names.add("/" + n);
+        }
+        return names.isEmpty() ? "（使えるコマンドがありません）" : String.join(" ", names);
+    }
 }

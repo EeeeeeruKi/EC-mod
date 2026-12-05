@@ -354,6 +354,17 @@ public class CallAI {
                                             + "」にしました。ささやきやチャットにこの名前で出ます。").withStyle(ChatFormatting.GREEN), true);
                                     return 1;
                                 })))
+                // OP: かんたんモード
+                .then(Commands.literal("lite")
+                        .requires(s -> s.hasPermission(2))
+                        .executes(ctx -> {
+                            ctx.getSource().sendSuccess(() -> Component.literal("かんたんモード: " + GeminiConfig.LITE_MODE.get()
+                                    + "（今は" + (Lite.enabled() ? "オン" : "オフ") + "。/ai lite <auto|on|off> で変えられます）"), false);
+                            return 1;
+                        })
+                        .then(liteMode("auto", "OpenAI互換APIのときだけ、かんたんモードを使うようにしました。"))
+                        .then(liteMode("on", "いつも、かんたんモードを使うようにしました（小さいモデル向け）。"))
+                        .then(liteMode("off", "かんたんモードを使わないようにしました。")))
                 // OP: つなぐ先
                 .then(Commands.literal("provider")
                         .requires(s -> s.hasPermission(2))
@@ -495,6 +506,15 @@ public class CallAI {
                             ctx.getSource().sendSuccess(() -> Component.literal(label + " のクールダウンを " + sec + "秒にしました。"), true);
                             return 1;
                         }));
+    }
+
+    private static LiteralArgumentBuilder<CommandSourceStack> liteMode(String mode, String message) {
+        return Commands.literal(mode).executes(ctx -> {
+            GeminiConfig.LITE_MODE.set(mode);
+            GeminiConfig.LITE_MODE.save();
+            ctx.getSource().sendSuccess(() -> Component.literal(message), true);
+            return 1;
+        });
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> provider(String type) {

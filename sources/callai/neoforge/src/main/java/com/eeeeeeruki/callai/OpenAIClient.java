@@ -94,6 +94,7 @@ public final class OpenAIClient {
         JsonObject req = new JsonObject();
         req.addProperty("model", model);
         req.addProperty("stream", false);
+        if (body.has("_lite")) req.addProperty("temperature", 0.4);
         JsonArray messages = new JsonArray();
 
         if (body.has("systemInstruction")) {

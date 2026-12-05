@@ -22,6 +22,7 @@ public final class GeminiConfig {
     public static final ModConfigSpec.IntValue CHAT_IMAGE_MINUTES;
 
     public static final ModConfigSpec.ConfigValue<String> PROVIDER;
+    public static final ModConfigSpec.ConfigValue<String> LITE_MODE;
     public static final ModConfigSpec.ConfigValue<String> OPENAI_BASE_URL;
     public static final ModConfigSpec.ConfigValue<String> OPENAI_MODEL;
     public static final ModConfigSpec.ConfigValue<String> OPENAI_API_KEY;
@@ -79,6 +80,8 @@ public final class GeminiConfig {
                 .define("openaiModel", "");
         OPENAI_API_KEY = b.comment("OpenAI互換APIのキーです。いらないサーバー（Ollama など）なら空のままで大丈夫です。プレイヤーが /ai key set で設定したGeminiのキーは、OpenAI互換のサーバーには送りません。/ai openai key <キー> でも設定できます。")
                 .define("openaiApiKey", "");
+        LITE_MODE = b.comment("かんたんモードです。小さいモデル（ローカルの軽いLLMなど）でも分かるように、AIへの説明を短くして、ツールを使わずに動かします。auto = OpenAI互換APIのときだけ、on = いつも、off = 使わない。/ai lite <auto|on|off> でも変えられます。")
+                .define("liteMode", "auto");
 
         b.pop();
         b.push("cooldown");
