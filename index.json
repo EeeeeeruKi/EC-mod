@@ -1982,6 +1982,126 @@
       "summary": "Quark にない小さな改善をたくさん詰め込んでいくためのMODです（Quark があれば連携します。なくても動きます）。機能は最初はすべてオフで、ひとつずつオンにできます。このMOD・Quark・バニラ・Sodium の設定を、短い設定コードでまとめてやりとりできます。",
       "versions": [
         {
+          "version": "1.22.1",
+          "mc": "1.21.11",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-fabric/minecrafttweak-fabric-1.21.11-1.22.1.jar",
+          "fileName": "minecrafttweak-fabric-1.21.11-1.22.1.jar",
+          "sha256": "afd7c59f6f5b7e531d1eda3af059865bb8f1698b1d42c59fa1d6269a393288d4",
+          "changelog": "1.21.11・26.1.2・26.2・26.3 の版で、Mixin の設定が読み込めずにゲームが起動しない不具合を直しました（チャットの画像を描く Mixin を、付け先ごとに2つに分けました）。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.22.1",
+          "mc": "1.21.11",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-forge/minecrafttweak-forge-1.21.11-1.22.1.jar",
+          "fileName": "minecrafttweak-forge-1.21.11-1.22.1.jar",
+          "sha256": "56b11ff8e32b5a75d5d8111796fad666229839f85b6b4db86d373179b0aca10f",
+          "changelog": "1.21.11・26.1.2・26.2・26.3 の版で、Mixin の設定が読み込めずにゲームが起動しない不具合を直しました（チャットの画像を描く Mixin を、付け先ごとに2つに分けました）。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.22.1",
+          "mc": "1.21.11",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-neoforge/minecrafttweak-neoforge-1.21.11-1.22.1.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.11-1.22.1.jar",
+          "sha256": "b6bfa9d3b44fee16240e53839007e1121a121a33d2309a87c6705978c8787423",
+          "changelog": "1.21.11・26.1.2・26.2・26.3 の版で、Mixin の設定が読み込めずにゲームが起動しない不具合を直しました（チャットの画像を描く Mixin を、付け先ごとに2つに分けました）。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.22.1",
+          "mc": "26.1.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-fabric/minecrafttweak-fabric-26.1.2-1.22.1.jar",
+          "fileName": "minecrafttweak-fabric-26.1.2-1.22.1.jar",
+          "sha256": "82f8b6c7014b3f199cacbf952f0fed172bab67ea7889d3b2b39231d8526fcb69",
+          "changelog": "1.21.11・26.1.2・26.2・26.3 の版で、Mixin の設定が読み込めずにゲームが起動しない不具合を直しました（チャットの画像を描く Mixin を、付け先ごとに2つに分けました）。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.22.1",
+          "mc": "26.1.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-forge/minecrafttweak-forge-26.1.2-1.22.1.jar",
+          "fileName": "minecrafttweak-forge-26.1.2-1.22.1.jar",
+          "sha256": "ad9609fd4da79e5af6321cd7dd84cc84502a5a4e5b125852ec014664e408de0f",
+          "changelog": "1.21.11・26.1.2・26.2・26.3 の版で、Mixin の設定が読み込めずにゲームが起動しない不具合を直しました（チャットの画像を描く Mixin を、付け先ごとに2つに分けました）。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.22.1",
+          "mc": "26.1.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-neoforge/minecrafttweak-neoforge-26.1.2-1.22.1.jar",
+          "fileName": "minecrafttweak-neoforge-26.1.2-1.22.1.jar",
+          "sha256": "29c352e82608257c5c8e4352017c3a1a4e7f3a2c8dc821d9134456c46aaf8a26",
+          "changelog": "1.21.11・26.1.2・26.2・26.3 の版で、Mixin の設定が読み込めずにゲームが起動しない不具合を直しました（チャットの画像を描く Mixin を、付け先ごとに2つに分けました）。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.22.1",
+          "mc": "26.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-fabric/minecrafttweak-fabric-26.2-1.22.1.jar",
+          "fileName": "minecrafttweak-fabric-26.2-1.22.1.jar",
+          "sha256": "a2590c43de43b400d1a0ce0d0480760c8dd45454d80a2b44b0a6b4866938d72e",
+          "changelog": "1.21.11・26.1.2・26.2・26.3 の版で、Mixin の設定が読み込めずにゲームが起動しない不具合を直しました（チャットの画像を描く Mixin を、付け先ごとに2つに分けました）。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.22.1",
+          "mc": "26.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-forge/minecrafttweak-forge-26.2-1.22.1.jar",
+          "fileName": "minecrafttweak-forge-26.2-1.22.1.jar",
+          "sha256": "922bd77ac055b0ca2f3cfca02cc5589df2c68a03b9bf119d240df4b275a94c93",
+          "changelog": "1.21.11・26.1.2・26.2・26.3 の版で、Mixin の設定が読み込めずにゲームが起動しない不具合を直しました（チャットの画像を描く Mixin を、付け先ごとに2つに分けました）。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.22.1",
+          "mc": "26.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-neoforge/minecrafttweak-neoforge-26.2-1.22.1.jar",
+          "fileName": "minecrafttweak-neoforge-26.2-1.22.1.jar",
+          "sha256": "2013b4107f6b4e42cabe6a53aa3dd5f6cadafe0a6286b8c9dbdd58bf25cca290",
+          "changelog": "1.21.11・26.1.2・26.2・26.3 の版で、Mixin の設定が読み込めずにゲームが起動しない不具合を直しました（チャットの画像を描く Mixin を、付け先ごとに2つに分けました）。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.22.1",
+          "mc": "26.3",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-fabric/minecrafttweak-fabric-26.3-1.22.1.jar",
+          "fileName": "minecrafttweak-fabric-26.3-1.22.1.jar",
+          "sha256": "b28013e1746aa12af4c5572e136f8bc03334e8b1d6f54c0702d32bbc1c362bcd",
+          "changelog": "1.21.11・26.1.2・26.2・26.3 の版で、Mixin の設定が読み込めずにゲームが起動しない不具合を直しました（チャットの画像を描く Mixin を、付け先ごとに2つに分けました）。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.22.1",
+          "mc": "26.3",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-forge/minecrafttweak-forge-26.3-1.22.1.jar",
+          "fileName": "minecrafttweak-forge-26.3-1.22.1.jar",
+          "sha256": "24489eb67b2862084ac3de6270a11ca8a583793cdbe7f5f54e237c177e29b76b",
+          "changelog": "1.21.11・26.1.2・26.2・26.3 の版で、Mixin の設定が読み込めずにゲームが起動しない不具合を直しました（チャットの画像を描く Mixin を、付け先ごとに2つに分けました）。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.22.1",
+          "mc": "26.3",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-neoforge/minecrafttweak-neoforge-26.3-1.22.1.jar",
+          "fileName": "minecrafttweak-neoforge-26.3-1.22.1.jar",
+          "sha256": "5477c82504b18ed412f05106bdc13a43222c00394d34bc72543d93e1fd138634",
+          "changelog": "1.21.11・26.1.2・26.2・26.3 の版で、Mixin の設定が読み込めずにゲームが起動しない不具合を直しました（チャットの画像を描く Mixin を、付け先ごとに2つに分けました）。",
+          "released": "2026-12-05"
+        },
+        {
           "version": "1.22.0",
           "mc": "1.12.2",
           "loader": "forge",

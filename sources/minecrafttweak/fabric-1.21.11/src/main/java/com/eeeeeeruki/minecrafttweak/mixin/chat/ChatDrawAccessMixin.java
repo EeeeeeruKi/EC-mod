@@ -13,10 +13,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** 1.21.11 から: チャットの行を描く所で、画像の行ならかわりに画像を描く（PicPop の説明が出るように、見えない当たり判定も置く）。 */
-@Mixin(targets = {
-        "net.minecraft.client.gui.components.ChatComponent$DrawingBackgroundGraphicsAccess",
-        "net.minecraft.client.gui.components.ChatComponent$DrawingFocusedGraphicsAccess"})
+/** 1.21.11 から: チャットの行を描く所で、画像の行ならかわりに画像を描く（PicPop の説明が出るように、見えない当たり判定も置く）。
+ * いつものチャットを描く所（DrawingBackgroundGraphicsAccess）用。@Shadow を使う mixin は付け先を1つにしないと読み込めないので、
+ * チャット画面を開いているとき（DrawingFocusedGraphicsAccess）は ChatDrawFocusedMixin に分けている。
+ */
+@Mixin(targets = "net.minecraft.client.gui.components.ChatComponent$DrawingBackgroundGraphicsAccess")
 public abstract class ChatDrawAccessMixin {
     @Shadow
     @Final

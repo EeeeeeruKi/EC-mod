@@ -6,6 +6,7 @@
   "client": [
     "ChatComponentMixin",
     "chat.ChatDrawAccessMixin",
+    "chat.ChatDrawFocusedMixin",
     "chat.ChatClickAccessMixin",
     "ChatScreenMixin"
   ],

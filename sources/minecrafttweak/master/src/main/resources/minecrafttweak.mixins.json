@@ -24,6 +24,7 @@
 //#endif
 //#if MC>=12111
     "chat.ChatDrawAccessMixin",
+    "chat.ChatDrawFocusedMixin",
     "chat.ChatClickAccessMixin",
 //#endif
     "ChatScreenMixin"
