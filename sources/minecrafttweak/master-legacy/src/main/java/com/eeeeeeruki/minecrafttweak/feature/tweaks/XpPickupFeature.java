@@ -1,0 +1,25 @@
+package com.eeeeeeruki.minecrafttweak.feature.tweaks;
+
+import com.eeeeeeruki.minecrafttweak.core.Feature;
+import com.eeeeeeruki.minecrafttweak.core.FeatureCategory;
+import com.eeeeeeruki.minecrafttweak.platform.ModConfigSpec;
+
+/**
+ * 経験値オーブを拾う間の待ち時間を短くする。
+ * （1.12.2 版: プレイヤーの xpCooldown を毎 tick 縮める。動かしているのは legacy/LegacyHandlers）
+ */
+public class XpPickupFeature extends Feature {
+    public static XpPickupFeature INSTANCE;
+    public ModConfigSpec.IntValue delay;
+
+    public XpPickupFeature() {
+        super("xp_pickup", FeatureCategory.TWEAKS,
+                "Shortens the wait between picking up experience orbs.");
+        INSTANCE = this;
+    }
+
+    @Override
+    protected void addOptions(ModConfigSpec.Builder builder) {
+        delay = intOption(builder, "delay", "Ticks to wait between orbs (vanilla: 2).", 0, 0, 2);
+    }
+}

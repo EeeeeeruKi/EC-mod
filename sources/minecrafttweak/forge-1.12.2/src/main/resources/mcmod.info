@@ -1,0 +1,15 @@
+[
+  {
+    "modid": "minecrafttweak",
+    "name": "minEcraft twEEk",
+    "description": "自分がほしい便利な機能を集めた mod です。機能は設定でひとつずつオン/オフできます。",
+    "version": "${mod_version}",
+    "mcversion": "${minecraft_version}",
+    "url": "https://github.com/EeeeeeruKi/EC-mod",
+    "authorList": ["EeeeeeruKi"],
+    "credits": "JavaMP3 (MIT)",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": []
+  }
+]

@@ -1,4 +1,4 @@
-//#file-if FABRIC
+//#file-if FABRIC or LEGACY
 package com.eeeeeeruki.minecrafttweak.platform;
 
 /**

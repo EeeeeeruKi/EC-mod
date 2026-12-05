@@ -8,7 +8,7 @@ Quark にある機能は入れません。機能は最初はすべてオフで�
 - `master/` … 全部の版のもとになる、1つのソースです。版やローダーでちがうところは、行の頭の `//#if 条件` 〜 `//#elif` 〜 `//#else` 〜 `//#endif` で書き分けます。ファイルの1行目が `//#file-if 条件` なら、条件に合う版にだけそのファイルを入れます。`@@名前@@` は版ごとの値に置きかわります。
 - `tools/targets.json` … 作る版の一覧です（ローダー・Minecraft の版・Java・Gradle・gradle.properties・`@@名前@@` の値・使うmod連携の印）。`rules` は、条件に合う版の .java にかける正規表現の置きかえです（古い版で名前がちがうクラスやメソッドなど）。
 - `tools/gen.py` … `python3 tools/gen.py [版のID ...]` で、`<ローダー>-<版>/`（例: `forge-1.19.2/`）のフォルダを作り直します。IDを書かなければ全部の版です。できたフォルダは、そのまま Gradle でビルドできます。
-- 条件に使える名前: `FABRIC` `FORGE` `NEOFORGE`、`MC`（1.21.1 → 12101、26.1.2 → 260102）、`JAVA`、mod連携の印（`MEKANISM` `DEEP_AETHER` `AE2_SEARCH` `JEI` `EMI` `MODMENU` `REFMAP`）、まとめた名前（`NEO21` = NeoForge 1.20.5 以降、`FORGELIKE` = Forge か NeoForge 1.20.4、`SPAWN_MIXIN` = 湧きを mixin で見る版）。
+- 条件に使える名前: `FABRIC` `FORGE` `NEOFORGE`、`MC`（1.21.1 → 12101、26.1.2 → 260102）、`JAVA`、mod連携の印（`MEKANISM` `DEEP_AETHER` `AE2_SEARCH` `JEI` `EMI` `MODMENU` `REFMAP`）、まとめた名前（`NEO21` = NeoForge 1.20.5 以降、`FORGELIKE` = Forge か NeoForge 1.20.4、`SPAWN_MIXIN` = 湧きを mixin で見る版、`LEGACY` = Forge 1.12.2）。
 - `compat/` には、古い版にないクラスの代わり（`GuiGraphics` `Tooltip` `Buttons` `Texts` `ForgeNet`）を置いています。新しい版と同じ書き方のまま、古い版でもビルドできます。
 
 | フォルダ | Minecraft | ローダー | Java |
@@ -50,6 +50,7 @@ Quark にある機能は入れません。機能は最初はすべてオフで�
 | `fabric-1.18.2/` | 1.18.2 | Fabric | 17 |
 | `forge-1.16.5/` | 1.16.5 | Forge 36 | 8 |
 | `fabric-1.16.5/` | 1.16.5 | Fabric | 8 |
+| `forge-1.12.2/` | 1.12.2 | Forge 14.23.5 | 8 |
 
 - Fabric 版は Loom 1.19（難読化された版は `net.fabricmc.fabric-loom-remap`）で、Gradle は Java 25 で動かし、表の Java 向けに作ります。
 - Forge 1.20.4 以前は SRG の名前なので、MixinGradle で refmap を作って reobf します。Forge 1.21 以降は Mojang の名前のまま（`reobf = false`）です。
@@ -62,7 +63,14 @@ Quark にある機能は入れません。機能は最初はすべてオフで�
 
 - 1.16.5 は Java 17 の書き方のまま作って、[JvmDowngrader](https://github.com/unimined/JvmDowngrader) で Java 8 向けに直しています（必要な部品はMODの中に入れています）。Forge 1.16.5 は ForgeGradle だとクラス名が MCP のままなので、Architectury Loom（`ARCHLOOM`）で Mojang の名前のまま作り、SRG の名前に付け替えています。
 
-これから足す予定: 1.12.2（Forge）。
+- 1.12.2 は Mixin も新しい API もないので、`master-legacy/` に 1.12.2 用のファイルを置き、`master` の上に重ねて作っています（`targets.json` の `overlay` と `exclude`）。設定・設定コード・音楽の読み込みなどの中身は `master` のものをそのまま使い、`legacy/Component` で新しい版の Component と同じ書き方ができるようにしています。
+- 1.12.2 で Mixin の代わりにしていること（`legacy/LegacyHandlers`・`client/feature/ChatImages` など）:
+  - チャットの画像: 受け取ったメッセージの後ろに空白だけの「画像の行」を足し、チャットを描いたあとに同じ位置へ画像を重ねて描く。読み込めたら行の数を直して並べ直す。
+  - 長いチャット: チャット画面の入力欄の文字数をリフレクションで増やし、送るときに ClientChatEvent で横取りする。
+  - 待ち時間の倍率: 付いたばかりのアイテムの待ち時間を倍率をかけて付け直す・プレイヤーの「振ってからの時間」の進み方を変える・モブの攻撃の残り時間が戻った瞬間に倍率をかける。
+  - わく数: モブの種類の上限の値を書きかえ、近くでわく数は LivingSpawnEvent.CheckSpawn で決める。
+  - 通信は 1 つの通信路 `minecrafttweak` に種類の番号を付けて送り、入ったときのあいさつでサーバーにこのmodがあるか確かめる。
+- 1.12.2 は RetroFuturaGradle で MCP の名前のまま作り、Java 17 の書き方から JvmDowngrader で Java 8 に直したあと、SRG の名前に付け替えています。
 
 ### 版ごとのちがい
 

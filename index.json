@@ -1983,6 +1983,16 @@
       "versions": [
         {
           "version": "1.22.0",
+          "mc": "1.12.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.12.2-forge/minecrafttweak-forge-1.12.2-1.22.0.jar",
+          "fileName": "minecrafttweak-forge-1.12.2-1.22.0.jar",
+          "sha256": "9b7b4d469709b781dcbe16d186883579ada4add27f5e9581e253c4f7f346ac97",
+          "changelog": "この版を新しく出しました。1.12.2 には Mixin がないので、ほかの版で Mixin を使っている機能（チャットの画像・長いチャット・待ち時間の倍率・モブのわく数・経験値オーブなど）は、Forge のイベントなどの別のしくみで同じように動くように作り直しています。チャットの画像は、チャットの行の上に重ねて表示します。Java 8 でも動きます。機能の番号と設定コードはほかの版と同じです。1.12.2 に前提のmodがない機能と、バニラの設定のコード（v）には「この版では使えません」と出ます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.22.0",
           "mc": "1.16.5",
           "loader": "forge",
           "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.16.5-forge/minecrafttweak-forge-1.16.5-1.22.0.jar",

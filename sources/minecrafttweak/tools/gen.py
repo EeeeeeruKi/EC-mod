@@ -10,7 +10,7 @@ master の書き方:
   @@名前@@ … targets.json の vars（と JAVA, MC_VERSION）に置きかわる
   targets.json の rules … 条件に合う版の .java に、正規表現の置きかえ（名前が変わったクラスなど）をかける
 """
-import json, os, re, shutil, sys
+import fnmatch, json, os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pp import process, make_env
 
@@ -128,21 +128,41 @@ def gen(t):
     tvars.setdefault('JAVA', str(t['java']))
     tvars.setdefault('MIN_JAVA', tvars['JAVA'])
     tvars.setdefault('MC_VERSION', t['mc'])
+    tvars.setdefault('MOD_VERSION', CONF['mod_version'])
     count = 0
-    for dp, dn, fn in os.walk(MASTER):
+    # master の上に重ねるフォルダ（同じ場所のファイルは置きかえる）と、master から外すファイル（glob）
+    trees = [MASTER] + [os.path.join(ROOT, o) for o in t.get('overlay', [])]
+    excludes = t.get('exclude', [])
+    from_overlay = set()
+    for tree in trees:
+      for dp, dn, fn in os.walk(tree):
         for f in fn:
             src = os.path.join(dp, f)
-            rel = os.path.relpath(src, MASTER)
+            rel = os.path.relpath(src, tree)
+            if tree == MASTER and any(fnmatch.fnmatch(rel, g) for g in excludes):
+                continue
             text = process(open(src, encoding='utf-8').read(), env, rel)
             if text is None:
                 continue
-            if rel.endswith('.java'):
+            if rel.endswith('.java') and tree == MASTER:
+                # 重ねるフォルダのファイルは、その版向けにそのまま書いてあるので置きかえない
                 for pat, rep in rules:
                     text = pat.sub(rep, text)
             text = re.sub(r'@@([A-Z_]+)@@', lambda m: str(tvars.get(m.group(1), m.group(0))), text)
             dst = os.path.join(out, rel)
+            if env.get('LEGACY') and '/lang/' in rel.replace(os.sep, '/') and rel.endswith('.json'):
+                # 1.12.2 の言語ファイルは「キー=値」の .lang
+                data = json.loads(text)
+                # 1 行目の #PARSE_ESCAPES で、Forge が「\n」を改行として読む
+                text = '#PARSE_ESCAPES\n' + ''.join(
+                    f"{k}={str(v).replace(chr(92), chr(92) * 2).replace(chr(10), chr(92) + 'n')}\n" for k, v in data.items())
+                dst = dst[:-5] + '.lang'
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             open(dst, 'w', encoding='utf-8').write(text)
+            if tree == MASTER:
+                from_overlay.discard(dst)
+            else:
+                from_overlay.add(dst)
             count += 1
     if os.environ.get('TWK_REPORT') == '1':
         open(os.path.join(out, 'build.gradle'), 'a', encoding='utf-8').write(REPORT_GRADLE)
@@ -151,7 +171,7 @@ def gen(t):
     if post:
         for dp, dn, fn in os.walk(out):
             for f in fn:
-                if f.endswith('.java'):
+                if f.endswith('.java') and os.path.join(dp, f) not in from_overlay:
                     fp = os.path.join(dp, f)
                     t0 = open(fp, encoding='utf-8').read()
                     t1 = t0

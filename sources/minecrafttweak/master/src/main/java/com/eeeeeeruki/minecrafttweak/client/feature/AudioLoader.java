@@ -1,9 +1,11 @@
 package com.eeeeeeruki.minecrafttweak.client.feature;
 
+//#if not LEGACY
 import org.lwjgl.stb.STBVorbis;
 import org.lwjgl.system.MemoryStack;
 import org.lwjgl.system.MemoryUtil;
 import org.lwjgl.system.libc.LibCStdlib;
+//#endif
 
 import javax.sound.sampled.AudioFormat;
 import javax.sound.sampled.AudioInputStream;
@@ -13,9 +15,11 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
+//#if not LEGACY
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+//#endif
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.IntBuffer;
@@ -54,12 +58,25 @@ public final class AudioLoader {
         }
 
         public void free() {
+//#if LEGACY
+            // 1.12.2（LWJGL 2）では Java のメモリなので、返さなくていい
+//#else
             if (fromStb) {
                 LibCStdlib.free(pcm);
             } else {
                 MemoryUtil.memFree(pcm);
             }
+//#endif
         }
+    }
+
+    /** OpenAL に渡せる（ダイレクトな）PCM の入れ物を作る。 */
+    private static ShortBuffer allocShort(int count) {
+//#if LEGACY
+        return org.lwjgl.BufferUtils.createShortBuffer(count);
+//#else
+        return MemoryUtil.memAllocShort(count);
+//#endif
     }
 
     public static class LoadException extends Exception {
@@ -107,6 +124,24 @@ public final class AudioLoader {
                 if (Files.isRegularFile(cached) && Files.size(cached) > 0) {
                     return Files.readAllBytes(cached);
                 }
+//#if LEGACY
+                // 1.12.2（Java 8）には java.net.http がないので、HttpURLConnection を使う
+                java.net.HttpURLConnection conn = (java.net.HttpURLConnection) new java.net.URL(source).openConnection();
+                conn.setInstanceFollowRedirects(true);
+                conn.setConnectTimeout(15000);
+                conn.setReadTimeout(60000);
+                conn.setRequestProperty("User-Agent", "minEcraft-twEEk");
+                int status = conn.getResponseCode();
+                if (status / 100 != 2) {
+                    throw new LoadException("minecrafttweak.menu_music.error.http", String.valueOf(status));
+                }
+                byte[] bytes;
+                try (InputStream in = new BufferedInputStream(conn.getInputStream())) {
+                    bytes = readLimited(in);
+                } finally {
+                    conn.disconnect();
+                }
+//#else
                 HttpClient client = HttpClient.newBuilder()
                         .followRedirects(HttpClient.Redirect.NORMAL)
                         .connectTimeout(Duration.ofSeconds(15))
@@ -123,6 +158,7 @@ public final class AudioLoader {
                 try (InputStream in = new BufferedInputStream(response.body())) {
                     bytes = readLimited(in);
                 }
+//#endif
                 Path tmp = cacheDir.resolve(hash(source) + ".tmp");
                 Files.write(tmp, bytes);
                 Files.move(tmp, cached, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
@@ -142,9 +178,11 @@ public final class AudioLoader {
             throw new LoadException("minecrafttweak.menu_music.error.url", String.valueOf(e.getMessage()));
         } catch (IOException e) {
             throw new LoadException("minecrafttweak.menu_music.error.io", String.valueOf(e.getMessage()));
+//#if not LEGACY
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new LoadException("minecrafttweak.menu_music.error.io", "interrupted");
+//#endif
         }
     }
 
@@ -171,6 +209,43 @@ public final class AudioLoader {
     }
 
     private static Audio decodeOgg(byte[] data) throws LoadException {
+//#if LEGACY
+        // 1.12.2 には stb がないので、Minecraft の音のライブラリ（paulscode の JOrbis）で読む
+        Path tmp = null;
+        try {
+            tmp = Files.createTempFile("minecrafttweak-music", ".ogg");
+            Files.write(tmp, data);
+            paulscode.sound.codecs.CodecJOrbis codec = new paulscode.sound.codecs.CodecJOrbis();
+            if (!codec.initialize(tmp.toUri().toURL())) {
+                throw new LoadException("minecrafttweak.menu_music.error.decode", "ogg");
+            }
+            paulscode.sound.SoundBuffer sb = codec.readAll();
+            codec.cleanup();
+            if (sb == null || sb.audioData == null || sb.audioData.length == 0) {
+                throw new LoadException("minecrafttweak.menu_music.error.decode", "ogg");
+            }
+            AudioFormat format = sb.audioFormat;
+            int ch = format.getChannels();
+            if (ch < 1 || ch > 2) {
+                throw new LoadException("minecrafttweak.menu_music.error.channels", String.valueOf(ch));
+            }
+            ShortBuffer pcm = allocShort(sb.audioData.length / 2);
+            pcm.put(ByteBuffer.wrap(sb.audioData)
+                    .order(format.isBigEndian() ? ByteOrder.BIG_ENDIAN : ByteOrder.LITTLE_ENDIAN).asShortBuffer()).flip();
+            return new Audio(pcm, ch, (int) format.getSampleRate(), false);
+        } catch (LoadException e) {
+            throw e;
+        } catch (Throwable e) {
+            throw new LoadException("minecrafttweak.menu_music.error.decode", "ogg: " + e.getMessage());
+        } finally {
+            if (tmp != null) {
+                try {
+                    Files.deleteIfExists(tmp);
+                } catch (IOException ignored) {
+                }
+            }
+        }
+//#else
         ByteBuffer mem = MemoryUtil.memAlloc(data.length);
         try (MemoryStack stack = MemoryStack.stackPush()) {
             mem.put(data).flip();
@@ -189,6 +264,7 @@ public final class AudioLoader {
         } finally {
             MemoryUtil.memFree(mem);
         }
+//#endif
     }
 
     private static Audio decodeMp3(byte[] data) throws LoadException {
@@ -203,7 +279,7 @@ public final class AudioLoader {
             if (bytes.length == 0 || rate <= 0) {
                 throw new LoadException("minecrafttweak.menu_music.error.decode", "mp3");
             }
-            ShortBuffer pcm = MemoryUtil.memAllocShort(bytes.length / 2);
+            ShortBuffer pcm = allocShort(bytes.length / 2);
             pcm.put(ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()).flip();
             return new Audio(pcm, channels, rate, false);
         } catch (LoadException e) {
@@ -239,7 +315,7 @@ public final class AudioLoader {
                     src.getSampleRate(), false);
             try (AudioInputStream converted = AudioSystem.getAudioInputStream(target, original)) {
                 byte[] bytes = converted.readAllBytes();
-                ShortBuffer pcm = MemoryUtil.memAllocShort(bytes.length / 2);
+                ShortBuffer pcm = allocShort(bytes.length / 2);
                 ShortBuffer view = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer();
                 pcm.put(view).flip();
                 return new Audio(pcm, ch, (int) src.getSampleRate(), false);

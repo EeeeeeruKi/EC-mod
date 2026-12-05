@@ -8,10 +8,12 @@ def make_env(t):
         env[k] = v
     # NEO21: 1.20.5 からの NeoForge（独自のイベントや通信）。FORGELIKE: Forge と、Forge とほぼ同じ書き方の NeoForge 1.20.4
     env['NEO21'] = env['NEOFORGE'] and env['MC'] >= 12005
-    env['FORGELIKE'] = env['FORGE'] or (env['NEOFORGE'] and env['MC'] < 12005)
+    env['FORGELIKE'] = (env['FORGE'] and env['MC'] >= 11300) or (env['NEOFORGE'] and env['MC'] < 12005)
     # SPAWN_MIXIN: 自然スポーンのイベントがない版（Fabric と、MobSpawnEvent より前の Forge）は mixin で見る
     env['FEB7'] = env['FORGE'] and env['MC'] >= 12106
     env['SPAWN_MIXIN'] = env['FABRIC'] or (env['FORGE'] and env['MC'] < 11904)
+    # LEGACY: 1.12.2（名前も仕組みも別物なので、master-legacy/ のファイルで大部分を置きかえる）
+    env['LEGACY'] = env['FORGE'] and env['MC'] < 11300
     return env
 
 def ev(expr, env, where):
