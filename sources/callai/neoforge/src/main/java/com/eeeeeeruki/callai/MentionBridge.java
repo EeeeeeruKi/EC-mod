@@ -6,7 +6,7 @@ import net.neoforged.fml.ModList;
 import java.lang.reflect.Method;
 
 /**
- * Mention Mod が入っていれば、「Geminiが考え中」「Geminiが返信中」を出してもらいます。
+ * Mention Mod か minEcraft twEEk（メンション機能）が入っていれば、「Geminiが考え中」「Geminiが返信中」を出してもらいます。
  */
 final class MentionBridge {
     static final int IDLE = 0;
@@ -22,15 +22,21 @@ final class MentionBridge {
         if (!checked) {
             checked = true;
             if (ModList.get().isLoaded("mentionmod")) {
-                try {
-                    setStatus = Class.forName("com.eeeeeeruki.mentionmod.api.AiStatusApi")
-                            .getMethod("setStatus", ServerPlayer.class, String.class, int.class);
-                } catch (Throwable t) {
-                    setStatus = null;
-                }
+                setStatus = find("com.eeeeeeruki.mentionmod.api.AiStatusApi");
+            }
+            if (setStatus == null && ModList.get().isLoaded("minecrafttweak")) {
+                setStatus = find("com.eeeeeeruki.minecrafttweak.mention.api.AiStatusApi");
             }
         }
         return setStatus != null;
+    }
+
+    private static Method find(String className) {
+        try {
+            return Class.forName(className).getMethod("setStatus", ServerPlayer.class, String.class, int.class);
+        } catch (Throwable t) {
+            return null; // その版の twEEk にメンション機能が無いときなど
+        }
     }
 
     static void setStatus(ServerPlayer player, String botName, int status) {

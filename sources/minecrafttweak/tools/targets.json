@@ -1,5 +1,5 @@
 {
-  "mod_version": "1.23.0",
+  "mod_version": "1.24.0",
   "common_props": {
     "mod_id": "minecrafttweak",
     "mod_name": "minEcraft twEEk",
@@ -371,6 +371,10 @@
         [
           "\\}\\)\\.add\\(\\);",
           "})).add();"
+        ],
+        [
+          "(::handle)\\)\\n(\\s*)\\.add\\(\\);",
+          "\\1))\\n\\2.add();"
         ],
         [
           "ClientHook\\.onData\\(p\\)\\)\\)\\n",

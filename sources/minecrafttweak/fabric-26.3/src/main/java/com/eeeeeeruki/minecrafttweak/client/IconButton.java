@@ -11,10 +11,13 @@ public class IconButton extends Button {
     private final ItemStack icon;
 
     public IconButton(int x, int y, int width, int height, Component message, ItemStack icon, OnPress onPress) {
-        // アイコンが作れなかった（26.x のタイトル画面など）ときは、文字のないボタンが空にならないように「⚙」を出す
-        super(x, y, width, height, icon.isEmpty() && message.getString().isEmpty() ? Component.literal("⚙") : message,
-                onPress, DEFAULT_NARRATION);
+        super(x, y, width, height, label(message, icon), onPress, DEFAULT_NARRATION);
         this.icon = icon;
+    }
+
+    /** アイコンが作れなかった（26.x のタイトル画面など）ときは、文字のないボタンが空にならないように「⚙」を出す。 */
+    private static Component label(Component message, ItemStack icon) {
+        return icon.isEmpty() && message.getString().isEmpty() ? Component.literal("⚙") : message;
     }
 
     /**

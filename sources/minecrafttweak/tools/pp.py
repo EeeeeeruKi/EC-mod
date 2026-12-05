@@ -14,6 +14,8 @@ def make_env(t):
     env['SPAWN_MIXIN'] = env['FABRIC'] or (env['FORGE'] and env['MC'] < 11904)
     # LEGACY: 1.12.2（名前も仕組みも別物なので、master-legacy/ のファイルで大部分を置きかえる）
     env['LEGACY'] = env['FORGE'] and env['MC'] < 11300
+    # MENTION: メンション（旧 Mention Mod）を入れる版。ゑるきが選んだ大事な版（Forge 1.18.2・1.20.1、NeoForge 1.21.1）だけ
+    env['MENTION'] = (env['FORGE'] and env['MC'] in (11802, 12001)) or (env['NEOFORGE'] and env['MC'] == 12101)
     return env
 
 def ev(expr, env, where):

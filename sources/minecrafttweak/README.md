@@ -30,7 +30,7 @@ Quark にある機能は入れません。機能は最初はすべてオフで�
 - `master/` … 全部の版のもとになる、1つのソースです。版やローダーでちがうところは、行の頭の `//#if 条件` 〜 `//#elif` 〜 `//#else` 〜 `//#endif` で書き分けます。ファイルの1行目が `//#file-if 条件` なら、条件に合う版にだけそのファイルを入れます。`@@名前@@` は版ごとの値に置きかわります。
 - `tools/targets.json` … 作る版の一覧です（ローダー・Minecraft の版・Java・Gradle・gradle.properties・`@@名前@@` の値・使うmod連携の印）。`rules` は、条件に合う版の .java にかける正規表現の置きかえです（古い版で名前がちがうクラスやメソッドなど）。
 - `tools/gen.py` … `python3 tools/gen.py [版のID ...]` で、`<ローダー>-<版>/`（例: `forge-1.19.2/`）のフォルダを作り直します。IDを書かなければ全部の版です。できたフォルダは、そのまま Gradle でビルドできます。
-- 条件に使える名前: `FABRIC` `FORGE` `NEOFORGE`、`MC`（1.21.1 → 12101、26.1.2 → 260102）、`JAVA`、mod連携の印（`MEKANISM` `DEEP_AETHER` `AE2_SEARCH` `JEI` `EMI` `MODMENU` `REFMAP`）、まとめた名前（`NEO21` = NeoForge 1.20.5 以降、`FORGELIKE` = Forge か NeoForge 1.20.4、`SPAWN_MIXIN` = 湧きを mixin で見る版、`LEGACY` = Forge 1.12.2）。
+- 条件に使える名前: `FABRIC` `FORGE` `NEOFORGE`、`MC`（1.21.1 → 12101、26.1.2 → 260102）、`JAVA`、mod連携の印（`MEKANISM` `DEEP_AETHER` `AE2_SEARCH` `JEI` `EMI` `MODMENU` `REFMAP`）、まとめた名前（`NEO21` = NeoForge 1.20.5 以降、`FORGELIKE` = Forge か NeoForge 1.20.4、`SPAWN_MIXIN` = 湧きを mixin で見る版、`LEGACY` = Forge 1.12.2、`MENTION` = メンションが動く版（Forge 1.18.2・1.20.1、NeoForge 1.21.1））。
 - `compat/` には、古い版にないクラスの代わり（`GuiGraphics` `Tooltip` `Buttons` `Texts` `ForgeNet`）を置いています。新しい版と同じ書き方のまま、古い版でもビルドできます。
 
 | フォルダ | Minecraft | ローダー | Java |
@@ -101,6 +101,7 @@ Quark にある機能は入れません。機能は最初はすべてオフで�
   - 11（Deep Aether の修正）: NeoForge 1.21.1 だけ
   - 14（EMI・JEI と FTB のボタンの重なり修正）・英語でも検索の JEI / EMI: 1.20.1・1.21.1 の版だけ
   - 英語でも検索の AE2 の端末: NeoForge 1.21.1・Forge 1.20.1 だけ
+  - 18（メンション）: Forge 1.18.2・1.20.1、NeoForge 1.21.1 だけ（Mention Mod が入っているときは、そちらに任せて使えません）
   - バニラの設定のコード（v）: 1.18.2 では使えません（1.19.2 では一部の項目だけ）
 - Fabric 版は `platform/` に、ローダーごとにちがうところをまとめています（`ModConfigSpec`・`IEventBus`・`Platform`）。
 - Fabric 版で NeoForge のイベントの代わりに使っている mixin: `SoundEngineMixin`（PlaySoundEvent）、`TooltipMixin`（RenderTooltipEvent.GatherComponents）、`spawn/NaturalSpawnerMixin`（FinalizeSpawnEvent）、`ServerChatMixin`（1.18.2 のチャット）
@@ -127,6 +128,7 @@ Quark にある機能は入れません。機能は最初はすべてオフで�
 | 15 | カスタムクールダウン（アイテム・武器・敵の攻撃のクールダウンを、種類ごとに 0.0〜50.9 倍にする） | オフ | 15a アイテム、15b 武器、15c 敵（どれも最初は 1.0） |
 | 16 | カスタムスポーン（自然に湧く mob の数の倍率、プレイヤーの近くで湧く敵対 mob の数の倍率） | オフ | 16a 敵対 mob だけにする（最初はオフ）、16b 湧く数の倍率、16c プレイヤーの近くの敵対 mob の倍率（どちらも 0.0〜50.9、最初は 1.0）、16d 「近く」の距離（8〜128、最初は 32） |
 | 17 | 設定ボタンを隠す（タイトル画面とポーズ画面の、このMODの設定ボタンを出さない。MOD一覧の「設定」と Quark のメニューからは開ける） | オフ | なし |
+| 18 | メンション（前の Mention Mod をまとめたもの。チャットで @プレイヤー・@OP・@everyone（OPだけ）でメンションでき、名前に色が付き、メンションされた人には音と通知が届く。「@」キーで @ が入ったチャットを開く。@ を打つと候補が出る。チャットを右クリックすると、そのメッセージへの返信になる。Call AI の「考え中」「返信中」も出す。サーバーとクライアントの両方に入れて使う） | オフ | 18a 音を鳴らす、18b デスクトップ通知、18c 候補を出す、18d 返信（どれも最初はオン） |
 
 - 文字の詳細設定（3a など）は、設定コードでは「,」や空白などを `%2C` のような形にして入れます（空は `~`）。
 

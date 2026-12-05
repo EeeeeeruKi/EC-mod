@@ -4,6 +4,7 @@ import com.eeeeeeruki.minecrafttweak.feature.client.ChatImageFeature;
 import com.eeeeeeruki.minecrafttweak.feature.client.LongChatFeature;
 import com.eeeeeeruki.minecrafttweak.feature.client.DiceBotFeature;
 import com.eeeeeeruki.minecrafttweak.feature.client.McreatorFinderFeature;
+import com.eeeeeeruki.minecrafttweak.feature.client.MentionFeature;
 import com.eeeeeeruki.minecrafttweak.feature.fixes.DeepAetherEotsFixFeature;
 import com.eeeeeeruki.minecrafttweak.feature.fixes.RecipeViewerFtbFixFeature;
 import com.eeeeeeruki.minecrafttweak.feature.tweaks.CustomCooldownFeature;
@@ -64,6 +65,8 @@ public final class Features {
         add(new CustomSpawnFeature());
         // 17
         add(new HideSettingsButtonFeature());
+        // 18
+        add(new MentionFeature());
     }
 
     private Features() {

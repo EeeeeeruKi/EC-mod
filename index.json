@@ -1042,6 +1042,36 @@
       "summary": "/tell @ai でささやくと、AI（Google の Gemini か、OpenAI・Ollama・LM Studio などの OpenAI互換API）がささやき返してくれるMOD。頼めばコマンドも実行してくれます。",
       "versions": [
         {
+          "version": "2.6.1",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.21.1-neoforge/callai-neoforge-1.21.1-2.6.1.jar",
+          "fileName": "callai-neoforge-1.21.1-2.6.1.jar",
+          "sha256": "29bc46d3fff407643e275c0c8cc8ef6c5a0c2a8850cc5c3b7ab0070d127790bb",
+          "changelog": "v2.6.1 で、Mention Mod の代わりに minEcraft twEEk（v1.24.0 以降、機能「メンション」）が入っているときも、チャットの @ai と「考え中」「返信中」の表示が使えるようにしました。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "2.6.1",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.20.1-forge/callai-2.6.1.jar",
+          "fileName": "callai-2.6.1.jar",
+          "sha256": "67b855c86e8baee10a2321265bdf4b27e6540806c8d29290ba2c35b896d29376",
+          "changelog": "v2.6.1 で、Mention Mod の代わりに minEcraft twEEk（v1.24.0 以降、機能「メンション」）が入っているときも、チャットの @ai と「考え中」「返信中」の表示が使えるようにしました。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "2.6.1",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.18.2-forge/callai-2.6.1.jar",
+          "fileName": "callai-2.6.1.jar",
+          "sha256": "7bdf9b03c8d0c19f874bd193eff2023be6bc1472ef0b613a185c8c78d1d7bded",
+          "changelog": "v2.6.1 で、Mention Mod の代わりに minEcraft twEEk（v1.24.0 以降、機能「メンション」）が入っているときも、チャットの @ai と「考え中」「返信中」の表示が使えるようにしました。",
+          "released": "2026-12-06"
+        },
+        {
           "version": "2.6.0",
           "mc": "1.21.1",
           "loader": "neoforge",
@@ -1317,6 +1347,16 @@
       "name": "Call AI（旧 Gemini Tell）",
       "installable": false,
       "versions": [
+        {
+          "version": "2.6.1",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.20.1-forge/callai-2.6.1.jar",
+          "fileName": "callai-2.6.1.jar",
+          "sha256": "67b855c86e8baee10a2321265bdf4b27e6540806c8d29290ba2c35b896d29376",
+          "changelog": "Gemini Tell は Call AI に名前が変わりました。更新すると古い jar は消えます。設定ファイルが新しくなるので、もう一度 /gemini key set でAPIキーを設定してください。",
+          "released": "2026-12-06"
+        },
         {
           "version": "2.6.0",
           "mc": "1.20.1",
@@ -2441,6 +2481,386 @@
       "name": "minEcraft twEEk",
       "summary": "Quark にない小さな改善をたくさん詰め込んでいくためのMODです（Quark があれば連携します。なくても動きます）。機能は最初はすべてオフで、ひとつずつオンにできます。このMOD・Quark・バニラ・Sodium の設定を、短い設定コードでまとめてやりとりできます。",
       "versions": [
+        {
+          "version": "1.24.0",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-neoforge/minecrafttweak-neoforge-1.21.1-1.24.0.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.1-1.24.0.jar",
+          "sha256": "4daa1c4c7b11fa86f7cbbddafd371689c2bcd5d42640989e995cbdf168821a33",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-forge/minecrafttweak-forge-1.20.1-1.24.0.jar",
+          "fileName": "minecrafttweak-forge-1.20.1-1.24.0.jar",
+          "sha256": "6e2e63aee11e278d80f2db7a3d1683e62ec345fa7cd7e7b806b94012c1f0c20c",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-forge/minecrafttweak-forge-1.18.2-1.24.0.jar",
+          "fileName": "minecrafttweak-forge-1.18.2-1.24.0.jar",
+          "sha256": "d2adf3b598199030909ae2d72558d85a5defaf6d3a6379dd6aa7c884de054261",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "1.21.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-forge/minecrafttweak-forge-1.21.1-1.24.0.jar",
+          "fileName": "minecrafttweak-forge-1.21.1-1.24.0.jar",
+          "sha256": "5a74fcb77c07cbbd4bbd6b8c9069a75ebff8698216549f03695ad41d860585be",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "1.21.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-fabric/minecrafttweak-fabric-1.21.1-1.24.0.jar",
+          "fileName": "minecrafttweak-fabric-1.21.1-1.24.0.jar",
+          "sha256": "309b1a7790cc8c1d908a338e2dac148b1e0a76972eabf665162d5a730a2964f6",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "1.20.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-fabric/minecrafttweak-fabric-1.20.1-1.24.0.jar",
+          "fileName": "minecrafttweak-fabric-1.20.1-1.24.0.jar",
+          "sha256": "8486357570f4eb059026f850e9a03c8f35b2a6f52f350036f2ebdc99d4eef572",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "1.20.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-neoforge/minecrafttweak-neoforge-1.20.4-1.24.0.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.4-1.24.0.jar",
+          "sha256": "692abe2acaddcd747fa5efa206a9e8905d82b0ac350c426b4256efe212139ba3",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "1.20.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-forge/minecrafttweak-forge-1.20.4-1.24.0.jar",
+          "fileName": "minecrafttweak-forge-1.20.4-1.24.0.jar",
+          "sha256": "afb621c76d516bbbb07724473173441cef9835755a5fd0a3970f78f1dce86f75",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "1.20.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-fabric/minecrafttweak-fabric-1.20.4-1.24.0.jar",
+          "fileName": "minecrafttweak-fabric-1.20.4-1.24.0.jar",
+          "sha256": "2d0a5a1433558f274b4ee6a129290a22f8403cfd0ccb3d0e536946c03e7420cd",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "1.19.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.4-forge/minecrafttweak-forge-1.19.4-1.24.0.jar",
+          "fileName": "minecrafttweak-forge-1.19.4-1.24.0.jar",
+          "sha256": "2a5a6fdcbcc65455a8b1fd5097b592a7d1bc4c037c48be32962e42f596de087a",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "1.19.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.4-fabric/minecrafttweak-fabric-1.19.4-1.24.0.jar",
+          "fileName": "minecrafttweak-fabric-1.19.4-1.24.0.jar",
+          "sha256": "030393effe42f373b164371c5197b78c4a79d9c8bfe0f5106078ca9ac687386a",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "1.19.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.2-forge/minecrafttweak-forge-1.19.2-1.24.0.jar",
+          "fileName": "minecrafttweak-forge-1.19.2-1.24.0.jar",
+          "sha256": "4a4d66bab6a3a2df0e57312a7a74bb8f0d142e408c9ed0ab73bb505fbda94fde",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "1.19.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.2-fabric/minecrafttweak-fabric-1.19.2-1.24.0.jar",
+          "fileName": "minecrafttweak-fabric-1.19.2-1.24.0.jar",
+          "sha256": "1b4ea178bebee4d70ed0d4f408da870f54f7b0d52103e7cef1431f5657504251",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "1.18.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-fabric/minecrafttweak-fabric-1.18.2-1.24.0.jar",
+          "fileName": "minecrafttweak-fabric-1.18.2-1.24.0.jar",
+          "sha256": "d1d1f2c29d38411dbdaa5ce23087fdbc2f1da8d28a5d5ae835b80a818a0b4405",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "1.21.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-neoforge/minecrafttweak-neoforge-1.21.4-1.24.0.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.4-1.24.0.jar",
+          "sha256": "28ea9adfb96d06158ec879a3c4ef52982e8aa1c58683d2ad41a8741b42183d27",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "1.21.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-forge/minecrafttweak-forge-1.21.4-1.24.0.jar",
+          "fileName": "minecrafttweak-forge-1.21.4-1.24.0.jar",
+          "sha256": "041223d84bbd00abaa9b6603decdaad076ba4884ae4279dfbbff0042d81cdaac",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "1.21.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-fabric/minecrafttweak-fabric-1.21.4-1.24.0.jar",
+          "fileName": "minecrafttweak-fabric-1.21.4-1.24.0.jar",
+          "sha256": "1fe7a7a6f216b4d011fbcf5620e27c73472bab4b80b89035bd836482c38df270",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "1.20.6",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-neoforge/minecrafttweak-neoforge-1.20.6-1.24.0.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.6-1.24.0.jar",
+          "sha256": "23259b571913d445f53d800d9fe0da3c9b7d2fd9ab4c31408c65f4fe18e4d391",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "1.20.6",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-forge/minecrafttweak-forge-1.20.6-1.24.0.jar",
+          "fileName": "minecrafttweak-forge-1.20.6-1.24.0.jar",
+          "sha256": "3813720b911a9af8075fcec77a609722a22cc672d67dc2f4b74f93a3b249d384",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "1.20.6",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-fabric/minecrafttweak-fabric-1.20.6-1.24.0.jar",
+          "fileName": "minecrafttweak-fabric-1.20.6-1.24.0.jar",
+          "sha256": "ff20a8568dabb24c35225d0196d1c0bacf3d813ab9a54149a008fc78bda96f0c",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "1.21.8",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-neoforge/minecrafttweak-neoforge-1.21.8-1.24.0.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.8-1.24.0.jar",
+          "sha256": "1b07865ac7ec238dbb00f5c5c2f5b404c28862ef41cd857e88f6bd6864cb90b5",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "1.21.8",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-forge/minecrafttweak-forge-1.21.8-1.24.0.jar",
+          "fileName": "minecrafttweak-forge-1.21.8-1.24.0.jar",
+          "sha256": "184341acf95f1f370e4e9e399e7eef841c7778387bbee9802ba929fc6c9f7d48",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "1.21.8",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-fabric/minecrafttweak-fabric-1.21.8-1.24.0.jar",
+          "fileName": "minecrafttweak-fabric-1.21.8-1.24.0.jar",
+          "sha256": "b357a2f69f98d5901f24c4da8eb6b09aeb0475bee69e586d98db93c8c02096be",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "1.21.11",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-neoforge/minecrafttweak-neoforge-1.21.11-1.24.0.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.11-1.24.0.jar",
+          "sha256": "04116b997cf0ecc018d73902b7b0c7e3ad01cafee61506504eb6f9dcbbc4ac24",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "1.21.11",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-forge/minecrafttweak-forge-1.21.11-1.24.0.jar",
+          "fileName": "minecrafttweak-forge-1.21.11-1.24.0.jar",
+          "sha256": "9fa346dc4ce51ab663de139e122459fd227c80f9c5d88c357ce00add87037e3e",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "1.21.11",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-fabric/minecrafttweak-fabric-1.21.11-1.24.0.jar",
+          "fileName": "minecrafttweak-fabric-1.21.11-1.24.0.jar",
+          "sha256": "de5037fb9eb2123aa77e740bc0ff18b3232515c2066afb8c2e4e5c7ef00a4482",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "26.1.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-neoforge/minecrafttweak-neoforge-26.1.2-1.24.0.jar",
+          "fileName": "minecrafttweak-neoforge-26.1.2-1.24.0.jar",
+          "sha256": "1be4718d41b5b366e3f88b9ab5f0245a5fe541922a37b69120786d774f75ae59",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "26.1.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-forge/minecrafttweak-forge-26.1.2-1.24.0.jar",
+          "fileName": "minecrafttweak-forge-26.1.2-1.24.0.jar",
+          "sha256": "25fe0b02df74623cd871437441eb1976d833d5fa6c64454d452401ffcabe1129",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "26.1.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-fabric/minecrafttweak-fabric-26.1.2-1.24.0.jar",
+          "fileName": "minecrafttweak-fabric-26.1.2-1.24.0.jar",
+          "sha256": "7b3f8875f2b7857b3a24cafb4d443caf8438bce3ab2cb504d0997090c09978fc",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "26.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-neoforge/minecrafttweak-neoforge-26.2-1.24.0.jar",
+          "fileName": "minecrafttweak-neoforge-26.2-1.24.0.jar",
+          "sha256": "ec508fc7ea5e76b8b3347196f96c0ef8680d84616db4d2b179a50343678e9f76",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "26.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-forge/minecrafttweak-forge-26.2-1.24.0.jar",
+          "fileName": "minecrafttweak-forge-26.2-1.24.0.jar",
+          "sha256": "d9b084cef54a6557edd13217cda7232ee8e32e068db6dbf4c9df05560c33a10c",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "26.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-fabric/minecrafttweak-fabric-26.2-1.24.0.jar",
+          "fileName": "minecrafttweak-fabric-26.2-1.24.0.jar",
+          "sha256": "e33ab3694eb0adc950eb04f1883a6203301c72ed64604c83cda157ed29e7bb9a",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "26.3",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-neoforge/minecrafttweak-neoforge-26.3-1.24.0.jar",
+          "fileName": "minecrafttweak-neoforge-26.3-1.24.0.jar",
+          "sha256": "6fbd62b404f0a0e32c757cd3c99889b5be6c3cb575f0d26c3c32264f45652ab7",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "26.3",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-forge/minecrafttweak-forge-26.3-1.24.0.jar",
+          "fileName": "minecrafttweak-forge-26.3-1.24.0.jar",
+          "sha256": "a0b6e652a822b8518db84625171613535f53eefaf878463d97001bdcbda4d591",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "26.3",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-fabric/minecrafttweak-fabric-26.3-1.24.0.jar",
+          "fileName": "minecrafttweak-fabric-26.3-1.24.0.jar",
+          "sha256": "72db8f4a1e4192084bac2a256fb99f030489526a3ff2c9daf4fa5c716e2b86ab",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "1.16.5",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.16.5-forge/minecrafttweak-forge-1.16.5-1.24.0.jar",
+          "fileName": "minecrafttweak-forge-1.16.5-1.24.0.jar",
+          "sha256": "9e1709dce68a6849e97d0e27ac18203e40cca522b1d6e6bf6b361fea90e91558",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "1.16.5",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.16.5-fabric/minecrafttweak-fabric-1.16.5-1.24.0.jar",
+          "fileName": "minecrafttweak-fabric-1.16.5-1.24.0.jar",
+          "sha256": "e5521046e802457e5b30e42a61876b7544235dcbf9dc441685c86001388ad3c4",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.0",
+          "mc": "1.12.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.12.2-forge/minecrafttweak-forge-1.12.2-1.24.0.jar",
+          "fileName": "minecrafttweak-forge-1.12.2-1.24.0.jar",
+          "sha256": "272b8a0ade9b00f13d3a7eaf6aff1d32879bc088fb64df54b637170421fdeb62",
+          "changelog": "v1.24.0 で、Mention Mod をまとめた機能「メンション」（18番）を追加しました。チャットで @プレイヤー・@OP・@everyone（OPのみ）でメンションでき、音と通知、@ の候補、右クリックでの返信、Call AI の「考え中」「返信中」の表示が使えます。Forge 1.18.2・1.20.1、NeoForge 1.21.1 で使えます（ほかの版では「この版では使えません」と表示されます）。サーバーとクライアントの両方に入れて、設定でオンにしてください。Mention Mod が入っているときは、そちらが優先されます。",
+          "released": "2026-12-06"
+        },
         {
           "version": "1.23.0",
           "mc": "1.21.1",
