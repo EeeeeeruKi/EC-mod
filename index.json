@@ -2362,6 +2362,96 @@
       "summary": "Quark にない小さな改善をたくさん詰め込んでいくためのMODです（Quark があれば連携します。なくても動きます）。機能は最初はすべてオフで、ひとつずつオンにできます。このMOD・Quark・バニラ・Sodium の設定を、短い設定コードでまとめてやりとりできます。",
       "versions": [
         {
+          "version": "1.22.2",
+          "mc": "26.1.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-fabric/minecrafttweak-fabric-26.1.2-1.22.2.jar",
+          "fileName": "minecrafttweak-fabric-26.1.2-1.22.2.jar",
+          "sha256": "35c535596d77b3f5bdbd7ca0862cda39aec887523eac61c20d6e9674b8a11a1f",
+          "changelog": "26.1.2・26.2・26.3 の版で、タイトル画面を開いたときにゲームが落ちる不具合を直しました（ワールドに入る前はアイテムのアイコンを作れないため、作れないときは「⚙」を表示します）。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.22.2",
+          "mc": "26.1.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-forge/minecrafttweak-forge-26.1.2-1.22.2.jar",
+          "fileName": "minecrafttweak-forge-26.1.2-1.22.2.jar",
+          "sha256": "33fad7b2790c20d4ec00b7437848f0b7b91d40a81f2e3ee8e8b2cb4b82d23cb4",
+          "changelog": "26.1.2・26.2・26.3 の版で、タイトル画面を開いたときにゲームが落ちる不具合を直しました（ワールドに入る前はアイテムのアイコンを作れないため、作れないときは「⚙」を表示します）。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.22.2",
+          "mc": "26.1.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-neoforge/minecrafttweak-neoforge-26.1.2-1.22.2.jar",
+          "fileName": "minecrafttweak-neoforge-26.1.2-1.22.2.jar",
+          "sha256": "57e595367c7e292f9dff68306af5fcb2d385ab0052b14cc596cccc7e1eb06d86",
+          "changelog": "26.1.2・26.2・26.3 の版で、タイトル画面を開いたときにゲームが落ちる不具合を直しました（ワールドに入る前はアイテムのアイコンを作れないため、作れないときは「⚙」を表示します）。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.22.2",
+          "mc": "26.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-fabric/minecrafttweak-fabric-26.2-1.22.2.jar",
+          "fileName": "minecrafttweak-fabric-26.2-1.22.2.jar",
+          "sha256": "e9c6cecebc127ba34ee7c6b6d43c9c3c92b4bd2d3d28c5be123d9674b94ad53f",
+          "changelog": "26.1.2・26.2・26.3 の版で、タイトル画面を開いたときにゲームが落ちる不具合を直しました（ワールドに入る前はアイテムのアイコンを作れないため、作れないときは「⚙」を表示します）。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.22.2",
+          "mc": "26.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-forge/minecrafttweak-forge-26.2-1.22.2.jar",
+          "fileName": "minecrafttweak-forge-26.2-1.22.2.jar",
+          "sha256": "d6bdec17eb3827b444769e25a6222fe7fc4ceadc02d70202988c99ee6bcc3a58",
+          "changelog": "26.1.2・26.2・26.3 の版で、タイトル画面を開いたときにゲームが落ちる不具合を直しました（ワールドに入る前はアイテムのアイコンを作れないため、作れないときは「⚙」を表示します）。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.22.2",
+          "mc": "26.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-neoforge/minecrafttweak-neoforge-26.2-1.22.2.jar",
+          "fileName": "minecrafttweak-neoforge-26.2-1.22.2.jar",
+          "sha256": "70601237335a9ad9d99635601122f3ee424d13171e129f947f4c2165a07cca01",
+          "changelog": "26.1.2・26.2・26.3 の版で、タイトル画面を開いたときにゲームが落ちる不具合を直しました（ワールドに入る前はアイテムのアイコンを作れないため、作れないときは「⚙」を表示します）。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.22.2",
+          "mc": "26.3",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-fabric/minecrafttweak-fabric-26.3-1.22.2.jar",
+          "fileName": "minecrafttweak-fabric-26.3-1.22.2.jar",
+          "sha256": "fb7cd3f7ae05c681d0d75ca8b32b5bfaf62a0ba4194a5be5d4a1c96e13db0fae",
+          "changelog": "26.1.2・26.2・26.3 の版で、タイトル画面を開いたときにゲームが落ちる不具合を直しました（ワールドに入る前はアイテムのアイコンを作れないため、作れないときは「⚙」を表示します）。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.22.2",
+          "mc": "26.3",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-forge/minecrafttweak-forge-26.3-1.22.2.jar",
+          "fileName": "minecrafttweak-forge-26.3-1.22.2.jar",
+          "sha256": "d9fdcf918a64f5cf7a07e8f15edf5ccd1030e0fc8ef68faf5ffd8055998a1e13",
+          "changelog": "26.1.2・26.2・26.3 の版で、タイトル画面を開いたときにゲームが落ちる不具合を直しました（ワールドに入る前はアイテムのアイコンを作れないため、作れないときは「⚙」を表示します）。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.22.2",
+          "mc": "26.3",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-neoforge/minecrafttweak-neoforge-26.3-1.22.2.jar",
+          "fileName": "minecrafttweak-neoforge-26.3-1.22.2.jar",
+          "sha256": "f5fd2cc0ea186c7a8602334968b770de63d0ccf27dd02dec862ad07da694a142",
+          "changelog": "26.1.2・26.2・26.3 の版で、タイトル画面を開いたときにゲームが落ちる不具合を直しました（ワールドに入る前はアイテムのアイコンを作れないため、作れないときは「⚙」を表示します）。",
+          "released": "2026-12-05"
+        },
+        {
           "version": "1.22.1",
           "mc": "1.21.11",
           "loader": "fabric",

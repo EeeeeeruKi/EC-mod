@@ -61,7 +61,7 @@ public final class TitleScreenButton {
         };
         for (int[] c : candidates) {
             if (c != null && free(children, c[0], c[1])) {
-                Button button = new IconButton(c[0], c[1], 20, 20, Component.empty(), new ItemStack(Items.COMPARATOR),
+                Button button = new IconButton(c[0], c[1], 20, 20, Component.empty(), IconButton.stack(Items.COMPARATOR),
                         b -> Minecraft.getInstance().gui.setScreen(new TweakConfigScreen(screen)));
                 button.setTooltip(Tooltip.create(Component.translatable("minecrafttweak.title_button")));
                 Screens.getWidgets(screen).add(button);
@@ -85,7 +85,7 @@ public final class TitleScreenButton {
         };
         for (int[] c : candidates) {
             if (c != null && free(children, c[0], c[1])) {
-                Button button = new IconButton(c[0], c[1], 20, 20, Component.empty(), new ItemStack(Items.COMPARATOR),
+                Button button = new IconButton(c[0], c[1], 20, 20, Component.empty(), IconButton.stack(Items.COMPARATOR),
                         b -> Minecraft.getInstance().gui.setScreen(new TweakConfigScreen(screen)));
                 button.setTooltip(Tooltip.create(Component.translatable("minecrafttweak.title_button")));
                 Screens.getWidgets(screen).add(button);
