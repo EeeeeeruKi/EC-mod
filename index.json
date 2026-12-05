@@ -6,6 +6,386 @@
       "summary": "ゲームの起動時に、このライブラリのMODの新しい版があるか確認し、選んだMODを自動で入れ替えるMOD。jarを毎回ダウンロードして置き換える手間がなくなります。",
       "versions": [
         {
+          "version": "1.8.0",
+          "mc": "26.3",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.3-fabric/claudeupdater-1.8.0-fabric-26.3.jar",
+          "fileName": "claudeupdater-1.8.0-fabric-26.3.jar",
+          "sha256": "d0b619dd1b4d778262e89934f1687450e1c55be2ae6d0bf86516dbfb017eb30c",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "26.3",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.3-neoforge/claudeupdater-1.8.0-neoforge-26.3.jar",
+          "fileName": "claudeupdater-1.8.0-neoforge-26.3.jar",
+          "sha256": "3c6d664dc2dbb72f6788a12c0d0263f2cef9e20977333567fefa0f52bb02f7b9",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "26.3",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.3-forge/claudeupdater-1.8.0-forge-26.3.jar",
+          "fileName": "claudeupdater-1.8.0-forge-26.3.jar",
+          "sha256": "1413bb7d609151276d02647e9bdc1a65234f8a7f01726abc83e164f2ca58587b",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "26.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.2-fabric/claudeupdater-1.8.0-fabric-26.2.jar",
+          "fileName": "claudeupdater-1.8.0-fabric-26.2.jar",
+          "sha256": "da65bbdc5e6611efbf2a82168e73cfc9de694ab7e32fb23023adcd95cf3c1c95",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "26.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.2-neoforge/claudeupdater-1.8.0-neoforge-26.2.jar",
+          "fileName": "claudeupdater-1.8.0-neoforge-26.2.jar",
+          "sha256": "2f5c581076756034621dc3606b0d3670bdbda575a560a4e8914643365f1a5009",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "26.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.2-forge/claudeupdater-1.8.0-forge-26.2.jar",
+          "fileName": "claudeupdater-1.8.0-forge-26.2.jar",
+          "sha256": "0eda860c501efe5b9535ac8844929c425b2b688bfbd480a9cc695f87f843c7b9",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "26.1.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.1.2-fabric/claudeupdater-1.8.0-fabric-26.1.2.jar",
+          "fileName": "claudeupdater-1.8.0-fabric-26.1.2.jar",
+          "sha256": "8567ee4c35360bb33ec5b49a547151e632bbebf01e0ccf0f54475e2296383b88",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "26.1.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.1.2-neoforge/claudeupdater-1.8.0-neoforge-26.1.2.jar",
+          "fileName": "claudeupdater-1.8.0-neoforge-26.1.2.jar",
+          "sha256": "25cc7a85c8370f213a8ce8914b09520472f9a1c44b98e013fcc2ef7b1d1f18a2",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "26.1.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.1.2-forge/claudeupdater-1.8.0-forge-26.1.2.jar",
+          "fileName": "claudeupdater-1.8.0-forge-26.1.2.jar",
+          "sha256": "09a522d196192fdc58ce6731386a51928d1b0f3330a7edf2de645337c9eccb38",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "1.21.11",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.11-fabric/claudeupdater-1.8.0-fabric-1.21.11.jar",
+          "fileName": "claudeupdater-1.8.0-fabric-1.21.11.jar",
+          "sha256": "a87dd06d66d4f29f322d56822890cd2b45aef2b8fb7d54cd7d3fa1830f93087b",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "1.21.11",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.11-neoforge/claudeupdater-1.8.0-neoforge-1.21.11.jar",
+          "fileName": "claudeupdater-1.8.0-neoforge-1.21.11.jar",
+          "sha256": "b86259db44a8db2ef861e46a265c44fddfd96cef7bfd03db22e6a6c82c85ce3c",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "1.21.11",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.11-forge/claudeupdater-1.8.0-forge-1.21.11.jar",
+          "fileName": "claudeupdater-1.8.0-forge-1.21.11.jar",
+          "sha256": "68d5354aae0b7b9b6615e9c86185ebae28e548d6e5de02664a45229480692b32",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "1.21.8",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.8-fabric/claudeupdater-1.8.0-fabric-1.21.8.jar",
+          "fileName": "claudeupdater-1.8.0-fabric-1.21.8.jar",
+          "sha256": "6fbd3b935c75812a5c618f5d86ea2b74bc3dc3b84b303529fa053a9e1e018442",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "1.21.8",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.8-neoforge/claudeupdater-1.8.0-neoforge-1.21.8.jar",
+          "fileName": "claudeupdater-1.8.0-neoforge-1.21.8.jar",
+          "sha256": "271ff0416198ec9022963d8aaf5f9befa02030824671e44135cc000c35a94f34",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "1.21.8",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.8-forge/claudeupdater-1.8.0-forge-1.21.8.jar",
+          "fileName": "claudeupdater-1.8.0-forge-1.21.8.jar",
+          "sha256": "f45d12d5d0d4047a93b01fc9430805c5590a457183f112e80bbe1a32ef9d6e0f",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "1.21.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.4-fabric/claudeupdater-1.8.0-fabric-1.21.4.jar",
+          "fileName": "claudeupdater-1.8.0-fabric-1.21.4.jar",
+          "sha256": "ce44294e7e40cb008728e70cf2d671fe7873b0ad6b0cfb2c2aec99188cb61e8a",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "1.21.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.4-neoforge/claudeupdater-1.8.0-neoforge-1.21.4.jar",
+          "fileName": "claudeupdater-1.8.0-neoforge-1.21.4.jar",
+          "sha256": "7c639acbdc012ec6993f2ec32261b2f1e3e5188010804a9e729f9b26d73f460a",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "1.21.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.4-forge/claudeupdater-1.8.0-forge-1.21.4.jar",
+          "fileName": "claudeupdater-1.8.0-forge-1.21.4.jar",
+          "sha256": "7c23e200456ae78a66899d991e1fd4a83085dfb9e037a00282e9ccac0dde6c70",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "1.21.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.1-fabric/claudeupdater-1.8.0-fabric-1.21.1.jar",
+          "fileName": "claudeupdater-1.8.0-fabric-1.21.1.jar",
+          "sha256": "c736902bd19a3c16d5adbf5b3c95a6db1f74cecf95432b9cbd765b52de7ad283",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.1-neoforge/claudeupdater-1.8.0-neoforge-1.21.1.jar",
+          "fileName": "claudeupdater-1.8.0-neoforge-1.21.1.jar",
+          "sha256": "3eb67da9b6005a29c3fb05bc7ba5810cf3255c30cb41259c52b279974a680a0c",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "1.21.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.1-forge/claudeupdater-1.8.0-forge-1.21.1.jar",
+          "fileName": "claudeupdater-1.8.0-forge-1.21.1.jar",
+          "sha256": "d49f8e7ac79ffb75f366af5584a9410fdafa5b69c5a46ca006326265e0ff6ee2",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "1.20.6",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.20.6-fabric/claudeupdater-1.8.0-fabric-1.20.6.jar",
+          "fileName": "claudeupdater-1.8.0-fabric-1.20.6.jar",
+          "sha256": "d91f30738ed674dc23c55a5c75917a5df7dce31c4de5392d428fedcbd6bd073c",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "1.20.6",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.20.6-neoforge/claudeupdater-1.8.0-neoforge-1.20.6.jar",
+          "fileName": "claudeupdater-1.8.0-neoforge-1.20.6.jar",
+          "sha256": "1d508123efbf9bd87501eab9561cbbe8f5de66fa5f454b152cf7b42c5fd199ee",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "1.20.6",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.20.6-forge/claudeupdater-1.8.0-forge-1.20.6.jar",
+          "fileName": "claudeupdater-1.8.0-forge-1.20.6.jar",
+          "sha256": "537bd72f1786cd59ecadfafad2ea880936900dfd3202e5f18258393fff6921d4",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "1.20.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.20.4-fabric/claudeupdater-1.8.0-fabric-1.20.4.jar",
+          "fileName": "claudeupdater-1.8.0-fabric-1.20.4.jar",
+          "sha256": "830b37ea73724fd9d1f05663d475a162905fe3eb7f9f65857ef51fec1c892176",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "1.20.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.20.4-neoforge/claudeupdater-1.8.0-neoforge-1.20.4.jar",
+          "fileName": "claudeupdater-1.8.0-neoforge-1.20.4.jar",
+          "sha256": "931f887bbe10790c422f47335be35d87e391888d0129cb738608b8bc608a8dba",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "1.20.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.20.4-forge/claudeupdater-1.8.0-forge-1.20.4.jar",
+          "fileName": "claudeupdater-1.8.0-forge-1.20.4.jar",
+          "sha256": "74fb3dd61fb634f0c6c3fc7d0075eb7a40c86046da656c95611dd5ce28a18f18",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "1.20.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.20.1-fabric/claudeupdater-1.8.0-fabric-1.20.1.jar",
+          "fileName": "claudeupdater-1.8.0-fabric-1.20.1.jar",
+          "sha256": "09b62e4c62d7a532c417cb53af6447d23d0ba2df236a45466a12751eabf1d48e",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.20.1-forge/claudeupdater-1.8.0-forge-1.20.1.jar",
+          "fileName": "claudeupdater-1.8.0-forge-1.20.1.jar",
+          "sha256": "0077ae20ae119a5ac03028db5145a08f0ed89688cd2b4bd1078b62026cfd1f6e",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "1.19.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.19.4-fabric/claudeupdater-1.8.0-fabric-1.19.4.jar",
+          "fileName": "claudeupdater-1.8.0-fabric-1.19.4.jar",
+          "sha256": "610e1e908d5dd50424b8dc892b061e41bfd26c736cd146e26e80d66d8b81e608",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "1.19.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.19.4-forge/claudeupdater-1.8.0-forge-1.19.4.jar",
+          "fileName": "claudeupdater-1.8.0-forge-1.19.4.jar",
+          "sha256": "87da5e85c548ddb9347b4045e26a4014b636a1e4b9c44dca4d1a6304b84ce86d",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "1.19.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.19.2-fabric/claudeupdater-1.8.0-fabric-1.19.2.jar",
+          "fileName": "claudeupdater-1.8.0-fabric-1.19.2.jar",
+          "sha256": "b28930fccd82dd08f2c87ff1edde9dbdf1e1f76c543a2f755f6f8ffc3e951c70",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "1.19.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.19.2-forge/claudeupdater-1.8.0-forge-1.19.2.jar",
+          "fileName": "claudeupdater-1.8.0-forge-1.19.2.jar",
+          "sha256": "2add9b0ce9dd590906ead871edd184c2d994523ba1e968ee23a5808983786703",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "1.18.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.18.2-fabric/claudeupdater-1.8.0-fabric-1.18.2.jar",
+          "fileName": "claudeupdater-1.8.0-fabric-1.18.2.jar",
+          "sha256": "ba175b7d68d6b1b466aacadbf89f35add13bc6cac994301d83cf6f4e14e00b6d",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.18.2-forge/claudeupdater-1.8.0-forge-1.18.2.jar",
+          "fileName": "claudeupdater-1.8.0-forge-1.18.2.jar",
+          "sha256": "10f9db2864cbf2c52b3bf3de32580a16f3b981434a8001f763ac49e3c28a3dc1",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "1.16.5",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.16.5-fabric/claudeupdater-1.8.0-fabric-1.16.5.jar",
+          "fileName": "claudeupdater-1.8.0-fabric-1.16.5.jar",
+          "sha256": "a6434809230a480707853af4871d463ddea2df045be7771c8b452681fe4a090e",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "1.16.5",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.16.5-forge/claudeupdater-1.8.0-forge-1.16.5.jar",
+          "fileName": "claudeupdater-1.8.0-forge-1.16.5.jar",
+          "sha256": "1db0c0b16525079f669a32722a6f5551e616d4269ca9766ce625a47de6ce112c",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
+          "version": "1.8.0",
+          "mc": "1.12.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.12.2-forge/claudeupdater-1.8.0-forge-1.12.2.jar",
+          "fileName": "claudeupdater-1.8.0-forge-1.12.2.jar",
+          "sha256": "eb2e2c869eb3227abf5ecedd3c89eee2dcfb16e8520ad0ce6737e8d052ec2203",
+          "changelog": "Minecraft 1.12.2〜26.3 の Forge・NeoForge・Fabric（全38種類）に対応しました。どの版でも、Ctrl+U（ワールドの中でも使えます）・タイトル画面とポーズ画面のボタン・MOD一覧の設定ボタンから開けます。",
+          "released": "2026-12-05"
+        },
+        {
           "version": "1.7.0",
           "mc": "1.20.1",
           "loader": "forge",

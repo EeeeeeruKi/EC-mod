@@ -1,0 +1,1339 @@
+{
+  "mod_version": "1.8.0",
+  "common_props": {
+    "mod_id": "claudeupdater",
+    "mod_name": "Claude MOD Updater",
+    "mod_license": "All Rights Reserved",
+    "mod_group_id": "com.eeeeeeruki.claudeupdater"
+  },
+  "rules": [
+    {
+      "if": "MC<12100",
+      "java": [
+        [
+          "ResourceLocation\\.fromNamespaceAndPath\\(",
+          "new ResourceLocation("
+        ]
+      ]
+    },
+    {
+      "if": "MC<12000",
+      "java": [
+        [
+          "import net\\.minecraft\\.client\\.gui\\.GuiGraphics;",
+          "import com.eeeeeeruki.claudeupdater.compat.GuiGraphics;"
+        ],
+        [
+          "public void render\\(GuiGraphics graphics, int mouseX, int mouseY, float partialTick\\) \\{",
+          "public void render(com.mojang.blaze3d.vertex.PoseStack poseStack, int mouseX, int mouseY, float partialTick) {\n        GuiGraphics graphics = new GuiGraphics(poseStack);"
+        ],
+        [
+          "super\\.render\\(graphics, ",
+          "super.render(graphics.pose(), "
+        ],
+        [
+          "renderBackground\\(graphics\\)",
+          "renderBackground(graphics.pose())"
+        ]
+      ]
+    },
+    {
+      "if": "MC<12000 and MC>=11904",
+      "java": [
+        [
+          "protected void renderWidget\\(GuiGraphics graphics, int mouseX, int mouseY, float partialTick\\) \\{",
+          "public void renderWidget(com.mojang.blaze3d.vertex.PoseStack poseStack, int mouseX, int mouseY, float partialTick) {\n        GuiGraphics graphics = new GuiGraphics(poseStack);"
+        ],
+        [
+          "super\\.renderWidget\\(graphics, ",
+          "super.renderWidget(graphics.pose(), "
+        ]
+      ]
+    },
+    {
+      "if": "MC<11904",
+      "java": [
+        [
+          "protected void renderWidget\\(GuiGraphics graphics, int mouseX, int mouseY, float partialTick\\) \\{",
+          "public void renderButton(com.mojang.blaze3d.vertex.PoseStack poseStack, int mouseX, int mouseY, float partialTick) {\n        GuiGraphics graphics = new GuiGraphics(poseStack);"
+        ],
+        [
+          "super\\.renderWidget\\(graphics, ",
+          "super.renderButton(graphics.pose(), "
+        ]
+      ]
+    },
+    {
+      "if": "NEOFORGE and MC<12005",
+      "java": [
+        [
+          "import net\\.minecraftforge\\.common\\.MinecraftForge;",
+          "import net.neoforged.neoforge.common.NeoForge;"
+        ],
+        [
+          "MinecraftForge\\.EVENT_BUS",
+          "NeoForge.EVENT_BUS"
+        ],
+        [
+          "net\\.minecraftforge\\.eventbus\\.api\\.",
+          "net.neoforged.bus.api."
+        ],
+        [
+          "net\\.minecraftforge\\.fml\\.",
+          "net.neoforged.fml."
+        ],
+        [
+          "net\\.minecraftforge\\.api\\.distmarker\\.",
+          "net.neoforged.api.distmarker."
+        ],
+        [
+          "net\\.minecraftforge\\.forgespi\\.",
+          "net.neoforged.neoforgespi."
+        ],
+        [
+          "net\\.minecraftforge\\.",
+          "net.neoforged.neoforge."
+        ]
+      ]
+    },
+    {
+      "if": "MC<11903",
+      "java": [
+        [
+          "Button\\.builder\\(",
+          "com.eeeeeeruki.claudeupdater.compat.Buttons.builder("
+        ],
+        [
+          "import net\\.minecraft\\.client\\.gui\\.components\\.Tooltip;",
+          "import com.eeeeeeruki.claudeupdater.compat.Tooltip;"
+        ],
+        [
+          "(\\w+)\\.setTooltip\\(",
+          "com.eeeeeeruki.claudeupdater.compat.Buttons.setTooltip(\\1, "
+        ],
+        [
+          "super\\(x, y, width, height, message, onPress, DEFAULT_NARRATION\\);",
+          "super(x, y, width, height, message, onPress, com.eeeeeeruki.claudeupdater.compat.Buttons::renderTip);"
+        ],
+        [
+          "\\bw\\.getX\\(\\)",
+          "w.x"
+        ],
+        [
+          "\\bw\\.getY\\(\\)",
+          "w.y"
+        ]
+      ]
+    },
+    {
+      "if": "MC<11900",
+      "java": [
+        [
+          "Component\\.literal\\(",
+          "new net.minecraft.network.chat.TextComponent("
+        ],
+        [
+          "Component\\.empty\\(\\)",
+          "net.minecraft.network.chat.TextComponent.EMPTY.copy()"
+        ],
+        [
+          "\\brebuildWidgets\\(\\);",
+          "this.init(this.minecraft, this.width, this.height);"
+        ]
+      ]
+    },
+    {
+      "if": "FORGELIKE and MC<11900",
+      "java": [
+        [
+          "ScreenEvent\\.Init\\.Post",
+          "ScreenEvent.InitScreenEvent.Post"
+        ]
+      ]
+    },
+    {
+      "if": "FORGE and MC<11700",
+      "java": [
+        [
+          "import net\\.minecraftforge\\.client\\.event\\.ScreenEvent;",
+          "import net.minecraftforge.client.event.GuiScreenEvent;"
+        ],
+        [
+          "ScreenEvent\\.InitScreenEvent\\.Post",
+          "GuiScreenEvent.InitGuiEvent.Post"
+        ],
+        [
+          "\\bevent\\.getScreen\\(\\)",
+          "event.getGui()"
+        ],
+        [
+          "\\bevent\\.addListener\\(",
+          "event.addWidget("
+        ],
+        [
+          "info\\.getOwningFile\\(\\)\\.getFile\\(\\)",
+          "((net.minecraftforge.fml.loading.moddiscovery.ModFileInfo) info.getOwningFile()).getFile()"
+        ]
+      ]
+    },
+    {
+      "if": "MC<11800",
+      "java": [
+        [
+          "import com\\.mojang\\.logging\\.LogUtils;\\n",
+          ""
+        ],
+        [
+          "import org\\.slf4j\\.Logger;",
+          "import org.apache.logging.log4j.Logger;"
+        ],
+        [
+          "\\bLogUtils\\.getLogger\\(\\)",
+          "org.apache.logging.log4j.LogManager.getLogger(\"claudeupdater\")"
+        ]
+      ]
+    },
+    {
+      "if": "MC<11700",
+      "java": [
+        [
+          "\\baddRenderableWidget\\(",
+          "addButton("
+        ],
+        [
+          "RenderSystem\\.setShaderTexture\\(0, (\\w+)\\);",
+          "net.minecraft.client.Minecraft.getInstance().getTextureManager().bind(\\1);"
+        ]
+      ]
+    },
+    {
+      "if": "MC>=12106",
+      "java": [
+        [
+          "net\\.minecraft\\.client\\.renderer\\.RenderType::guiTextured",
+          "net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED"
+        ],
+        [
+          "\\b(graphics|g)\\.(drawString|drawCenteredString)\\(",
+          "com.eeeeeeruki.claudeupdater.compat.Draw.\\2(\\1, "
+        ]
+      ]
+    },
+    {
+      "if": "MC>=12111",
+      "java": [
+        [
+          "\\bnet\\.minecraft\\.resources\\.ResourceLocation\\b",
+          "net.minecraft.resources.Identifier"
+        ],
+        [
+          "\\bResourceLocation\\b",
+          "Identifier"
+        ],
+        [
+          "import net\\.minecraft\\.Util;",
+          "import net.minecraft.util.Util;"
+        ],
+        [
+          "\\bnet\\.minecraft\\.Util\\.",
+          "net.minecraft.util.Util."
+        ]
+      ]
+    },
+    {
+      "if": "NEOFORGE and MC>=12111",
+      "java": [
+        [
+          "FMLEnvironment\\.dist\\b",
+          "FMLEnvironment.getDist()"
+        ]
+      ]
+    },
+    {
+      "if": "MC>=260100",
+      "java": [
+        [
+          "\\bGuiGraphics\\b",
+          "GuiGraphicsExtractor"
+        ],
+        [
+          "public void render\\(GuiGraphicsExtractor (\\w+), int (\\w+), int (\\w+), float (\\w+)\\)",
+          "public void extractRenderState(GuiGraphicsExtractor \\1, int \\2, int \\3, float \\4)"
+        ],
+        [
+          "\\bsuper\\.render\\((\\w+), ",
+          "super.extractRenderState(\\1, "
+        ],
+        [
+          "\\brenderBackground\\(",
+          "extractBackground("
+        ],
+        [
+          "\\brenderWidget\\(",
+          "extractWidgetRenderState("
+        ],
+        [
+          "\\brenderContents\\(",
+          "extractContents("
+        ],
+        [
+          "\\brenderDefaultSprite\\(",
+          "extractDefaultSprite("
+        ],
+        [
+          "\\bout\\.drawString\\(",
+          "out.text("
+        ],
+        [
+          "\\bout\\.drawCenteredString\\(",
+          "out.centeredText("
+        ]
+      ]
+    },
+    {
+      "if": "FABRIC and MC>=260100",
+      "java": [
+        [
+          "Screens\\.getButtons\\(",
+          "Screens.getWidgets("
+        ]
+      ]
+    },
+    {
+      "if": "MC>=260200",
+      "java": [
+        [
+          "(\\bminecraft|\\bmc|Minecraft\\.getInstance\\(\\)|this\\.minecraft)\\.setScreen\\(",
+          "\\1.gui.setScreen("
+        ],
+        [
+          "(\\bminecraft|\\bmc|Minecraft\\.getInstance\\(\\)|this\\.minecraft)\\.screen\\b(?!\\()",
+          "\\1.gui.screen()"
+        ]
+      ]
+    },
+    {
+      "if": "FORGE and MC>=260100",
+      "java": [
+        [
+          "\\bModList\\.get\\(\\)\\.",
+          "ModList."
+        ]
+      ]
+    },
+    {
+      "if": "FORGE and MC>=260100",
+      "post": true,
+      "java": [
+        [
+          "RegisterKeyMappingsEvent\\.getBus\\(modBus\\)",
+          "RegisterKeyMappingsEvent.BUS"
+        ]
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "neoforge-1.21.1",
+      "loader": "neoforge",
+      "mc": "1.21.1",
+      "java": 21,
+      "run_java": 21,
+      "gradle": "9.2.1",
+      "flags": {
+        "MODMENU": false,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx2G",
+        "neo_version": "21.1.264",
+        "mdg_version": "2.0.148",
+        "minecraft_version_range": "[1.21.1]",
+        "loader_version_range": "[1,)",
+        "parchment_minecraft_version": "1.21.1",
+        "parchment_mappings_version": "2024.11.17"
+      },
+      "vars": {
+        "NEO_MIN": "21.1",
+        "MIXIN_JAVA": 21,
+        "FOOJAY": "1.0.0"
+      }
+    },
+    {
+      "id": "forge-1.20.1",
+      "loader": "forge",
+      "mc": "1.20.1",
+      "java": 17,
+      "run_java": 17,
+      "gradle": "8.8",
+      "flags": {
+        "MODMENU": false,
+        "DOWNGRADE": false,
+        "REFMAP": true,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx3G",
+        "org.gradle.daemon": "false",
+        "forge_version": "47.3.0",
+        "fg_version": "[6.0,6.2)",
+        "mapping_channel": "official",
+        "mapping_version": "1.20.1"
+      },
+      "vars": {
+        "FORGE_MAJOR": 47,
+        "MC_RANGE": "[1.20.1,1.21)",
+        "MIXIN_JAVA": 17,
+        "FOOJAY": "0.7.0",
+        "PACK_FORMAT": 15
+      }
+    },
+    {
+      "id": "forge-1.21.1",
+      "loader": "forge",
+      "mc": "1.21.1",
+      "java": 21,
+      "run_java": 21,
+      "gradle": "8.10.2",
+      "flags": {
+        "MODMENU": false,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx3G",
+        "org.gradle.daemon": "false",
+        "forge_version": "52.1.20",
+        "fg_version": "[6.0.24,6.2)",
+        "mapping_channel": "official",
+        "mapping_version": "1.21.1"
+      },
+      "vars": {
+        "FORGE_MAJOR": 52,
+        "MC_RANGE": "[1.21.1]",
+        "MIXIN_JAVA": 21,
+        "FOOJAY": "0.7.0",
+        "PACK_FORMAT": 15
+      }
+    },
+    {
+      "id": "fabric-1.21.1",
+      "loader": "fabric",
+      "mc": "1.21.1",
+      "java": 21,
+      "run_java": 25,
+      "gradle": "9.8.2",
+      "flags": {
+        "MODMENU": true,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx2G",
+        "loader_version": "0.16.14",
+        "loom_version": "1.19.7",
+        "fabric_version": "0.116.18+1.21.1",
+        "compile_only": "com.terraformersmc:modmenu:11.0.3"
+      },
+      "vars": {
+        "MIXIN_JAVA": 21
+      }
+    },
+    {
+      "id": "fabric-1.20.1",
+      "loader": "fabric",
+      "mc": "1.20.1",
+      "java": 17,
+      "run_java": 25,
+      "gradle": "9.8.2",
+      "flags": {
+        "MODMENU": true,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx2G",
+        "loader_version": "0.16.14",
+        "loom_version": "1.19.7",
+        "fabric_version": "0.92.12+1.20.1",
+        "compile_only": "com.terraformersmc:modmenu:7.2.2"
+      },
+      "vars": {
+        "MIXIN_JAVA": 17
+      }
+    },
+    {
+      "id": "neoforge-1.20.4",
+      "loader": "neoforge",
+      "mc": "1.20.4",
+      "java": 17,
+      "run_java": 21,
+      "gradle": "9.2.1",
+      "flags": {
+        "MODMENU": false,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx2G",
+        "neo_version": "20.4.253",
+        "mdg_version": "2.0.149",
+        "minecraft_version_range": "[1.20.4]",
+        "loader_version_range": "[1,)",
+        "parchment_minecraft_version": "1.20.4",
+        "parchment_mappings_version": "2024.04.14"
+      },
+      "vars": {
+        "NEO_MIN": "20.4",
+        "MIXIN_JAVA": 17,
+        "FOOJAY": "1.0.0"
+      }
+    },
+    {
+      "id": "forge-1.20.4",
+      "loader": "forge",
+      "mc": "1.20.4",
+      "java": 17,
+      "run_java": 17,
+      "gradle": "8.10.2",
+      "flags": {
+        "MODMENU": false,
+        "DOWNGRADE": false,
+        "REFMAP": true,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx3G",
+        "org.gradle.daemon": "false",
+        "forge_version": "49.2.13",
+        "fg_version": "[6.0,6.2)",
+        "mapping_channel": "official",
+        "mapping_version": "1.20.4"
+      },
+      "vars": {
+        "FORGE_MAJOR": 49,
+        "MC_RANGE": "[1.20.4]",
+        "MIXIN_JAVA": 17,
+        "FOOJAY": "0.7.0",
+        "PACK_FORMAT": 22
+      }
+    },
+    {
+      "id": "fabric-1.20.4",
+      "loader": "fabric",
+      "mc": "1.20.4",
+      "java": 17,
+      "run_java": 25,
+      "gradle": "9.8.2",
+      "flags": {
+        "MODMENU": true,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx2G",
+        "loader_version": "0.16.14",
+        "loom_version": "1.19.7",
+        "fabric_version": "0.97.3+1.20.4",
+        "compile_only": "com.terraformersmc:modmenu:9.2.0"
+      },
+      "vars": {
+        "MIXIN_JAVA": 17
+      }
+    },
+    {
+      "id": "forge-1.19.4",
+      "loader": "forge",
+      "mc": "1.19.4",
+      "java": 17,
+      "run_java": 17,
+      "gradle": "8.10.2",
+      "flags": {
+        "MODMENU": false,
+        "DOWNGRADE": false,
+        "REFMAP": true,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx3G",
+        "org.gradle.daemon": "false",
+        "forge_version": "45.4.0",
+        "fg_version": "[6.0,6.2)",
+        "mapping_channel": "official",
+        "mapping_version": "1.19.4"
+      },
+      "vars": {
+        "FORGE_MAJOR": 45,
+        "MC_RANGE": "[1.19.4]",
+        "MIXIN_JAVA": 17,
+        "FOOJAY": "0.7.0",
+        "PACK_FORMAT": 13
+      }
+    },
+    {
+      "id": "fabric-1.19.4",
+      "loader": "fabric",
+      "mc": "1.19.4",
+      "java": 17,
+      "run_java": 25,
+      "gradle": "9.8.2",
+      "flags": {
+        "MODMENU": true,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx2G",
+        "loader_version": "0.16.14",
+        "loom_version": "1.19.7",
+        "fabric_version": "0.87.2+1.19.4",
+        "compile_only": "com.terraformersmc:modmenu:6.3.1"
+      },
+      "vars": {
+        "MIXIN_JAVA": 17
+      }
+    },
+    {
+      "id": "forge-1.19.2",
+      "loader": "forge",
+      "mc": "1.19.2",
+      "java": 17,
+      "run_java": 17,
+      "gradle": "8.10.2",
+      "flags": {
+        "MODMENU": false,
+        "DOWNGRADE": false,
+        "REFMAP": true,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx3G",
+        "org.gradle.daemon": "false",
+        "forge_version": "43.5.0",
+        "fg_version": "[6.0,6.2)",
+        "mapping_channel": "official",
+        "mapping_version": "1.19.2"
+      },
+      "vars": {
+        "FORGE_MAJOR": 43,
+        "MC_RANGE": "[1.19.2]",
+        "MIXIN_JAVA": 17,
+        "FOOJAY": "0.7.0",
+        "PACK_FORMAT": 9
+      }
+    },
+    {
+      "id": "fabric-1.19.2",
+      "loader": "fabric",
+      "mc": "1.19.2",
+      "java": 17,
+      "run_java": 25,
+      "gradle": "9.8.2",
+      "flags": {
+        "MODMENU": true,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx2G",
+        "loader_version": "0.16.14",
+        "loom_version": "1.19.7",
+        "fabric_version": "0.77.0+1.19.2",
+        "compile_only": "com.terraformersmc:modmenu:4.1.2"
+      },
+      "vars": {
+        "MIXIN_JAVA": 17
+      }
+    },
+    {
+      "id": "forge-1.18.2",
+      "loader": "forge",
+      "mc": "1.18.2",
+      "java": 17,
+      "run_java": 17,
+      "gradle": "8.10.2",
+      "flags": {
+        "MODMENU": false,
+        "DOWNGRADE": false,
+        "REFMAP": true,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx3G",
+        "org.gradle.daemon": "false",
+        "forge_version": "40.3.0",
+        "fg_version": "[6.0,6.2)",
+        "mapping_channel": "official",
+        "mapping_version": "1.18.2"
+      },
+      "vars": {
+        "FORGE_MAJOR": 40,
+        "MC_RANGE": "[1.18.2]",
+        "MIXIN_JAVA": 17,
+        "FOOJAY": "0.7.0",
+        "PACK_FORMAT": 8
+      }
+    },
+    {
+      "id": "fabric-1.18.2",
+      "loader": "fabric",
+      "mc": "1.18.2",
+      "java": 17,
+      "run_java": 25,
+      "gradle": "9.8.2",
+      "flags": {
+        "MODMENU": true,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx2G",
+        "loader_version": "0.16.14",
+        "loom_version": "1.19.7",
+        "fabric_version": "0.77.0+1.18.2",
+        "compile_only": "com.terraformersmc:modmenu:3.2.5"
+      },
+      "vars": {
+        "MIXIN_JAVA": 17
+      }
+    },
+    {
+      "id": "neoforge-1.21.4",
+      "loader": "neoforge",
+      "mc": "1.21.4",
+      "java": 21,
+      "run_java": 21,
+      "gradle": "9.2.1",
+      "flags": {
+        "MODMENU": false,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx2G",
+        "neo_version": "21.4.161",
+        "mdg_version": "2.0.148",
+        "minecraft_version_range": "[1.21.4]",
+        "loader_version_range": "[1,)"
+      },
+      "vars": {
+        "NEO_MIN": "21.4",
+        "MIXIN_JAVA": 21,
+        "FOOJAY": "1.0.0"
+      }
+    },
+    {
+      "id": "forge-1.21.4",
+      "loader": "forge",
+      "mc": "1.21.4",
+      "java": 21,
+      "run_java": 21,
+      "gradle": "8.12.1",
+      "flags": {
+        "MODMENU": false,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx3G",
+        "org.gradle.daemon": "false",
+        "forge_version": "54.1.22",
+        "fg_version": "[6.0.24,6.2)",
+        "mapping_channel": "official",
+        "mapping_version": "1.21.4"
+      },
+      "vars": {
+        "FORGE_MAJOR": 54,
+        "MC_RANGE": "[1.21.4]",
+        "MIXIN_JAVA": 21,
+        "FOOJAY": "0.7.0",
+        "PACK_FORMAT": 46
+      }
+    },
+    {
+      "id": "fabric-1.21.4",
+      "loader": "fabric",
+      "mc": "1.21.4",
+      "java": 21,
+      "run_java": 25,
+      "gradle": "9.8.2",
+      "flags": {
+        "MODMENU": true,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx2G",
+        "loader_version": "0.16.14",
+        "loom_version": "1.19.7",
+        "fabric_version": "0.119.4+1.21.4",
+        "compile_only": "com.terraformersmc:modmenu:13.0.3"
+      },
+      "vars": {
+        "MIXIN_JAVA": 21
+      }
+    },
+    {
+      "id": "neoforge-1.20.6",
+      "loader": "neoforge",
+      "mc": "1.20.6",
+      "java": 21,
+      "run_java": 21,
+      "gradle": "9.2.1",
+      "flags": {
+        "MODMENU": false,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx2G",
+        "neo_version": "20.6.144",
+        "mdg_version": "2.0.148",
+        "minecraft_version_range": "[1.20.6]",
+        "loader_version_range": "[1,)"
+      },
+      "vars": {
+        "NEO_MIN": "20.6",
+        "MIXIN_JAVA": 21,
+        "FOOJAY": "1.0.0"
+      }
+    },
+    {
+      "id": "forge-1.20.6",
+      "loader": "forge",
+      "mc": "1.20.6",
+      "java": 21,
+      "run_java": 21,
+      "gradle": "8.10.2",
+      "flags": {
+        "MODMENU": false,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx3G",
+        "org.gradle.daemon": "false",
+        "forge_version": "50.2.15",
+        "fg_version": "[6.0.24,6.2)",
+        "mapping_channel": "official",
+        "mapping_version": "1.20.6"
+      },
+      "vars": {
+        "FORGE_MAJOR": 50,
+        "MC_RANGE": "[1.20.6]",
+        "MIXIN_JAVA": 21,
+        "FOOJAY": "0.7.0",
+        "PACK_FORMAT": 32
+      }
+    },
+    {
+      "id": "fabric-1.20.6",
+      "loader": "fabric",
+      "mc": "1.20.6",
+      "java": 21,
+      "run_java": 25,
+      "gradle": "9.8.2",
+      "flags": {
+        "MODMENU": true,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx2G",
+        "loader_version": "0.16.14",
+        "loom_version": "1.19.7",
+        "fabric_version": "0.100.8+1.20.6",
+        "compile_only": "com.terraformersmc:modmenu:10.0.0"
+      },
+      "vars": {
+        "MIXIN_JAVA": 21
+      }
+    },
+    {
+      "id": "neoforge-1.21.8",
+      "loader": "neoforge",
+      "mc": "1.21.8",
+      "java": 21,
+      "run_java": 21,
+      "gradle": "9.2.1",
+      "flags": {
+        "MODMENU": false,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx2G",
+        "neo_version": "21.8.57",
+        "mdg_version": "2.0.149",
+        "minecraft_version_range": "[1.21.8]",
+        "loader_version_range": "[1,)"
+      },
+      "vars": {
+        "NEO_MIN": "21.8",
+        "MIXIN_JAVA": 21,
+        "FOOJAY": "1.0.0"
+      }
+    },
+    {
+      "id": "forge-1.21.8",
+      "loader": "forge",
+      "mc": "1.21.8",
+      "java": 21,
+      "run_java": 21,
+      "gradle": "9.8.2",
+      "flags": {
+        "MODMENU": false,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx3G",
+        "org.gradle.daemon": "false",
+        "forge_version": "58.1.26",
+        "net.minecraftforge.gradle.merge-source-sets": "true"
+      },
+      "vars": {
+        "FORGE_MAJOR": 58,
+        "MC_RANGE": "[1.21.8]",
+        "MIXIN_JAVA": 21,
+        "FOOJAY": "1.0.0",
+        "PACK_FORMAT": 0
+      }
+    },
+    {
+      "id": "fabric-1.21.8",
+      "loader": "fabric",
+      "mc": "1.21.8",
+      "java": 21,
+      "run_java": 25,
+      "gradle": "9.8.2",
+      "flags": {
+        "MODMENU": true,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx2G",
+        "loader_version": "0.16.14",
+        "loom_version": "1.19.7",
+        "fabric_version": "0.136.1+1.21.8",
+        "compile_only": "com.terraformersmc:modmenu:15.0.0"
+      },
+      "vars": {
+        "MIXIN_JAVA": 21
+      }
+    },
+    {
+      "id": "neoforge-1.21.11",
+      "loader": "neoforge",
+      "mc": "1.21.11",
+      "java": 21,
+      "run_java": 21,
+      "gradle": "9.2.1",
+      "flags": {
+        "MODMENU": false,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx2G",
+        "neo_version": "21.11.48",
+        "mdg_version": "2.0.149",
+        "minecraft_version_range": "[1.21.11]",
+        "loader_version_range": "[1,)"
+      },
+      "vars": {
+        "NEO_MIN": "21.11",
+        "MIXIN_JAVA": 21,
+        "FOOJAY": "1.0.0"
+      }
+    },
+    {
+      "id": "forge-1.21.11",
+      "loader": "forge",
+      "mc": "1.21.11",
+      "java": 21,
+      "run_java": 25,
+      "gradle": "9.8.2",
+      "flags": {
+        "MODMENU": false,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx3G",
+        "org.gradle.daemon": "false",
+        "forge_version": "61.2.5",
+        "net.minecraftforge.gradle.merge-source-sets": "true"
+      },
+      "vars": {
+        "FORGE_MAJOR": 61,
+        "MC_RANGE": "[1.21.11]",
+        "MIXIN_JAVA": 21,
+        "FOOJAY": "1.0.0",
+        "PACK_FORMAT": 0
+      }
+    },
+    {
+      "id": "fabric-1.21.11",
+      "loader": "fabric",
+      "mc": "1.21.11",
+      "java": 21,
+      "run_java": 25,
+      "gradle": "9.8.2",
+      "flags": {
+        "MODMENU": true,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx2G",
+        "loader_version": "0.16.14",
+        "loom_version": "1.19.7",
+        "fabric_version": "0.141.6+1.21.11",
+        "compile_only": "com.terraformersmc:modmenu:17.0.0"
+      },
+      "vars": {
+        "MIXIN_JAVA": 21
+      }
+    },
+    {
+      "id": "neoforge-26.1.2",
+      "loader": "neoforge",
+      "mc": "26.1.2",
+      "java": 25,
+      "run_java": 25,
+      "gradle": "9.2.1",
+      "flags": {
+        "MODMENU": false,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx2G",
+        "neo_version": "26.1.2.130",
+        "mdg_version": "2.0.149",
+        "minecraft_version_range": "[26.1.2]",
+        "loader_version_range": "[1,)"
+      },
+      "vars": {
+        "NEO_MIN": "26.1.2",
+        "MIXIN_JAVA": 25,
+        "FOOJAY": "1.0.0"
+      }
+    },
+    {
+      "id": "forge-26.1.2",
+      "loader": "forge",
+      "mc": "26.1.2",
+      "java": 25,
+      "run_java": 25,
+      "gradle": "9.8.2",
+      "flags": {
+        "MODMENU": false,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx3G",
+        "org.gradle.daemon": "false",
+        "forge_version": "64.1.6",
+        "net.minecraftforge.gradle.merge-source-sets": "true"
+      },
+      "vars": {
+        "FORGE_MAJOR": 64,
+        "MC_RANGE": "[26.1.2]",
+        "MIXIN_JAVA": 25,
+        "FOOJAY": "1.0.0",
+        "PACK_FORMAT": 0
+      }
+    },
+    {
+      "id": "fabric-26.1.2",
+      "loader": "fabric",
+      "mc": "26.1.2",
+      "java": 25,
+      "run_java": 25,
+      "gradle": "9.8.2",
+      "flags": {
+        "MODMENU": true,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx2G",
+        "loader_version": "0.20.1",
+        "loom_version": "1.19.7",
+        "fabric_version": "0.155.3+26.1.2",
+        "compile_only": "com.terraformersmc:modmenu:18.0.2"
+      },
+      "vars": {
+        "MIXIN_JAVA": 25
+      }
+    },
+    {
+      "id": "neoforge-26.2",
+      "loader": "neoforge",
+      "mc": "26.2",
+      "java": 25,
+      "run_java": 25,
+      "gradle": "9.2.1",
+      "flags": {
+        "MODMENU": false,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx2G",
+        "neo_version": "26.2.0.95",
+        "mdg_version": "2.0.149",
+        "minecraft_version_range": "[26.2]",
+        "loader_version_range": "[1,)"
+      },
+      "vars": {
+        "NEO_MIN": "26.2.0",
+        "MIXIN_JAVA": 25,
+        "FOOJAY": "1.0.0"
+      }
+    },
+    {
+      "id": "forge-26.2",
+      "loader": "forge",
+      "mc": "26.2",
+      "java": 25,
+      "run_java": 25,
+      "gradle": "9.8.2",
+      "flags": {
+        "MODMENU": false,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx3G",
+        "org.gradle.daemon": "false",
+        "forge_version": "65.1.6",
+        "net.minecraftforge.gradle.merge-source-sets": "true"
+      },
+      "vars": {
+        "FORGE_MAJOR": 65,
+        "MC_RANGE": "[26.2]",
+        "MIXIN_JAVA": 25,
+        "FOOJAY": "1.0.0",
+        "PACK_FORMAT": 0
+      }
+    },
+    {
+      "id": "fabric-26.2",
+      "loader": "fabric",
+      "mc": "26.2",
+      "java": 25,
+      "run_java": 25,
+      "gradle": "9.8.2",
+      "flags": {
+        "MODMENU": true,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx2G",
+        "loader_version": "0.20.1",
+        "loom_version": "1.19.7",
+        "fabric_version": "0.161.0+26.2",
+        "compile_only": "com.terraformersmc:modmenu:20.0.4"
+      },
+      "vars": {
+        "MIXIN_JAVA": 25
+      }
+    },
+    {
+      "id": "neoforge-26.3",
+      "loader": "neoforge",
+      "mc": "26.3",
+      "java": 25,
+      "run_java": 25,
+      "gradle": "9.2.1",
+      "flags": {
+        "MODMENU": false,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx2G",
+        "neo_version": "26.3.0.119",
+        "mdg_version": "2.0.149",
+        "minecraft_version_range": "[26.3]",
+        "loader_version_range": "[1,)"
+      },
+      "vars": {
+        "NEO_MIN": "26.3.0",
+        "MIXIN_JAVA": 25,
+        "FOOJAY": "1.0.0"
+      }
+    },
+    {
+      "id": "forge-26.3",
+      "loader": "forge",
+      "mc": "26.3",
+      "java": 25,
+      "run_java": 25,
+      "gradle": "9.8.2",
+      "flags": {
+        "MODMENU": false,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx3G",
+        "org.gradle.daemon": "false",
+        "forge_version": "66.1.9",
+        "net.minecraftforge.gradle.merge-source-sets": "true"
+      },
+      "vars": {
+        "FORGE_MAJOR": 66,
+        "MC_RANGE": "[26.3]",
+        "MIXIN_JAVA": 25,
+        "FOOJAY": "1.0.0",
+        "PACK_FORMAT": 0
+      }
+    },
+    {
+      "id": "fabric-26.3",
+      "loader": "fabric",
+      "mc": "26.3",
+      "java": 25,
+      "run_java": 25,
+      "gradle": "9.8.2",
+      "flags": {
+        "MODMENU": true,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx2G",
+        "loader_version": "0.20.1",
+        "loom_version": "1.19.7",
+        "fabric_version": "0.168.0+26.3",
+        "compile_only": "com.terraformersmc:modmenu:21.0.2"
+      },
+      "vars": {
+        "MIXIN_JAVA": 25
+      }
+    },
+    {
+      "id": "forge-1.16.5",
+      "loader": "forge",
+      "mc": "1.16.5",
+      "java": 17,
+      "run_java": 21,
+      "gradle": "8.14.3",
+      "flags": {
+        "MODMENU": false,
+        "DOWNGRADE": true,
+        "REFMAP": true,
+        "ARCHLOOM": true
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx3G",
+        "loom.platform": "forge",
+        "forge_version": "36.2.42"
+      },
+      "vars": {
+        "FORGE_MAJOR": 36,
+        "MC_RANGE": "[1.16.5]",
+        "MIXIN_JAVA": 8,
+        "MIN_JAVA": 8,
+        "FOOJAY": "0.7.0",
+        "PACK_FORMAT": 6
+      }
+    },
+    {
+      "id": "fabric-1.16.5",
+      "loader": "fabric",
+      "mc": "1.16.5",
+      "java": 17,
+      "run_java": 25,
+      "gradle": "9.8.2",
+      "flags": {
+        "MODMENU": true,
+        "DOWNGRADE": true,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx2G",
+        "loader_version": "0.16.14",
+        "loom_version": "1.19.7",
+        "fabric_version": "0.42.0+1.16",
+        "compile_only": "com.terraformersmc:modmenu:1.16.23"
+      },
+      "vars": {
+        "MIXIN_JAVA": 8,
+        "MIN_JAVA": 8
+      }
+    },
+    {
+      "id": "forge-1.12.2",
+      "loader": "forge",
+      "mc": "1.12.2",
+      "java": 17,
+      "run_java": 25,
+      "gradle": "9.7.0",
+      "flags": {
+        "MODMENU": false,
+        "DOWNGRADE": true,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx3G",
+        "forge_version": "14.23.5.2860"
+      },
+      "vars": {
+        "PACK_FORMAT": 3,
+        "FOOJAY": "1.0.0",
+        "MIN_JAVA": 8
+      },
+      "overlay": [
+        "master-legacy"
+      ],
+      "exclude": [
+        "src/main/java/com/eeeeeeruki/claudeupdater/compat/*",
+        "src/main/java/com/eeeeeeruki/claudeupdater/client/BaseScreen.java",
+        "src/main/java/com/eeeeeeruki/claudeupdater/client/ClientHooks.java",
+        "src/main/java/com/eeeeeeruki/claudeupdater/client/Keys.java",
+        "src/main/java/com/eeeeeeruki/claudeupdater/client/UpdateIconButton.java"
+      ]
+    }
+  ]
+}

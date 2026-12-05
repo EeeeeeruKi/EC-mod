@@ -1,0 +1,15 @@
+[
+  {
+    "modid": "claudeupdater",
+    "name": "Claude MOD Updater",
+    "description": "起動時に MOD ライブラリの新しい版を確認し、選んだ MOD をダウンロードします。入れ替えはゲームを終了したあとに行われ、次の起動から新しい版になります。Ctrl+U（ワールドの中でも使えます）か、タイトル画面・ポーズ画面の更新ボタン、MOD一覧の「Config」ボタンから、いつでも確認し直せます。",
+    "version": "${mod_version}",
+    "mcversion": "${minecraft_version}",
+    "url": "https://github.com/EeeeeeruKi/EC-mod",
+    "authorList": ["EeeeeeruKi"],
+    "credits": "",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": []
+  }
+]

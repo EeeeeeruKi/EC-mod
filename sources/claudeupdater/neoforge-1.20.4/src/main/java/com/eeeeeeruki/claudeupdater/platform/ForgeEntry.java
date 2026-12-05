@@ -1,0 +1,72 @@
+package com.eeeeeeruki.claudeupdater.platform;
+
+import com.eeeeeeruki.claudeupdater.ClaudeUpdater;
+import com.eeeeeeruki.claudeupdater.core.Env;
+import com.eeeeeeruki.claudeupdater.core.InstalledMod;
+import com.eeeeeeruki.claudeupdater.core.Log;
+import com.eeeeeeruki.claudeupdater.core.UpdaterCore;
+import com.mojang.logging.LogUtils;
+import org.slf4j.Logger;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.ModLoadingContext;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.neoforgespi.language.IModInfo;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+/** Forge and NeoForge entry point: starts the update check, and on the client the keys, buttons and screens. */
+@Mod(ClaudeUpdater.MODID)
+public class ForgeEntry {
+    private static final Logger LOGGER = LogUtils.getLogger();
+
+    public ForgeEntry() {
+        IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+        Log.info = s -> LOGGER.info(s);
+        Log.warn = s -> LOGGER.warn(s);
+
+        // optional on the other side: clients and servers do not both need it
+
+        Path mods = FMLPaths.MODSDIR.get().toAbsolutePath().normalize();
+        Env env = new Env(FMLPaths.GAMEDIR.get().toAbsolutePath().normalize(), mods, ClaudeUpdater.MC_VERSION, ClaudeUpdater.LOADER, selfJar());
+        List<InstalledMod> installed = new ArrayList<>();
+        Set<String> loaded = new HashSet<>();
+        readMods(mods, installed, loaded);
+        UpdaterCore.start(env, installed, loaded, FMLEnvironment.dist.isDedicatedServer());
+
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            ForgeClient.init(modBus);
+        }
+    }
+
+    private static Path selfJar() {
+        try {
+            return ModList.get().getModFileById(ClaudeUpdater.MODID).getFile().getFilePath();
+        } catch (Throwable t) {
+            LOGGER.warn("Claude MOD Updater: could not find its own jar: " + t);
+            return null;
+        }
+    }
+
+    /** Every loaded mod ID, and the mods whose jar sits directly in the mods folder (not the loader, not jar-in-jar). */
+    private static void readMods(Path mods, List<InstalledMod> installed, Set<String> loaded) {
+        for (IModInfo info : ModList.get().getMods()) {
+            loaded.add(info.getModId());
+            try {
+                Path jar = info.getOwningFile().getFile().getFilePath().toAbsolutePath().normalize();
+                if (!Files.isRegularFile(jar) || !mods.equals(jar.getParent())) continue;
+                installed.add(new InstalledMod(info.getModId(), info.getDisplayName(), info.getVersion().toString(), jar));
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+}

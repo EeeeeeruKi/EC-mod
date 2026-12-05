@@ -1,0 +1,60 @@
+"""master の条件（//#if など）を、ある版の値で展開する。gen.py と検証で使う。"""
+import re
+
+def make_env(t):
+    env = {'FABRIC': t['loader'] == 'fabric', 'FORGE': t['loader'] == 'forge', 'NEOFORGE': t['loader'] == 'neoforge',
+           'MC': t['mc_code'], 'JAVA': t.get('java', 21)}
+    for k, v in t.get('flags', {}).items():
+        env[k] = v
+    # NEO21: 1.20.5 からの NeoForge（独自のイベントや通信）。FORGELIKE: Forge と、Forge とほぼ同じ書き方の NeoForge 1.20.4
+    env['NEO21'] = env['NEOFORGE'] and env['MC'] >= 12005
+    env['FORGELIKE'] = (env['FORGE'] and env['MC'] >= 11300) or (env['NEOFORGE'] and env['MC'] < 12005)
+    # SPAWN_MIXIN: 自然スポーンのイベントがない版（Fabric と、MobSpawnEvent より前の Forge）は mixin で見る
+    env['FEB7'] = env['FORGE'] and env['MC'] >= 12106
+    env['SPAWN_MIXIN'] = env['FABRIC'] or (env['FORGE'] and env['MC'] < 11904)
+    # LEGACY: 1.12.2（名前も仕組みも別物なので、master-legacy/ のファイルで大部分を置きかえる）
+    env['LEGACY'] = env['FORGE'] and env['MC'] < 11300
+    return env
+
+def ev(expr, env, where):
+    try:
+        return bool(eval(expr, {'__builtins__': {}}, env))
+    except Exception as e:
+        raise SystemExit(f'{where}: bad condition "{expr}": {e}')
+
+def process(text, env, where=''):
+    """None を返したら、そのファイルはこの版には入れない。"""
+    lines = text.splitlines(keepends=True)
+    if lines and lines[0].lstrip().startswith('//#file-if '):
+        if not ev(lines[0].strip()[len('//#file-if '):], env, where):
+            return None
+        lines = lines[1:]
+    out, stack, active = [], [], True
+    for n, line in enumerate(lines, 1):
+        s = line.strip()
+        if s.startswith('//#if '):
+            c = ev(s[6:], env, f'{where}:{n}')
+            stack.append([active, c])
+            active = active and c
+        elif s.startswith('//#elif '):
+            if not stack:
+                raise SystemExit(f'{where}:{n}: elif without if')
+            parent, taken = stack[-1]
+            c = (not taken) and ev(s[8:], env, f'{where}:{n}')
+            active = parent and c
+            stack[-1][1] = taken or c
+        elif s == '//#else':
+            if not stack:
+                raise SystemExit(f'{where}:{n}: else without if')
+            parent, taken = stack[-1]
+            active = parent and not taken
+            stack[-1][1] = True
+        elif s == '//#endif':
+            if not stack:
+                raise SystemExit(f'{where}:{n}: endif without if')
+            active = stack.pop()[0]
+        elif active:
+            out.append(line)
+    if stack:
+        raise SystemExit(f'{where}: missing //#endif')
+    return ''.join(out)

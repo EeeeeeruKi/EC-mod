@@ -1,0 +1,93 @@
+// Forge 1.12.2（RetroFuturaGradle: MCP の名前で作って、ゲームの名前（SRG）に付け替える）
+// Java 17 の書き方で作ってから JvmDowngrader で Java 8 向けに直し、それを SRG に付け替える
+plugins {
+    id 'java'
+    id 'com.gtnewhorizons.retrofuturagradle' version '2.0.3'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = "${mod_id}-forge-${minecraft_version}"
+}
+
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(8))
+        vendor.set(JvmVendorSpec.AZUL)
+    }
+}
+
+minecraft {
+    mcVersion.set('1.12.2')
+    mcpMappingChannel.set('stable')
+    mcpMappingVersion.set('39')
+    username.set('Developer')
+}
+
+tasks.named('compileJava', JavaCompile).configure {
+    javaCompiler = javaToolchains.compilerFor { languageVersion.set(JavaLanguageVersion.of(17)) }
+    sourceCompatibility = '17'
+    targetCompatibility = '17'
+    options.release = 17
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    var replaceProperties = [
+            mod_id     : mod_id,
+            mod_name   : mod_name,
+            mod_version: mod_version,
+            minecraft_version: minecraft_version,
+    ]
+    inputs.properties replaceProperties
+    filteringCharset = 'UTF-8'
+    filesMatching(['mcmod.info']) {
+        expand replaceProperties
+    }
+}
+
+repositories {
+    maven { name = 'wagyourtail'; url = 'https://maven.wagyourtail.xyz/releases' }
+    mavenCentral()
+}
+configurations { jvmdg }
+dependencies { jvmdg 'xyz.wagyourtail.jvmdowngrader:jvmdowngrader:2.0.1:all' }
+
+def downgradedFile = layout.buildDirectory.file('jvmdg/downgraded.jar')
+tasks.register('downgradeJar8', JavaExec) {
+    dependsOn 'jar'
+    def input = tasks.named('jar', Jar).flatMap { it.archiveFile }
+    def cp = sourceSets.main.compileClasspath
+    inputs.file(input)
+    outputs.file(downgradedFile)
+    classpath = configurations.jvmdg
+    mainClass = 'xyz.wagyourtail.jvmdg.cli.Main'
+    javaLauncher = javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(17)) }
+    doFirst {
+        downgradedFile.get().asFile.parentFile.mkdirs()
+        def a = ['-c', '52', 'downgrade', '-t', input.get().asFile.path, downgradedFile.get().asFile.path]
+        cp.files.findAll { it.exists() }.each { a += ['-cp', it.path] }
+        args = a
+    }
+}
+tasks.named('reobfJar').configure {
+    dependsOn 'downgradeJar8'
+    inputJar.set(downgradedFile)
+    archiveClassifier = 'reobf'
+}
+tasks.register('shadeJar8', JavaExec) {
+    dependsOn 'reobfJar'
+    def input = tasks.named('reobfJar').flatMap { it.archiveFile }
+    def output = layout.buildDirectory.file("libs/${mod_id}-forge-${minecraft_version}-${mod_version}.jar")
+    inputs.file(input)
+    outputs.file(output)
+    classpath = configurations.jvmdg
+    mainClass = 'xyz.wagyourtail.jvmdg.cli.Main'
+    javaLauncher = javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(17)) }
+    doFirst {
+        args = ['-c', '52', 'shade', '-p', 'com/eeeeeeruki/claudeupdater/jvmdg/', '-t', input.get().asFile.path, output.get().asFile.path]
+    }
+}
+tasks.named('build') { dependsOn 'shadeJar8' }
