@@ -2,7 +2,6 @@ package com.eeeeeeruki.minecrafttweak.client;
 
 import com.eeeeeeruki.minecrafttweak.core.Feedback;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -18,12 +17,10 @@ import net.minecraft.network.chat.Component;
 public class FeedbackScreen extends Screen {
     private final Screen parent;
     private EditBox subjectBox, bodyBox;
-    private Button sendButton;
     private static Feedback.Kind kind = Feedback.Kind.BUG;
     // 画面の大きさが変わって作り直しても、書いた文章が消えないように残しておく
     private static String keptSubject = "", keptBody = "";
     private Component message = Component.empty();
-    private boolean sending;
 
     public FeedbackScreen(Screen parent) {
         super(Component.translatable("minecrafttweak.feedback.title"));
@@ -60,11 +57,19 @@ public class FeedbackScreen extends Screen {
         bodyBox.setValue(keptBody);
         addRenderableWidget(bodyBox);
 
-        sendButton = addRenderableWidget(Button.builder(Component.translatable("minecrafttweak.feedback.send"), b -> send())
-                .bounds(left, top + 104, w, 20)
+        int half = (w - 4) / 2;
+        addRenderableWidget(Button.builder(Component.translatable("minecrafttweak.feedback.send"), b -> send())
+                .bounds(left, top + 104, half, 20)
                 .tooltip(Tooltip.create(Component.translatable("minecrafttweak.feedback.send.tooltip")))
                 .build());
-        sendButton.active = !sending;
+        addRenderableWidget(Button.builder(Component.translatable("minecrafttweak.feedback.list"), b -> {
+                    keep();
+                    if (minecraft != null) {
+                        minecraft.setScreen(new FeedbackListScreen(this));
+                    }
+                }).bounds(left + w - half, top + 104, half, 20)
+                .tooltip(Tooltip.create(Component.translatable("minecrafttweak.feedback.list.tooltip")))
+                .build());
 
         addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> onClose())
                 .bounds(width / 2 - 100, height - 30, 200, 20).build());
@@ -79,33 +84,33 @@ public class FeedbackScreen extends Screen {
 
     private void send() {
         keep();
-        sending = true;
-        sendButton.active = false;
-        message = Component.translatable("minecrafttweak.feedback.sending").withStyle(ChatFormatting.GRAY);
-        Feedback.send(kind, keptSubject, keptBody, result -> Minecraft.getInstance().execute(() -> done(result)));
-    }
-
-    private void done(Feedback.Result result) {
-        sending = false;
-        if (sendButton != null) {
-            sendButton.active = true;
+        if (keptSubject.trim().isEmpty() || keptBody.trim().isEmpty()) {
+            message = Component.translatable("minecrafttweak.feedback.empty").withStyle(ChatFormatting.YELLOW);
+            return;
         }
-        switch (result) {
-            case SENT -> {
-                keptSubject = "";
-                keptBody = "";
-                if (subjectBox != null) {
-                    subjectBox.setValue("");
-                    bodyBox.setValue("");
-                }
-                message = Component.translatable("minecrafttweak.feedback.sent").withStyle(ChatFormatting.GREEN);
-            }
-            case EMPTY -> message = Component.translatable("minecrafttweak.feedback.empty").withStyle(ChatFormatting.YELLOW);
-            case TOO_SOON -> message = Component.translatable("minecrafttweak.feedback.too_soon",
-                    (Feedback.cooldownLeftMs() + 999) / 1000).withStyle(ChatFormatting.YELLOW);
-            case NOT_READY -> message = Component.translatable("minecrafttweak.feedback.not_ready").withStyle(ChatFormatting.YELLOW);
-            default -> message = Component.translatable("minecrafttweak.feedback.failed").withStyle(ChatFormatting.RED);
+        long wait = Feedback.cooldownLeftMs();
+        if (wait > 0) {
+            message = Component.translatable("minecrafttweak.feedback.too_soon", (wait + 999) / 1000).withStyle(ChatFormatting.YELLOW);
+            return;
         }
+        byte[] data;
+        try {
+            data = Feedback.saveSent(kind, keptSubject, keptBody);
+        } catch (Exception e) {
+            message = Component.translatable("minecrafttweak.feedback.failed").withStyle(ChatFormatting.RED);
+            return;
+        }
+        // ほかの人のサーバーに入っていて、そこにこのMODがあれば、サーバーのホストにも届ける
+        boolean toServer = com.eeeeeeruki.minecrafttweak.core.HostSettings.active();
+        if (toServer) {
+            com.eeeeeeruki.minecrafttweak.network.ChatImageNetwork.sendUpload(0, 1, Feedback.UPLOAD_CAPTION, data);
+        }
+        keptSubject = "";
+        keptBody = "";
+        subjectBox.setValue("");
+        bodyBox.setValue("");
+        message = Component.translatable(toServer ? "minecrafttweak.feedback.sent_server" : "minecrafttweak.feedback.sent")
+                .withStyle(ChatFormatting.GREEN);
     }
 
     @Override
