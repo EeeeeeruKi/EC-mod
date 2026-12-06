@@ -55,6 +55,9 @@ public class CodeListScreen extends Screen {
         note = Component.empty();
         if (tab == 0) {
             for (Feature feature : Features.all()) {
+                if (!feature.available()) {
+                    continue; // この版で使えない機能は出さない
+                }
                 all.add(new Component[]{
                         Component.literal(feature.number() + " ").withStyle(ChatFormatting.YELLOW)
                                 .append(Component.translatable(feature.nameKey()).withStyle(ChatFormatting.WHITE)),
@@ -83,6 +86,9 @@ public class CodeListScreen extends Screen {
                     }
                 } catch (Throwable t) {
                     usable = false;
+                }
+                if (!usable) {
+                    continue; // 使えない項目は出さない（mod が無いときは上のお知らせだけ）
                 }
                 Component name;
                 try {

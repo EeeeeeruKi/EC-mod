@@ -45,7 +45,7 @@ public class CategoryScreen extends LScreen {
     @Override
     protected void init() {
         rows.clear();
-        List<Feature> all = Features.inCategory(category);
+        List<Feature> all = Features.visibleInCategory(category);
         int rowWidth = Math.min(340, width - 40);
         int rowLeft = (width - rowWidth) / 2;
         int listBottom = height - 64;

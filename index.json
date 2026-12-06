@@ -2482,6 +2482,386 @@
       "summary": "Quark にない小さな改善をたくさん詰め込んでいくためのMODです（Quark があれば連携します。なくても動きます）。機能は最初はすべてオフで、ひとつずつオンにできます。このMOD・Quark・バニラ・Sodium の設定を、短い設定コードでまとめてやりとりできます。",
       "versions": [
         {
+          "version": "1.24.1",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-neoforge/minecrafttweak-neoforge-1.21.1-1.24.1.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.1-1.24.1.jar",
+          "sha256": "c8a0fb49e5de7ef46b9b86b5f23adb04eee7fca3f590150a13bdb02957a42a8b",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-forge/minecrafttweak-forge-1.20.1-1.24.1.jar",
+          "fileName": "minecrafttweak-forge-1.20.1-1.24.1.jar",
+          "sha256": "82b7961cd7c01edd2c916c70ab0b56f028a828425cb602a562587774045f361d",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-forge/minecrafttweak-forge-1.18.2-1.24.1.jar",
+          "fileName": "minecrafttweak-forge-1.18.2-1.24.1.jar",
+          "sha256": "77758f5744f033d9c7983cbcf875107450b33e19235172e2f47abc3c21357f10",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "1.21.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-forge/minecrafttweak-forge-1.21.1-1.24.1.jar",
+          "fileName": "minecrafttweak-forge-1.21.1-1.24.1.jar",
+          "sha256": "ccbcd93ccaff61231ee5c4d5a034683e76e663ab539c171442212fb6410f5773",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "1.21.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-fabric/minecrafttweak-fabric-1.21.1-1.24.1.jar",
+          "fileName": "minecrafttweak-fabric-1.21.1-1.24.1.jar",
+          "sha256": "f2db638ac2911faa9a5aafd34746a9111e854caf69917530f22e78d2481d86f6",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "1.20.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-fabric/minecrafttweak-fabric-1.20.1-1.24.1.jar",
+          "fileName": "minecrafttweak-fabric-1.20.1-1.24.1.jar",
+          "sha256": "0cd921c921d712d99f4e7aa163c19e454b1595106ce71c03fdcd6662d4461871",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "1.20.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-neoforge/minecrafttweak-neoforge-1.20.4-1.24.1.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.4-1.24.1.jar",
+          "sha256": "b2e9e542e3b734dcc7d6e5898941bdfe39dffc786582112301249b349cf4736a",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "1.20.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-forge/minecrafttweak-forge-1.20.4-1.24.1.jar",
+          "fileName": "minecrafttweak-forge-1.20.4-1.24.1.jar",
+          "sha256": "f11f858cec82b46899122df1e4ce07f06e75dfbe9b6763f8f5bc784196f671b2",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "1.20.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-fabric/minecrafttweak-fabric-1.20.4-1.24.1.jar",
+          "fileName": "minecrafttweak-fabric-1.20.4-1.24.1.jar",
+          "sha256": "0e8c2d01c26bced3fe8b2f1d735b5a010b70e1981b8d5d3222a72175f1de4741",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "1.19.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.4-forge/minecrafttweak-forge-1.19.4-1.24.1.jar",
+          "fileName": "minecrafttweak-forge-1.19.4-1.24.1.jar",
+          "sha256": "847c03291709b5b8d56094f3ee7a6c9b1872e4bf65e998cc853bc41a635d0735",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "1.19.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.4-fabric/minecrafttweak-fabric-1.19.4-1.24.1.jar",
+          "fileName": "minecrafttweak-fabric-1.19.4-1.24.1.jar",
+          "sha256": "c8de16c734bb868a7bcfa87714d9c1fbe039c967c0058fd3a47ca2331e1d0849",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "1.19.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.2-forge/minecrafttweak-forge-1.19.2-1.24.1.jar",
+          "fileName": "minecrafttweak-forge-1.19.2-1.24.1.jar",
+          "sha256": "72d137c94398d42a32409ab05d91b3b1d0e4bf838681f5c10ff922b7460ad4e2",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "1.19.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.2-fabric/minecrafttweak-fabric-1.19.2-1.24.1.jar",
+          "fileName": "minecrafttweak-fabric-1.19.2-1.24.1.jar",
+          "sha256": "8b0358abe314a98e40e42e8ea1cc8165a622a940dff2972fc86bc68eed1c71fb",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "1.18.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-fabric/minecrafttweak-fabric-1.18.2-1.24.1.jar",
+          "fileName": "minecrafttweak-fabric-1.18.2-1.24.1.jar",
+          "sha256": "6a02e3d9ee25f905f80606860450119daf9dac329a16fc6118d3462059d9b48f",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "1.21.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-neoforge/minecrafttweak-neoforge-1.21.4-1.24.1.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.4-1.24.1.jar",
+          "sha256": "b2ddbf234cb87e427730145bc80ffc9e1fb6ae9c40a676758cefbe4e628ceaf7",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "1.21.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-forge/minecrafttweak-forge-1.21.4-1.24.1.jar",
+          "fileName": "minecrafttweak-forge-1.21.4-1.24.1.jar",
+          "sha256": "b0059b676c4ce4eac94bb142e289b3d7475f1f2b24c0b1e7a29ac56a4cbf6903",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "1.21.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-fabric/minecrafttweak-fabric-1.21.4-1.24.1.jar",
+          "fileName": "minecrafttweak-fabric-1.21.4-1.24.1.jar",
+          "sha256": "06c3a70fd127fd07b7a8895d2c6b921995f9959af7f5d515864cb9ceed7ef33d",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "1.20.6",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-neoforge/minecrafttweak-neoforge-1.20.6-1.24.1.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.6-1.24.1.jar",
+          "sha256": "e5dfcd703c611dc64dfe940cb0c8a8874576d2451eff90521dd1d10411c565da",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "1.20.6",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-forge/minecrafttweak-forge-1.20.6-1.24.1.jar",
+          "fileName": "minecrafttweak-forge-1.20.6-1.24.1.jar",
+          "sha256": "f71a9b5c2673cbf89215f66f200edc3e75dc760313344990b7d0e56df161698e",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "1.20.6",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-fabric/minecrafttweak-fabric-1.20.6-1.24.1.jar",
+          "fileName": "minecrafttweak-fabric-1.20.6-1.24.1.jar",
+          "sha256": "479261788207135ae8f320ac81a1a1e36e913e3f8591ffb7f22deb8d7bdc36dc",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "1.21.8",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-neoforge/minecrafttweak-neoforge-1.21.8-1.24.1.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.8-1.24.1.jar",
+          "sha256": "a20801f89a2528213ae4a0d875449a3c09ac0916ac6a89c1c04267b6d85f9ad4",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "1.21.8",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-forge/minecrafttweak-forge-1.21.8-1.24.1.jar",
+          "fileName": "minecrafttweak-forge-1.21.8-1.24.1.jar",
+          "sha256": "e4f2dfb331b26e4f66d1962f51fa292017733755a27f38e23901dbbf8adbf224",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "1.21.8",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-fabric/minecrafttweak-fabric-1.21.8-1.24.1.jar",
+          "fileName": "minecrafttweak-fabric-1.21.8-1.24.1.jar",
+          "sha256": "49b89d9a5ee6c7343dccf4fb306bbd36e9a0bfd0c05234fa33fd97454047008b",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "1.21.11",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-neoforge/minecrafttweak-neoforge-1.21.11-1.24.1.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.11-1.24.1.jar",
+          "sha256": "68830de15aa63797c41081535e0c6ad7761beb16a078a9dd0ff16225472a245e",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "1.21.11",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-forge/minecrafttweak-forge-1.21.11-1.24.1.jar",
+          "fileName": "minecrafttweak-forge-1.21.11-1.24.1.jar",
+          "sha256": "f579239e840d43dca4c19a47b344d3adb0f127a997a8e5079a4ec5036384201b",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "1.21.11",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-fabric/minecrafttweak-fabric-1.21.11-1.24.1.jar",
+          "fileName": "minecrafttweak-fabric-1.21.11-1.24.1.jar",
+          "sha256": "f51bf866462ca5a2a1d6258827e04c5535e19041fe06b5b96c9509cff12fddfc",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "26.1.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-neoforge/minecrafttweak-neoforge-26.1.2-1.24.1.jar",
+          "fileName": "minecrafttweak-neoforge-26.1.2-1.24.1.jar",
+          "sha256": "6da7b294a22885c99abd378527ac64f1d637f69013827fc56265396c0dcf1226",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "26.1.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-forge/minecrafttweak-forge-26.1.2-1.24.1.jar",
+          "fileName": "minecrafttweak-forge-26.1.2-1.24.1.jar",
+          "sha256": "d7a9f8244866446b40406df1015141552622a79136bba4c2d5fce2ffb8526b3a",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "26.1.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-fabric/minecrafttweak-fabric-26.1.2-1.24.1.jar",
+          "fileName": "minecrafttweak-fabric-26.1.2-1.24.1.jar",
+          "sha256": "8210c4d0a28c0918d37ca3c8ce39ed0e1a54105977552b033f4fef5e31aa61d6",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "26.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-neoforge/minecrafttweak-neoforge-26.2-1.24.1.jar",
+          "fileName": "minecrafttweak-neoforge-26.2-1.24.1.jar",
+          "sha256": "9fe07c6e5bf6db24b7f65d86defaf28b2f88929cfeeb955e23240c84c6d93ce8",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "26.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-forge/minecrafttweak-forge-26.2-1.24.1.jar",
+          "fileName": "minecrafttweak-forge-26.2-1.24.1.jar",
+          "sha256": "03529d1037a03a61e896e1cc68f6518bbc2aa84125223dfd8b47597285096be5",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "26.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-fabric/minecrafttweak-fabric-26.2-1.24.1.jar",
+          "fileName": "minecrafttweak-fabric-26.2-1.24.1.jar",
+          "sha256": "2c61d0d53b46275701d924b8c2b3e86b5773c7357f3474c92a3a799968269fcd",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "26.3",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-neoforge/minecrafttweak-neoforge-26.3-1.24.1.jar",
+          "fileName": "minecrafttweak-neoforge-26.3-1.24.1.jar",
+          "sha256": "b8c0c32ec357aa71d9bfc05bf32e0d97c74f8cc7311e03b755b357ed4fe4abd9",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "26.3",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-forge/minecrafttweak-forge-26.3-1.24.1.jar",
+          "fileName": "minecrafttweak-forge-26.3-1.24.1.jar",
+          "sha256": "e528f2544cf2a9c0755e9f9db568cfb831c0e7b85d86ab30160452caeecc3e98",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "26.3",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-fabric/minecrafttweak-fabric-26.3-1.24.1.jar",
+          "fileName": "minecrafttweak-fabric-26.3-1.24.1.jar",
+          "sha256": "3153042f19a024141ca2f3abfedc92fa6f00b0edd61489bb4a813cfcaeac250b",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "1.16.5",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.16.5-forge/minecrafttweak-forge-1.16.5-1.24.1.jar",
+          "fileName": "minecrafttweak-forge-1.16.5-1.24.1.jar",
+          "sha256": "8b63894843a7a92ec66b7e6b100a89884b38f058658f887a04db4c0f5f916048",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "1.16.5",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.16.5-fabric/minecrafttweak-fabric-1.16.5-1.24.1.jar",
+          "fileName": "minecrafttweak-fabric-1.16.5-1.24.1.jar",
+          "sha256": "2811195322c544b15488c49d1a028e9c7d11aa55244b2f163f0a50fe68ed124a",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
+          "version": "1.24.1",
+          "mc": "1.12.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.12.2-forge/minecrafttweak-forge-1.12.2-1.24.1.jar",
+          "fileName": "minecrafttweak-forge-1.12.2-1.24.1.jar",
+          "sha256": "936cee8700e87c7a901b1df2329d4d46011d1f700f559c10c4649e8b01ddd1d7",
+          "changelog": "v1.24.1 で、この版で使えない機能を設定画面に表示しないようにしました（分類の一覧と設定コードの一覧）。設定コードの番号はそのままです。",
+          "released": "2026-12-06"
+        },
+        {
           "version": "1.24.0",
           "mc": "1.21.1",
           "loader": "neoforge",

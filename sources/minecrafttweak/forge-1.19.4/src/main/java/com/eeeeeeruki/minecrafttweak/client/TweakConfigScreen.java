@@ -66,7 +66,7 @@ public class TweakConfigScreen extends Screen {
             int slot = i + 1;
             int x = xs.get(slot);
             int y = FIRST_ROW_Y + (slot / 3) * ROW_HEIGHT;
-            List<Feature> features = Features.inCategory(c);
+            List<Feature> features = Features.visibleInCategory(c);
             long on = features.stream().filter(Feature::isEnabled).count();
             Component label = Component.translatable(c.translationKey());
             if (!features.isEmpty()) {

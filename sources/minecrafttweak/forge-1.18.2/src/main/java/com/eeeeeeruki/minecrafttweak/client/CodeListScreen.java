@@ -55,6 +55,9 @@ public class CodeListScreen extends Screen {
         note = net.minecraft.network.chat.TextComponent.EMPTY.copy();
         if (tab == 0) {
             for (Feature feature : Features.all()) {
+                if (!feature.available()) {
+                    continue; // この版で使えない機能は出さない
+                }
                 all.add(new Component[]{
                         new net.minecraft.network.chat.TextComponent(feature.number() + " ").withStyle(ChatFormatting.YELLOW)
                                 .append(new net.minecraft.network.chat.TranslatableComponent(feature.nameKey()).withStyle(ChatFormatting.WHITE)),
@@ -83,6 +86,9 @@ public class CodeListScreen extends Screen {
                     }
                 } catch (Throwable t) {
                     usable = false;
+                }
+                if (!usable) {
+                    continue; // 使えない項目は出さない（mod が無いときは上のお知らせだけ）
                 }
                 Component name;
                 try {

@@ -89,6 +89,17 @@ public final class Features {
         return ALL.indexOf(feature) + 1;
     }
 
+    /** 設定画面に出す機能（この版で使えない機能は出さない。番号と設定コードはそのまま） */
+    public static List<Feature> visibleInCategory(FeatureCategory category) {
+        List<Feature> list = new ArrayList<>();
+        for (Feature f : inCategory(category)) {
+            if (f.available()) {
+                list.add(f);
+            }
+        }
+        return list;
+    }
+
     public static List<Feature> inCategory(FeatureCategory category) {
         List<Feature> list = new ArrayList<>();
         for (Feature f : ALL) {
