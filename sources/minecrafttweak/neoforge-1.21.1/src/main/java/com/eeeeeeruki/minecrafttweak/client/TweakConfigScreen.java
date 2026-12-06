@@ -83,6 +83,12 @@ public class TweakConfigScreen extends Screen {
 
         addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> onClose())
                 .bounds(width / 2 - 100, height - 30, 200, 20).build());
+
+        // 左下の小さいボタン: 意見箱（バグ報告と意見を送る）
+        addRenderableWidget(Button.builder(Component.translatable("minecrafttweak.feedback.button"), b -> open(new FeedbackScreen(this)))
+                .bounds(4, height - 24, 50, 20)
+                .tooltip(Tooltip.create(Component.translatable("minecrafttweak.feedback.button.tooltip")))
+                .build());
     }
 
     /** n 個のボタンを、中心 center のまわりに等しい間隔で並べたときの左端（Zeta と同じ計算）。 */
