@@ -5,7 +5,13 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
@@ -14,12 +20,16 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.function.Consumer;
 
 /**
  * 意見箱: バグ報告と意見を、Minecraft の中だけでやりとりする（外のサービスは使わない）。
  * - 送った人のパソコン: config/minecrafttweak/feedback/sent/ に1件ずつ JSON で残る。
  * - ほかの人のサーバーに入っていて、そこにこのMODがあれば、サーバーにも届けて
  *   サーバーの config/minecrafttweak/feedback/inbox/ に残す（届いたらOPにチャットで知らせる）。
+ * - インターネットにつながっていれば、作者の受け取り口（Google フォーム）にも送る。
+ *   受け取り口のアドレスは EC-mod の feedback.json に書いておき、ここで読む（作り直しても MOD はそのまま）。
  * どちらもゲームの「意見箱」→「一覧」で見られる。
  */
 public final class Feedback {
@@ -34,6 +44,12 @@ public final class Feedback {
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
     private static volatile long lastSent;
+    private static final String CONFIG_URL = "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/feedback.json";
+    private static final ExecutorService WORKER = Workers.pool("minEcraft twEEk feedback", 1);
+    private static volatile JsonObject config;
+
+    /** 作者の受け取り口に送った結果 */
+    public enum Online { SENT, NOT_READY, FAILED }
 
     public enum Kind {
         BUG("bug"), IDEA("idea");
@@ -194,5 +210,84 @@ public final class Feedback {
 
     private static String cut(String s, int max) {
         return s.length() > max ? s.substring(0, max) : s;
+    }
+
+    /** 作者の受け取り口に、別のスレッドで送る。done も別のスレッドで呼ばれる。 */
+    public static void sendOnline(byte[] json, Consumer<Online> done) {
+        WORKER.execute(() -> {
+            Online r;
+            try {
+                r = post(Entry.of(new JsonParser().parse(new String(json, StandardCharsets.UTF_8)).getAsJsonObject()));
+            } catch (Throwable t) {
+                config = null; // 次は読み直す
+                r = Online.FAILED;
+            }
+            done.accept(r);
+        });
+    }
+
+    private static Online post(Entry e) throws Exception {
+        JsonObject c = config;
+        if (c == null) {
+            c = new JsonParser().parse(new String(request(CONFIG_URL, null), StandardCharsets.UTF_8)).getAsJsonObject();
+            config = c;
+        }
+        if (!c.has("form") || c.get("form").getAsString().isEmpty()) {
+            return Online.NOT_READY;
+        }
+        StringBuilder form = new StringBuilder();
+        field(form, c, "type", "bug".equals(e.kind) ? text(c, "bug_label", "バグ報告") : text(c, "idea_label", "意見"));
+        field(form, c, "subject", e.subject);
+        field(form, c, "body", e.body);
+        field(form, c, "env", e.env);
+        request(c.get("form").getAsString(), form.toString().getBytes(StandardCharsets.UTF_8));
+        return Online.SENT;
+    }
+
+    private static String text(JsonObject c, String key, String fallback) {
+        return c.has(key) ? c.get(key).getAsString() : fallback;
+    }
+
+    private static void field(StringBuilder out, JsonObject c, String key, String value) throws Exception {
+        if (!c.has(key)) {
+            return;
+        }
+        if (out.length() > 0) {
+            out.append('&');
+        }
+        out.append(URLEncoder.encode(c.get(key).getAsString(), "UTF-8")).append('=').append(URLEncoder.encode(value, "UTF-8"));
+    }
+
+    /** post が null なら GET、そうでなければフォームの形で POST する。返事の中身を返す（64KB まで）。 */
+    private static byte[] request(String url, byte[] post) throws Exception {
+        HttpURLConnection con = (HttpURLConnection) new URL(url).openConnection();
+        try {
+            con.setConnectTimeout(10_000);
+            con.setReadTimeout(15_000);
+            con.setRequestProperty("User-Agent", "minEcraft-twEEk");
+            if (post != null) {
+                con.setRequestMethod("POST");
+                con.setDoOutput(true);
+                con.setRequestProperty("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8");
+                try (OutputStream out = con.getOutputStream()) {
+                    out.write(post);
+                }
+            }
+            int code = con.getResponseCode();
+            if (code < 200 || code >= 400) {
+                throw new IOException("HTTP " + code);
+            }
+            try (InputStream in = con.getInputStream()) {
+                ByteArrayOutputStream buf = new ByteArrayOutputStream();
+                byte[] tmp = new byte[8192];
+                int n;
+                while ((n = in.read(tmp)) > 0 && buf.size() < 65536) {
+                    buf.write(tmp, 0, n);
+                }
+                return buf.toByteArray();
+            }
+        } finally {
+            con.disconnect();
+        }
     }
 }

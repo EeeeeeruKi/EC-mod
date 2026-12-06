@@ -109,8 +109,19 @@ public class FeedbackScreen extends Screen {
         keptBody = "";
         subjectBox.setValue("");
         bodyBox.setValue("");
-        message = Component.translatable(toServer ? "minecrafttweak.feedback.sent_server" : "minecrafttweak.feedback.sent")
-                .withStyle(ChatFormatting.GREEN);
+        message = Component.translatable("minecrafttweak.feedback.sending").withStyle(ChatFormatting.GRAY);
+        // 作者の受け取り口にも送る（終わったらゲームのスレッドで結果を出す）
+        Feedback.sendOnline(data, r -> net.minecraft.client.Minecraft.getInstance().execute(() -> {
+            String key = switch (r) {
+                case SENT -> "minecrafttweak.feedback.sent";
+                case NOT_READY -> "minecrafttweak.feedback.saved_not_ready";
+                default -> "minecrafttweak.feedback.saved_offline";
+            };
+            message = Component.translatable(key).withStyle(r == Feedback.Online.SENT ? ChatFormatting.GREEN : ChatFormatting.YELLOW);
+            if (toServer) {
+                message = message.copy().append(Component.translatable("minecrafttweak.feedback.also_server").withStyle(ChatFormatting.GREEN));
+            }
+        }));
     }
 
     @Override
