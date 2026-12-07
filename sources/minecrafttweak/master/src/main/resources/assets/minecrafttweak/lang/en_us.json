@@ -365,5 +365,9 @@
   "minecrafttweak.feedback.sending": "Sending…",
   "minecrafttweak.feedback.saved_not_ready": "The author's inbox isn't ready yet, so it was saved on this computer.",
   "minecrafttweak.feedback.saved_offline": "Couldn't reach the author, so it was saved on this computer (check your internet connection).",
-  "minecrafttweak.feedback.also_server": " It also reached the server host."
+  "minecrafttweak.feedback.also_server": " It also reached the server host.",
+  "minecrafttweak.side.server": "Server",
+  "minecrafttweak.side.server.tooltip": "Features that run on the server, including ones needed on both the player and the server.",
+  "minecrafttweak.side.client": "Client",
+  "minecrafttweak.side.client.tooltip": "Features that run only on your own game (client). The server doesn't need them."
 }

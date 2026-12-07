@@ -32,6 +32,11 @@ public class ChatImageFeature extends Feature {
         INSTANCE = this;
     }
 
+    @Override
+    public com.eeeeeeruki.minecrafttweak.core.FeatureSide side() {
+        return com.eeeeeeruki.minecrafttweak.core.FeatureSide.SERVER; // 画像はサーバーを通して届くので、サーバーにも要る
+    }
+
     /** サーバーで動く機能なので、ほかの人のサーバーではホストの設定に合わせる。 */
     @Override
     public boolean hostControlled() {

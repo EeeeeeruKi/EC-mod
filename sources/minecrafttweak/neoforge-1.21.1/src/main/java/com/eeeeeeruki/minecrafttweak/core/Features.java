@@ -100,6 +100,17 @@ public final class Features {
         return list;
     }
 
+    /** 設定画面のホームの「サーバー」「クライアント」に出す機能（この版で使えない機能は出さない） */
+    public static List<Feature> visibleOnSide(FeatureSide side) {
+        List<Feature> list = new ArrayList<>();
+        for (Feature f : all()) {
+            if (f.side() == side && f.available()) {
+                list.add(f);
+            }
+        }
+        return list;
+    }
+
     public static List<Feature> inCategory(FeatureCategory category) {
         List<Feature> list = new ArrayList<>();
         for (Feature f : ALL) {

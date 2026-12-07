@@ -54,6 +54,14 @@ public abstract class Feature {
         return category;
     }
 
+    /**
+     * 設定画面のホームで、どちらに出すか。「クライアント」の節の機能はクライアント、それ以外はサーバー。
+     * プレイヤーとサーバーのどちらにも要る機能や、節と動く場所が違う機能は上書きする。
+     */
+    public FeatureSide side() {
+        return category == FeatureCategory.CLIENT ? FeatureSide.CLIENT : FeatureSide.SERVER;
+    }
+
     public final String nameKey() {
         return "minecrafttweak.feature." + id;
     }

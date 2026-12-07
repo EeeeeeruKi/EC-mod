@@ -365,5 +365,9 @@
   "minecrafttweak.feedback.sending": "送信しています…",
   "minecrafttweak.feedback.saved_not_ready": "作者への受け取り口が準備中のため、このパソコンに残しました。",
   "minecrafttweak.feedback.saved_offline": "作者に送れなかったため、このパソコンに残しました（インターネットの接続を確認してください）。",
-  "minecrafttweak.feedback.also_server": " サーバーのホストにも届けました。"
+  "minecrafttweak.feedback.also_server": " サーバーのホストにも届けました。",
+  "minecrafttweak.side.server": "サーバー",
+  "minecrafttweak.side.server.tooltip": "サーバーで動く機能です。プレイヤーとサーバーの両方に入れる必要がある機能も、ここにあります。",
+  "minecrafttweak.side.client": "クライアント",
+  "minecrafttweak.side.client.tooltip": "自分の画面（クライアント）だけで動く機能です。サーバーに入れなくても使えます。"
 }

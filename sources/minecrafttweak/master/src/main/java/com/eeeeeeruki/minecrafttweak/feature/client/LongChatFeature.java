@@ -29,6 +29,11 @@ public class LongChatFeature extends Feature {
         INSTANCE = this;
     }
 
+    @Override
+    public com.eeeeeeruki.minecrafttweak.core.FeatureSide side() {
+        return com.eeeeeeruki.minecrafttweak.core.FeatureSide.SERVER; // 長いチャットはサーバーにも要る
+    }
+
     /** サーバーで動く機能なので、ほかの人のサーバーではホストの設定に合わせる。 */
     @Override
     public boolean hostControlled() {
