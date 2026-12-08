@@ -742,6 +742,55 @@
       ]
     },
     {
+      "if": "MC>=260400",
+      "java": [
+        [
+          "public void extractRenderState\\(GuiGraphicsExtractor (\\w+), int (\\w+), int (\\w+), float (\\w+)\\) \\{",
+          "public void extractRenderState(GuiGraphicsExtractor \\1) {\n        int \\2 = \\1.mouseX(), \\3 = \\1.mouseY();\n        float \\4 = \\1.partialTicks();"
+        ],
+        [
+          "protected void (extractContents|extractWidgetRenderState)\\(GuiGraphicsExtractor (\\w+), int (\\w+), int (\\w+), float (\\w+)\\) \\{",
+          "protected void \\1(GuiGraphicsExtractor \\2) {\n        int \\3 = \\2.mouseX(), \\4 = \\2.mouseY();\n        float \\5 = \\2.partialTicks();"
+        ],
+        [
+          "\\bsuper\\.(extractRenderState|extractWidgetRenderState|extractContents)\\((\\w+), \\w+, \\w+, \\w+\\)",
+          "super.\\1(\\2)"
+        ],
+        [
+          "\\bextractBackground\\((\\w+), \\w+, \\w+, \\w+\\)",
+          "extractBackground(\\1)"
+        ],
+        [
+          "\\b(\\w+)\\.visible\\b(?!\\s*=[^=])",
+          "\\1.isVisible()"
+        ],
+        [
+          "ScreenEvents\\.afterExtract\\((\\w+)\\)\\.register\\(\\((\\w+), (\\w+), \\w+, \\w+, \\w+\\) ->",
+          "ScreenEvents.afterExtract(\\1).register((\\2, \\3) ->"
+        ],
+        [
+          "\\.<Object>visit\\(\\(Style style, String text\\) ->",
+          ".<Object>visitUnbounded((Style style, String text) ->"
+        ],
+        [
+          "net\\.minecraft\\.client\\.renderer\\.RenderPipelines\\.GUI_TEXTURED",
+          "net.minecraft.client.gui.GuiPipeline.TEXTURED"
+        ],
+        [
+          "\\.register\\((\\w+), new DynamicTexture\\(\\(\\) -> \\\"minecrafttweak\\\", ([^;]+)\\)\\);",
+          ".registerProvider(\\1, new com.eeeeeeruki.minecrafttweak.client.NativeImageTexture(\\2));"
+        ],
+        [
+          "import net\\.minecraft\\.client\\.renderer\\.texture\\.DynamicTexture;\\n",
+          ""
+        ],
+        [
+          "net\\.minecraft\\.commands\\.Commands\\.hasPermission\\(net\\.minecraft\\.commands\\.Commands\\.LEVEL_GAMEMASTERS\\)",
+          "net.minecraft.commands.Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))"
+        ]
+      ]
+    },
+    {
       "if": "FORGE and MC>=260100",
       "java": [
         [
@@ -2036,6 +2085,35 @@
         "loader_version": "0.20.1",
         "loom_version": "1.19.7",
         "fabric_version": "0.168.0+26.3",
+        "compile_only": "com.terraformersmc:modmenu:21.0.2"
+      },
+      "vars": {
+        "MIXIN_JAVA": 25
+      }
+    },
+    {
+      "id": "fabric-26.4",
+      "loader": "fabric",
+      "mc": "26.4",
+      "java": 25,
+      "run_java": 25,
+      "gradle": "9.8.2",
+      "flags": {
+        "MODMENU": true,
+        "MEKANISM": false,
+        "DEEP_AETHER": false,
+        "AE2_SEARCH": false,
+        "JEI": false,
+        "EMI": false,
+        "REFMAP": false,
+        "DOWNGRADE": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx2G",
+        "loader_version": "0.20.1",
+        "loom_version": "1.19.7",
+        "fabric_version": "0.169.2+26.4",
         "compile_only": "com.terraformersmc:modmenu:21.0.2"
       },
       "vars": {
