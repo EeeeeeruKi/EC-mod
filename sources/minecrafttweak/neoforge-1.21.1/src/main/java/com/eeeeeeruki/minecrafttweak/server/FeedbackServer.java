@@ -26,7 +26,7 @@ public final class FeedbackServer {
         if (total != 1 || (last != null && now - last < Feedback.COOLDOWN_MS)) {
             return;
         }
-        Feedback.Entry e = Feedback.receive(data, player.getGameProfile().getName());
+        Feedback.Entry e = Feedback.receive(data, player.getName().getString());
         if (e == null) {
             return;
         }
@@ -45,10 +45,14 @@ public final class FeedbackServer {
                 e.from, Component.translatableWithFallback(kindKey, "bug".equals(e.kind) ? "バグ報告" : "意見"), e.subject)
                 .withStyle(ChatFormatting.GOLD);
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-            if (p != player && p.hasPermissions(2)) {
+            if (p != player && isOp(p)) {
                 p.sendSystemMessage(note);
             }
         }
         server.sendSystemMessage(note); // サーバーのログにも残す
+    }
+
+    private static boolean isOp(ServerPlayer p) {
+        return p.hasPermissions(2);
     }
 }

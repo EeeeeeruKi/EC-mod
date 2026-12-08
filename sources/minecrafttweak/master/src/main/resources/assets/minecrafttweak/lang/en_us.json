@@ -369,5 +369,6 @@
   "minecrafttweak.side.server": "Server",
   "minecrafttweak.side.server.tooltip": "Features that run on the server, including ones needed on both the player and the server.",
   "minecrafttweak.side.client": "Client",
-  "minecrafttweak.side.client.tooltip": "Features that run only on your own game (client). The server doesn't need them."
+  "minecrafttweak.side.client.tooltip": "Features that run only on your own game (client). The server doesn't need them.",
+  "minecrafttweak.config.server_missing": "The server decides this feature. This server doesn't have this mod, so it can't be used."
 }

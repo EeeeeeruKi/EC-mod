@@ -34,6 +34,12 @@ public class CustomCooldownFeature extends Feature {
         return true;
     }
 
+    /** クールダウンはサーバーが決める。ほかの人のサーバーでは自分の設定を使わず、サーバーにこのMODがなければ動かさない。 */
+    @Override
+    public boolean serverDecides() {
+        return true;
+    }
+
     @Override
 //#if NEO21
     public void registerClient(net.neoforged.bus.api.IEventBus modBus) {

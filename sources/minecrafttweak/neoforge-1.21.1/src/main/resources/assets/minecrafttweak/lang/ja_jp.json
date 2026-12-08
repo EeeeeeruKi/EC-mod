@@ -369,5 +369,6 @@
   "minecrafttweak.side.server": "サーバー",
   "minecrafttweak.side.server.tooltip": "サーバーで動く機能です。プレイヤーとサーバーの両方に入れる必要がある機能も、ここにあります。",
   "minecrafttweak.side.client": "クライアント",
-  "minecrafttweak.side.client.tooltip": "自分の画面（クライアント）だけで動く機能です。サーバーに入れなくても使えます。"
+  "minecrafttweak.side.client.tooltip": "自分の画面（クライアント）だけで動く機能です。サーバーに入れなくても使えます。",
+  "minecrafttweak.config.server_missing": "この機能はサーバーが決めます。いまのサーバーにはこのMODが入っていないため、使えません。"
 }
