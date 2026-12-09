@@ -109,6 +109,7 @@ public final class GuiData {
             s.addProperty("search", GeminiConfig.SEARCH_ENABLED.get() ? "on" : "off");
             s.addProperty("tavilyKey", maskOrNone(GeminiConfig.TAVILY_API_KEY.get()));
             s.addProperty("searchResults", String.valueOf(GeminiConfig.SEARCH_MAX_RESULTS.get()));
+            s.addProperty("searchFreq", GeminiConfig.SEARCH_FREQUENCY.get());
             s.addProperty("searchLimit", String.valueOf(GeminiConfig.SEARCH_MAX_PER_MESSAGE.get()));
             s.addProperty("memoryAuto", String.valueOf(GeminiConfig.MEMORY_AUTO.get()));
             s.addProperty("chatImages", String.valueOf(GeminiConfig.CHAT_IMAGE_MINUTES.get()));

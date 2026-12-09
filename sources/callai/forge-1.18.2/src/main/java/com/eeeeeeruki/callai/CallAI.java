@@ -369,6 +369,7 @@ public class CallAI {
                                     + (GeminiConfig.SEARCH_ENABLED.get() ? "オン" : "オフ")
                                     + " / キー: " + (k.isEmpty() ? "なし" : mask(k))
                                     + " / 1回の結果: " + GeminiConfig.SEARCH_MAX_RESULTS.get() + "件"
+                                    + " / 頻度: " + GeminiConfig.SEARCH_FREQUENCY.get()
                                     + " / 1回の話しかけで検索できる回数: " + GeminiConfig.SEARCH_MAX_PER_MESSAGE.get() + "回"
                                     + (Search.available() ? "" : "（今は使えません）")), false);
                             return 1;
@@ -410,6 +411,10 @@ public class CallAI {
                                     ctx.getSource().sendSuccess(new net.minecraft.network.chat.TextComponent("1回の検索でAIに渡す結果を " + v + "件にしました。"), true);
                                     return 1;
                                 })))
+                        .then(Commands.literal("frequency")
+                                .then(searchFrequency("low", "AIが検索するのを、最新のことを聞かれた時だけにしました。"))
+                                .then(searchFrequency("normal", "AIが検索するのを、知らないことや最新のことを聞かれた時にしました。"))
+                                .then(searchFrequency("high", "AIが、少しでも自信がない時は検索するようにしました。")))
                         .then(Commands.literal("limit")
                                 .then(Commands.argument("count", IntegerArgumentType.integer(0, 10)).executes(ctx -> {
                                     int v = IntegerArgumentType.getInteger(ctx, "count");
@@ -633,6 +638,15 @@ public class CallAI {
             ctx.getSource().sendSuccess(new net.minecraft.network.chat.TextComponent(type.equals("none") ? "サブのモデルを使わないようにしました。"
                     : "サブのモデルのつなぐ先を " + type + " にしました。" + (GeminiConfig.SUB_MODEL.get().isBlank()
                     ? "/ai sub model <名前> でモデルも決めてください。" : "")), true);
+            return 1;
+        });
+    }
+
+    private static LiteralArgumentBuilder<CommandSourceStack> searchFrequency(String v, String message) {
+        return Commands.literal(v).executes(ctx -> {
+            GeminiConfig.SEARCH_FREQUENCY.set(v);
+            GeminiConfig.SEARCH_FREQUENCY.save();
+            ctx.getSource().sendSuccess(new net.minecraft.network.chat.TextComponent(message), true);
             return 1;
         });
     }

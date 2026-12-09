@@ -35,15 +35,34 @@ public final class Search {
         return GeminiConfig.SEARCH_ENABLED.get() && !GeminiConfig.TAVILY_API_KEY.get().isBlank();
     }
 
+    /** low = 最新のことだけ、normal = 知らないことも、high = 少しでも自信がなければ調べる */
+    private static String frequency() {
+        String f = GeminiConfig.SEARCH_FREQUENCY.get().trim().toLowerCase(java.util.Locale.ROOT);
+        return f.equals("low") || f.equals("normal") ? f : "high";
+    }
+
     public static String toolAddendum() {
-        return "\n\n【調べる】最新の情報（アップデート・ニュース・値段など）や、あなたが知らないことを聞かれた時は、"
-                + "web_search ツールで調べてから答えてください。マイクラの基本的な遊び方など、知っていることは調べなくていいです。"
+        String when = switch (frequency()) {
+            case "low" -> "最新の情報（アップデート・ニュース・値段など）を聞かれた時だけ";
+            case "normal" -> "最新の情報（アップデート・ニュース・値段など）や、あなたが知らないことを聞かれた時は";
+            default -> "最新の情報、マイクラのバージョンごとの違い・modの中身・レシピや数値、実在の人や物、"
+                    + "あなたが少しでも自信がないこと、まちがえると困ることを聞かれた時は、知っているつもりでも";
+        };
+        String skip = frequency().equals("high")
+                ? "あいさつや雑談だけは調べなくていいです。迷ったら調べてください。"
+                : "マイクラの基本的な遊び方など、知っていることは調べなくていいです。";
+        return "\n\n【調べる】" + when + "、web_search ツールで調べてから答えてください。" + skip
                 + "調べた時は、何を見て答えたか（サイトの名前）を短く添えてください。";
     }
 
     public static String tagAddendum() {
-        return "\n【調べる】知らないことや最新のことを聞かれた時だけ、返事の代わりに [検索: 調べる言葉] とだけ書く。"
-                + "検索の結果が届いたら、それを使って答える。知っていることは調べない。\n";
+        String when = switch (frequency()) {
+            case "low" -> "最新のことを聞かれた時だけ";
+            case "normal" -> "知らないことや最新のことを聞かれた時だけ";
+            default -> "あいさつや雑談でなければ、少しでも自信がない時は";
+        };
+        return "\n【調べる】" + when + "、返事の代わりに [検索: 調べる言葉] とだけ書く。"
+                + "検索の結果が届いたら、それを使って答える。\n";
     }
 
     public static JsonObject declaration() {

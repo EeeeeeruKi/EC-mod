@@ -31,6 +31,7 @@ public final class GeminiConfig {
     public static final ModConfigSpec.ConfigValue<String> TAVILY_API_KEY;
     public static final ModConfigSpec.IntValue SEARCH_MAX_RESULTS;
     public static final ModConfigSpec.IntValue SEARCH_MAX_PER_MESSAGE;
+    public static final ModConfigSpec.ConfigValue<String> SEARCH_FREQUENCY;
     public static final ModConfigSpec.ConfigValue<String> OPENAI_BASE_URL;
     public static final ModConfigSpec.ConfigValue<String> OPENAI_MODEL;
     public static final ModConfigSpec.ConfigValue<String> OPENAI_API_KEY;
@@ -145,7 +146,9 @@ public final class GeminiConfig {
         SEARCH_MAX_RESULTS = b.comment("1回の検索でAIに渡す結果の数です。/ai search results <数> でも変えられます。")
                 .defineInRange("maxResults", 5, 1, 10);
         SEARCH_MAX_PER_MESSAGE = b.comment("1回の話しかけで検索できる回数です。検索するたびに Tavily のクレジットを使います。/ai search limit <数> でも変えられます。")
-                .defineInRange("maxPerMessage", 2, 0, 10);
+                .defineInRange("maxPerMessage", 3, 0, 10);
+        SEARCH_FREQUENCY = b.comment("AIが検索する頻度です。low = 最新のことだけ、normal = 知らないことも、high = 少しでも自信がなければ調べる。/ai search frequency <low|normal|high> でも変えられます。")
+                .define("frequency", "high");
 
         b.pop();
         b.push("commands");

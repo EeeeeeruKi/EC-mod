@@ -120,6 +120,7 @@ public class CallAIScreen extends Screen {
             cycle("Web検索", server("search"), List.of("on", "off"), "ai search %s");
             secret("Tavilyのキー", server("tavilyKey"), "ai search key %s", "ai search key clear");
             text("検索の結果の数", server("searchResults"), "ai search results %s");
+            cycle("検索の頻度", server("searchFreq"), List.of("low", "normal", "high"), "ai search frequency %s");
             text("1回に検索できる回数", server("searchLimit"), "ai search limit %s");
             cycle("自分から覚える", server("memoryAuto"), List.of("true", "false"), "ai memory auto %s");
             text("チャットの画像（分）", server("chatImages"), "ai chatimages %s");
