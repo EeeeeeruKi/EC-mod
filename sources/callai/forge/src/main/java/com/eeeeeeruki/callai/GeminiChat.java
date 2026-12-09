@@ -394,6 +394,32 @@ public final class GeminiChat {
         }));
     }
 
+    /** コマンドを実行したあと少し待って、あとから届いたメッセージも結果に足します */
+    private static CompletableFuture<List<JsonObject>> waitLate(MinecraftServer server, UUID uuid, List<JsonObject> results) {
+        boolean any = false;
+        for (JsonObject r : results) any |= CommandRunner.pending(r);
+        if (!any) {
+            ChatTap.stop(uuid);
+            return CompletableFuture.completedFuture(results);
+        }
+        return CompletableFuture.supplyAsync(() -> {
+            for (JsonObject r : results) CommandRunner.addLate(r);
+            List<String> tapped = ChatTap.stop(uuid);
+            if (!tapped.isEmpty() && !results.isEmpty()) {
+                JsonObject last = results.get(results.size() - 1);
+                String out = last.has("output") ? last.get("output").getAsString() : "";
+                if (out.startsWith("（メッセージは出ませんでした）")) out = "";
+                out = (out + "\n（そのあとプレイヤーに届いたメッセージ）\n" + String.join("\n", tapped)).trim();
+                if (out.length() > 2000) out = out.substring(0, 2000) + "…";
+                last.addProperty("output", out);
+            }
+            return results;
+        }, CompletableFuture.delayedExecutor(LATE_WAIT_MS, java.util.concurrent.TimeUnit.MILLISECONDS, server));
+    }
+
+    /** コマンドを実行してから、あとから届くメッセージを待つ時間 */
+    private static final long LATE_WAIT_MS = 2000;
+
     /** この話しかけの中で、同じコマンドが何回頼まれたか（今回の分も含む） */
     private static int timesAsked(JsonArray contents, String command) {
         String want = normalizeCommand(command);
@@ -459,6 +485,7 @@ public final class GeminiChat {
 
             return CompletableFuture.allOf(searches.values().toArray(new CompletableFuture[0])).thenCompose(done -> CompletableFuture.supplyAsync(() -> {
                 ServerPlayer p = server.getPlayerList().getPlayer(uuid);
+                if (cmds && p != null) ChatTap.start(uuid);
                 int max = GeminiConfig.MAX_COMMANDS.get();
                 List<JsonObject> results = new ArrayList<>();
                 for (int ci = 0; ci < calls.size(); ci++) {
@@ -502,7 +529,7 @@ public final class GeminiChat {
                     results.add(r);
                 }
                 return results;
-            }, server)).thenCompose(results -> {
+            }, server)).thenCompose(results0 -> waitLate(server, uuid, results0)).thenCompose(results -> {
                 contents.add(GeminiClient.functionResponses(calls, results));
                 return converse(backend, body, server, uuid, botName, cmds, commandsRun, round + 1);
             });

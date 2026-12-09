@@ -4,7 +4,8 @@
   "package": "com.eeeeeeruki.callai.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "EntitySelectorParserMixin"
+    "EntitySelectorParserMixin",
+    "ServerPlayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

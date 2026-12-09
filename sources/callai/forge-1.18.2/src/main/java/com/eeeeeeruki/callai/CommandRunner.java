@@ -14,6 +14,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Locale;
 import java.util.Set;
 
@@ -208,7 +209,32 @@ public final class CommandRunner {
         if (output.length() > MAX_OUTPUT_CHARS) output = output.substring(0, MAX_OUTPUT_CHARS) + "…";
         result.addProperty("success", !capture.failed);
         result.addProperty("output", output);
+        PENDING.put(result, new Pending(capture, capture.lines.size()));
         return result;
+    }
+
+    private record Pending(Capture capture, int seen) {}
+
+    /** 実行したあとで、あとからメッセージが届くかもしれないコマンドの結果 */
+    private static final Map<JsonObject, Pending> PENDING =
+            java.util.Collections.synchronizedMap(new java.util.IdentityHashMap<>());
+
+    public static boolean pending(JsonObject result) {
+        return PENDING.containsKey(result);
+    }
+
+    /** 実行のあとから届いたメッセージを結果に足します（少し待ってから、サーバーのスレッドで呼んでください） */
+    public static void addLate(JsonObject result) {
+        Pending pd = PENDING.remove(result);
+        if (pd == null) return;
+        List<String> lines = pd.capture().lines;
+        if (lines.size() <= pd.seen()) return;
+        List<String> later = new ArrayList<>(lines.subList(pd.seen(), lines.size()));
+        String out = result.has("output") ? result.get("output").getAsString() : "";
+        if (out.startsWith("（メッセージは出ませんでした）")) out = "";
+        out = (out + "\n（あとから届いたメッセージ）\n" + String.join("\n", later)).trim();
+        if (out.length() > MAX_OUTPUT_CHARS) out = out.substring(0, MAX_OUTPUT_CHARS) + "…";
+        result.addProperty("output", out);
     }
 
     /** コマンドの結果のメッセージを集めつつ、プレイヤーにも見せます */
@@ -231,7 +257,9 @@ public final class CommandRunner {
             }
             if (shown < MAX_SHOWN_LINES) {
                 shown++;
+                ChatTap.mute(true);
                 com.eeeeeeruki.callai.Compat.send(player, message);
+                ChatTap.mute(false);
             }
         }
 
