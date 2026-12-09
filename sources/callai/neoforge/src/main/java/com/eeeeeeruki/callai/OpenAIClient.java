@@ -58,6 +58,12 @@ public final class OpenAIClient {
             return candidate;
         }).exceptionallyCompose(err -> {
             Throwable t = GeminiClient.unwrap(err);
+            // temperature を受け付けないモデル（新しい Claude など）なら、外して送り直す
+            if (t instanceof GeminiClient.GeminiException ge && ge.getMessage().startsWith("HTTP 4")
+                    && ge.getMessage().toLowerCase(Locale.ROOT).contains("temperature") && req.has("temperature")) {
+                NO_TEMPERATURE.add(model);
+                return call(baseUrl, apiKey, model, body, timeoutSeconds);
+            }
             // ツール（関数呼び出し）に対応していないモデルなら、ツール無しで送り直す
             if (t instanceof GeminiClient.GeminiException ge && ge.getMessage().startsWith("HTTP 4")
                     && ge.getMessage().toLowerCase(Locale.ROOT).contains("tool") && req.has("tools")) {
@@ -66,6 +72,9 @@ public final class OpenAIClient {
             return CompletableFuture.failedFuture(err);
         });
     }
+
+    /** temperature を送るとエラーになったモデル */
+    private static final java.util.Set<String> NO_TEMPERATURE = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
     private static boolean isEmpty(JsonObject candidate) {
         return candidate.getAsJsonObject("content").getAsJsonArray("parts").isEmpty();
@@ -94,7 +103,7 @@ public final class OpenAIClient {
         JsonObject req = new JsonObject();
         req.addProperty("model", model);
         req.addProperty("stream", false);
-        if (body.has("_lite")) req.addProperty("temperature", 0.4);
+        if (body.has("_lite") && !NO_TEMPERATURE.contains(model)) req.addProperty("temperature", 0.4);
         JsonArray messages = new JsonArray();
 
         if (body.has("systemInstruction")) {
