@@ -20,6 +20,8 @@ public final class CaramelX11Probe {
     }
 
     private static final int LC_CTYPE = 0; // glibc
+    /** 調べた中身（ログに出して、日本語入力が使えない理由を探せるようにする） */
+    private static final StringBuilder DIAG = new StringBuilder();
     /** caramelChat（CocoaInput）が日本語入力の欄に使う形: XIMPreeditCallbacks | XIMStatusNone */
     private static final long NEEDED_STYLE = 0x0002L | 0x0800L;
 
@@ -47,7 +49,7 @@ public final class CaramelX11Probe {
     @SuppressWarnings("unchecked")
     public static <T extends Library> T load(String path, Class<T> type) {
         boolean usable = !CaramelChatFixFeature.active() || ximAvailable();
-        com.eeeeeeruki.minecrafttweak.MinecraftTweak.LOGGER.info("minEcraft twEEk: caramelChat fix checked the input method (usable: {}).", usable);
+        com.eeeeeeruki.minecrafttweak.MinecraftTweak.LOGGER.info("minEcraft twEEk: caramelChat fix checked the input method (usable: {}). {}", usable, DIAG);
         if (!usable) {
             com.eeeeeeruki.minecrafttweak.MinecraftTweak.LOGGER.warn(
                     "minEcraft twEEk: no usable input method (XIM with preedit callbacks), so caramelChat's X11 driver was replaced with a no-op one to avoid a crash.");
@@ -104,6 +106,7 @@ public final class CaramelX11Probe {
         Pointer failed = x11.XGetIMValues(im, "queryInputStyle", ref, null);
         Pointer styles = ref.getValue();
         if (failed != null || styles == null) {
+            DIAG.append(" styles=unknown");
             return true;
         }
         try {
@@ -112,6 +115,11 @@ public final class CaramelX11Probe {
             if (list == null) {
                 return true;
             }
+            DIAG.append(" styles=[");
+            for (int i = 0; i < count; i++) {
+                DIAG.append(i == 0 ? "" : ",").append("0x").append(Long.toHexString(list.getNativeLong((long) i * NativeLong.SIZE).longValue()));
+            }
+            DIAG.append(']');
             for (int i = 0; i < count; i++) {
                 long style = list.getNativeLong((long) i * NativeLong.SIZE).longValue();
                 if (style == NEEDED_STYLE) {
@@ -135,20 +143,30 @@ public final class CaramelX11Probe {
             x11 = loadX11();
             libc = Native.load(com.sun.jna.Platform.C_LIBRARY_NAME, LibC.class);
         } catch (Throwable t) {
+            DIAG.append(" libs=").append(t);
             return true;
         }
+        DIAG.append("env: XMODIFIERS=").append(System.getenv("XMODIFIERS"))
+                .append(" LANG=").append(System.getenv("LANG"))
+                .append(" LC_ALL=").append(System.getenv("LC_ALL"))
+                .append(" session=").append(System.getenv("XDG_SESSION_TYPE"))
+                .append(" wayland=").append(System.getenv("WAYLAND_DISPLAY") != null)
+                .append(" flatpak=").append(System.getenv("FLATPAK_ID") != null)
+                .append(" GTK_IM=").append(System.getenv("GTK_IM_MODULE"));
         String oldLocale = null;
         Pointer display = null;
         boolean ok = true;
         try {
             oldLocale = libc.setlocale(LC_CTYPE, null);
-            libc.setlocale(LC_CTYPE, "");
+            DIAG.append(" oldLocale=").append(oldLocale);
+            DIAG.append(" locale=").append(libc.setlocale(LC_CTYPE, ""));
             x11.XSetLocaleModifiers("");
             display = x11.XOpenDisplay(null);
             if (display == null) {
                 return true; // 画面につながらないときは何もしない
             }
             Pointer im = x11.XOpenIM(display, null, null, null);
+            DIAG.append(" im=").append(im != null);
             if (im == null) {
                 ok = false;
             } else {
@@ -160,6 +178,7 @@ public final class CaramelX11Probe {
             }
             return ok;
         } catch (Throwable t) {
+            DIAG.append(" error=").append(t);
             return true;
         } finally {
             if (display != null) {
