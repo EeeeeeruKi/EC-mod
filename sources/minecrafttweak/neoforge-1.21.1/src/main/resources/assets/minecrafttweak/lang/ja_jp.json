@@ -370,5 +370,7 @@
   "minecrafttweak.side.server.tooltip": "サーバーで動く機能です。プレイヤーとサーバーの両方に入れる必要がある機能も、ここにあります。",
   "minecrafttweak.side.client": "クライアント",
   "minecrafttweak.side.client.tooltip": "自分の画面（クライアント）だけで動く機能です。サーバーに入れなくても使えます。",
-  "minecrafttweak.config.server_missing": "この機能はサーバーが決めます。いまのサーバーにはこのMODが入っていないため、使えません。"
+  "minecrafttweak.config.server_missing": "この機能はサーバーが決めます。いまのサーバーにはこのMODが入っていないため、使えません。",
+  "minecrafttweak.feature.caramel_chat_fix": "caramelChat の修正",
+  "minecrafttweak.feature.caramel_chat_fix.desc": "caramelChat を入れていると、Linux（X11）で日本語入力など（XIM）が使えない環境のときに、起動中に終了コード 6 で落ちる問題を直します。そのときは caramelChat の入力の補助だけが使えなくなります。"
 }

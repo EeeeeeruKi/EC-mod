@@ -4,6 +4,7 @@
   "package": "com.eeeeeeruki.minecrafttweak.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "compat.CaramelX11ControllerMixin",
     "AeNameSearchMixin",
     "ChatComponentMixin",
     "ChatScreenMixin"
