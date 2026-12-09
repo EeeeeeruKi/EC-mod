@@ -394,6 +394,29 @@ public final class GeminiChat {
         }));
     }
 
+    /** この話しかけの中で、同じコマンドが何回頼まれたか（今回の分も含む） */
+    private static int timesAsked(JsonArray contents, String command) {
+        String want = normalizeCommand(command);
+        int n = 0;
+        for (com.google.gson.JsonElement ce : contents) {
+            if (!ce.isJsonObject() || !ce.getAsJsonObject().has("parts")) continue;
+            for (com.google.gson.JsonElement pe : ce.getAsJsonObject().getAsJsonArray("parts")) {
+                if (!pe.isJsonObject() || !pe.getAsJsonObject().has("functionCall")) continue;
+                JsonObject fc = pe.getAsJsonObject().getAsJsonObject("functionCall");
+                if (!fc.has("name") || !CommandRunner.TOOL_NAME.equals(fc.get("name").getAsString())) continue;
+                JsonObject a = fc.has("args") && fc.get("args").isJsonObject() ? fc.getAsJsonObject("args") : new JsonObject();
+                if (a.has("command") && normalizeCommand(a.get("command").getAsString()).equals(want)) n++;
+            }
+        }
+        return n;
+    }
+
+    private static String normalizeCommand(String c) {
+        String s = c == null ? "" : c.trim();
+        while (s.startsWith("/")) s = s.substring(1).trim();
+        return s.replaceAll("\\s+", " ").toLowerCase(java.util.Locale.ROOT);
+    }
+
     /**
      * Geminiに送って、関数を呼びたいと言われたらコマンドを実行して結果を返す、を繰り返します。
      * 最後に文章の返事を返します。
@@ -464,9 +487,17 @@ public final class GeminiChat {
                         r.addProperty("success", false);
                         r.addProperty("output", "1回の話しかけで実行できるコマンドの数（" + max + "個）を超えたので、実行しませんでした。");
                     } else {
-                        commandsRun[0]++;
                         String cmd = call.args().has("command") ? call.args().get("command").getAsString() : "";
-                        r = CommandRunner.run(p, cmd, botName);
+                        if (timesAsked(contents, cmd) > 1) {
+                            // 同じコマンドを何度も実行しないように止める
+                            r = new JsonObject();
+                            r.addProperty("success", true);
+                            r.addProperty("output", "このコマンドはもう実行済みなので、もう一度は実行しませんでした。"
+                                    + "これ以上コマンドは使わずに、何をしたかをプレイヤーに短く伝えてください。");
+                        } else {
+                            commandsRun[0]++;
+                            r = CommandRunner.run(p, cmd, botName);
+                        }
                     }
                     results.add(r);
                 }

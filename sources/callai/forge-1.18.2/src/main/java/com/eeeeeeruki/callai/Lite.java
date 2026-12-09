@@ -111,6 +111,8 @@ public final class Lite {
         }
         String text = String.join("\n", keep).trim();
 
+        // 同じコマンドが何行もあったら1回だけにする
+        cmds = new ArrayList<>(new java.util.LinkedHashSet<>(cmds));
         if (commands && player != null && !cmds.isEmpty()) {
             int max = GeminiConfig.MAX_COMMANDS.get();
             int ok = 0;
