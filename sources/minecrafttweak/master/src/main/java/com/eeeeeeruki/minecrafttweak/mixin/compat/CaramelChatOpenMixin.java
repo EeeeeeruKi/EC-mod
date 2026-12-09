@@ -15,4 +15,9 @@ public abstract class CaramelChatOpenMixin {
     private void minecrafttweak$chatOpened(String defaultText, CallbackInfo ci) {
         CaramelImeGuard.chatOpened(defaultText);
     }
+
+    @Inject(method = "runTick", at = @At("HEAD"), require = 0)
+    private void minecrafttweak$pollKeys(boolean renderLevel, CallbackInfo ci) {
+        com.eeeeeeruki.minecrafttweak.client.CaramelKeyPoller.poll();
+    }
 }

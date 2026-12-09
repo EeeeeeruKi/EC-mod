@@ -82,6 +82,10 @@ public final class CaramelImeGuard {
     /** 変換中か（変換前の文字や候補が出ている間）。 */
     private static volatile boolean composing;
 
+    public static boolean isComposing() {
+        return composing;
+    }
+
     public static void composing(boolean value) {
         boolean was = composing;
         composing = value;
