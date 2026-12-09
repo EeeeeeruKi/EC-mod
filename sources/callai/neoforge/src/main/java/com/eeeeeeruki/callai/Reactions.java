@@ -220,7 +220,7 @@ public final class Reactions {
     // 反応してほしくない人（serverconfig/callai-react-optout.json）
     // ------------------------------------------------------------------
 
-    private static synchronized boolean isOptedOut(ServerPlayer player) {
+    public static synchronized boolean isOptedOut(ServerPlayer player) {
         return load(player.getServer()).contains(player.getUUID().toString());
     }
 

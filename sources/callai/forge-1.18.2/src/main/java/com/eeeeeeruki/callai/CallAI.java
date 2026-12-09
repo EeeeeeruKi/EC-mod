@@ -46,6 +46,9 @@ public class CallAI {
         ModLoadingContext.get().registerExtensionPoint(net.minecraftforge.fml.IExtensionPoint.DisplayTest.class,
                 () -> new net.minecraftforge.fml.IExtensionPoint.DisplayTest(() -> net.minecraftforge.network.NetworkConstants.IGNORESERVERONLY, (a, b) -> true));
         CallAINetwork.register();
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT) {
+            com.eeeeeeruki.callai.client.ClientGui.init(net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus());
+        }
 
         MinecraftForge.EVENT_BUS.addListener(this::onCommand);
         MinecraftForge.EVENT_BUS.addListener(this::onRegisterCommands);

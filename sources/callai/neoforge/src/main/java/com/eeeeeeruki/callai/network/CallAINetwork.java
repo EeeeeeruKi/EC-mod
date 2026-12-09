@@ -18,6 +18,12 @@ public final class CallAINetwork {
         PayloadRegistrar registrar = event.registrar("1").optional();
         registrar.playToClient(ScreenshotRequestPacket.TYPE, ScreenshotRequestPacket.STREAM_CODEC,
                 (packet, ctx) -> ctx.enqueueWork(() -> ClientBridge.capture(packet.id())));
+        registrar.playToClient(GuiDataPacket.TYPE, GuiDataPacket.STREAM_CODEC,
+                (packet, ctx) -> ctx.enqueueWork(() -> ClientBridge.guiData(packet.json())));
+        registrar.playToServer(GuiActionPacket.TYPE, GuiActionPacket.STREAM_CODEC,
+                (packet, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer sp) com.eeeeeeruki.callai.GuiData.onAction(sp, packet.json());
+                }));
         registrar.playToServer(ScreenshotChunkPacket.TYPE, ScreenshotChunkPacket.STREAM_CODEC,
                 (packet, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer sp) {
@@ -38,6 +44,14 @@ public final class CallAINetwork {
         PacketDistributor.sendToPlayer(player, packet);
     }
 
+    public static void sendGuiData(ServerPlayer player, String json) {
+        try {
+            PacketDistributor.sendToPlayer(player, new GuiDataPacket(json));
+        } catch (Exception e) {
+            // クライアントに Call AI が無い
+        }
+    }
+
     public static void sendToServer(ScreenshotChunkPacket packet) {
         PacketDistributor.sendToServer(packet);
     }
@@ -45,6 +59,12 @@ public final class CallAINetwork {
     /** クライアントのクラスをサーバーで読み込まないように分けています */
     static final class ClientBridge {
         private ClientBridge() {}
+
+        static void guiData(String json) {
+            if (FMLEnvironment.dist == Dist.CLIENT) {
+                com.eeeeeeruki.callai.client.ClientGui.onData(json);
+            }
+        }
 
         static void capture(int id) {
             if (FMLEnvironment.dist == Dist.CLIENT) {

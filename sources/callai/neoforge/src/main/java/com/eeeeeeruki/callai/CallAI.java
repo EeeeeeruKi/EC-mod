@@ -44,6 +44,9 @@ public class CallAI {
     public CallAI(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.SERVER, GeminiConfig.SPEC);
         modBus.addListener(CallAINetwork::register);
+        if (net.neoforged.fml.loading.FMLEnvironment.dist == net.neoforged.api.distmarker.Dist.CLIENT) {
+            com.eeeeeeruki.callai.client.ClientGui.init(modBus);
+        }
 
         NeoForge.EVENT_BUS.addListener(this::onCommand);
         NeoForge.EVENT_BUS.addListener(this::onRegisterCommands);

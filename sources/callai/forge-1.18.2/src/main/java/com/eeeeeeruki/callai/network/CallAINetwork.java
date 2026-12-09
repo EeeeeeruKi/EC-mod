@@ -29,6 +29,16 @@ public final class CallAINetwork {
                 .decoder(ScreenshotChunkPacket::decode)
                 .consumer(ScreenshotChunkPacket::handle)
                 .add();
+        CHANNEL.messageBuilder(GuiActionPacket.class, 2, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(GuiActionPacket::encode)
+                .decoder(GuiActionPacket::decode)
+                .consumer(GuiActionPacket::handle)
+                .add();
+        CHANNEL.messageBuilder(GuiDataPacket.class, 3, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(GuiDataPacket::encode)
+                .decoder(GuiDataPacket::decode)
+                .consumer(GuiDataPacket::handle)
+                .add();
     }
 
     public static boolean clientHasMod(ServerPlayer player) {
@@ -37,6 +47,10 @@ public final class CallAINetwork {
         } catch (Exception e) {
             return false;
         }
+    }
+
+    public static void sendGuiData(ServerPlayer player, String json) {
+        if (clientHasMod(player)) sendTo(player, new GuiDataPacket(json));
     }
 
     public static void sendTo(ServerPlayer player, Object packet) {
