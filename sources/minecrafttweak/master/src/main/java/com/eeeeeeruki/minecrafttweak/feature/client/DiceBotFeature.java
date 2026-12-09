@@ -29,6 +29,7 @@ public class DiceBotFeature extends Feature {
     public static DiceBotFeature INSTANCE;
     public ModConfigSpec.ConfigValue<String> gameSystem;
     public ModConfigSpec.ConfigValue<String> apiUrl;
+    public ModConfigSpec.BooleanValue diceEffect;
 
     public DiceBotFeature() {
         super("dice_bot", FeatureCategory.CLIENT,
@@ -51,6 +52,21 @@ public class DiceBotFeature extends Feature {
     protected void addOptions(ModConfigSpec.Builder builder) {
         gameSystem = stringOption(builder, "game_system", "BCDice game system ID (Cthulhu, Cthulhu7th, SwordWorld2.5, DiceBot ...).", "Cthulhu");
         apiUrl = stringOption(builder, "api_url", "BCDice-API server URL.", "https://bcdice.onlinesession.app");
+        diceEffect = boolOption(builder, "dice_effect", "Throw 3D dice from the player that show the rolled result (nearby players with this mod see them).", true);
+    }
+
+    @Override
+//#if NEO21
+    public void registerClient(net.neoforged.bus.api.IEventBus modBus) {
+//#elif FORGELIKE
+    public void registerClient(net.minecraftforge.eventbus.api.IEventBus modBus) {
+//#else
+    public void registerClient(com.eeeeeeruki.minecrafttweak.platform.IEventBus modBus) {
+//#endif
+//#if DICE_FX
+        // サーバーから届いたダイスは、自分の設定に関係なく見せる（届いたこと自体が、サーバーで BCDice が動いているしるし）
+        com.eeeeeeruki.minecrafttweak.client.DiceEffects.init();
+//#endif
     }
 
     @Override

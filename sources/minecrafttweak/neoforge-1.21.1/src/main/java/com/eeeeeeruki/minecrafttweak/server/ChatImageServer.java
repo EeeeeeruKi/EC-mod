@@ -176,6 +176,7 @@ public final class ChatImageServer {
     public static void onRequest(ServerPlayer player, String id) {
         if (com.eeeeeeruki.minecrafttweak.core.HostSettings.REQUEST_ID.equals(id)) {
             // 画像ではなく、ホストの設定をたずねられた（サーバーで動く機能を、ホストの設定に合わせるため）
+            DiceThrow.markModded(player); // このMODが入っているクライアント（ダイスを投げる見た目を送ってよい）
             ChatImageNetwork.sendData(player, id, 0, 1, com.eeeeeeruki.minecrafttweak.core.HostSettings.build());
             return;
         }

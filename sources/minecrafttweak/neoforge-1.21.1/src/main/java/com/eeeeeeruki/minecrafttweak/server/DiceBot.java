@@ -86,9 +86,17 @@ public final class DiceBot {
             return;
         }
         if (command.equalsIgnoreCase("rccb")) {
-            String result = rccb();
+            int[] rolls = new int[2];
+            String result = rccb(rolls);
             long sentAt = System.currentTimeMillis();
-            POOL.submit(() -> afterChat(server, sentAt, () -> broadcast(server, player, Component.literal(result))));
+            POOL.submit(() -> afterChat(server, sentAt, () -> {
+                broadcast(server, player, Component.literal(result));
+                // 100面ダイスを2つ（成功値と判定）、1ブロックくらいの大きさで投げる
+                java.util.List<int[]> dice = new java.util.ArrayList<>();
+                dice.add(new int[]{100, rolls[0], DiceThrow.D100});
+                dice.add(new int[]{100, rolls[1], DiceThrow.D100});
+                DiceThrow.send(server, player, dice, 1.0f);
+            }));
             return;
         }
         if (!currentPattern().matcher(command).find()) {
@@ -113,6 +121,7 @@ public final class DiceBot {
                                 "%s がシークレットダイスを振りました", player.getDisplayName()));
                     } else {
                         broadcast(server, player, Component.literal(out));
+                        DiceThrow.send(server, player, DiceThrow.fromRands(result), 0.75f);
                     }
                 });
             } catch (Exception e) {
@@ -144,9 +153,11 @@ public final class DiceBot {
     }
 
     /** rccb: 成功値を 1D100 で決めて、その値で CCB（クリティカル 5 以下・ファンブル 96 以上）の判定をする。 */
-    static String rccb() {
+    static String rccb(int[] rolls) {
         int target = RANDOM.nextInt(100) + 1;
         int roll = RANDOM.nextInt(100) + 1;
+        rolls[0] = target;
+        rolls[1] = roll;
         String judge;
         if (roll <= target) {
             judge = roll <= 5 ? "クリティカル！" : "成功";

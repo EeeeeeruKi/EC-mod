@@ -16,6 +16,8 @@ def make_env(t):
     env['LEGACY'] = env['FORGE'] and env['MC'] < 11300
     # MENTION: メンション（旧 Mention Mod）を入れる版。ゑるきが選んだ大事な版（Forge 1.18.2・1.20.1、NeoForge 1.21.1）だけ
     env['MENTION'] = (env['FORGE'] and env['MC'] in (11802, 12001)) or (env['NEOFORGE'] and env['MC'] == 12101)
+    # DICE_FX: BCDice で振ったダイスを投げる見た目（今は NeoForge 1.21.1 だけ。beta で試している）
+    env['DICE_FX'] = env['NEOFORGE'] and env['MC'] == 12101
     return env
 
 def ev(expr, env, where):

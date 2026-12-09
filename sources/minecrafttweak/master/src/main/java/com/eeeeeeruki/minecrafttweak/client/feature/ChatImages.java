@@ -570,6 +570,13 @@ public final class ChatImages {
             com.eeeeeeruki.minecrafttweak.core.HostSettings.apply(data);
             return;
         }
+        if (com.eeeeeeruki.minecrafttweak.server.DiceThrow.DATA_ID.equals(id)) {
+            // 画像ではなく、BCDice で振ったダイス（投げる見た目）
+//#if DICE_FX
+            com.eeeeeeruki.minecrafttweak.client.DiceEffects.spawn(data);
+//#endif
+            return;
+        }
         Img img = CACHE.get("id:" + id);
         if (img == null) {
             return;
