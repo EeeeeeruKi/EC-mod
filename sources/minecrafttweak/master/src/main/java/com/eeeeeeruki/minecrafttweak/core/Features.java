@@ -67,6 +67,8 @@ public final class Features {
         add(new HideSettingsButtonFeature());
         // 18
         add(new MentionFeature());
+        // 19
+        add(new com.eeeeeeruki.minecrafttweak.feature.fixes.CaramelChatFixFeature());
     }
 
     private Features() {
