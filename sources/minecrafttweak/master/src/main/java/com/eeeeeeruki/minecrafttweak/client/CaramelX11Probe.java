@@ -4,20 +4,25 @@ package com.eeeeeeruki.minecrafttweak.client;
 import com.eeeeeeruki.minecrafttweak.feature.fixes.CaramelChatFixFeature;
 import com.sun.jna.Library;
 import com.sun.jna.Native;
+import com.sun.jna.NativeLong;
 import com.sun.jna.Pointer;
+import com.sun.jna.ptr.PointerByReference;
 
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 
 /**
  * caramelChat の修正の中身。caramelChat が X11 用のネイティブ部品を読み込むとき（Native.load）に呼ばれる。
- * XIM（日本語入力などの仕組み）が開けないときは、何もしない部品を返して、libX11 の中で落ちるのを防ぐ。
+ * XIM（日本語入力などの仕組み）が開けないときや、caramelChat が使う形の入力欄に対応していないとき
+ * （日本語入力のソフトが動いていないとき）は、何もしない部品を返して、libX11 の中で落ちるのを防ぐ。
  */
 public final class CaramelX11Probe {
     private CaramelX11Probe() {
     }
 
     private static final int LC_CTYPE = 0; // glibc
+    /** caramelChat（CocoaInput）が日本語入力の欄に使う形: XIMPreeditCallbacks | XIMStatusNone */
+    private static final long NEEDED_STYLE = 0x0002L | 0x0800L;
 
     public interface X11 extends Library {
         Pointer XOpenDisplay(String name);
@@ -29,6 +34,11 @@ public final class CaramelX11Probe {
         Pointer XOpenIM(Pointer display, Pointer db, Pointer resName, Pointer resClass);
 
         int XCloseIM(Pointer im);
+
+        /** XGetIMValues(im, "queryInputStyle", &styles, NULL)。うまくいくと null を返す。 */
+        Pointer XGetIMValues(Pointer im, Object... args);
+
+        int XFree(Pointer data);
     }
 
     public interface LibC extends Library {
@@ -37,9 +47,11 @@ public final class CaramelX11Probe {
 
     @SuppressWarnings("unchecked")
     public static <T extends Library> T load(String path, Class<T> type) {
-        if (CaramelChatFixFeature.active() && !ximAvailable()) {
+        boolean usable = !CaramelChatFixFeature.active() || ximAvailable();
+        com.eeeeeeruki.minecrafttweak.MinecraftTweak.LOGGER.info("minEcraft twEEk: caramelChat fix checked the input method (usable: {}).", usable);
+        if (!usable) {
             com.eeeeeeruki.minecrafttweak.MinecraftTweak.LOGGER.warn(
-                    "minEcraft twEEk: XIM (input method) is not available, so caramelChat's X11 driver was replaced with a no-op one to avoid a crash.");
+                    "minEcraft twEEk: no usable input method (XIM with preedit callbacks), so caramelChat's X11 driver was replaced with a no-op one to avoid a crash.");
             return (T) Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[]{type}, (proxy, method, args) -> noop(proxy, method, args));
         }
         return Native.load(path, type);
@@ -75,6 +87,44 @@ public final class CaramelX11Probe {
         return null;
     }
 
+    /** libX11（開発用の libX11.so が無い環境もあるので、libX11.so.6 も試す） */
+    private static X11 loadX11() {
+        try {
+            return Native.load("X11", X11.class);
+        } catch (Throwable t) {
+            return Native.load("libX11.so.6", X11.class);
+        }
+    }
+
+    /**
+     * 日本語入力のソフトが動いていないと、Xlib の中の簡単な XIM だけが開き、caramelChat が使う形の入力欄が作れない
+     * （作れないまま使って落ちる）。その形に対応しているかを XIM にたずねる。たずねられなかったときは true。
+     */
+    private static boolean supportsNeededStyle(X11 x11, Pointer im) {
+        PointerByReference ref = new PointerByReference();
+        Pointer failed = x11.XGetIMValues(im, "queryInputStyle", ref, null);
+        Pointer styles = ref.getValue();
+        if (failed != null || styles == null) {
+            return true;
+        }
+        try {
+            int count = styles.getShort(0) & 0xFFFF;
+            Pointer list = styles.getPointer(Native.POINTER_SIZE); // unsigned short のあとの XIMStyle* （ポインタの大きさにそろう）
+            if (list == null) {
+                return true;
+            }
+            for (int i = 0; i < count; i++) {
+                long style = list.getNativeLong((long) i * NativeLong.SIZE).longValue();
+                if (style == NEEDED_STYLE) {
+                    return true;
+                }
+            }
+            return false;
+        } finally {
+            x11.XFree(styles);
+        }
+    }
+
     /**
      * caramelChat のネイティブ部品と同じ手順（ロケールを環境に合わせる → XIM を開く）で、XIM が開けるか確かめる。
      * 確かめられなかったとき（ライブラリが無いなど）は、今までどおり caramelChat に任せる。
@@ -83,8 +133,8 @@ public final class CaramelX11Probe {
         X11 x11;
         LibC libc;
         try {
-            x11 = Native.load("X11", X11.class);
-            libc = Native.load("c", LibC.class);
+            x11 = loadX11();
+            libc = Native.load(com.sun.jna.Platform.C_LIBRARY_NAME, LibC.class);
         } catch (Throwable t) {
             return true;
         }
@@ -103,7 +153,11 @@ public final class CaramelX11Probe {
             if (im == null) {
                 ok = false;
             } else {
-                x11.XCloseIM(im);
+                try {
+                    ok = supportsNeededStyle(x11, im);
+                } finally {
+                    x11.XCloseIM(im);
+                }
             }
             return ok;
         } catch (Throwable t) {
