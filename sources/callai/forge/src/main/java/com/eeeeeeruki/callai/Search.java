@@ -52,6 +52,8 @@ public final class Search {
                 ? "あいさつや雑談だけは調べなくていいです。迷ったら調べてください。"
                 : "マイクラの基本的な遊び方など、知っていることは調べなくていいです。";
         return "\n\n【調べる】" + when + "、web_search ツールで調べてから答えてください。" + skip
+                + "1回で目的のことが見つからなかった時は、すぐにあきらめずに、言葉を変えたり、もっと具体的にしたり、英語にしたりして、"
+                + "もう一度 web_search で調べてください（1回の話しかけで調べられる回数の上限までは続けてかまいません）。"
                 + "調べた時は、何を見て答えたか（サイトの名前）を短く添えてください。";
     }
 
@@ -62,7 +64,7 @@ public final class Search {
             default -> "あいさつや雑談でなければ、少しでも自信がない時は";
         };
         return "\n【調べる】" + when + "、返事の代わりに [検索: 調べる言葉] とだけ書く。"
-                + "検索の結果が届いたら、それを使って答える。\n";
+                + "検索の結果が届いたら、それを使って答える。目的のことが見つからなかったら、あきらめずに言葉を変えたり英語にしたりして、もう一度 [検索: 〜] と書く。\n";
     }
 
     public static JsonObject declaration() {
@@ -142,7 +144,7 @@ public final class Search {
                     sb.append("\n").append(n).append(". ").append(title).append("（").append(url).append("）\n   ").append(content);
                 }
             }
-            if (n == 0) sb.append("\n見つかりませんでした。");
+            if (n == 0) sb.append("\n見つかりませんでした。別の言葉や英語で、もう一度調べてみてください。");
             return result(true, sb.toString());
         } catch (Exception e) {
             return result(false, "検索の結果を読めませんでした。");

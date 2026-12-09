@@ -1336,6 +1336,36 @@
       "summary": "/tell @ai でささやくと、AI（Google の Gemini か、OpenAI・Ollama・LM Studio などの OpenAI互換API）がささやき返してくれるMOD。頼めばコマンドも実行してくれます。",
       "versions": [
         {
+          "version": "2.10.4",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.21.1-neoforge/callai-neoforge-1.21.1-2.10.4.jar",
+          "fileName": "callai-neoforge-1.21.1-2.10.4.jar",
+          "sha256": "4d8988b101a105ff20cc641764894733924795c62e6e206fed152959fc7810cf",
+          "changelog": "検索で目的のことが見つからなかった時に、AIがすぐにあきらめず、言葉を変えたり英語にしたりして調べ直すようにしました。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "2.10.4",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.20.1-forge/callai-2.10.4.jar",
+          "fileName": "callai-2.10.4.jar",
+          "sha256": "64038f6c0e828cd1f16154c0c0e10bda2b1a08bc6646d90396b438d0eea3da06",
+          "changelog": "検索で目的のことが見つからなかった時に、AIがすぐにあきらめず、言葉を変えたり英語にしたりして調べ直すようにしました。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "2.10.4",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.18.2-forge/callai-2.10.4.jar",
+          "fileName": "callai-2.10.4.jar",
+          "sha256": "e63637e9b6a5659aaf7e8db08caa3f21f6e17ff75d01acd74c715f345e0ebc49",
+          "changelog": "検索で目的のことが見つからなかった時に、AIがすぐにあきらめず、言葉を変えたり英語にしたりして調べ直すようにしました。",
+          "released": "2026-12-10"
+        },
+        {
           "version": "2.10.3",
           "mc": "1.21.1",
           "loader": "neoforge",
@@ -1911,6 +1941,16 @@
       "name": "Call AI（旧 Gemini Tell）",
       "installable": false,
       "versions": [
+        {
+          "version": "2.10.4",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.20.1-forge/callai-2.10.4.jar",
+          "fileName": "callai-2.10.4.jar",
+          "sha256": "64038f6c0e828cd1f16154c0c0e10bda2b1a08bc6646d90396b438d0eea3da06",
+          "changelog": "Gemini Tell は Call AI に名前が変わりました。更新すると古い jar は消えます。設定ファイルが新しくなるので、もう一度 /gemini key set でAPIキーを設定してください。",
+          "released": "2026-12-10"
+        },
         {
           "version": "2.10.3",
           "mc": "1.20.1",

@@ -195,19 +195,30 @@ public final class GeminiChat {
     /** かんたんモード：返事に [検索: 〜] があったら調べて、その結果でもう一度答えてもらいます */
     private static CompletableFuture<String> liteSearch(Backend backend, JsonObject body, String reply,
                                                        MinecraftServer server, UUID uuid, String botName) {
+        return liteSearch(backend, body, reply, server, uuid, botName, 0);
+    }
+
+    private static CompletableFuture<String> liteSearch(Backend backend, JsonObject body, String reply,
+                                                       MinecraftServer server, UUID uuid, String botName, int used) {
         java.util.regex.Matcher m = Search.TAG.matcher(reply);
-        if (!Search.available() || GeminiConfig.SEARCH_MAX_PER_MESSAGE.get() <= 0 || !m.find()) {
-            return CompletableFuture.completedFuture(reply);
+        int limit = GeminiConfig.SEARCH_MAX_PER_MESSAGE.get();
+        if (!Search.available() || used >= limit || !m.find()) {
+            return CompletableFuture.completedFuture(used == 0 ? reply : Search.TAG.matcher(reply).replaceAll("").trim());
         }
         String q = m.group(1).trim();
         notifySearch(server, uuid, q);
+        int left = limit - used - 1;
         return Search.run(q).thenCompose(res -> {
             JsonArray contents = body.getAsJsonArray("contents");
             contents.add(turn("model", reply));
             contents.add(turn("user", res.get("output").getAsString()
-                    + "\n\nこの検索結果を使って、さっきの質問に日本語で1〜2文で答えてください。[検索: 〜] はもう書かないでください。"));
-            return converse(backend, body, server, uuid, botName, false, new int[]{0, 0}, 0);
-        }).thenApply(r2 -> Search.TAG.matcher(r2).replaceAll("").trim());
+                    + (left > 0
+                    ? "\n\nこの検索結果を使って、さっきの質問に日本語で1〜2文で答えてください。目的のことが見つからなかった時は、"
+                    + "あきらめずに、別の言葉や英語で [検索: 〜] ともう一度だけ書いてください（あと" + left + "回調べられます）。"
+                    : "\n\nこの検索結果を使って、さっきの質問に日本語で1〜2文で答えてください。もう調べられないので、[検索: 〜] は書かないでください。")));
+            return converse(backend, body, server, uuid, botName, false, new int[]{0, 0}, 0)
+                    .thenCompose(r2 -> liteSearch(backend, body, r2, server, uuid, botName, used + 1));
+        });
     }
 
     private static JsonObject turn(String role, String text) {
@@ -480,7 +491,17 @@ public final class GeminiChat {
                 commandsRun[1]++;
                 String q = call.args().has("query") ? call.args().get("query").getAsString() : "";
                 notifySearch(server, uuid, q);
-                searches.put(i, Search.run(q));
+                // あと何回調べられるかもAIに伝えて、見つからなかった時にすぐあきらめないようにする
+                final int left = GeminiConfig.SEARCH_MAX_PER_MESSAGE.get() - commandsRun[1];
+                searches.put(i, Search.run(q).thenApply(res -> {
+                    JsonObject r = res.deepCopy();
+                    String out = r.has("output") ? r.get("output").getAsString() : "";
+                    out += left > 0
+                            ? "\n\n（この話しかけで、あと" + left + "回調べられます。目的のことが見つからなかったら、あきらめずに、言葉を変えたり、もっと具体的にしたり、英語にしたりして、もう一度調べてください）"
+                            : "\n\n（この話しかけでは、もう調べられません。分かったことだけで答えてください）";
+                    r.addProperty("output", out);
+                    return r;
+                }));
             }
 
             return CompletableFuture.allOf(searches.values().toArray(new CompletableFuture[0])).thenCompose(done -> CompletableFuture.supplyAsync(() -> {
