@@ -1336,6 +1336,36 @@
       "summary": "/tell @ai でささやくと、AI（Google の Gemini か、OpenAI・Ollama・LM Studio などの OpenAI互換API）がささやき返してくれるMOD。頼めばコマンドも実行してくれます。",
       "versions": [
         {
+          "version": "2.11.0",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.21.1-neoforge/callai-neoforge-1.21.1-2.11.0.jar",
+          "fileName": "callai-neoforge-1.21.1-2.11.0.jar",
+          "sha256": "e59ac4bb984bb5eaac64b092bd4205b7e956264da0673ea79fc688d6e433f600",
+          "changelog": "つなぐ先に Claude を追加しました（/ai provider claude、/ai claude key <キー>）。プロンプトキャッシングで、同じ部分を何度も送る分が安くなります。キャッシュが効きやすいように、AIへの指示を作り直しました。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "2.11.0",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.20.1-forge/callai-2.11.0.jar",
+          "fileName": "callai-2.11.0.jar",
+          "sha256": "3582ea260499cd270af8ca3a6ff373080181823215707cc80a9939fa5b79f213",
+          "changelog": "つなぐ先に Claude を追加しました（/ai provider claude、/ai claude key <キー>）。プロンプトキャッシングで、同じ部分を何度も送る分が安くなります。キャッシュが効きやすいように、AIへの指示を作り直しました。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "2.11.0",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.18.2-forge/callai-2.11.0.jar",
+          "fileName": "callai-2.11.0.jar",
+          "sha256": "b8fa4ffb5abacae017ec897eef91566f09843ccb7ab53fc24f20635ec6a54b74",
+          "changelog": "つなぐ先に Claude を追加しました（/ai provider claude、/ai claude key <キー>）。プロンプトキャッシングで、同じ部分を何度も送る分が安くなります。キャッシュが効きやすいように、AIへの指示を作り直しました。",
+          "released": "2026-12-10"
+        },
+        {
           "version": "2.10.4",
           "mc": "1.21.1",
           "loader": "neoforge",
@@ -1941,6 +1971,16 @@
       "name": "Call AI（旧 Gemini Tell）",
       "installable": false,
       "versions": [
+        {
+          "version": "2.11.0",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.20.1-forge/callai-2.11.0.jar",
+          "fileName": "callai-2.11.0.jar",
+          "sha256": "3582ea260499cd270af8ca3a6ff373080181823215707cc80a9939fa5b79f213",
+          "changelog": "Gemini Tell は Call AI に名前が変わりました。更新すると古い jar は消えます。設定ファイルが新しくなるので、もう一度 /gemini key set でAPIキーを設定してください。",
+          "released": "2026-12-10"
+        },
         {
           "version": "2.10.4",
           "mc": "1.20.1",

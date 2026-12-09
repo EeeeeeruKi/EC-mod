@@ -93,12 +93,13 @@ public class CallAIScreen extends Screen {
             }
             if (i > 1) action("覚えてることを全部", "忘れる", "ai memory clear");
         } else {
-            cycle("つなぐ先", server("provider"), List.of("gemini", "openai"), "ai provider %s");
+            cycle("つなぐ先", server("provider"), List.of("gemini", "openai", "claude"), "ai provider %s");
             text("モデル", server("model"), "ai model %s");
             text("OpenAI互換のURL", server("openaiUrl"), "ai openai url %s");
+            secret("Claudeのキー", server("claudeKey"), "ai claude key %s", "ai claude key clear");
             secret("OpenAI互換のキー", server("openaiKey"), "ai openai key %s", "ai openai key clear");
             secret("デフォルトのキー（Gemini）", server("defaultKey"), "ai default_key set %s", "ai default_key clear");
-            cycle("サブのつなぐ先", server("subProvider"), List.of("none", "gemini", "openai"), "ai sub provider %s");
+            cycle("サブのつなぐ先", server("subProvider"), List.of("none", "gemini", "openai", "claude"), "ai sub provider %s");
             text("サブのモデル", server("subModel"), "ai sub model %s");
             text("サブのURL（空はメインと同じ）", server("subUrl"), "ai sub url %s");
             secret("サブのキー", server("subKey"), "ai sub key %s", "ai sub key clear");

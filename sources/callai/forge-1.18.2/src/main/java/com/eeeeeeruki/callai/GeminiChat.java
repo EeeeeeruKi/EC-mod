@@ -233,12 +233,18 @@ public final class GeminiChat {
     }
 
     /** つなぐ先が OpenAI互換API なら true */
+    /** つなぐ先が Claude（Messages API）なら true */
+    public static boolean useClaude() {
+        return "claude".equalsIgnoreCase(GeminiConfig.PROVIDER.get().trim());
+    }
+
     public static boolean useOpenAI() {
         return "openai".equalsIgnoreCase(GeminiConfig.PROVIDER.get().trim());
     }
 
     /** 今使っているモデル名 */
     public static String currentModel() {
+        if (useClaude()) return GeminiConfig.CLAUDE_MODEL.get();
         return useOpenAI() ? GeminiConfig.OPENAI_MODEL.get() : GeminiConfig.MODEL.get();
     }
 
@@ -302,9 +308,11 @@ public final class GeminiChat {
         boolean memoryTool = !useOpenAI();
         String prompt = GeminiConfig.SYSTEM_PROMPT.get().replace("{player}", player.getGameProfile().getName())
                 .replace("{bot}", GeminiConfig.BOT_NAME.get());
-        if (cmds) prompt = prompt + CommandRunner.promptAddendum(player);
+        // 変わらない部分（キャッシュできる）を前に、毎回変わる部分（記憶・ゲームの様子）を後ろにする
+        if (cmds) prompt = prompt + CommandRunner.promptAddendum(player) + GameInfo.commandList(player);
         boolean auto = GeminiConfig.MEMORY_AUTO.get();
-        prompt = prompt + GameInfo.promptFor(player) + Memory.promptFor(player) + (!auto ? "" : memoryTool ? Memory.toolAddendum() : Memory.tagAddendum());
+        prompt = prompt + (!auto ? "" : memoryTool ? Memory.toolAddendum() : Memory.tagAddendum());
+        String dynamic = Memory.promptFor(player) + GameInfo.promptFor(player);
         if (chat) {
             // チャットの @ai：ささやきではなく、返事は全員に見える
             String tell = "から /tell でささやかれています。";
@@ -331,6 +339,7 @@ public final class GeminiChat {
         UUID uuid = player.getUUID();
         String botName = GeminiConfig.BOT_NAME.get();
         final String systemPrompt = prompt;
+        final String dynamicPart = lite ? "" : dynamic;
         final List<GeminiClient.Turn> history = turns;
 
         CompletableFuture<byte[]> shot = CompletableFuture.completedFuture(null);
@@ -368,6 +377,7 @@ public final class GeminiChat {
             }
             JsonObject built = GeminiClient.buildBody(systemPrompt, t, images, GeminiConfig.THINKING_LEVEL.get(),
                     decls.isEmpty() ? null : decls);
+            Backend.addDynamicSystem(built, dynamicPart);
             if (lite) Lite.mark(built);
             return built;
         }).thenCompose(body -> {

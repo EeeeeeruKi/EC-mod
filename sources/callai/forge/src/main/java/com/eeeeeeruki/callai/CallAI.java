@@ -59,6 +59,7 @@ public class CallAI {
             ChatImageLog.hookTweak();
             // 設定ファイルに残っているAPIキーを暗号化する
             GeminiConfig.encryptKeys();
+            GeminiConfig.upgradeDefaults();
             KeyStore.migrate(e.getServer());
         });
         MinecraftForge.EVENT_BUS.addListener(this::onAdvancement);
@@ -293,15 +294,19 @@ public class CallAI {
                                 .suggests((ctx, b) -> SharedSuggestionProvider.suggest(ModelList.suggestions(ctx.getSource()), b))
                                 .executes(ctx -> {
                                     boolean openai = GeminiChat.useOpenAI();
+                                    boolean claude = GeminiChat.useClaude();
                                     String name = ModelList.normalize(StringArgumentType.getString(ctx, "name"), openai);
-                                    if (openai) {
+                                    if (claude) {
+                                        GeminiConfig.CLAUDE_MODEL.set(name);
+                                        GeminiConfig.CLAUDE_MODEL.save();
+                                    } else if (openai) {
                                         GeminiConfig.OPENAI_MODEL.set(name);
                                         GeminiConfig.OPENAI_MODEL.save();
                                     } else {
                                         GeminiConfig.MODEL.set(name);
                                         GeminiConfig.MODEL.save();
                                     }
-                                    ctx.getSource().sendSuccess(() -> Component.literal((openai ? "OpenAI互換APIの" : "Geminiの")
+                                    ctx.getSource().sendSuccess(() -> Component.literal((claude ? "Claudeの" : openai ? "OpenAI互換APIの" : "Geminiの")
                                             + "モデルを " + name + " に変更しました。"), false);
                                     return 1;
                                 })))
@@ -441,7 +446,8 @@ public class CallAI {
                         .then(Commands.literal("provider")
                                 .then(subProvider("none"))
                                 .then(subProvider("gemini"))
-                                .then(subProvider("openai")))
+                                .then(subProvider("openai"))
+                                .then(subProvider("claude")))
                         .then(Commands.literal("model")
                                 .then(Commands.argument("name", StringArgumentType.greedyString()).executes(ctx -> {
                                     String v = StringArgumentType.getString(ctx, "name").trim();
@@ -495,12 +501,31 @@ public class CallAI {
                         .requires(s -> s.hasPermission(2))
                         .executes(ctx -> {
                             ctx.getSource().sendSuccess(() -> Component.literal("つなぐ先: "
-                                    + (GeminiChat.useOpenAI() ? "openai（" + GeminiConfig.OPENAI_BASE_URL.get() + "）" : "gemini")
+                                    + (GeminiChat.useClaude() ? "claude" : GeminiChat.useOpenAI() ? "openai（" + GeminiConfig.OPENAI_BASE_URL.get() + "）" : "gemini")
                                     + "（/ai provider <gemini|openai> で変えられます）"), false);
                             return 1;
                         })
                         .then(provider("gemini"))
-                        .then(provider("openai")))
+                        .then(provider("openai"))
+                        .then(provider("claude")))
+                // OP: Claude の設定
+                .then(Commands.literal("claude")
+                        .requires(s -> s.hasPermission(2))
+                        .then(Commands.literal("key")
+                                .then(Commands.literal("clear").executes(ctx -> {
+                                    GeminiConfig.CLAUDE_API_KEY.set("");
+                                    GeminiConfig.CLAUDE_API_KEY.save();
+                                    ctx.getSource().sendSuccess(() -> Component.literal("Claude のAPIキーを削除しました。"), true);
+                                    return 1;
+                                }))
+                                .then(Commands.argument("apiKey", StringArgumentType.word()).executes(ctx -> {
+                                    String key = StringArgumentType.getString(ctx, "apiKey").trim();
+                                    GeminiConfig.CLAUDE_API_KEY.set(Secrets.enc(key));
+                                    GeminiConfig.CLAUDE_API_KEY.save();
+                                    ctx.getSource().sendSuccess(() -> Component.literal("Claude のAPIキーを設定しました（" + mask(key) + "）。")
+                                            .withStyle(ChatFormatting.GREEN), false);
+                                    return 1;
+                                }))))
                 // OP: OpenAI互換APIの設定
                 .then(Commands.literal("openai")
                         .requires(s -> s.hasPermission(2))
@@ -575,7 +600,12 @@ public class CallAI {
             KeyStore.Resolved r = KeyStore.resolve(p);
             sb.append(" / 使われるキー: ").append(r.key().isEmpty() ? "なし" : r.source());
         }
-        if (GeminiChat.useOpenAI()) {
+        if (GeminiChat.useClaude()) {
+            String k = Secrets.dec(GeminiConfig.CLAUDE_API_KEY.get()).trim();
+            sb.setLength(0);
+            sb.append("つなぐ先: Claude（プロンプトキャッシングあり）")
+                    .append(" / キー: ").append(k.isEmpty() ? "なし" : (src.hasPermission(2) ? mask(k) : "設定済み"));
+        } else if (GeminiChat.useOpenAI()) {
             String k = Secrets.dec(GeminiConfig.OPENAI_API_KEY.get()).trim();
             sb.setLength(0);
             sb.append("つなぐ先: OpenAI互換API（" + (src.hasPermission(2) ? GeminiConfig.OPENAI_BASE_URL.get() : "設定済み") + "）")
@@ -666,7 +696,10 @@ public class CallAI {
         return Commands.literal(type).executes(ctx -> {
             GeminiConfig.PROVIDER.set(type);
             GeminiConfig.PROVIDER.save();
-            String detail = type.equals("openai")
+            String detail = type.equals("claude")
+                    ? "Claude（モデル: " + GeminiConfig.CLAUDE_MODEL.get() + "。プロンプトキャッシングを使います"
+                    + (Secrets.dec(GeminiConfig.CLAUDE_API_KEY.get()).isBlank() ? "。/ai claude key <キー> でキーを設定してください" : "") + "）"
+                    : type.equals("openai")
                     ? "OpenAI互換API（" + GeminiConfig.OPENAI_BASE_URL.get() + "、モデル: "
                     + (GeminiConfig.OPENAI_MODEL.get().isBlank() ? "未設定。/ai model <名前> で設定してください" : GeminiConfig.OPENAI_MODEL.get()) + "）"
                     : "Gemini（モデル: " + GeminiConfig.MODEL.get() + "）";

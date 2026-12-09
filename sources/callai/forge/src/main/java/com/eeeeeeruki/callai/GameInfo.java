@@ -53,9 +53,12 @@ public final class GameInfo {
         }
         sb.append("\nオンラインのプレイヤー（").append(others.size()).append("人）: ").append(String.join("、", others));
 
-        // 使えるコマンド
-        sb.append("\n").append(commands(player));
         return sb.toString();
+    }
+
+    /** AIが実行できるコマンドの一覧（あまり変わらないので、AIへの指示の前のほうに置く） */
+    public static String commandList(ServerPlayer player) {
+        return "\n\n【使えるコマンドの一覧】\n" + commands(player);
     }
 
     private static String commands(ServerPlayer player) {

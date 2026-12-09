@@ -85,6 +85,7 @@ public final class GuiData {
             s.addProperty("provider", GeminiConfig.PROVIDER.get());
             s.addProperty("model", GeminiChat.currentModel());
             s.addProperty("openaiUrl", GeminiConfig.OPENAI_BASE_URL.get());
+            s.addProperty("claudeKey", maskOrNone(Secrets.dec(GeminiConfig.CLAUDE_API_KEY.get())));
             s.addProperty("openaiKey", maskOrNone(Secrets.dec(GeminiConfig.OPENAI_API_KEY.get())));
             s.addProperty("defaultKey", maskOrNone(KeyStore.defaultKey()));
             s.addProperty("botName", GeminiConfig.BOT_NAME.get());

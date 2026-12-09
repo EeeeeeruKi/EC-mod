@@ -23,6 +23,27 @@ public final class GeminiConfig {
 
     public static final ForgeConfigSpec.ConfigValue<String> PROVIDER;
     public static final ForgeConfigSpec.ConfigValue<String> LITE_MODE;
+    public static final ForgeConfigSpec.ConfigValue<String> CLAUDE_API_KEY;
+    public static final ForgeConfigSpec.ConfigValue<String> CLAUDE_MODEL;
+
+    /** v2.11.0 からの最初のAIへの指示（変わらない部分。キャッシュが効きやすいように、毎回変わることは入れない） */
+    public static final String DEFAULT_SYSTEM_PROMPT =
+            "【あなた】\n"
+            + "あなたはMinecraftのサーバーにいるAIアシスタント「{bot}」です。プレイヤーの質問に答えたり、遊びを手伝ったりします。\n"
+            + "今あなたはプレイヤー「{player}」から /tell でささやかれています。\n"
+            + "\n【返事の書き方】\n"
+            + "- Minecraftのチャットで読むので、返事は短く（3文くらいまで）する。\n"
+            + "- マークダウン（**や#や箇条書き）は使わず、普通の文章で書く。\n"
+            + "- 相手と同じ言語で返事する。\n"
+            + "- わからないことや自信がないことは、作らずに「わからない」と言うか、調べてから答える。\n"
+            + "- うしろの【あなたの記憶】【いまのゲームの様子】は、聞かれた時や役に立つ時だけ使う。聞かれていないのに座標や体力を言わない。";
+
+    /** v2.10 までの最初のAIへの指示（これのままなら、新しいものに入れかえる） */
+    private static final String OLD_DEFAULT_SYSTEM_PROMPT = "あなたはMinecraftのサーバーにいるAIアシスタント「{bot}」です。"
+            + "今あなたはプレイヤー「{player}」から /tell でささやかれています。"
+            + "Minecraftのチャットで読むので、返事は短く（3文くらいまで）してください。"
+            + "マークダウン（**や#や箇条書き）は使わず、普通の文章で書いてください。"
+            + "相手と同じ言語で返事してください。";
     public static final ForgeConfigSpec.ConfigValue<String> SUB_PROVIDER;
     public static final ForgeConfigSpec.ConfigValue<String> SUB_MODEL;
     public static final ForgeConfigSpec.ConfigValue<String> SUB_URL;
@@ -62,11 +83,7 @@ public final class GeminiConfig {
                 .define("botName", "AI");
         SYSTEM_PROMPT = b.comment("AIへの指示です。{player} は話しかけたプレイヤーの名前、{bot} は botName に置き換わります。")
                 .define("systemPrompt",
-                        "あなたはMinecraftのサーバーにいるAIアシスタント「{bot}」です。"
-                                + "今あなたはプレイヤー「{player}」から /tell でささやかれています。"
-                                + "Minecraftのチャットで読むので、返事は短く（3文くらいまで）してください。"
-                                + "マークダウン（**や#や箇条書き）は使わず、普通の文章で書いてください。"
-                                + "相手と同じ言語で返事してください。");
+                        DEFAULT_SYSTEM_PROMPT);
         HISTORY_TURNS = b.comment("プレイヤーごとに覚えておく会話の往復数です。0にすると毎回1回きりの返事になります。")
                 .defineInRange("historyTurns", 10, 0, 50);
         MAX_REPLY_CHARS = b.comment("返事の最大文字数です。これより長いと切り詰めます。")
@@ -81,7 +98,7 @@ public final class GeminiConfig {
         b.pop();
         b.push("provider");
 
-        PROVIDER = b.comment("つなぐ先です。gemini = Google の Gemini API、openai = OpenAI互換のAPI（OpenAI・Ollama・LM Studio・llama.cpp など）。/ai provider <gemini|openai> でも変えられます。")
+        PROVIDER = b.comment("つなぐ先です。gemini = Google の Gemini API、openai = OpenAI互換のAPI（OpenAI・Ollama・LM Studio・llama.cpp など）、claude = Claude（Anthropic）の Messages API（プロンプトキャッシングを使います）。/ai provider <gemini|openai|claude> でも変えられます。")
                 .define("type", "gemini");
         OPENAI_BASE_URL = b.comment("OpenAI互換APIのURLです。/chat/completions の手前まで書きます（例: http://localhost:11434/v1 、https://api.openai.com/v1）。/ai openai url <URL> でも変えられます。")
                 .define("openaiBaseUrl", "http://localhost:11434/v1");
@@ -89,6 +106,10 @@ public final class GeminiConfig {
                 .define("openaiModel", "");
         OPENAI_API_KEY = b.comment("OpenAI互換APIのキーです。いらないサーバー（Ollama など）なら空のままで大丈夫です。プレイヤーが /ai key set で設定したGeminiのキーは、OpenAI互換のサーバーには送りません。/ai openai key <キー> でも設定できます。")
                 .define("openaiApiKey", "");
+        CLAUDE_API_KEY = b.comment("Claude（Anthropic）のAPIキーです。provider が claude の時に使います。プロンプトキャッシングで、同じ部分を何度も送る分が安くなります。/ai claude key <キー> でも設定できます（暗号化して保存されます）。")
+                .define("claudeApiKey", "");
+        CLAUDE_MODEL = b.comment("Claude で使うモデル名です（例: claude-haiku-5-5 、claude-haiku-4-5 、claude-sonnet-5-5）。/ai model <名前> でも変えられます。")
+                .define("claudeModel", "claude-haiku-5-5");
         LITE_MODE = b.comment("かんたんモードです。小さいモデル（ローカルの軽いLLMなど）でも分かるように、AIへの説明を短くして、ツールを使わずに動かします。auto = OpenAI互換APIのときだけ、on = いつも、off = 使わない。/ai lite <auto|on|off> でも変えられます。")
                 .define("liteMode", "auto");
 
@@ -127,7 +148,7 @@ public final class GeminiConfig {
         b.pop();
         b.push("sub");
 
-        SUB_PROVIDER = b.comment("サブのモデルのつなぐ先です。none = 使わない、gemini、openai（OpenAI互換API）。サブのモデルは、進捗や死んだ時の反応に使い、メインのモデルが動かなかった時の代わりにもなります。/ai sub provider <none|gemini|openai> でも変えられます。")
+        SUB_PROVIDER = b.comment("サブのモデルのつなぐ先です。none = 使わない、gemini、openai（OpenAI互換API）、claude。サブのモデルは、進捗や死んだ時の反応に使い、メインのモデルが動かなかった時の代わりにもなります。/ai sub provider <none|gemini|openai|claude> でも変えられます。")
                 .define("provider", "none");
         SUB_MODEL = b.comment("サブのモデル名です（例: gemini-flash-lite-latest 、claude-haiku-4-5）。/ai sub model <名前> でも変えられます。")
                 .define("model", "");
@@ -170,12 +191,20 @@ public final class GeminiConfig {
 
     /** 設定ファイルに暗号化されずに残っているAPIキーを暗号化します（サーバーが起動した時） */
     public static void encryptKeys() {
-        for (var v : java.util.List.of(API_KEY, OPENAI_API_KEY, TAVILY_API_KEY, SUB_API_KEY)) {
+        for (var v : java.util.List.of(API_KEY, OPENAI_API_KEY, TAVILY_API_KEY, SUB_API_KEY, CLAUDE_API_KEY)) {
             String s = v.get();
             if (s != null && !s.isBlank() && !Secrets.isEncrypted(s)) {
                 v.set(Secrets.enc(s.trim()));
                 v.save();
             }
+        }
+    }
+
+    /** 設定ファイルのAIへの指示が v2.10 までの最初のもののままなら、新しいものに入れかえます */
+    public static void upgradeDefaults() {
+        if (OLD_DEFAULT_SYSTEM_PROMPT.equals(SYSTEM_PROMPT.get())) {
+            SYSTEM_PROMPT.set(DEFAULT_SYSTEM_PROMPT);
+            SYSTEM_PROMPT.save();
         }
     }
 }

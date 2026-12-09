@@ -49,7 +49,11 @@ public final class ModelList {
     private ModelList() {}
 
     /** 候補の一覧（打った人のキーで取りに行く。足りなければデフォルトのキー） */
+    private static final List<String> CLAUDE_DEFAULTS = List.of(
+            "claude-haiku-5-5", "claude-haiku-4-5", "claude-sonnet-5-5", "claude-opus-5-5");
+
     public static List<String> suggestions(CommandSourceStack src) {
+        if (GeminiChat.useClaude()) return new ArrayList<>(CLAUDE_DEFAULTS);
         boolean openai = GeminiChat.useOpenAI();
         String key;
         String target;
