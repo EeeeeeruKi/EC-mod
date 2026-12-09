@@ -5,6 +5,8 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "compat.CaramelX11ControllerMixin",
+    "compat.CaramelX11DoneMixin",
+    "compat.CaramelKeyGuardMixin",
     "AeNameSearchMixin",
     "ChatComponentMixin",
     "ChatScreenMixin"
