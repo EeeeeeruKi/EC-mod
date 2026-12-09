@@ -23,8 +23,12 @@ public final class CaramelX11Probe {
     private static final int LC_CTYPE = 0; // glibc
     /** 調べた中身（ログに出して、日本語入力が使えない理由を探せるようにする） */
     private static final StringBuilder DIAG = new StringBuilder();
-    /** caramelChat（CocoaInput）が日本語入力の欄に使う形: XIMPreeditCallbacks | XIMStatusNone */
-    private static final long NEEDED_STYLE = 0x0002L | 0x0800L;
+    /** caramelChat（CocoaInput）が使う入力欄の形: 日本語入力の欄 XIMPreeditCallbacks|XIMStatusNone と、ふだんの欄 XIMPreeditNone|XIMStatusNone */
+    private static final long ACTIVE_STYLE = 0x0802L, INACTIVE_STYLE = 0x0810L;
+    /** IBus などは StatusNone に対応していないので、代わりに StatusNothing の形を使う（XIMPreeditCallbacks|XIMStatusNothing と XIMPreeditNothing|XIMStatusNothing） */
+    private static final long ACTIVE_ALT = 0x0402L, INACTIVE_ALT = 0x0408L;
+    /** XIM が対応している形（分からなければ null） */
+    private static long[] styles;
 
     public interface X11 extends Library {
         Pointer XOpenDisplay(String name);
@@ -51,6 +55,15 @@ public final class CaramelX11Probe {
     public static <T extends Library> T load(String path, Class<T> type) {
         boolean usable = !CaramelChatFixFeature.active() || ximAvailable();
         com.eeeeeeruki.minecrafttweak.MinecraftTweak.LOGGER.info("minEcraft twEEk: caramelChat fix checked the input method (usable: {}). {}", usable, DIAG);
+        if (!usable && has(ACTIVE_ALT) && has(INACTIVE_ALT)) {
+            // IBus など: caramelChat の部品の中の「入力欄の形」だけを、この XIM が対応している形に書きかえた写しを使う
+            String patched = patchStyles(path);
+            if (patched != null) {
+                com.eeeeeeruki.minecrafttweak.MinecraftTweak.LOGGER.info(
+                        "minEcraft twEEk: caramelChat's X11 driver was adjusted to the input method's styles (StatusNothing): {}", patched);
+                return Native.load(patched, type);
+            }
+        }
         if (!usable) {
             com.eeeeeeruki.minecrafttweak.MinecraftTweak.LOGGER.warn(
                     "minEcraft twEEk: no usable input method (XIM with preedit callbacks), so caramelChat's X11 driver was replaced with a no-op one to avoid a crash.");
@@ -89,6 +102,64 @@ public final class CaramelX11Probe {
         return null;
     }
 
+    private static boolean has(long style) {
+        long[] list = styles;
+        if (list == null) {
+            return false;
+        }
+        for (long s : list) {
+            if (s == style) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * caramelChat の X11 部品（libx11cocoainput.so）の XCreateIC に渡す形（push 0x810 / push 0x802）を、
+     * StatusNothing の形（0x408 / 0x402）に書きかえた写しを、同じフォルダに作る。どちらも1か所だけ見つかったときだけ。
+     */
+    static String patchStyles(String path) {
+        try {
+            java.nio.file.Path src = java.nio.file.Paths.get(path);
+            byte[] b = java.nio.file.Files.readAllBytes(src);
+            int inactive = findOnce(b, new byte[]{0x68, 0x10, 0x08, 0x00, 0x00});
+            int active = findOnce(b, new byte[]{0x68, 0x02, 0x08, 0x00, 0x00});
+            if (inactive < 0 || active < 0) {
+                DIAG.append(" patch=not-found");
+                return null;
+            }
+            b[inactive + 1] = 0x08;
+            b[inactive + 2] = 0x04;
+            b[active + 1] = 0x02;
+            b[active + 2] = 0x04;
+            java.nio.file.Path out = src.resolveSibling("libx11cocoainput-twEEk.so");
+            java.nio.file.Files.write(out, b);
+            return out.toAbsolutePath().toString();
+        } catch (Throwable t) {
+            DIAG.append(" patch=").append(t);
+            return null;
+        }
+    }
+
+    /** ちょうど1か所だけ見つかったら、その場所。なければ・2か所以上なら -1。 */
+    private static int findOnce(byte[] data, byte[] pattern) {
+        int found = -1;
+        outer:
+        for (int i = 0; i + pattern.length <= data.length; i++) {
+            for (int j = 0; j < pattern.length; j++) {
+                if (data[i + j] != pattern[j]) {
+                    continue outer;
+                }
+            }
+            if (found >= 0) {
+                return -1;
+            }
+            found = i;
+        }
+        return found;
+    }
+
     /** libX11（開発用の libX11.so が無い環境もあるので、libX11.so.6 も試す） */
     private static X11 loadX11() {
         try {
@@ -121,13 +192,12 @@ public final class CaramelX11Probe {
                 DIAG.append(i == 0 ? "" : ",").append("0x").append(Long.toHexString(list.getNativeLong((long) i * NativeLong.SIZE).longValue()));
             }
             DIAG.append(']');
+            long[] found = new long[count];
             for (int i = 0; i < count; i++) {
-                long style = list.getNativeLong((long) i * NativeLong.SIZE).longValue();
-                if (style == NEEDED_STYLE) {
-                    return true;
-                }
+                found[i] = list.getNativeLong((long) i * NativeLong.SIZE).longValue();
             }
-            return false;
+            CaramelX11Probe.styles = found;
+            return has(ACTIVE_STYLE) && has(INACTIVE_STYLE);
         } finally {
             x11.XFree(styles);
         }

@@ -9,6 +9,7 @@
     "compat.CaramelKeyGuardMixin",
     "compat.CaramelWrapperMixin",
     "compat.CaramelChatDebugMixin",
+    "compat.CaramelChatOpenMixin",
     "AeNameSearchMixin",
     "ChatComponentMixin",
     "ChatScreenMixin"

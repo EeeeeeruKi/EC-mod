@@ -19,6 +19,7 @@
 //#endif
 //#if DICE_FX
     "compat.CaramelChatDebugMixin",
+    "compat.CaramelChatOpenMixin",
 //#endif
 //#if AE2_SEARCH
     "AeNameSearchMixin",

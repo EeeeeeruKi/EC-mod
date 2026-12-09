@@ -45,6 +45,40 @@ public final class CaramelImeGuard {
                 + " sinceDone=" + ((System.nanoTime() - lastDone) / 1_000_000) + "ms blocked=" + blocked);
     }
 
+    // ---- チャットを開いたキーの文字（T や /）が、日本語入力を通って遅れて届き、チャットに入ってしまうのを防ぐ
+    private static volatile long chatOpenedAt = Long.MIN_VALUE / 2;
+    private static volatile String openChar;
+
+    /** チャット画面を開くとき（defaultText はコマンドのキーなら "/"）。 */
+    public static void chatOpened(String defaultText) {
+        String c;
+        if (defaultText != null && !defaultText.isEmpty()) {
+            c = defaultText;
+        } else {
+            try {
+                c = net.minecraft.client.Minecraft.getInstance().options.keyChat.getTranslatedKeyMessage().getString();
+            } catch (Throwable t) {
+                c = "t";
+            }
+        }
+        openChar = c;
+        chatOpenedAt = System.nanoTime();
+    }
+
+    /** いま届いた文字が、チャットを開いたキーの文字なら true（1回だけ）。 */
+    public static boolean shouldDropChar(String input) {
+        String c = openChar;
+        if (c == null || input == null || System.nanoTime() - chatOpenedAt > 300_000_000L || !CaramelChatFixFeature.active()) {
+            return false;
+        }
+        if (input.equalsIgnoreCase(c)) {
+            openChar = null;
+            debug("dropped chat-open key char \"" + input + "\"");
+            return true;
+        }
+        return false;
+    }
+
     /** 変換中か（変換前の文字や候補が出ている間）。 */
     private static volatile boolean composing;
 

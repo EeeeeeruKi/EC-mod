@@ -21,8 +21,12 @@ public abstract class CaramelWrapperMixin {
         CaramelImeGuard.composing(typing != null && !typing.isEmpty());
     }
 
-    @Inject(method = "insertText", at = @At("HEAD"), require = 0, remap = false)
+    @Inject(method = "insertText", at = @At("HEAD"), cancellable = true, require = 0, remap = false)
     private void minecrafttweak$commit(String input, CallbackInfo ci) {
+        if (CaramelImeGuard.shouldDropChar(input)) {
+            ci.cancel();
+            return;
+        }
         CaramelImeGuard.debug("commit \"" + input + "\"");
         CaramelImeGuard.composing(false);
     }

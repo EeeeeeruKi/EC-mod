@@ -39,7 +39,13 @@ public class CaramelChatFixFeature extends Feature {
 //#endif
     }
 
+    private static Boolean installed;
+
+    /** caramelChat が入っていて、この修正がオンか。 */
     public static boolean active() {
-        return INSTANCE == null || INSTANCE.isEnabled();
+        if (installed == null) {
+            installed = INSTANCE != null && INSTANCE.available();
+        }
+        return installed && INSTANCE.isEnabled();
     }
 }

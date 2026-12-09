@@ -20,4 +20,11 @@ public abstract class CaramelKeyGuardMixin {
             ci.cancel();
         }
     }
+
+    @Inject(method = "charTyped", at = @At("HEAD"), cancellable = true, require = 0)
+    private void minecrafttweak$dropOpenKeyChar(long window, int codepoint, int modifiers, CallbackInfo ci) {
+        if (CaramelImeGuard.shouldDropChar(new String(Character.toChars(codepoint)))) {
+            ci.cancel();
+        }
+    }
 }
