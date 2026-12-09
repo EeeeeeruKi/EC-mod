@@ -85,13 +85,13 @@ public final class GuiData {
             s.addProperty("provider", GeminiConfig.PROVIDER.get());
             s.addProperty("model", GeminiChat.currentModel());
             s.addProperty("openaiUrl", GeminiConfig.OPENAI_BASE_URL.get());
-            s.addProperty("openaiKey", maskOrNone(GeminiConfig.OPENAI_API_KEY.get()));
+            s.addProperty("openaiKey", maskOrNone(Secrets.dec(GeminiConfig.OPENAI_API_KEY.get())));
             s.addProperty("defaultKey", maskOrNone(KeyStore.defaultKey()));
             s.addProperty("botName", GeminiConfig.BOT_NAME.get());
             s.addProperty("subProvider", GeminiConfig.SUB_PROVIDER.get());
             s.addProperty("subModel", GeminiConfig.SUB_MODEL.get());
             s.addProperty("subUrl", GeminiConfig.SUB_URL.get());
-            s.addProperty("subKey", GeminiConfig.SUB_API_KEY.get().isBlank() ? "メインと同じ" : mask(GeminiConfig.SUB_API_KEY.get()));
+            s.addProperty("subKey", Secrets.dec(GeminiConfig.SUB_API_KEY.get()).isBlank() ? "メインと同じ" : mask(Secrets.dec(GeminiConfig.SUB_API_KEY.get())));
             s.addProperty("lite", GeminiConfig.LITE_MODE.get());
             s.addProperty("thinking", GeminiConfig.THINKING_LEVEL.get());
             s.addProperty("timeout", String.valueOf(GeminiConfig.TIMEOUT_SECONDS.get()));
@@ -107,7 +107,7 @@ public final class GuiData {
             s.addProperty("reactChance", String.valueOf(GeminiConfig.REACT_CHANCE.get()));
             s.addProperty("reactCooldown", String.valueOf(GeminiConfig.REACT_COOLDOWN.get()));
             s.addProperty("search", GeminiConfig.SEARCH_ENABLED.get() ? "on" : "off");
-            s.addProperty("tavilyKey", maskOrNone(GeminiConfig.TAVILY_API_KEY.get()));
+            s.addProperty("tavilyKey", maskOrNone(Secrets.dec(GeminiConfig.TAVILY_API_KEY.get())));
             s.addProperty("searchResults", String.valueOf(GeminiConfig.SEARCH_MAX_RESULTS.get()));
             s.addProperty("searchFreq", GeminiConfig.SEARCH_FREQUENCY.get());
             s.addProperty("searchLimit", String.valueOf(GeminiConfig.SEARCH_MAX_PER_MESSAGE.get()));

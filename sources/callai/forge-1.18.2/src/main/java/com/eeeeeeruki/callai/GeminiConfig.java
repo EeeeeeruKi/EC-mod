@@ -167,4 +167,15 @@ public final class GeminiConfig {
     }
 
     private GeminiConfig() {}
+
+    /** 設定ファイルに暗号化されずに残っているAPIキーを暗号化します（サーバーが起動した時） */
+    public static void encryptKeys() {
+        for (var v : java.util.List.of(API_KEY, OPENAI_API_KEY, TAVILY_API_KEY, SUB_API_KEY)) {
+            String s = v.get();
+            if (s != null && !s.isBlank() && !Secrets.isEncrypted(s)) {
+                v.set(Secrets.enc(s.trim()));
+                v.save();
+            }
+        }
+    }
 }

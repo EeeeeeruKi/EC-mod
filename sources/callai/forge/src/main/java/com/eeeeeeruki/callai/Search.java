@@ -32,7 +32,7 @@ public final class Search {
     private Search() {}
 
     public static boolean available() {
-        return GeminiConfig.SEARCH_ENABLED.get() && !GeminiConfig.TAVILY_API_KEY.get().isBlank();
+        return GeminiConfig.SEARCH_ENABLED.get() && !Secrets.dec(GeminiConfig.TAVILY_API_KEY.get()).isBlank();
     }
 
     /** low = 最新のことだけ、normal = 知らないことも、high = 少しでも自信がなければ調べる */
@@ -99,7 +99,7 @@ public final class Search {
         HttpRequest req = HttpRequest.newBuilder(URI.create(ENDPOINT))
                 .timeout(Duration.ofSeconds(30))
                 .header("Content-Type", "application/json; charset=utf-8")
-                .header("Authorization", "Bearer " + GeminiConfig.TAVILY_API_KEY.get().trim())
+                .header("Authorization", "Bearer " + Secrets.dec(GeminiConfig.TAVILY_API_KEY.get()).trim())
                 .POST(HttpRequest.BodyPublishers.ofString(body.toString(), StandardCharsets.UTF_8))
                 .build();
         final String query0 = q;

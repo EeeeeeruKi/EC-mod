@@ -55,7 +55,12 @@ public class CallAI {
         // チャットに貼られた画像のリンクを覚える（@ai の処理より先に）
         MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.HIGH, (net.minecraftforge.event.ServerChatEvent e) -> ChatImageLog.onChat(e.getPlayer(), e.getRawText()));
         // minEcraft twEEk のチャットの画像と連携
-        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.server.ServerStartedEvent e) -> ChatImageLog.hookTweak());
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.server.ServerStartedEvent e) -> {
+            ChatImageLog.hookTweak();
+            // 設定ファイルに残っているAPIキーを暗号化する
+            GeminiConfig.encryptKeys();
+            KeyStore.migrate(e.getServer());
+        });
         MinecraftForge.EVENT_BUS.addListener(this::onAdvancement);
         MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, this::onDeath);
     }
@@ -361,7 +366,7 @@ public class CallAI {
                 .then(Commands.literal("search")
                         .requires(s -> s.hasPermission(2))
                         .executes(ctx -> {
-                            String k = GeminiConfig.TAVILY_API_KEY.get().trim();
+                            String k = Secrets.dec(GeminiConfig.TAVILY_API_KEY.get()).trim();
                             ctx.getSource().sendSuccess(() -> Component.literal("Web検索（Tavily）: "
                                     + (GeminiConfig.SEARCH_ENABLED.get() ? "オン" : "オフ")
                                     + " / キー: " + (k.isEmpty() ? "なし" : mask(k))
@@ -374,7 +379,7 @@ public class CallAI {
                         .then(Commands.literal("on").executes(ctx -> {
                             GeminiConfig.SEARCH_ENABLED.set(true);
                             GeminiConfig.SEARCH_ENABLED.save();
-                            ctx.getSource().sendSuccess(() -> Component.literal(GeminiConfig.TAVILY_API_KEY.get().isBlank()
+                            ctx.getSource().sendSuccess(() -> Component.literal(Secrets.dec(GeminiConfig.TAVILY_API_KEY.get()).isBlank()
                                     ? "Web検索をオンにしました。/ai search key <キー> で Tavily のAPIキーも設定してください。"
                                     : "Web検索をオンにしました。"), true);
                             return 1;
@@ -394,7 +399,7 @@ public class CallAI {
                                 }))
                                 .then(Commands.argument("apiKey", StringArgumentType.word()).executes(ctx -> {
                                     String key = StringArgumentType.getString(ctx, "apiKey").trim();
-                                    GeminiConfig.TAVILY_API_KEY.set(key);
+                                    GeminiConfig.TAVILY_API_KEY.set(Secrets.enc(key));
                                     GeminiConfig.TAVILY_API_KEY.save();
                                     ctx.getSource().sendSuccess(() -> Component.literal("Tavily のAPIキーを設定しました（" + mask(key) + "）。")
                                             .withStyle(ChatFormatting.GREEN), false);
@@ -425,7 +430,7 @@ public class CallAI {
                         .requires(s -> s.hasPermission(2))
                         .executes(ctx -> {
                             Backend b = Backend.sub(null);
-                            String k = GeminiConfig.SUB_API_KEY.get().trim();
+                            String k = Secrets.dec(GeminiConfig.SUB_API_KEY.get()).trim();
                             ctx.getSource().sendSuccess(() -> Component.literal("サブのモデル: " + GeminiConfig.SUB_PROVIDER.get()
                                     + " / モデル: " + (GeminiConfig.SUB_MODEL.get().isBlank() ? "未設定" : GeminiConfig.SUB_MODEL.get())
                                     + " / URL: " + (GeminiConfig.SUB_URL.get().isBlank() ? "メインと同じ" : GeminiConfig.SUB_URL.get())
@@ -468,7 +473,7 @@ public class CallAI {
                                 }))
                                 .then(Commands.argument("apiKey", StringArgumentType.word()).executes(ctx -> {
                                     String v = StringArgumentType.getString(ctx, "apiKey").trim();
-                                    GeminiConfig.SUB_API_KEY.set(v);
+                                    GeminiConfig.SUB_API_KEY.set(Secrets.enc(v));
                                     GeminiConfig.SUB_API_KEY.save();
                                     ctx.getSource().sendSuccess(() -> Component.literal("サブのキーを設定しました（" + mask(v) + "）。")
                                             .withStyle(ChatFormatting.GREEN), false);
@@ -520,7 +525,7 @@ public class CallAI {
                                 .then(Commands.argument("apiKey", StringArgumentType.word())
                                         .executes(ctx -> {
                                             String key = StringArgumentType.getString(ctx, "apiKey").trim();
-                                            GeminiConfig.OPENAI_API_KEY.set(key);
+                                            GeminiConfig.OPENAI_API_KEY.set(Secrets.enc(key));
                                             GeminiConfig.OPENAI_API_KEY.save();
                                             ctx.getSource().sendSuccess(() -> Component.literal(
                                                     "OpenAI互換APIのキーを設定しました（" + mask(key) + "）。").withStyle(ChatFormatting.GREEN), false);
@@ -571,7 +576,7 @@ public class CallAI {
             sb.append(" / 使われるキー: ").append(r.key().isEmpty() ? "なし" : r.source());
         }
         if (GeminiChat.useOpenAI()) {
-            String k = GeminiConfig.OPENAI_API_KEY.get().trim();
+            String k = Secrets.dec(GeminiConfig.OPENAI_API_KEY.get()).trim();
             sb.setLength(0);
             sb.append("つなぐ先: OpenAI互換API（" + (src.hasPermission(2) ? GeminiConfig.OPENAI_BASE_URL.get() : "設定済み") + "）")
                     .append(" / キー: ").append(k.isEmpty() ? "なし" : (src.hasPermission(2) ? mask(k) : "設定済み"));

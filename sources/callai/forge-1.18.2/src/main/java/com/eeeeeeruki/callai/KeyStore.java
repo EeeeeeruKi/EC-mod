@@ -39,11 +39,11 @@ public final class KeyStore {
     private KeyStore() {}
 
     public static String defaultKey() {
-        return GeminiConfig.API_KEY.get().trim();
+        return Secrets.dec(GeminiConfig.API_KEY.get()).trim();
     }
 
     public static void setDefaultKey(String key) {
-        GeminiConfig.API_KEY.set(key);
+        GeminiConfig.API_KEY.set(Secrets.enc(key));
         GeminiConfig.API_KEY.save();
     }
 
@@ -125,6 +125,11 @@ public final class KeyStore {
         }
     }
 
+    /** サーバーが起動した時に読んで、暗号化されていないキーがあれば暗号化して保存し直します */
+    public static synchronized void migrate(MinecraftServer server) {
+        load(server);
+    }
+
     public static synchronized void unload() {
         entries = null;
         loadedFrom = null;
@@ -175,11 +180,16 @@ public final class KeyStore {
         } catch (Exception e) {
             CallAI.LOGGER.warn("Failed to read API keys: {}", e.toString());
         }
+        boolean plain = false;
         for (Entry e : entries.values()) {
             if (e.name == null) e.name = "";
             if (e.key == null) e.key = "";
             if (e.use == null) e.use = "";
+            // ファイルには暗号化して保存し、メモリの中では元に戻して使う
+            if (!e.key.isBlank() && !Secrets.isEncrypted(e.key)) plain = true;
+            e.key = Secrets.dec(e.key);
         }
+        if (plain) save();
         return entries;
     }
 
@@ -188,7 +198,17 @@ public final class KeyStore {
         try {
             Files.createDirectories(loadedFrom.getParent());
             try (Writer w = Files.newBufferedWriter(loadedFrom, StandardCharsets.UTF_8)) {
-                GSON.toJson(entries, w);
+                Map<String, Entry> out = new LinkedHashMap<>();
+                for (Map.Entry<String, Entry> me : entries.entrySet()) {
+                    Entry src = me.getValue();
+                    Entry e = new Entry();
+                    e.name = src.name;
+                    e.key = Secrets.enc(src.key);
+                    e.isPublic = src.isPublic;
+                    e.use = src.use;
+                    out.put(me.getKey(), e);
+                }
+                GSON.toJson(out, w);
             }
         } catch (Exception e) {
             CallAI.LOGGER.warn("Failed to save API keys: {}", e.toString());

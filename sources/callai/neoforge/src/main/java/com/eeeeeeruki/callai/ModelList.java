@@ -54,7 +54,7 @@ public final class ModelList {
         String key;
         String target;
         if (openai) {
-            key = GeminiConfig.OPENAI_API_KEY.get().trim();
+            key = Secrets.dec(GeminiConfig.OPENAI_API_KEY.get()).trim();
             target = "openai|" + GeminiConfig.OPENAI_BASE_URL.get().trim();
         } else {
             key = src.getEntity() instanceof ServerPlayer p ? KeyStore.keyFor(p) : KeyStore.defaultKey();
