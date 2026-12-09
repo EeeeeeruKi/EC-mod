@@ -88,6 +88,10 @@ public final class GuiData {
             s.addProperty("openaiKey", maskOrNone(GeminiConfig.OPENAI_API_KEY.get()));
             s.addProperty("defaultKey", maskOrNone(KeyStore.defaultKey()));
             s.addProperty("botName", GeminiConfig.BOT_NAME.get());
+            s.addProperty("subProvider", GeminiConfig.SUB_PROVIDER.get());
+            s.addProperty("subModel", GeminiConfig.SUB_MODEL.get());
+            s.addProperty("subUrl", GeminiConfig.SUB_URL.get());
+            s.addProperty("subKey", GeminiConfig.SUB_API_KEY.get().isBlank() ? "メインと同じ" : mask(GeminiConfig.SUB_API_KEY.get()));
             s.addProperty("lite", GeminiConfig.LITE_MODE.get());
             s.addProperty("thinking", GeminiConfig.THINKING_LEVEL.get());
             s.addProperty("timeout", String.valueOf(GeminiConfig.TIMEOUT_SECONDS.get()));

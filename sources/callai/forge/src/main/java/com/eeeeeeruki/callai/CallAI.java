@@ -415,6 +415,60 @@ public class CallAI {
                                     ctx.getSource().sendSuccess(() -> Component.literal("1回の話しかけで検索できる回数を " + v + "回にしました。"), true);
                                     return 1;
                                 }))))
+                // OP: サブのモデル
+                .then(Commands.literal("sub")
+                        .requires(s -> s.hasPermission(2))
+                        .executes(ctx -> {
+                            Backend b = Backend.sub(null);
+                            String k = GeminiConfig.SUB_API_KEY.get().trim();
+                            ctx.getSource().sendSuccess(() -> Component.literal("サブのモデル: " + GeminiConfig.SUB_PROVIDER.get()
+                                    + " / モデル: " + (GeminiConfig.SUB_MODEL.get().isBlank() ? "未設定" : GeminiConfig.SUB_MODEL.get())
+                                    + " / URL: " + (GeminiConfig.SUB_URL.get().isBlank() ? "メインと同じ" : GeminiConfig.SUB_URL.get())
+                                    + " / キー: " + (k.isEmpty() ? "メインと同じ" : mask(k))
+                                    + (b == null ? "（今は使いません）" : "（反応と、メインが動かない時に使います）")), false);
+                            return 1;
+                        })
+                        .then(Commands.literal("provider")
+                                .then(subProvider("none"))
+                                .then(subProvider("gemini"))
+                                .then(subProvider("openai")))
+                        .then(Commands.literal("model")
+                                .then(Commands.argument("name", StringArgumentType.greedyString()).executes(ctx -> {
+                                    String v = StringArgumentType.getString(ctx, "name").trim();
+                                    GeminiConfig.SUB_MODEL.set(v);
+                                    GeminiConfig.SUB_MODEL.save();
+                                    ctx.getSource().sendSuccess(() -> Component.literal("サブのモデルを " + v + " にしました。"), true);
+                                    return 1;
+                                })))
+                        .then(Commands.literal("url")
+                                .then(Commands.literal("clear").executes(ctx -> {
+                                    GeminiConfig.SUB_URL.set("");
+                                    GeminiConfig.SUB_URL.save();
+                                    ctx.getSource().sendSuccess(() -> Component.literal("サブのURLを、メインと同じにしました。"), true);
+                                    return 1;
+                                }))
+                                .then(Commands.argument("url", StringArgumentType.greedyString()).executes(ctx -> {
+                                    String v = StringArgumentType.getString(ctx, "url").trim();
+                                    GeminiConfig.SUB_URL.set(v);
+                                    GeminiConfig.SUB_URL.save();
+                                    ctx.getSource().sendSuccess(() -> Component.literal("サブのURLを " + v + " にしました。"), true);
+                                    return 1;
+                                })))
+                        .then(Commands.literal("key")
+                                .then(Commands.literal("clear").executes(ctx -> {
+                                    GeminiConfig.SUB_API_KEY.set("");
+                                    GeminiConfig.SUB_API_KEY.save();
+                                    ctx.getSource().sendSuccess(() -> Component.literal("サブのキーを消しました（メインと同じキーを使います）。"), true);
+                                    return 1;
+                                }))
+                                .then(Commands.argument("apiKey", StringArgumentType.word()).executes(ctx -> {
+                                    String v = StringArgumentType.getString(ctx, "apiKey").trim();
+                                    GeminiConfig.SUB_API_KEY.set(v);
+                                    GeminiConfig.SUB_API_KEY.save();
+                                    ctx.getSource().sendSuccess(() -> Component.literal("サブのキーを設定しました（" + mask(v) + "）。")
+                                            .withStyle(ChatFormatting.GREEN), false);
+                                    return 1;
+                                }))))
                 // OP: かんたんモード
                 .then(Commands.literal("lite")
                         .requires(s -> s.hasPermission(2))
@@ -567,6 +621,17 @@ public class CallAI {
                             ctx.getSource().sendSuccess(() -> Component.literal(label + " のクールダウンを " + sec + "秒にしました。"), true);
                             return 1;
                         }));
+    }
+
+    private static LiteralArgumentBuilder<CommandSourceStack> subProvider(String type) {
+        return Commands.literal(type).executes(ctx -> {
+            GeminiConfig.SUB_PROVIDER.set(type);
+            GeminiConfig.SUB_PROVIDER.save();
+            ctx.getSource().sendSuccess(() -> Component.literal(type.equals("none") ? "サブのモデルを使わないようにしました。"
+                    : "サブのモデルのつなぐ先を " + type + " にしました。" + (GeminiConfig.SUB_MODEL.get().isBlank()
+                    ? "/ai sub model <名前> でモデルも決めてください。" : "")), true);
+            return 1;
+        });
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> liteMode(String mode, String message) {

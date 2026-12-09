@@ -109,16 +109,22 @@ public final class GeminiChat {
 
     /** 1回きりの問い合わせ（会話の履歴・ツール・画面なし）。進捗や死亡への反応に使います */
     public static CompletableFuture<String> oneShot(ServerPlayer player, String systemPrompt, String message) {
-        String apiKey = useOpenAI() ? GeminiConfig.OPENAI_API_KEY.get().trim() : KeyStore.keyFor(player);
-        if (apiKey.isEmpty() && !useOpenAI()) {
+        // 反応などはサブのモデルを先に使い、だめならメインのモデル
+        Backend main = Backend.main(player);
+        Backend sub = Backend.sub(player);
+        Backend first = sub != null ? sub : main;
+        Backend second = sub != null && main.usable() ? main : null;
+        if (!first.usable()) {
             return CompletableFuture.failedFuture(new GeminiClient.GeminiException("APIキーがありません"));
         }
         JsonObject body = GeminiClient.buildBody(systemPrompt, List.of(new GeminiClient.Turn(true, message)), (byte[]) null,
                 GeminiConfig.THINKING_LEVEL.get(), null);
         int timeout = GeminiConfig.TIMEOUT_SECONDS.get();
-        CompletableFuture<JsonObject> sent = useOpenAI()
-                ? OpenAIClient.call(GeminiConfig.OPENAI_BASE_URL.get(), apiKey, GeminiConfig.OPENAI_MODEL.get(), body, timeout)
-                : GeminiClient.call(apiKey, GeminiConfig.MODEL.get(), body, timeout);
+        CompletableFuture<JsonObject> sent = first.call(body.deepCopy(), timeout);
+        if (second != null) {
+            final Backend s2 = second;
+            sent = sent.exceptionallyCompose(err -> s2.call(body.deepCopy(), timeout));
+        }
         return sent.thenApply(GeminiClient::requireText)
                 .thenApply(t -> cleanup(Memory.TAG.matcher(t).replaceAll("").trim()));
     }
@@ -132,8 +138,9 @@ public final class GeminiChat {
         long now = System.currentTimeMillis();
         Long last = CONSOLE_LAST.get(who);
         if (last != null && now - last < GeminiConfig.COOLDOWN_CONSOLE.get() * 1000L) return;
-        String apiKey = useOpenAI() ? GeminiConfig.OPENAI_API_KEY.get().trim() : KeyStore.defaultKey();
-        if (apiKey.isEmpty() && !useOpenAI()) {
+        Backend main = Backend.main(null);
+        Backend sub = Backend.sub(null);
+        if (!main.usable() && sub == null) {
             src.sendFailure(new net.minecraft.network.chat.TextComponent("デフォルトのキーが設定されていないので、コンソールからはAIに話しかけられません（/ai default_key set <APIキー>）。"));
             return;
         }
@@ -148,9 +155,9 @@ public final class GeminiChat {
         JsonObject body = GeminiClient.buildBody(system, List.of(new GeminiClient.Turn(true, message)), (byte[]) null,
                 GeminiConfig.THINKING_LEVEL.get(), null);
         int timeout = GeminiConfig.TIMEOUT_SECONDS.get();
-        CompletableFuture<JsonObject> sent = useOpenAI()
-                ? OpenAIClient.call(GeminiConfig.OPENAI_BASE_URL.get(), apiKey, GeminiConfig.OPENAI_MODEL.get(), body, timeout)
-                : GeminiClient.call(apiKey, GeminiConfig.MODEL.get(), body, timeout);
+        Backend first = main.usable() ? main : sub;
+        CompletableFuture<JsonObject> sent = first.call(body.deepCopy(), timeout);
+        if (first == main && sub != null) sent = sent.exceptionallyCompose(err -> sub.call(body.deepCopy(), timeout));
         sent.thenApply(GeminiClient::requireText)
                 .thenApply(t -> cleanup(Memory.TAG.matcher(t).replaceAll("").trim()))
                 .whenComplete((text, err) -> server.execute(() -> {
@@ -174,8 +181,19 @@ public final class GeminiChat {
         });
     }
 
+    /** 「サブのモデルで返事します」をそのプレイヤーに出します */
+    private static void notifySub(MinecraftServer server, UUID uuid, String model) {
+        server.execute(() -> {
+            ServerPlayer p = server.getPlayerList().getPlayer(uuid);
+            if (p != null) {
+                com.eeeeeeruki.callai.Compat.send(p, new net.minecraft.network.chat.TextComponent("（メインのAIが動かなかったので、サブのAI（" + model + "）で返事します）")
+                        .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+            }
+        });
+    }
+
     /** かんたんモード：返事に [検索: 〜] があったら調べて、その結果でもう一度答えてもらいます */
-    private static CompletableFuture<String> liteSearch(String apiKey, JsonObject body, String reply,
+    private static CompletableFuture<String> liteSearch(Backend backend, JsonObject body, String reply,
                                                        MinecraftServer server, UUID uuid, String botName) {
         java.util.regex.Matcher m = Search.TAG.matcher(reply);
         if (!Search.available() || GeminiConfig.SEARCH_MAX_PER_MESSAGE.get() <= 0 || !m.find()) {
@@ -188,7 +206,7 @@ public final class GeminiChat {
             contents.add(turn("model", reply));
             contents.add(turn("user", res.get("output").getAsString()
                     + "\n\nこの検索結果を使って、さっきの質問に日本語で1〜2文で答えてください。[検索: 〜] はもう書かないでください。"));
-            return converse(apiKey, body, server, uuid, botName, false, new int[]{0, 0}, 0);
+            return converse(backend, body, server, uuid, botName, false, new int[]{0, 0}, 0);
         }).thenApply(r2 -> Search.TAG.matcher(r2).replaceAll("").trim());
     }
 
@@ -219,8 +237,7 @@ public final class GeminiChat {
 
     /** tell が true なら /tell @ai、false ならチャットの @ai。クールダウン中のチャットには何も返しません */
     private static Session begin(ServerPlayer player, boolean tell) {
-        String apiKey = KeyStore.keyFor(player);
-        if (apiKey.isEmpty() && !useOpenAI()) {
+        if (!Backend.main(player).usable() && Backend.sub(player) == null) {
             com.eeeeeeruki.callai.Compat.send(player, new net.minecraft.network.chat.TextComponent(
                     "AIはまだ設定されていません。OPの方に /ai default_key set <APIキー> で設定してもらうか、/ai key set <APIキー> で自分のキーを設定するか、/ai key use <名前> で他の人のキーを借りてください。")
                     .withStyle(ChatFormatting.RED));
@@ -265,7 +282,8 @@ public final class GeminiChat {
         while (lite && turns.size() > Lite.HISTORY_TURNS * 2) turns.remove(0);
         turns.add(new GeminiClient.Turn(true, message));
 
-        String apiKey = useOpenAI() ? GeminiConfig.OPENAI_API_KEY.get().trim() : KeyStore.keyFor(player);
+        Backend main = Backend.main(player);
+        Backend sub = Backend.sub(player);
         boolean cmds = CommandRunner.allowed(viaDo);
         // かんたんモードでコマンドを実行するのは /ai do の時だけ
         boolean liteCmds = lite && viaDo && cmds;
@@ -342,9 +360,20 @@ public final class GeminiChat {
             if (lite) Lite.mark(built);
             return built;
         }).thenCompose(body -> {
-            return converse(apiKey, body, server, uuid, botName, cmds && !lite, new int[]{0, 0}, 0)
-                    .thenCompose(reply -> lite ? liteSearch(apiKey, body, reply, server, uuid, botName)
-                            : CompletableFuture.completedFuture(reply));
+            JsonObject backup = body.deepCopy();
+            int[] counts = {0, 0};
+            return converse(main, body, server, uuid, botName, cmds && !lite, counts, 0)
+                    .thenCompose(reply -> lite ? liteSearch(main, body, reply, server, uuid, botName)
+                            : CompletableFuture.completedFuture(reply))
+                    .exceptionallyCompose(err -> {
+                        // メインが動かなかったらサブで（コマンドをもう実行していたら、二重に実行しないように止める）
+                        if (sub == null || counts[0] > 0) return CompletableFuture.failedFuture(err);
+                        CallAI.LOGGER.warn("Main AI failed ({}), using sub model {}", describe(err), sub.model());
+                        notifySub(server, uuid, sub.model());
+                        return converse(sub, backup, server, uuid, botName, cmds && !lite, new int[]{0, 0}, 0)
+                                .thenCompose(reply -> lite ? liteSearch(sub, backup, reply, server, uuid, botName)
+                                        : CompletableFuture.completedFuture(reply));
+                    });
         }).whenComplete((reply, err) -> server.execute(() -> {
             if (err != null) {
                 CallAI.LOGGER.warn("AI request failed: {}", describe(err));
@@ -369,12 +398,10 @@ public final class GeminiChat {
      * Geminiに送って、関数を呼びたいと言われたらコマンドを実行して結果を返す、を繰り返します。
      * 最後に文章の返事を返します。
      */
-    private static CompletableFuture<String> converse(String apiKey, JsonObject body, MinecraftServer server, UUID uuid,
+    private static CompletableFuture<String> converse(Backend backend, JsonObject body, MinecraftServer server, UUID uuid,
                                                       String botName, boolean cmds, int[] commandsRun, int round) {
         int timeout = GeminiConfig.TIMEOUT_SECONDS.get();
-        CompletableFuture<JsonObject> sent = useOpenAI()
-                ? OpenAIClient.call(GeminiConfig.OPENAI_BASE_URL.get(), apiKey, GeminiConfig.OPENAI_MODEL.get(), body, timeout)
-                : GeminiClient.call(apiKey, GeminiConfig.MODEL.get(), body, timeout);
+        CompletableFuture<JsonObject> sent = backend.call(body, timeout);
         return sent.thenCompose(candidate -> {
             List<GeminiClient.FunctionCall> calls = GeminiClient.functionCalls(candidate);
             if (calls.isEmpty()) {
@@ -446,7 +473,7 @@ public final class GeminiChat {
                 return results;
             }, server)).thenCompose(results -> {
                 contents.add(GeminiClient.functionResponses(calls, results));
-                return converse(apiKey, body, server, uuid, botName, cmds, commandsRun, round + 1);
+                return converse(backend, body, server, uuid, botName, cmds, commandsRun, round + 1);
             });
         });
     }

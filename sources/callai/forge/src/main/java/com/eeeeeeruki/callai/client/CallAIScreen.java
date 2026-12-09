@@ -98,6 +98,10 @@ public class CallAIScreen extends Screen {
             text("OpenAI互換のURL", server("openaiUrl"), "ai openai url %s");
             secret("OpenAI互換のキー", server("openaiKey"), "ai openai key %s", "ai openai key clear");
             secret("デフォルトのキー（Gemini）", server("defaultKey"), "ai default_key set %s", "ai default_key clear");
+            cycle("サブのつなぐ先", server("subProvider"), List.of("none", "gemini", "openai"), "ai sub provider %s");
+            text("サブのモデル", server("subModel"), "ai sub model %s");
+            text("サブのURL（空はメインと同じ）", server("subUrl"), "ai sub url %s");
+            secret("サブのキー", server("subKey"), "ai sub key %s", "ai sub key clear");
             text("AIの名前", server("botName"), "ai name %s");
             cycle("かんたんモード", server("lite"), List.of("auto", "on", "off"), "ai lite %s");
             cycle("考える量", server("thinking"), List.of("default", "minimal", "low", "medium", "high"), "ai thinking %s");

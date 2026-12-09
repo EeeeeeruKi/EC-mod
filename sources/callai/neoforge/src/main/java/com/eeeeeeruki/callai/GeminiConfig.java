@@ -23,6 +23,10 @@ public final class GeminiConfig {
 
     public static final ModConfigSpec.ConfigValue<String> PROVIDER;
     public static final ModConfigSpec.ConfigValue<String> LITE_MODE;
+    public static final ModConfigSpec.ConfigValue<String> SUB_PROVIDER;
+    public static final ModConfigSpec.ConfigValue<String> SUB_MODEL;
+    public static final ModConfigSpec.ConfigValue<String> SUB_URL;
+    public static final ModConfigSpec.ConfigValue<String> SUB_API_KEY;
     public static final ModConfigSpec.BooleanValue SEARCH_ENABLED;
     public static final ModConfigSpec.ConfigValue<String> TAVILY_API_KEY;
     public static final ModConfigSpec.IntValue SEARCH_MAX_RESULTS;
@@ -118,6 +122,18 @@ public final class GeminiConfig {
 
         MEMORY_AUTO = b.comment("AIが話の中で、自分から物を覚えるかどうかです。小さいモデルで変なことを覚える時は false にしてください（/ai memory add で覚えさせたことは、false でも思い出します）。/ai memory auto <true|false> でも変えられます。")
                 .define("autoRemember", true);
+
+        b.pop();
+        b.push("sub");
+
+        SUB_PROVIDER = b.comment("サブのモデルのつなぐ先です。none = 使わない、gemini、openai（OpenAI互換API）。サブのモデルは、進捗や死んだ時の反応に使い、メインのモデルが動かなかった時の代わりにもなります。/ai sub provider <none|gemini|openai> でも変えられます。")
+                .define("provider", "none");
+        SUB_MODEL = b.comment("サブのモデル名です（例: gemini-flash-lite-latest 、claude-haiku-4-5）。/ai sub model <名前> でも変えられます。")
+                .define("model", "");
+        SUB_URL = b.comment("サブを openai にした時のURLです。空ならメインの OpenAI互換APIのURLを使います。/ai sub url <URL> でも変えられます。")
+                .define("openaiBaseUrl", "");
+        SUB_API_KEY = b.comment("サブのモデルのAPIキーです。空なら、openai はメインの OpenAI互換APIのキー、gemini は話しかけた人のキー（無ければデフォルトのキー）を使います。/ai sub key <キー> でも設定できます。")
+                .define("apiKey", "");
 
         b.pop();
         b.push("search");
