@@ -357,6 +357,64 @@ public class CallAI {
                                             + "」にしました。ささやきやチャットにこの名前で出ます。").withStyle(ChatFormatting.GREEN), true);
                                     return 1;
                                 })))
+                // OP: Web検索（Tavily）
+                .then(Commands.literal("search")
+                        .requires(s -> s.hasPermission(2))
+                        .executes(ctx -> {
+                            String k = GeminiConfig.TAVILY_API_KEY.get().trim();
+                            ctx.getSource().sendSuccess(new net.minecraft.network.chat.TextComponent("Web検索（Tavily）: "
+                                    + (GeminiConfig.SEARCH_ENABLED.get() ? "オン" : "オフ")
+                                    + " / キー: " + (k.isEmpty() ? "なし" : mask(k))
+                                    + " / 1回の結果: " + GeminiConfig.SEARCH_MAX_RESULTS.get() + "件"
+                                    + " / 1回の話しかけで検索できる回数: " + GeminiConfig.SEARCH_MAX_PER_MESSAGE.get() + "回"
+                                    + (Search.available() ? "" : "（今は使えません）")), false);
+                            return 1;
+                        })
+                        .then(Commands.literal("on").executes(ctx -> {
+                            GeminiConfig.SEARCH_ENABLED.set(true);
+                            GeminiConfig.SEARCH_ENABLED.save();
+                            ctx.getSource().sendSuccess(new net.minecraft.network.chat.TextComponent(GeminiConfig.TAVILY_API_KEY.get().isBlank()
+                                    ? "Web検索をオンにしました。/ai search key <キー> で Tavily のAPIキーも設定してください。"
+                                    : "Web検索をオンにしました。"), true);
+                            return 1;
+                        }))
+                        .then(Commands.literal("off").executes(ctx -> {
+                            GeminiConfig.SEARCH_ENABLED.set(false);
+                            GeminiConfig.SEARCH_ENABLED.save();
+                            ctx.getSource().sendSuccess(new net.minecraft.network.chat.TextComponent("Web検索をオフにしました。"), true);
+                            return 1;
+                        }))
+                        .then(Commands.literal("key")
+                                .then(Commands.literal("clear").executes(ctx -> {
+                                    GeminiConfig.TAVILY_API_KEY.set("");
+                                    GeminiConfig.TAVILY_API_KEY.save();
+                                    ctx.getSource().sendSuccess(new net.minecraft.network.chat.TextComponent("Tavily のAPIキーを削除しました。"), true);
+                                    return 1;
+                                }))
+                                .then(Commands.argument("apiKey", StringArgumentType.word()).executes(ctx -> {
+                                    String key = StringArgumentType.getString(ctx, "apiKey").trim();
+                                    GeminiConfig.TAVILY_API_KEY.set(key);
+                                    GeminiConfig.TAVILY_API_KEY.save();
+                                    ctx.getSource().sendSuccess(new net.minecraft.network.chat.TextComponent("Tavily のAPIキーを設定しました（" + mask(key) + "）。")
+                                            .withStyle(ChatFormatting.GREEN), false);
+                                    return 1;
+                                })))
+                        .then(Commands.literal("results")
+                                .then(Commands.argument("count", IntegerArgumentType.integer(1, 10)).executes(ctx -> {
+                                    int v = IntegerArgumentType.getInteger(ctx, "count");
+                                    GeminiConfig.SEARCH_MAX_RESULTS.set(v);
+                                    GeminiConfig.SEARCH_MAX_RESULTS.save();
+                                    ctx.getSource().sendSuccess(new net.minecraft.network.chat.TextComponent("1回の検索でAIに渡す結果を " + v + "件にしました。"), true);
+                                    return 1;
+                                })))
+                        .then(Commands.literal("limit")
+                                .then(Commands.argument("count", IntegerArgumentType.integer(0, 10)).executes(ctx -> {
+                                    int v = IntegerArgumentType.getInteger(ctx, "count");
+                                    GeminiConfig.SEARCH_MAX_PER_MESSAGE.set(v);
+                                    GeminiConfig.SEARCH_MAX_PER_MESSAGE.save();
+                                    ctx.getSource().sendSuccess(new net.minecraft.network.chat.TextComponent("1回の話しかけで検索できる回数を " + v + "回にしました。"), true);
+                                    return 1;
+                                }))))
                 // OP: かんたんモード
                 .then(Commands.literal("lite")
                         .requires(s -> s.hasPermission(2))

@@ -23,6 +23,10 @@ public final class GeminiConfig {
 
     public static final ModConfigSpec.ConfigValue<String> PROVIDER;
     public static final ModConfigSpec.ConfigValue<String> LITE_MODE;
+    public static final ModConfigSpec.BooleanValue SEARCH_ENABLED;
+    public static final ModConfigSpec.ConfigValue<String> TAVILY_API_KEY;
+    public static final ModConfigSpec.IntValue SEARCH_MAX_RESULTS;
+    public static final ModConfigSpec.IntValue SEARCH_MAX_PER_MESSAGE;
     public static final ModConfigSpec.ConfigValue<String> OPENAI_BASE_URL;
     public static final ModConfigSpec.ConfigValue<String> OPENAI_MODEL;
     public static final ModConfigSpec.ConfigValue<String> OPENAI_API_KEY;
@@ -114,6 +118,18 @@ public final class GeminiConfig {
 
         MEMORY_AUTO = b.comment("AIが話の中で、自分から物を覚えるかどうかです。小さいモデルで変なことを覚える時は false にしてください（/ai memory add で覚えさせたことは、false でも思い出します）。/ai memory auto <true|false> でも変えられます。")
                 .define("autoRemember", true);
+
+        b.pop();
+        b.push("search");
+
+        SEARCH_ENABLED = b.comment("AIがWebを検索して答えられるようにするかどうかです（Tavily のAPIキーが要ります）。/ai search <on|off> でも変えられます。")
+                .define("enabled", true);
+        TAVILY_API_KEY = b.comment("Tavily（https://www.tavily.com）のAPIキーです（tvly- から始まります）。空なら検索は使いません。/ai search key <キー> でも設定できます。")
+                .define("tavilyApiKey", "");
+        SEARCH_MAX_RESULTS = b.comment("1回の検索でAIに渡す結果の数です。/ai search results <数> でも変えられます。")
+                .defineInRange("maxResults", 5, 1, 10);
+        SEARCH_MAX_PER_MESSAGE = b.comment("1回の話しかけで検索できる回数です。検索するたびに Tavily のクレジットを使います。/ai search limit <数> でも変えられます。")
+                .defineInRange("maxPerMessage", 2, 0, 10);
 
         b.pop();
         b.push("commands");

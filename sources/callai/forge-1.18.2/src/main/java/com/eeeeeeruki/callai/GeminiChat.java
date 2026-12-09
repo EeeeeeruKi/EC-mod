@@ -163,6 +163,46 @@ public final class GeminiChat {
                 }));
     }
 
+    /** 「調べています」をそのプレイヤーに出します */
+    private static void notifySearch(MinecraftServer server, UUID uuid, String query) {
+        server.execute(() -> {
+            ServerPlayer p = server.getPlayerList().getPlayer(uuid);
+            if (p != null) {
+                com.eeeeeeruki.callai.Compat.send(p, new net.minecraft.network.chat.TextComponent("🔍 " + GeminiConfig.BOT_NAME.get() + "が調べています: " + query)
+                        .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+            }
+        });
+    }
+
+    /** かんたんモード：返事に [検索: 〜] があったら調べて、その結果でもう一度答えてもらいます */
+    private static CompletableFuture<String> liteSearch(String apiKey, JsonObject body, String reply,
+                                                       MinecraftServer server, UUID uuid, String botName) {
+        java.util.regex.Matcher m = Search.TAG.matcher(reply);
+        if (!Search.available() || GeminiConfig.SEARCH_MAX_PER_MESSAGE.get() <= 0 || !m.find()) {
+            return CompletableFuture.completedFuture(reply);
+        }
+        String q = m.group(1).trim();
+        notifySearch(server, uuid, q);
+        return Search.run(q).thenCompose(res -> {
+            JsonArray contents = body.getAsJsonArray("contents");
+            contents.add(turn("model", reply));
+            contents.add(turn("user", res.get("output").getAsString()
+                    + "\n\nこの検索結果を使って、さっきの質問に日本語で1〜2文で答えてください。[検索: 〜] はもう書かないでください。"));
+            return converse(apiKey, body, server, uuid, botName, false, new int[]{0, 0}, 0);
+        }).thenApply(r2 -> Search.TAG.matcher(r2).replaceAll("").trim());
+    }
+
+    private static JsonObject turn(String role, String text) {
+        JsonObject part = new JsonObject();
+        part.addProperty("text", text);
+        JsonArray parts = new JsonArray();
+        parts.add(part);
+        JsonObject t = new JsonObject();
+        t.addProperty("role", role);
+        t.add("parts", parts);
+        return t;
+    }
+
     /** つなぐ先が OpenAI互換API なら true */
     public static boolean useOpenAI() {
         return "openai".equalsIgnoreCase(GeminiConfig.PROVIDER.get().trim());
@@ -253,6 +293,11 @@ public final class GeminiChat {
         JsonArray decls = new JsonArray();
         if (!lite && memoryTool && auto) decls.add(Memory.declaration());
         if (!lite && cmds) decls.addAll(CommandRunner.declarations());
+        if (!lite && Search.available()) {
+            decls.add(Search.declaration());
+            prompt = prompt + Search.toolAddendum();
+        }
+        if (lite && Search.available()) prompt = prompt.replaceFirst("\n【例】\n", java.util.regex.Matcher.quoteReplacement(Search.tagAddendum()) + "\n【例】\n");
         MinecraftServer server = player.getServer();
         UUID uuid = player.getUUID();
         String botName = GeminiConfig.BOT_NAME.get();
@@ -297,7 +342,9 @@ public final class GeminiChat {
             if (lite) Lite.mark(built);
             return built;
         }).thenCompose(body -> {
-            return converse(apiKey, body, server, uuid, botName, cmds && !lite, new int[]{0}, 0);
+            return converse(apiKey, body, server, uuid, botName, cmds && !lite, new int[]{0, 0}, 0)
+                    .thenCompose(reply -> lite ? liteSearch(apiKey, body, reply, server, uuid, botName)
+                            : CompletableFuture.completedFuture(reply));
         }).whenComplete((reply, err) -> server.execute(() -> {
             if (err != null) {
                 CallAI.LOGGER.warn("AI request failed: {}", describe(err));
@@ -342,13 +389,34 @@ public final class GeminiChat {
             JsonArray contents = body.getAsJsonArray("contents");
             if (candidate.has("content")) contents.add(candidate.get("content"));
 
-            return CompletableFuture.supplyAsync(() -> {
+            // 検索は時間がかかるので、先に（サーバーのスレッドの外で）済ませておく
+            java.util.Map<Integer, CompletableFuture<JsonObject>> searches = new java.util.HashMap<>();
+            for (int i = 0; i < calls.size(); i++) {
+                GeminiClient.FunctionCall call = calls.get(i);
+                if (!Search.TOOL_NAME.equals(call.name())) continue;
+                if (commandsRun[1] >= GeminiConfig.SEARCH_MAX_PER_MESSAGE.get()) {
+                    JsonObject r = new JsonObject();
+                    r.addProperty("success", false);
+                    r.addProperty("output", "1回の話しかけで検索できる回数を超えたので、検索しませんでした。");
+                    searches.put(i, CompletableFuture.completedFuture(r));
+                    continue;
+                }
+                commandsRun[1]++;
+                String q = call.args().has("query") ? call.args().get("query").getAsString() : "";
+                notifySearch(server, uuid, q);
+                searches.put(i, Search.run(q));
+            }
+
+            return CompletableFuture.allOf(searches.values().toArray(new CompletableFuture[0])).thenCompose(done -> CompletableFuture.supplyAsync(() -> {
                 ServerPlayer p = server.getPlayerList().getPlayer(uuid);
                 int max = GeminiConfig.MAX_COMMANDS.get();
                 List<JsonObject> results = new ArrayList<>();
-                for (GeminiClient.FunctionCall call : calls) {
+                for (int ci = 0; ci < calls.size(); ci++) {
+                    GeminiClient.FunctionCall call = calls.get(ci);
                     JsonObject r;
-                    if (Memory.TOOL_NAME.equals(call.name())) {
+                    if (searches.containsKey(ci)) {
+                        r = searches.get(ci).join();
+                    } else if (Memory.TOOL_NAME.equals(call.name())) {
                         if (p != null) {
                             r = Memory.run(p, call.args(), botName);
                         } else {
@@ -376,7 +444,7 @@ public final class GeminiChat {
                     results.add(r);
                 }
                 return results;
-            }, server).thenCompose(results -> {
+            }, server)).thenCompose(results -> {
                 contents.add(GeminiClient.functionResponses(calls, results));
                 return converse(apiKey, body, server, uuid, botName, cmds, commandsRun, round + 1);
             });
