@@ -45,8 +45,8 @@ public final class DiceEffects {
     }
 
     private static final int MAX_ALIVE = 40;
-    private static final int REST_TICKS = 100, SETTLE_TICKS = 8, FADE_TICKS = 10, MAX_FLY_TICKS = 80, MAX_AGE = 400;
-    private static final Vector3f UP = new Vector3f(0, 1, 0);
+    private static final int REST_TICKS = 100, SETTLE_TICKS = 6, FADE_TICKS = 10, SIM_TICKS = 160, SUBSTEPS = 10;
+    private static final float GRAVITY = 0.05f, FRICTION = 0.6f;
     private static final Vector3f LIGHT = new Vector3f(0.3f, 1f, 0.5f).normalize();
     /** ダイスの色（1つずつ順に変える） */
     private static final int[] BODY = {0xF2EEE4, 0xD84545, 0x3E7BD6, 0x3FAE5A, 0xE6C23A, 0x8E5BD0, 0x2B2B2B, 0xE58A2E};
@@ -96,11 +96,13 @@ public final class DiceEffects {
             pitch = thrower.getXRot();
         }
         float size = root.has("s") ? Math.max(0.2f, Math.min(2f, root.get("s").getAsFloat())) : 0.75f;
-        Vec3 look = Vec3.directionFromRotation(Math.max(-30f, Math.min(pitch, 60f)), yaw);
+        float basePitch = Math.max(-30f, Math.min(pitch, 60f));
+        Vec3 look = Vec3.directionFromRotation(basePitch, yaw);
         Vec3 right = new Vec3(-look.z, 0, look.x).normalize();
         JsonArray list = root.getAsJsonArray("d");
         int n = Math.min(list.size(), 20);
         int color = RANDOM.nextInt(BODY.length);
+        List<Die> group = new ArrayList<>();
         for (int i = 0; i < n; i++) {
             JsonElement e = list.get(i);
             if (!e.isJsonArray() || e.getAsJsonArray().size() < 3) {
@@ -117,15 +119,26 @@ public final class DiceEffects {
             if (face < 0) {
                 continue;
             }
+            // 投げる向きは少しずつずらす（並んだダイスは外へ広がる）
+            double spread = n > 1 ? (i - (n - 1) / 2.0) / Math.max(1, n - 1) : 0;
+            float dYaw = (float) (spread * 28 + (RANDOM.nextDouble() - 0.5) * 14);
+            float dPitch = (float) ((RANDOM.nextDouble() - 0.5) * 12);
+            Vec3 dir = Vec3.directionFromRotation(basePitch + dPitch, yaw + dYaw);
+            double side = (i - (n - 1) / 2.0) * size * 1.15;
+            Vec3 start = eye.add(look.scale(0.6 + size * 0.3)).add(0, -0.3, 0).add(right.scale(side));
+            Vec3 vel = dir.scale(0.19 + RANDOM.nextDouble() * 0.06).add(0, 0.12 + RANDOM.nextDouble() * 0.05, 0);
+            int body = BODY[(color + (kind == DiceThrow.ONES ? 1 : 0) + (kind == DiceThrow.D100 ? i : 0)) % BODY.length];
+            group.add(new Die(shape, kind, value, face, size, start, vel, body, i * 2));
+        }
+        if (group.isEmpty()) {
+            return;
+        }
+        simulate(level, group);
+        for (Die d : group) {
             if (ALIVE.size() >= MAX_ALIVE) {
                 ALIVE.remove(0);
             }
-            double side = (i - (n - 1) / 2.0) * size * 0.7;
-            Vec3 start = eye.add(look.scale(0.6)).add(0, -0.3, 0).add(right.scale(side));
-            Vec3 vel = look.scale(0.32 + RANDOM.nextDouble() * 0.08).add(0, 0.16 + RANDOM.nextDouble() * 0.06, 0)
-                    .add(right.scale((RANDOM.nextDouble() - 0.5) * 0.08));
-            int body = BODY[(color + (kind == DiceThrow.ONES ? 1 : 0) + (kind == DiceThrow.D100 ? i : 0)) % BODY.length];
-            ALIVE.add(new Die(shape, kind, value, face, size, start, vel, body, i * 2));
+            ALIVE.add(d);
         }
     }
 
@@ -143,37 +156,165 @@ public final class DiceEffects {
         if (mc.isPaused()) {
             return;
         }
-        Iterator<Die> it = ALIVE.iterator();
-        while (it.hasNext()) {
-            if (!it.next().tick(mc.level)) {
-                it.remove();
+        ALIVE.removeIf(d -> !d.tick());
+    }
+
+    /**
+     * 1回に投げたダイスをまとめて、最後まで先に動かしておく（ダイスどうしもぶつかる）。
+     * 止まったときに上を向いた面と、出た目の面が入れかわるように、ダイスの形の対称な回し方を選ぶ
+     * （形は同じなので、転がり方は変わらずに、上を向いた面が出た目になる）。
+     */
+    private static void simulate(ClientLevel level, List<Die> group) {
+        Collider collider = new Collider(level);
+        int maxDelay = 0;
+        for (Die d : group) {
+            maxDelay = Math.max(maxDelay, d.delay);
+        }
+        for (int t = 0; t < maxDelay + SIM_TICKS; t++) {
+            boolean moving = false;
+            for (int sub = 0; sub < SUBSTEPS; sub++) {
+                for (Die d : group) {
+                    if (t >= d.delay && !d.resting) {
+                        d.step(collider, 1f / SUBSTEPS);
+                    }
+                }
+                collideDice(group, t);
+            }
+            for (Die d : group) {
+                if (t >= d.delay && !d.resting) {
+                    d.endTick();
+                }
+                if (t < d.delay || !d.resting) {
+                    moving = true;
+                }
+            }
+            if (!moving) {
+                break;
+            }
+        }
+        for (Die d : group) {
+            d.finish();
+        }
+    }
+
+    /** ダイスどうしがめり込んだら押し返す（球として）。 */
+    private static void collideDice(List<Die> group, int t) {
+        for (int i = 0; i < group.size(); i++) {
+            Die a = group.get(i);
+            if (t < a.delay) {
+                continue;
+            }
+            for (int j = i + 1; j < group.size(); j++) {
+                Die b = group.get(j);
+                if (t < b.delay) {
+                    continue;
+                }
+                Vector3f n = new Vector3f(b.pos).sub(a.pos);
+                float dist = n.length(), min = a.radius + b.radius;
+                if (dist >= min || dist < 1e-5f) {
+                    continue;
+                }
+                n.div(dist);
+                float push = (min - dist) * 0.5f;
+                if (!a.resting) {
+                    a.pos.sub(new Vector3f(n).mul(push));
+                }
+                if (!b.resting) {
+                    b.pos.add(new Vector3f(n).mul(push));
+                }
+                float vn = new Vector3f(b.vel).sub(a.vel).dot(n);
+                if (vn < 0) {
+                    float jmp = -1.3f * vn * 0.5f;
+                    a.vel.sub(new Vector3f(n).mul(jmp));
+                    b.vel.add(new Vector3f(n).mul(jmp));
+                    a.resting = false;
+                    b.resting = false;
+                    a.still = 0;
+                    b.still = 0;
+                }
             }
         }
     }
 
-    /** その場所の当たり判定の上の面の高さ（当たり判定がなければ NaN）。 */
-    private static double solidTop(ClientLevel level, double x, double y, double z) {
-        BlockPos pos = BlockPos.containing(x, y, z);
-        BlockState state = level.getBlockState(pos);
-        VoxelShape shape = state.getCollisionShape(level, pos);
-        if (shape.isEmpty()) {
-            return Double.NaN;
+    /** ブロックの当たり判定（先に動かす間だけ覚えておく）。 */
+    private static final class Collider {
+        final ClientLevel level;
+        final java.util.Map<Long, List<net.minecraft.world.phys.AABB>> cache = new java.util.HashMap<>();
+        final BlockPos.MutableBlockPos mpos = new BlockPos.MutableBlockPos();
+
+        Collider(ClientLevel level) {
+            this.level = level;
         }
-        double top = pos.getY() + shape.max(Direction.Axis.Y);
-        double bottom = pos.getY() + shape.min(Direction.Axis.Y);
-        return (y <= top && y >= bottom) ? top : Double.NaN;
+
+        List<net.minecraft.world.phys.AABB> boxes(int bx, int by, int bz) {
+            long key = BlockPos.asLong(bx, by, bz);
+            List<net.minecraft.world.phys.AABB> got = cache.get(key);
+            if (got == null) {
+                mpos.set(bx, by, bz);
+                BlockState state = level.getBlockState(mpos);
+                VoxelShape shape = state.getCollisionShape(level, mpos);
+                got = shape.isEmpty() ? List.of() : shape.toAabbs();
+                cache.put(key, got);
+            }
+            return got;
+        }
+
+        boolean inside(float x, float y, float z) {
+            int bx = net.minecraft.util.Mth.floor(x), by = net.minecraft.util.Mth.floor(y), bz = net.minecraft.util.Mth.floor(z);
+            for (net.minecraft.world.phys.AABB b : boxes(bx, by, bz)) {
+                float lx = x - bx, ly = y - by, lz = z - bz;
+                if (lx > b.minX && lx < b.maxX && ly > b.minY && ly < b.maxY && lz > b.minZ && lz < b.maxZ) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        /** 点がブロックにめり込んでいたら、押し出す向きを out に入れて深さを返す（めり込んでいなければ 0）。 */
+        float contact(Vector3f p, Vector3f out) {
+            int bx = net.minecraft.util.Mth.floor(p.x), by = net.minecraft.util.Mth.floor(p.y), bz = net.minecraft.util.Mth.floor(p.z);
+            float lx = p.x - bx, ly = p.y - by, lz = p.z - bz;
+            for (net.minecraft.world.phys.AABB b : boxes(bx, by, bz)) {
+                if (!(lx > b.minX && lx < b.maxX && ly > b.minY && ly < b.maxY && lz > b.minZ && lz < b.maxZ)) {
+                    continue;
+                }
+                float[] depth = {(float) (b.maxY - ly), (float) (lx - b.minX), (float) (b.maxX - lx),
+                        (float) (lz - b.minZ), (float) (b.maxZ - lz), (float) (ly - b.minY)};
+                float[][] dir = {{0, 1, 0}, {-1, 0, 0}, {1, 0, 0}, {0, 0, -1}, {0, 0, 1}, {0, -1, 0}};
+                // 浅い向きから試して、押し出した先がまたブロックの中なら（床のつなぎ目など）次の向きにする
+                Integer[] order = {0, 1, 2, 3, 4, 5};
+                java.util.Arrays.sort(order, (a, c) -> Float.compare(depth[a], depth[c]));
+                for (int k : order) {
+                    float e = depth[k] + 0.002f;
+                    if (!inside(p.x + dir[k][0] * e, p.y + dir[k][1] * e, p.z + dir[k][2] * e)) {
+                        out.set(dir[k][0], dir[k][1], dir[k][2]);
+                        return depth[k];
+                    }
+                }
+                out.set(0, 1, 0);
+                return depth[0];
+            }
+            return 0;
+        }
     }
 
     private static final class Die {
         final Shape shape;
         final int kind, value, face, body;
-        final float size, radius;
-        double x, y, z, px, py, pz, vx, vy, vz;
-        final Quaternionf rot = new Quaternionf(), prevRot = new Quaternionf(), settleFrom = new Quaternionf(), target = new Quaternionf();
-        final Vector3f spin;
-        int delay, age, state, stateTicks, still;
-        double groundTop, settleFromY, restY;
-        boolean onGround, bounced;
+        final float size, scale, radius, invI;
+        int delay;
+        // 先に動かす間の状態
+        final Vector3f pos = new Vector3f(), vel = new Vector3f(), omega = new Vector3f();
+        final Quaternionf rot = new Quaternionf();
+        boolean resting, touched;
+        int still;
+        final List<float[]> frames = new ArrayList<>();
+        /** 形の対称な回し方（出た目の面を上に向けるため）。描くときに rot のあとにかける。 */
+        final Quaternionf sym = new Quaternionf();
+        /** 100面: 上を向いた数字の場所 */
+        int topLabel;
+        // 再生
+        int frame, state, stateTicks;
 
         Die(Shape shape, int kind, int value, int face, float size, Vec3 start, Vec3 vel, int body, int delay) {
             this.shape = shape;
@@ -181,19 +322,163 @@ public final class DiceEffects {
             this.value = value;
             this.face = face;
             this.size = size;
-            this.radius = size * 0.5f * shape.collision;
+            this.scale = size * 0.5f;
+            this.radius = scale * shape.collision;
+            this.invI = 1f / (0.3f * scale * scale);
             this.body = body;
             this.delay = delay;
-            x = px = start.x;
-            y = py = start.y;
-            z = pz = start.z;
-            vx = vel.x;
-            vy = vel.y;
-            vz = vel.z;
+            pos.set((float) start.x, (float) start.y, (float) start.z);
+            this.vel.set((float) vel.x, (float) vel.y, (float) vel.z);
             rot.rotateXYZ(RANDOM.nextFloat() * 6.28f, RANDOM.nextFloat() * 6.28f, RANDOM.nextFloat() * 6.28f);
-            prevRot.set(rot);
-            spin = new Vector3f(RANDOM.nextFloat() - 0.5f, RANDOM.nextFloat() - 0.5f, RANDOM.nextFloat() - 0.5f).normalize()
-                    .mul(0.35f + RANDOM.nextFloat() * 0.25f);
+            omega.set(RANDOM.nextFloat() - 0.5f, RANDOM.nextFloat() - 0.5f, RANDOM.nextFloat() - 0.5f).normalize()
+                    .mul(0.3f + RANDOM.nextFloat() * 0.3f);
+            record();
+        }
+
+        private void record() {
+            frames.add(new float[]{pos.x, pos.y, pos.z, rot.x, rot.y, rot.z, rot.w});
+        }
+
+        /** 少しだけ進める（dt は tick 単位）。 */
+        void step(Collider collider, float dt) {
+            vel.y -= GRAVITY * dt;
+            pos.add(new Vector3f(vel).mul(dt));
+            float w = omega.length();
+            if (w > 1e-6f) {
+                new Quaternionf().rotateAxis(w * dt, omega.x / w, omega.y / w, omega.z / w).mul(rot, rot);
+                rot.normalize();
+            }
+            Vector3f corr = new Vector3f(), n = new Vector3f(), r = new Vector3f(), p = new Vector3f();
+            boolean contact = false;
+            for (Vector3f v : shape.verts) {
+                v.rotate(rot, r).mul(scale);
+                if (r.y > scale * 0.6f) {
+                    continue; // 上の方の角は当たらない
+                }
+                p.set(pos).add(r);
+                float depth = collider.contact(p, n);
+                if (depth <= 0) {
+                    continue;
+                }
+                contact = true;
+                resolve(r, n);
+                corr.x = n.x > 0 ? Math.max(corr.x, n.x * depth) : n.x < 0 ? Math.min(corr.x, n.x * depth) : corr.x;
+                corr.y = n.y > 0 ? Math.max(corr.y, n.y * depth) : n.y < 0 ? Math.min(corr.y, n.y * depth) : corr.y;
+                corr.z = n.z > 0 ? Math.max(corr.z, n.z * depth) : n.z < 0 ? Math.min(corr.z, n.z * depth) : corr.z;
+            }
+            pos.add(corr);
+            if (contact) {
+                touched = true;
+                omega.mul(shape.sphere ? 0.97f : 0.992f);
+                vel.mul(0.998f);
+            } else {
+                omega.mul(0.999f);
+            }
+        }
+
+        /** 角 r（中心から）が面 n にぶつかったときの、はね返りとこすれ。 */
+        private void resolve(Vector3f r, Vector3f n) {
+            Vector3f vr = new Vector3f(omega).cross(r).add(vel);
+            float vn = vr.dot(n);
+            if (vn >= 0) {
+                return;
+            }
+            float e = vn < -0.06f ? 0.3f : 0f;
+            Vector3f rn = new Vector3f(r).cross(n);
+            float j = -(1 + e) * vn / (1 + invI * rn.lengthSquared());
+            applyImpulse(r, new Vector3f(n).mul(j));
+            // こすれ（摩擦）
+            vr = new Vector3f(omega).cross(r).add(vel);
+            Vector3f vt = new Vector3f(vr).sub(new Vector3f(n).mul(vr.dot(n)));
+            float speed = vt.length();
+            if (speed > 1e-6f) {
+                Vector3f t = vt.div(speed);
+                Vector3f rt = new Vector3f(r).cross(t);
+                float jt = speed / (1 + invI * rt.lengthSquared());
+                jt = Math.min(jt, FRICTION * j);
+                applyImpulse(r, t.mul(-jt));
+            }
+        }
+
+        private void applyImpulse(Vector3f r, Vector3f impulse) {
+            vel.add(impulse);
+            omega.add(new Vector3f(r).cross(impulse).mul(invI));
+        }
+
+        void endTick() {
+            record();
+            boolean slow = vel.length() < 0.006f && omega.length() < 0.025f;
+            still = touched && slow ? still + 1 : 0;
+            touched = false;
+            if (still >= 4) {
+                resting = true;
+            }
+            if (pos.y < -2000) {
+                resting = true;
+            }
+        }
+
+        /** 止まったあと: 下の面を床にぴったり付けて、出た目が上を向くように形の回し方を選ぶ。 */
+        void finish() {
+            // いちばん下を向いている面を、真下に向ける
+            int down = 0;
+            float best = Float.MAX_VALUE;
+            for (int f = 0; f < shape.normals.length; f++) {
+                float y = shape.normals[f].rotate(rot, new Vector3f()).y;
+                if (y < best) {
+                    best = y;
+                    down = f;
+                }
+            }
+            float lowest = lowestY(rot);
+            Quaternionf target = new Quaternionf().rotationTo(shape.normals[down].rotate(rot, new Vector3f()), new Vector3f(0, -1, 0))
+                    .mul(rot).normalize();
+            float targetY = pos.y + lowest - lowestY(target);
+            Quaternionf from = new Quaternionf(rot);
+            float fromY = pos.y;
+            float angle = 2f * (float) Math.acos(Math.min(1f, Math.abs(from.dot(target))));
+            int steps = angle < 0.03f ? 1 : SETTLE_TICKS;
+            for (int i = 1; i <= steps; i++) {
+                float t = i / (float) steps;
+                float s = t * t * (3 - 2 * t);
+                from.slerp(target, s, rot);
+                pos.y = fromY + (targetY - fromY) * s;
+                if (steps > 1) {
+                    record();
+                }
+            }
+            rot.set(target);
+            pos.y = targetY;
+            if (steps == 1) {
+                frames.set(frames.size() - 1, new float[]{pos.x, pos.y, pos.z, rot.x, rot.y, rot.z, rot.w});
+            }
+            // 上を向いた「結果の向き」
+            int top = 0;
+            best = -Float.MAX_VALUE;
+            for (int i = 0; i < shape.dirs.length; i++) {
+                float y = shape.dirs[i].rotate(rot, new Vector3f()).y;
+                if (y > best) {
+                    best = y;
+                    top = i;
+                }
+            }
+            if (shape.sphere) {
+                topLabel = top;
+            } else {
+                Quaternionf s = shape.symmetryTo(face, top);
+                if (s != null) {
+                    sym.set(s);
+                }
+            }
+        }
+
+        private float lowestY(Quaternionf q) {
+            float min = Float.MAX_VALUE;
+            Vector3f r = new Vector3f();
+            for (Vector3f v : shape.verts) {
+                min = Math.min(min, v.rotate(q, r).y * scale);
+            }
+            return min;
         }
 
         boolean visible() {
@@ -201,131 +486,31 @@ public final class DiceEffects {
         }
 
         /** false なら消す。 */
-        boolean tick(ClientLevel level) {
+        boolean tick() {
             if (delay > 0) {
                 delay--;
                 return true;
             }
-            age++;
-            px = x;
-            py = y;
-            pz = z;
-            prevRot.set(rot);
-            if (age > MAX_AGE || y < level.getMinBuildHeight() - 16) {
-                return false;
+            if (frame < frames.size() - 1) {
+                frame++;
+                return true;
             }
-            switch (state) {
-                case 0 -> fly(level);
-                case 1 -> {
-                    stateTicks++;
-                    float t = Math.min(1f, stateTicks / (float) SETTLE_TICKS);
-                    float s = t * t * (3 - 2 * t);
-                    settleFrom.slerp(target, s, rot);
-                    y = settleFromY + (restY - settleFromY) * s;
-                    if (stateTicks >= SETTLE_TICKS) {
-                        rot.set(target);
-                        y = restY;
-                        state = 2;
-                        stateTicks = 0;
-                    }
-                }
-                case 2 -> {
-                    if (++stateTicks >= REST_TICKS) {
-                        state = 3;
-                        stateTicks = 0;
-                    }
-                }
-                default -> {
-                    if (++stateTicks >= FADE_TICKS) {
-                        return false;
-                    }
-                }
+            stateTicks++;
+            if (state == 0 && stateTicks >= REST_TICKS) {
+                state = 1;
+                stateTicks = 0;
+            } else if (state == 1 && stateTicks >= FADE_TICKS) {
+                return false;
             }
             return true;
         }
 
-        private void fly(ClientLevel level) {
-            vy -= 0.05;
-            vx *= 0.99;
-            vz *= 0.99;
-            // 縦
-            double ny = y + vy;
-            double top = vy < 0 ? solidTop(level, x, ny - radius, z) : Double.NaN;
-            if (!Double.isNaN(top)) {
-                y = top + radius;
-                groundTop = top;
-                if (Math.abs(vy) < 0.08) {
-                    vy = 0;
-                    onGround = true;
-                } else {
-                    vy = -vy * 0.4;
-                    onGround = false;
-                }
-                vx *= 0.7;
-                vz *= 0.7;
-                spin.mul(0.7f);
-                bounced = true;
-            } else {
-                if (vy > 0 && !Double.isNaN(solidTop(level, x, ny + radius, z))) {
-                    vy = 0; // 天井
-                } else {
-                    y = ny;
-                }
-                onGround = false;
-            }
-            // 横
-            double nx = x + vx;
-            if (!Double.isNaN(solidTop(level, nx + Math.signum(vx) * radius, y - radius * 0.3, z))) {
-                vx = -vx * 0.4;
-            } else {
-                x = nx;
-            }
-            double nz = z + vz;
-            if (!Double.isNaN(solidTop(level, x, y - radius * 0.3, nz + Math.signum(vz) * radius))) {
-                vz = -vz * 0.4;
-            } else {
-                z = nz;
-            }
-            if (onGround) {
-                vx *= 0.8;
-                vz *= 0.8;
-                spin.mul(0.8f);
-            }
-            float speed = spin.length();
-            if (speed > 1e-4f) {
-                new Quaternionf().rotateAxis(speed, spin.x / speed, spin.y / speed, spin.z / speed).mul(rot, rot);
-                rot.normalize();
-            }
-            boolean slow = Math.abs(vx) < 0.01 && Math.abs(vz) < 0.01;
-            still = onGround && slow ? still + 1 : 0;
-            if (still >= 3 || (age > MAX_FLY_TICKS && bounced)) {
-                startSettle();
-            }
+        boolean resting() {
+            return frame >= frames.size() - 1;
         }
 
-        /** 出た目の面が真上を向くように回して、地面に置く。 */
-        private void startSettle() {
-            Vector3f n = shape.faceNormal(face).rotate(rot, new Vector3f());
-            new Quaternionf().rotationTo(n, UP).mul(rot, target);
-            target.normalize();
-            settleFrom.set(rot);
-            float scale = size * 0.5f;
-            float minY = 0;
-            for (Vector3f v : shape.verts) {
-                minY = Math.min(minY, v.rotate(target, new Vector3f()).y * scale);
-            }
-            if (!bounced) {
-                groundTop = y - radius;
-            }
-            restY = groundTop - minY;
-            settleFromY = y;
-            vx = vy = vz = 0;
-            state = 1;
-            stateTicks = 0;
-        }
-
-        float scale(float pt) {
-            if (state == 3) {
+        float fade(float pt) {
+            if (state == 1) {
                 return Math.max(0f, 1f - (stateTicks + pt) / FADE_TICKS);
             }
             return 1f;
@@ -346,9 +531,13 @@ public final class DiceEffects {
             if (!d.visible()) {
                 continue;
             }
-            double x = d.px + (d.x - d.px) * pt, y = d.py + (d.y - d.py) * pt, z = d.pz + (d.z - d.pz) * pt;
-            Quaternionf q = d.state == 0 ? d.prevRot.slerp(d.rot, pt, new Quaternionf()) : new Quaternionf(d.rot);
-            float scale = d.size * 0.5f * d.scale(pt);
+            float[] b = d.frames.get(d.frame);
+            float[] a = d.resting() || d.frame == 0 ? b : d.frames.get(d.frame - 1);
+            float t = d.resting() ? 1f : pt;
+            double x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t, z = a[2] + (b[2] - a[2]) * t;
+            Quaternionf q = new Quaternionf(a[3], a[4], a[5], a[6]).slerp(new Quaternionf(b[3], b[4], b[5], b[6]), t).mul(d.sym);
+            float fade = d.fade(pt);
+            float scale = d.scale * fade;
             if (scale <= 0.001f) {
                 continue;
             }
@@ -359,8 +548,8 @@ public final class DiceEffects {
             drawBody(poseStack, buffers.getBuffer(RenderType.debugQuads()), d, q);
             drawNumbers(poseStack, buffers, font, d);
             poseStack.popPose();
-            if (d.state >= 1) {
-                drawLabel(poseStack, buffers, font, camera, d, x - cam.x, y - cam.y + d.size * 0.55 * d.scale(pt), z - cam.z);
+            if (d.resting()) {
+                drawLabel(poseStack, buffers, font, camera, d, x - cam.x, y - cam.y + (d.scale + 0.12) * fade, z - cam.z);
             }
         }
         buffers.endBatch();
@@ -386,32 +575,78 @@ public final class DiceEffects {
         }
     }
 
+    /** 面の上（中心 c、向き n、上の向き up）に文字を書く。 */
+    private static void drawText(PoseStack poseStack, MultiBufferSource buffers, Font font, String label, Vector3f c, Vector3f n, Vector3f up,
+                                 float fs, int color) {
+        int w = font.width(label);
+        Vector3f right = new Vector3f(up).cross(n);
+        poseStack.pushPose();
+        poseStack.translate(c.x + n.x * 0.004f, c.y + n.y * 0.004f, c.z + n.z * 0.004f);
+        poseStack.mulPose(new Matrix4f(
+                right.x, right.y, right.z, 0,
+                up.x, up.y, up.z, 0,
+                n.x, n.y, n.z, 0,
+                0, 0, 0, 1));
+        poseStack.scale(fs, -fs, fs);
+        font.drawInBatch(label, -w / 2f, -3.5f, color, false, poseStack.last().pose(), buffers,
+                Font.DisplayMode.POLYGON_OFFSET, 0, 0xF000F0);
+        poseStack.popPose();
+    }
+
     private static void drawNumbers(PoseStack poseStack, MultiBufferSource buffers, Font font, Die d) {
         Shape s = d.shape;
         boolean dark = ((d.body >> 16 & 0xFF) + (d.body >> 8 & 0xFF) + (d.body & 0xFF)) < 300;
         int color = dark ? 0xFFF2F2F2 : 0xFF1E1E1E;
-        for (int f = 0; f < s.faces.length; f++) {
-            String label = s.label(f, d.kind, d.face, d.value);
-            if (label == null) {
-                continue;
+        if (s.sphere) {
+            // 100面: 1〜100 を全部書く。上を向いた場所が出た目になるように番号をずらす
+            for (int i = 0; i < s.dirs.length; i++) {
+                int v = Math.floorMod(i - d.topLabel + d.value - 1, 100) + 1;
+                drawText(poseStack, buffers, font, mark(String.valueOf(v)), s.labelPos[i], s.labelNormal[i], s.labelUp[i], 0.0105f, color);
             }
+            return;
+        }
+        if (s.vertexValues != null) {
+            // 4面: 面ごとに、3つの角の近くにその角の数字を書く（上にとがった角の数字が出た目）
+            for (int f = 0; f < s.faces.length; f++) {
+                Vector3f c = s.centers[f], n = s.normals[f];
+                float fs = s.inradius[f] * 0.5f / 7f;
+                for (int k : s.faces[f]) {
+                    Vector3f toward = new Vector3f(s.verts[k]).sub(c);
+                    Vector3f at = new Vector3f(c).add(new Vector3f(toward).mul(0.5f));
+                    Vector3f up = toward.normalize();
+                    drawText(poseStack, buffers, font, String.valueOf(s.vertexValues[k]), at, n, up, fs, color);
+                }
+            }
+            return;
+        }
+        for (int f = 0; f < s.faces.length; f++) {
+            String label = s.label(f, d.kind);
             int w = font.width(label);
             float fs = Math.min(s.inradius[f] * 1.05f / 7f, s.inradius[f] * 1.7f / Math.max(1, w));
-            poseStack.pushPose();
-            Vector3f c = s.centers[f], n = s.normals[f], up = s.ups[f];
-            Vector3f right = new Vector3f(up).cross(n);
-            poseStack.translate(c.x + n.x * 0.004f, c.y + n.y * 0.004f, c.z + n.z * 0.004f);
-            Matrix4f basis = new Matrix4f(
-                    right.x, right.y, right.z, 0,
-                    up.x, up.y, up.z, 0,
-                    n.x, n.y, n.z, 0,
-                    0, 0, 0, 1);
-            poseStack.mulPose(basis);
-            poseStack.scale(fs, -fs, fs);
-            font.drawInBatch(label, -w / 2f, -3.5f, color, false, poseStack.last().pose(), buffers,
-                    Font.DisplayMode.POLYGON_OFFSET, 0, 0xF000F0);
-            poseStack.popPose();
+            drawText(poseStack, buffers, font, label, s.centers[f], s.normals[f], s.ups[f], fs, color);
         }
+    }
+
+    /** 逆さにすると別の数字に見えるもの（6 と 9 など）に点を付ける。 */
+    private static String mark(String text) {
+        StringBuilder flipped = new StringBuilder();
+        for (int i = text.length() - 1; i >= 0; i--) {
+            char c = text.charAt(i);
+            switch (c) {
+                case '0', '1', '8' -> flipped.append(c);
+                case '6' -> flipped.append('9');
+                case '9' -> flipped.append('6');
+                default -> {
+                    return text;
+                }
+            }
+        }
+        String f = flipped.toString();
+        if (f.equals(text) || f.startsWith("0")) {
+            return text;
+        }
+        int v = Integer.parseInt(f);
+        return v >= 1 && v <= 100 ? text + "." : text;
     }
 
     /** 止まったダイスの上に、出た目を大きく出す（どこから見ても読めるように、こちらを向ける）。 */
@@ -420,10 +655,10 @@ public final class DiceEffects {
         poseStack.pushPose();
         poseStack.translate(x, y, z);
         poseStack.mulPose(camera.rotation());
-        float s = 0.025f * Math.max(0.8f, d.size * 1.4f) * d.scale(0);
+        float s = 0.025f * Math.max(0.8f, d.size * 1.4f) * d.fade(0);
         poseStack.scale(s, -s, s);
         int w = font.width(label);
-        font.drawInBatch(label, -w / 2f, 0, 0xFFFFD84A, false, poseStack.last().pose(), buffers,
+        font.drawInBatch(label, -w / 2f, -9f, 0xFFFFD84A, false, poseStack.last().pose(), buffers,
                 Font.DisplayMode.NORMAL, 0x60000000, 0xF000F0);
         poseStack.popPose();
     }
@@ -440,6 +675,13 @@ public final class DiceEffects {
         /** 当たり判定の半径（外接球に対する割合） */
         final float collision;
         final boolean sphere;
+        /** 出た目を読む向き（ふつうは面の向き。4面は角の向き、100面は数字の場所） */
+        Vector3f[] dirs;
+        /** 4面: 角ごとの数字 */
+        int[] vertexValues;
+        /** 100面: 数字の場所・面の向き・上の向き */
+        Vector3f[] labelPos, labelNormal, labelUp;
+        private List<Quaternionf> symmetries;
 
         private Shape(Vector3f[] verts, int[][] faces, int[] numbers, float collision, boolean sphere) {
             float max = 0;
@@ -499,6 +741,69 @@ public final class DiceEffects {
             }
             this.faces = ordered;
             this.numbers = numbers;
+            this.dirs = new Vector3f[n];
+            for (int f = 0; f < n; f++) {
+                dirs[f] = new Vector3f(normals[f]);
+            }
+        }
+
+        /** 形を変えない回し方を全部（頂点が頂点に重なる回転）。 */
+        private List<Quaternionf> symmetries() {
+            if (symmetries != null) {
+                return symmetries;
+            }
+            List<Quaternionf> list = new ArrayList<>();
+            Vector3f v0 = verts[0], v1 = null;
+            float bestD = Float.MAX_VALUE;
+            for (Vector3f v : verts) {
+                float dd = v.distance(v0);
+                if (dd > 1e-3f && new Vector3f(v).cross(v0).length() > 1e-3f && dd < bestD) {
+                    bestD = dd;
+                    v1 = v;
+                }
+            }
+            Matrix3fFrame a = Matrix3fFrame.of(v0, v1);
+            for (Vector3f u0 : verts) {
+                if (Math.abs(u0.length() - v0.length()) > 1e-3f) {
+                    continue;
+                }
+                for (Vector3f u1 : verts) {
+                    if (Math.abs(u1.length() - v1.length()) > 1e-3f || Math.abs(u0.distance(u1) - bestD) > 1e-3f
+                            || new Vector3f(u1).cross(u0).length() < 1e-3f) {
+                        continue;
+                    }
+                    Quaternionf q = Matrix3fFrame.of(u0, u1).times(a.transpose()).getNormalizedRotation(new Quaternionf());
+                    boolean ok = true;
+                    for (Vector3f v : verts) {
+                        Vector3f m = v.rotate(q, new Vector3f());
+                        boolean found = false;
+                        for (Vector3f w : verts) {
+                            if (m.distanceSquared(w) < 1e-5f) {
+                                found = true;
+                                break;
+                            }
+                        }
+                        if (!found) {
+                            ok = false;
+                            break;
+                        }
+                    }
+                    if (ok) {
+                        list.add(q);
+                    }
+                }
+            }
+            return symmetries = list;
+        }
+
+        /** 結果の向き from を、結果の向き to に重ねる形の回し方（なければ null）。 */
+        Quaternionf symmetryTo(int from, int to) {
+            for (Quaternionf q : symmetries()) {
+                if (dirs[from].rotate(q, new Vector3f()).dot(dirs[to]) > 0.999f) {
+                    return q;
+                }
+            }
+            return null;
         }
 
         private static double angle(Vector3f v, Vector3f c, Vector3f e1, Vector3f e2) {
@@ -520,6 +825,14 @@ public final class DiceEffects {
         int faceOf(int value, int kind) {
             if (sphere) {
                 return value >= 1 && value <= 100 ? 0 : -1;
+            }
+            if (vertexValues != null) {
+                for (int i = 0; i < vertexValues.length; i++) {
+                    if (vertexValues[i] == value) {
+                        return i;
+                    }
+                }
+                return -1;
             }
             int want = kind == DiceThrow.TENS ? value / 10 : value;
             if (kind == DiceThrow.TENS && value % 10 != 0) {
@@ -545,10 +858,7 @@ public final class DiceEffects {
         }
 
         /** 面に書く数字。 */
-        String label(int f, int kind, int resultFace, int value) {
-            if (sphere) {
-                return f == resultFace ? String.valueOf(value) : null;
-            }
+        String label(int f, int kind) {
             int v = numbers[f];
             String text;
             if (kind == DiceThrow.TENS) {
@@ -585,7 +895,13 @@ public final class DiceEffects {
         private static Shape tetra() {
             Vector3f[] v = {new Vector3f(1, 1, 1), new Vector3f(1, -1, -1), new Vector3f(-1, 1, -1), new Vector3f(-1, -1, 1)};
             int[][] f = {{0, 1, 2}, {0, 1, 3}, {0, 2, 3}, {1, 2, 3}};
-            return new Shape(v, f, new int[]{4, 3, 2, 1}, 0.55f, false);
+            Shape s = new Shape(v, f, new int[]{4, 3, 2, 1}, 0.55f, false);
+            s.vertexValues = new int[]{1, 2, 3, 4};
+            s.dirs = new Vector3f[4];
+            for (int i = 0; i < 4; i++) {
+                s.dirs[i] = new Vector3f(s.verts[i]).normalize();
+            }
+            return s;
         }
 
         private static Shape cube() {
@@ -677,28 +993,59 @@ public final class DiceEffects {
             return new Shape(v, faces, oppositeNumbers(v, faces), 0.75f, false);
         }
 
-        /** 100面: 球に近い形（20面を分けて膨らませた 80 面）。数字は出た目の面だけに書く。 */
+        /** 100面: 球に近い形（20面を2回分けて膨らませた 320 面）。1〜100 の数字を全体にちらして書く。 */
         private static Shape sphere() {
-            Vector3f[] iv = icosaVerts();
             List<Vector3f> verts = new ArrayList<>();
-            for (Vector3f v : iv) {
+            for (Vector3f v : icosaVerts()) {
                 verts.add(new Vector3f(v).normalize());
             }
-            List<int[]> faces = new ArrayList<>();
-            java.util.Map<Long, Integer> mid = new java.util.HashMap<>();
-            for (int[] t : ICOSA_FACES) {
-                int a = midpoint(verts, mid, t[0], t[1]), b = midpoint(verts, mid, t[1], t[2]), c = midpoint(verts, mid, t[2], t[0]);
-                faces.add(new int[]{t[0], a, c});
-                faces.add(new int[]{t[1], b, a});
-                faces.add(new int[]{t[2], c, b});
-                faces.add(new int[]{a, b, c});
+            List<int[]> faces = new ArrayList<>(java.util.Arrays.asList(ICOSA_FACES));
+            for (int round = 0; round < 2; round++) {
+                List<int[]> next = new ArrayList<>();
+                java.util.Map<Long, Integer> mid = new java.util.HashMap<>();
+                for (int[] t : faces) {
+                    int a = midpoint(verts, mid, t[0], t[1]), b = midpoint(verts, mid, t[1], t[2]), c = midpoint(verts, mid, t[2], t[0]);
+                    next.add(new int[]{t[0], a, c});
+                    next.add(new int[]{t[1], b, a});
+                    next.add(new int[]{t[2], c, b});
+                    next.add(new int[]{a, b, c});
+                }
+                faces = next;
             }
-            // 出た目を書く面（0番）は、まん中の三角（大きめ）にする
             int[][] f = faces.toArray(new int[0][]);
-            int[] swap = f[3];
-            f[3] = f[0];
-            f[0] = swap;
-            return new Shape(verts.toArray(new Vector3f[0]), f, new int[f.length], 0.85f, true);
+            Shape s = new Shape(verts.toArray(new Vector3f[0]), f, new int[f.length], 0.92f, true);
+            // 数字の場所: 球の上に、ほぼ等しい間隔で 100 か所
+            int count = 100;
+            s.dirs = new Vector3f[count];
+            s.labelPos = new Vector3f[count];
+            s.labelNormal = new Vector3f[count];
+            s.labelUp = new Vector3f[count];
+            double golden = Math.PI * (3 - Math.sqrt(5));
+            for (int i = 0; i < count; i++) {
+                double y = 1 - (i + 0.5) * 2.0 / count, r = Math.sqrt(1 - y * y), th = golden * i;
+                Vector3f d = new Vector3f((float) (Math.cos(th) * r), (float) y, (float) (Math.sin(th) * r));
+                s.dirs[i] = d;
+                int best = 0;
+                float bd = -2;
+                for (int k = 0; k < s.normals.length; k++) {
+                    float dot = s.normals[k].dot(d);
+                    if (dot > bd) {
+                        bd = dot;
+                        best = k;
+                    }
+                }
+                Vector3f nn = s.normals[best];
+                float t = nn.dot(s.centers[best]) / nn.dot(d);
+                s.labelPos[i] = new Vector3f(d).mul(t);
+                s.labelNormal[i] = new Vector3f(nn);
+                Vector3f up = new Vector3f(0, 1, 0);
+                if (Math.abs(nn.y) > 0.95f) {
+                    up.set(1, 0, 0);
+                }
+                up.sub(new Vector3f(nn).mul(up.dot(nn))).normalize();
+                s.labelUp[i] = up;
+            }
+            return s;
         }
 
         private static int midpoint(List<Vector3f> verts, java.util.Map<Long, Integer> cache, int a, int b) {
@@ -739,6 +1086,30 @@ public final class DiceEffects {
                 next++;
             }
             return num;
+        }
+    }
+
+    /** 2本のベクトルから作る、向きのそろった3本の軸（列）。 */
+    private static final class Matrix3fFrame {
+        final org.joml.Matrix3f m;
+
+        private Matrix3fFrame(org.joml.Matrix3f m) {
+            this.m = m;
+        }
+
+        static Matrix3fFrame of(Vector3f a, Vector3f b) {
+            Vector3f e1 = new Vector3f(a).normalize();
+            Vector3f e2 = new Vector3f(b).sub(new Vector3f(e1).mul(b.dot(e1))).normalize();
+            Vector3f e3 = new Vector3f(e1).cross(e2);
+            return new Matrix3fFrame(new org.joml.Matrix3f(e1, e2, e3));
+        }
+
+        org.joml.Matrix3f transpose() {
+            return new org.joml.Matrix3f(m).transpose();
+        }
+
+        org.joml.Matrix3f times(org.joml.Matrix3f other) {
+            return new org.joml.Matrix3f(m).mul(other);
         }
     }
 }
