@@ -11,12 +11,6 @@
   "package": "com.eeeeeeruki.minecrafttweak.mixin",
   "compatibilityLevel": "JAVA_@@MIXIN_JAVA@@",
   "client": [
-//#if not LEGACY
-    "compat.CaramelX11ControllerMixin",
-    "compat.CaramelX11DoneMixin",
-    "compat.CaramelKeyGuardMixin",
-    "compat.CaramelWrapperMixin",
-//#endif
 //#if AE2_SEARCH
     "AeNameSearchMixin",
 //#endif
