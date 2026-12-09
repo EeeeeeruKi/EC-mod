@@ -6,6 +6,386 @@
       "summary": "ゲームの起動時に、このライブラリのMODの新しい版があるか確認し、選んだMODを自動で入れ替えるMOD。jarを毎回ダウンロードして置き換える手間がなくなります。",
       "versions": [
         {
+          "version": "1.8.1",
+          "mc": "26.3",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.3-fabric/claudeupdater-1.8.1-fabric-26.3.jar",
+          "fileName": "claudeupdater-1.8.1-fabric-26.3.jar",
+          "sha256": "971575ace32ff6f9b4ed83e77a645e2932ec29ef824b8090da5543e20de9e404",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "26.3",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.3-neoforge/claudeupdater-1.8.1-neoforge-26.3.jar",
+          "fileName": "claudeupdater-1.8.1-neoforge-26.3.jar",
+          "sha256": "036554892957e00d7968b43262918d0192eaf671b3ffb3b602bc2789bb8a8c18",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "26.3",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.3-forge/claudeupdater-1.8.1-forge-26.3.jar",
+          "fileName": "claudeupdater-1.8.1-forge-26.3.jar",
+          "sha256": "aee9496f39d45a965a21ae63870bd5082b4d2b527e19811432c44054c38784b3",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "26.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.2-fabric/claudeupdater-1.8.1-fabric-26.2.jar",
+          "fileName": "claudeupdater-1.8.1-fabric-26.2.jar",
+          "sha256": "35f61a4fe44bb1ac08a1fe586595f845fba30dfd2b70ffacb7faa22d64234af2",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "26.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.2-neoforge/claudeupdater-1.8.1-neoforge-26.2.jar",
+          "fileName": "claudeupdater-1.8.1-neoforge-26.2.jar",
+          "sha256": "66d0adcbad1dce336a450915ad78bfb93e302658dda75b4f7177f5142e95140e",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "26.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.2-forge/claudeupdater-1.8.1-forge-26.2.jar",
+          "fileName": "claudeupdater-1.8.1-forge-26.2.jar",
+          "sha256": "b9e9730b7bf85f60faf7661f2d07f282b6543b3161d0279da5c57489e6eeb318",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "26.1.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.1.2-fabric/claudeupdater-1.8.1-fabric-26.1.2.jar",
+          "fileName": "claudeupdater-1.8.1-fabric-26.1.2.jar",
+          "sha256": "8d1c36105120409d8634a99915f13a8f236ca5df6938f27d9d007cdc389a7d3b",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "26.1.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.1.2-neoforge/claudeupdater-1.8.1-neoforge-26.1.2.jar",
+          "fileName": "claudeupdater-1.8.1-neoforge-26.1.2.jar",
+          "sha256": "a3e10d4bf9d51578e2390942f5058ab1543e59c3c57c884fa8cce7d5ff780863",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "26.1.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.1.2-forge/claudeupdater-1.8.1-forge-26.1.2.jar",
+          "fileName": "claudeupdater-1.8.1-forge-26.1.2.jar",
+          "sha256": "606ba5f65e4d29009b48a8b35dcc7ace896409c7607606e32b21fef42fa0a173",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "1.21.11",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.11-fabric/claudeupdater-1.8.1-fabric-1.21.11.jar",
+          "fileName": "claudeupdater-1.8.1-fabric-1.21.11.jar",
+          "sha256": "a88afd4a81239e4e9db87db58d90f0cfe76df1383d61958b5a300357974cc016",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "1.21.11",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.11-neoforge/claudeupdater-1.8.1-neoforge-1.21.11.jar",
+          "fileName": "claudeupdater-1.8.1-neoforge-1.21.11.jar",
+          "sha256": "5d109be09ed6297e45c29fdf77ea8b959ccf57499f166a52cc15c4a5de6e163d",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "1.21.11",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.11-forge/claudeupdater-1.8.1-forge-1.21.11.jar",
+          "fileName": "claudeupdater-1.8.1-forge-1.21.11.jar",
+          "sha256": "4b0371cb576e9a4146e79a84f06bbcb45379bce956c447114f58d9beb3bf5629",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "1.21.8",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.8-fabric/claudeupdater-1.8.1-fabric-1.21.8.jar",
+          "fileName": "claudeupdater-1.8.1-fabric-1.21.8.jar",
+          "sha256": "6764e59afc751d990a1f675750e0382d0bc246c1f45eee9aee46a8791538dab0",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "1.21.8",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.8-neoforge/claudeupdater-1.8.1-neoforge-1.21.8.jar",
+          "fileName": "claudeupdater-1.8.1-neoforge-1.21.8.jar",
+          "sha256": "767dc38d662599a2893bd373d89a726874106b45933944d93954c8418dba3e7f",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "1.21.8",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.8-forge/claudeupdater-1.8.1-forge-1.21.8.jar",
+          "fileName": "claudeupdater-1.8.1-forge-1.21.8.jar",
+          "sha256": "954af6d3e6596f1f141c96dfbc35657a5cb5d0373d7685f86030dc96035c8560",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "1.21.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.4-fabric/claudeupdater-1.8.1-fabric-1.21.4.jar",
+          "fileName": "claudeupdater-1.8.1-fabric-1.21.4.jar",
+          "sha256": "19b7ffc3bb3656bc3f584ea3de1c7ee5437a3c424c33ee80f0a3e9bd015d4493",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "1.21.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.4-neoforge/claudeupdater-1.8.1-neoforge-1.21.4.jar",
+          "fileName": "claudeupdater-1.8.1-neoforge-1.21.4.jar",
+          "sha256": "977587247b24ae8bbbf89545e718b99b1b985fdaf469bbfe8e4569ca3899e4af",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "1.21.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.4-forge/claudeupdater-1.8.1-forge-1.21.4.jar",
+          "fileName": "claudeupdater-1.8.1-forge-1.21.4.jar",
+          "sha256": "fb8ee1f1e70739fc00e6ebb347621c5a034fb95e4925d13aefde5abbd89bf91c",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "1.21.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.1-fabric/claudeupdater-1.8.1-fabric-1.21.1.jar",
+          "fileName": "claudeupdater-1.8.1-fabric-1.21.1.jar",
+          "sha256": "2e6b92937d04ac86be40d8aa7dc07374bc051bcd698a747fe77b5661f254a871",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.1-neoforge/claudeupdater-1.8.1-neoforge-1.21.1.jar",
+          "fileName": "claudeupdater-1.8.1-neoforge-1.21.1.jar",
+          "sha256": "e451a83f3666b2f333f91fd98795ccf7648e8c52c4e6cdc2da8340c710d7cb65",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "1.21.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.1-forge/claudeupdater-1.8.1-forge-1.21.1.jar",
+          "fileName": "claudeupdater-1.8.1-forge-1.21.1.jar",
+          "sha256": "4416b34ccd35255c8b737453479c3839c02ae54b3290f630df66e0ae3e7be29d",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "1.20.6",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.20.6-fabric/claudeupdater-1.8.1-fabric-1.20.6.jar",
+          "fileName": "claudeupdater-1.8.1-fabric-1.20.6.jar",
+          "sha256": "9e5d169daa279047c806f7c1d241ef7604a3f5ef6dfdc58c7b302a7db6de1102",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "1.20.6",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.20.6-neoforge/claudeupdater-1.8.1-neoforge-1.20.6.jar",
+          "fileName": "claudeupdater-1.8.1-neoforge-1.20.6.jar",
+          "sha256": "f70d58f72a41698e418b653a85cbbdae159a5d1b52521220d721813dbd41f6b9",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "1.20.6",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.20.6-forge/claudeupdater-1.8.1-forge-1.20.6.jar",
+          "fileName": "claudeupdater-1.8.1-forge-1.20.6.jar",
+          "sha256": "bc160772c89579779a93c3787133a5c334716b0d1d0bb43770621193f2c56f22",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "1.20.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.20.4-fabric/claudeupdater-1.8.1-fabric-1.20.4.jar",
+          "fileName": "claudeupdater-1.8.1-fabric-1.20.4.jar",
+          "sha256": "2b1198974b9a06afc491c1d75502c83a45cc9dbd67d0a93d046c802830c3674e",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "1.20.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.20.4-neoforge/claudeupdater-1.8.1-neoforge-1.20.4.jar",
+          "fileName": "claudeupdater-1.8.1-neoforge-1.20.4.jar",
+          "sha256": "66edb4691d9e14167d65b80fbae67f84c546fe81ec2b2a9625a72cacf676e4e1",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "1.20.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.20.4-forge/claudeupdater-1.8.1-forge-1.20.4.jar",
+          "fileName": "claudeupdater-1.8.1-forge-1.20.4.jar",
+          "sha256": "330c0f672fa79f6254a8f162a0e98aa3146a91531a189937b06a10339900dce2",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "1.20.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.20.1-fabric/claudeupdater-1.8.1-fabric-1.20.1.jar",
+          "fileName": "claudeupdater-1.8.1-fabric-1.20.1.jar",
+          "sha256": "dcc523fe36df461b154df151acbd2c7d5973083bd3b723d8a876c909985fe44e",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.20.1-forge/claudeupdater-1.8.1-forge-1.20.1.jar",
+          "fileName": "claudeupdater-1.8.1-forge-1.20.1.jar",
+          "sha256": "dfa144305c390d83fdf771ebe7ccb4737f63577c8f481a57dbc774af6aa2ea32",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "1.19.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.19.4-fabric/claudeupdater-1.8.1-fabric-1.19.4.jar",
+          "fileName": "claudeupdater-1.8.1-fabric-1.19.4.jar",
+          "sha256": "ac2547281507c6785cb54828a53450d905aa8f566a03c0a7aec78c7a1b719924",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "1.19.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.19.4-forge/claudeupdater-1.8.1-forge-1.19.4.jar",
+          "fileName": "claudeupdater-1.8.1-forge-1.19.4.jar",
+          "sha256": "389a454718e99803f672b7f3e0f9d023302c0e81b06b2f60fda039a8ce3eca9d",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "1.19.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.19.2-fabric/claudeupdater-1.8.1-fabric-1.19.2.jar",
+          "fileName": "claudeupdater-1.8.1-fabric-1.19.2.jar",
+          "sha256": "d0084f5cecdb2af6fdcfa7e96fb5f7f11b88b80573f74651224ca2d463b6ee1e",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "1.19.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.19.2-forge/claudeupdater-1.8.1-forge-1.19.2.jar",
+          "fileName": "claudeupdater-1.8.1-forge-1.19.2.jar",
+          "sha256": "a4519674fab55e759c47a38143f186b13687fbca88e7a4123e10373a2a5c05be",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "1.18.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.18.2-fabric/claudeupdater-1.8.1-fabric-1.18.2.jar",
+          "fileName": "claudeupdater-1.8.1-fabric-1.18.2.jar",
+          "sha256": "fc719cc2939cafa4e924d291a9052de0f46bd43ca7374bb20360e415873e9037",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.18.2-forge/claudeupdater-1.8.1-forge-1.18.2.jar",
+          "fileName": "claudeupdater-1.8.1-forge-1.18.2.jar",
+          "sha256": "3fc110f7123211671449afe0c7244533167a4e76ee0fb8cf55199d513e782cd8",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "1.16.5",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.16.5-fabric/claudeupdater-1.8.1-fabric-1.16.5.jar",
+          "fileName": "claudeupdater-1.8.1-fabric-1.16.5.jar",
+          "sha256": "1a663c9f0f91633e22403bcc751a38f0cc2887224ea4788b84921bb7458d3418",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "1.16.5",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.16.5-forge/claudeupdater-1.8.1-forge-1.16.5.jar",
+          "fileName": "claudeupdater-1.8.1-forge-1.16.5.jar",
+          "sha256": "f025ea2297fbabcbc47a445750e5434001424c6b86b412578a4e25c3e94624b3",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
+          "version": "1.8.1",
+          "mc": "1.12.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.12.2-forge/claudeupdater-1.8.1-forge-1.12.2.jar",
+          "fileName": "claudeupdater-1.8.1-forge-1.12.2.jar",
+          "sha256": "0da9a5b1598621b062f660da5fbc87c117419a343ca5931c5f67ddc5c4991c94",
+          "changelog": "Linux と macOS でも「適用して再起動」でゲームがもう一度起動するようにしました（Prism Launcher・MultiMC・PolyMC。AppImage・Flatpak・ポータブル版も）。Minecraft 1.12.2・1.16.5 版でも、Prism Launcher から起動したときは自動で起動し直せるようになりました。",
+          "released": "2026-12-09"
+        },
+        {
           "version": "1.8.0",
           "mc": "26.3",
           "loader": "fabric",

@@ -36,43 +36,99 @@ public final class Restart {
     }
 
     /**
-     * Prism Launcher / MultiMC: the game is a child of the launcher, and the launcher puts INST_ID in the game's
-     * environment. "launcher --launch id" starts the instance again (and hands over to a launcher that is open).
+     * Prism Launcher / MultiMC / PolyMC: the launcher puts INST_ID in the game's environment, and
+     * "launcher --launch id" starts the instance again (handing over to a launcher that is already open).
+     * Works on Windows, Linux (installed, portable, AppImage, Flatpak) and macOS.
      */
     private static Optional<Plan> viaLauncher(Path gameDir) {
         String id = System.getenv("INST_ID");
-        if (id == null || id.isBlank()) return Optional.empty();
-        Path exe = null;
-        String parentCmd = Sys.parentCommand().orElse(null);
-        if (parentCmd != null && isLauncher(Paths.get(parentCmd))) exe = Paths.get(parentCmd);
-        if (exe == null) {
-            // portable installs keep the launcher next to the instances folder
-            String instDir = System.getenv("INST_DIR");
-            List<Path> roots = new ArrayList<>();
-            if (instDir != null && Paths.get(instDir).getParent() != null && Paths.get(instDir).getParent().getParent() != null)
-                roots.add(Paths.get(instDir).getParent().getParent());
-            String local = System.getenv("LOCALAPPDATA");
-            if (local != null) roots.add(Paths.get(local, "Programs", "PrismLauncher"));
-            for (Path r : roots) {
-                for (String n : new String[]{"prismlauncher.exe", "PrismLauncher.exe", "prismlauncher", "MultiMC.exe", "MultiMC"}) {
-                    Path c = r.resolve(n);
-                    if (Files.isRegularFile(c)) {
-                        exe = c;
-                        break;
-                    }
-                }
-                if (exe != null) break;
-            }
-        }
+        if (id == null || id.trim().isEmpty()) return Optional.empty();
+        Path exe = findLauncher();
         if (exe == null) return Optional.empty();
         String flag = exe.getFileName().toString().toLowerCase(Locale.ROOT).startsWith("multimc") ? "-l" : "--launch";
         Path dir = exe.getParent() != null ? exe.getParent() : gameDir;
-        return Optional.of(new Plan(dir, List.of(exe.toString(), flag, id), "launcher"));
+        List<String> cmd = new ArrayList<>();
+        cmd.add(exe.toString());
+        cmd.add(flag);
+        cmd.add(id);
+        return Optional.of(new Plan(dir, cmd, "launcher"));
     }
 
-    private static boolean isLauncher(Path exe) {
-        String n = exe.getFileName().toString().toLowerCase(Locale.ROOT);
-        return n.startsWith("prismlauncher") || n.startsWith("multimc") || n.startsWith("polymc");
+    private static final String OS = System.getProperty("os.name", "").toLowerCase(Locale.ROOT);
+    private static final boolean WINDOWS = OS.contains("win");
+    private static final boolean MAC = OS.contains("mac") || OS.contains("darwin");
+
+    /** The launcher program that started this game, or null. */
+    static Path findLauncher() {
+        // Linux AppImage: the program seen from here lives in a temporary mount, so start the AppImage file itself
+        String appImage = System.getenv("APPIMAGE");
+        if (!WINDOWS && !MAC && appImage != null && isLauncherName(Paths.get(appImage)) && Files.isRegularFile(Paths.get(appImage)))
+            return Paths.get(appImage);
+
+        // the parent process (newer versions of the game; the Java 8 versions cannot see it)
+        String parentCmd = Sys.parentCommand().orElse(null);
+        if (parentCmd != null) {
+            Path p = Paths.get(parentCmd);
+            if (isLauncherName(p) && Files.isRegularFile(p)) return p;
+        }
+
+        List<Path> candidates = new ArrayList<>();
+        // portable installs keep the launcher next to the instances folder (INST_DIR = <root>/instances/<id>)
+        String instDir = System.getenv("INST_DIR");
+        Path root = null;
+        if (instDir != null && Paths.get(instDir).getParent() != null) root = Paths.get(instDir).getParent().getParent();
+        if (root != null) {
+            for (String n : new String[]{"prismlauncher.exe", "PrismLauncher.exe", "MultiMC.exe", "polymc.exe", "PolyMC.exe",
+                    "prismlauncher", "PrismLauncher", "MultiMC", "polymc", "PolyMC",
+                    "bin/prismlauncher", "bin/MultiMC", "bin/polymc"}) {
+                candidates.add(root.resolve(n));
+            }
+        }
+        String home = System.getProperty("user.home", "");
+        if (WINDOWS) {
+            String local = System.getenv("LOCALAPPDATA");
+            if (local != null) candidates.add(Paths.get(local, "Programs", "PrismLauncher", "prismlauncher.exe"));
+            String pf = System.getenv("ProgramFiles");
+            if (pf != null) candidates.add(Paths.get(pf, "PrismLauncher", "prismlauncher.exe"));
+        } else if (MAC) {
+            for (String base : new String[]{"/Applications", home + "/Applications"}) {
+                candidates.add(Paths.get(base, "Prism Launcher.app", "Contents", "MacOS", "prismlauncher"));
+                candidates.add(Paths.get(base, "PrismLauncher.app", "Contents", "MacOS", "prismlauncher"));
+                candidates.add(Paths.get(base, "MultiMC.app", "Contents", "MacOS", "MultiMC"));
+                candidates.add(Paths.get(base, "PolyMC.app", "Contents", "MacOS", "polymc"));
+            }
+        } else {
+            // Flatpak: the game runs inside the launcher's sandbox, where the launcher is /app/bin/prismlauncher
+            if (System.getenv("FLATPAK_ID") != null) candidates.add(Paths.get("/app/bin/prismlauncher"));
+            String path = System.getenv("PATH");
+            if (path != null) {
+                for (String d : path.split(":")) {
+                    if (d.isEmpty()) continue;
+                    candidates.add(Paths.get(d, "prismlauncher"));
+                    candidates.add(Paths.get(d, "polymc"));
+                    candidates.add(Paths.get(d, "multimc"));
+                }
+            }
+            for (String d : new String[]{"/usr/bin", "/usr/local/bin", home + "/.local/bin", "/opt/prismlauncher", "/opt/multimc"}) {
+                candidates.add(Paths.get(d, "prismlauncher"));
+                candidates.add(Paths.get(d, "MultiMC"));
+            }
+        }
+        for (Path c : candidates) {
+            try {
+                if (Files.isRegularFile(c) && (WINDOWS || Files.isExecutable(c))) return c;
+            } catch (Exception ignored) {
+            }
+        }
+        return null;
+    }
+
+    private static boolean isLauncherName(Path exe) {
+        Path f = exe.getFileName();
+        if (f == null) return false;
+        String n = f.toString().toLowerCase(Locale.ROOT);
+        return n.startsWith("prismlauncher") || n.startsWith("prism launcher")
+                || n.startsWith("multimc") || n.startsWith("polymc");
     }
 
     /** Any other launcher: run the same Java command again, when the OS tells us what it was. */
