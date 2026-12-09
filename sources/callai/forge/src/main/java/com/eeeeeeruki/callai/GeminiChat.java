@@ -71,7 +71,7 @@ public final class GeminiChat {
                 .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
         MentionBridge.setStatus(player, botName, MentionBridge.THINKING);
 
-        request(player, s, message, viaDo, (reply, err) -> server.execute(() -> {
+        request(player, s, message, viaDo, false, (reply, err) -> server.execute(() -> {
             ServerPlayer p = server.getPlayerList().getPlayer(uuid);
             if (err != null) {
                 synchronized (s) {
@@ -98,7 +98,7 @@ public final class GeminiChat {
     public static boolean askPublic(ServerPlayer player, String message, BiConsumer<String, String> callback) {
         Session s = begin(player, false);
         if (s == null) return false;
-        request(player, s, message, false, (reply, err) -> {
+        request(player, s, message, false, true, (reply, err) -> {
             synchronized (s) {
                 s.busy = false;
             }
@@ -214,7 +214,7 @@ public final class GeminiChat {
     }
 
     /** Geminiに問い合わせて、callback(返事, null) か callback(null, エラーの説明) をサーバーのスレッド以外から呼びます */
-    private static void request(ServerPlayer player, Session s, String message, boolean viaDo,
+    private static void request(ServerPlayer player, Session s, String message, boolean viaDo, boolean chat,
                                 BiConsumer<String, String> callback) {
         List<GeminiClient.Turn> turns;
         synchronized (s) {
@@ -236,7 +236,20 @@ public final class GeminiChat {
         if (cmds) prompt = prompt + CommandRunner.promptAddendum(player);
         boolean auto = GeminiConfig.MEMORY_AUTO.get();
         prompt = prompt + GameInfo.promptFor(player) + Memory.promptFor(player) + (!auto ? "" : memoryTool ? Memory.toolAddendum() : Memory.tagAddendum());
-        if (lite) prompt = Lite.prompt(player, liteCmds, auto);
+        if (chat) {
+            // チャットの @ai：ささやきではなく、返事は全員に見える
+            String tell = "から /tell でささやかれています。";
+            if (prompt.contains(tell)) {
+                prompt = prompt.replace(tell, "からチャットで話しかけられています。あなたの返事はチャットに出て、サーバーの全員に見えます。");
+            } else {
+                prompt = "（今はチャットで話しかけられています。あなたの返事はチャットに出て、サーバーの全員に見えます。）\n" + prompt;
+            }
+        }
+        if (lite) {
+            prompt = Lite.prompt(player, liteCmds, auto).replaceFirst("」と話しています。\n", chat
+                    ? "」とチャットで話しています。返事はサーバーの全員に見えます。\n"
+                    : "」とささやき（/tell）で話しています。\n");
+        }
         JsonArray decls = new JsonArray();
         if (!lite && memoryTool && auto) decls.add(Memory.declaration());
         if (!lite && cmds) decls.addAll(CommandRunner.declarations());
