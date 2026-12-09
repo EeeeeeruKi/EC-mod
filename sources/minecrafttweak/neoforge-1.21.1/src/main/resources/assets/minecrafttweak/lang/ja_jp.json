@@ -372,7 +372,13 @@
   "minecrafttweak.side.client.tooltip": "自分の画面（クライアント）だけで動く機能です。サーバーに入れなくても使えます。",
   "minecrafttweak.config.server_missing": "この機能はサーバーが決めます。いまのサーバーにはこのMODが入っていないため、使えません。",
   "minecrafttweak.feature.caramel_chat_fix": "caramelChat の修正",
-  "minecrafttweak.feature.caramel_chat_fix.desc": "caramelChat を入れているときの問題を直します。Linux（X11）で日本語入力のソフトが動いていない環境で、起動中に終了コード 6 で落ちる問題（そのときは caramelChat の入力の補助だけが使えなくなります）と、日本語入力の変換を決めた Enter や Tab などがチャットにも届いてしまう問題を直します。",
+  "minecrafttweak.feature.caramel_chat_fix.desc": "caramelChat を入れているときの問題を直します（caramelChat が入っていないときは何もしません）。Linux（X11）で日本語入力のソフトが動いていない環境で、起動中に終了コード 6 で落ちる問題を防ぎます（そのときは caramelChat の入力の補助だけが使えなくなります）。細かい動きは下の設定で切りかえられます。",
   "minecrafttweak.feature.dice_bot.dice_effect": "ダイスを投げる見た目",
-  "minecrafttweak.feature.dice_bot.dice_effect.desc": "ダイスを振ったとき、振った人からダイスを投げます。止まると、チャットの結果と同じ目が上を向きます（4・6・8・10・12・20面と、100面は10面2つ。rccb は大きな100面ダイス2つ）。このMODが入っている近くの人にも見えます。"
+  "minecrafttweak.feature.dice_bot.dice_effect.desc": "ダイスを振ったとき、振った人からダイスを投げます。止まると、チャットの結果と同じ目が上を向きます（4・6・8・10・12・20面と、100面は10面2つ。rccb は大きな100面ダイス2つ）。このMODが入っている近くの人にも見えます。",
+  "minecrafttweak.feature.caramel_chat_fix.block_ime_keys": "変換に使ったキーを止める",
+  "minecrafttweak.feature.caramel_chat_fix.block_ime_keys.desc": "日本語入力で変換している間に押した Enter・Tab などが、チャットにも届いてしまうのを止めます。",
+  "minecrafttweak.feature.caramel_chat_fix.drop_open_key": "チャットを開いたキーの文字を消す",
+  "minecrafttweak.feature.caramel_chat_fix.drop_open_key.desc": "チャットを開いたキー（T など）の文字が、入力欄に入ってしまうのを消します。",
+  "minecrafttweak.feature.caramel_chat_fix.key_supplement": "届かないキーを補う",
+  "minecrafttweak.feature.caramel_chat_fix.key_supplement.desc": "Linux（X11）だけの機能です。日本語入力のソフトが BackSpace・Esc・Enter などを返さず、チャットで使えないときに、代わりに Minecraft に渡します。変換中のキーは渡しません。"
 }

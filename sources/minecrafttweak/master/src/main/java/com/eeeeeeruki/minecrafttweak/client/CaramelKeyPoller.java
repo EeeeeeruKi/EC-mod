@@ -38,6 +38,8 @@ public final class CaramelKeyPoller {
     private static final long[] downAt = new long[GLFW_KEYS.length];
     private static final long[] lastRepeat = new long[GLFW_KEYS.length];
     private static final boolean[] sent = new boolean[GLFW_KEYS.length];
+    /** この押し始めから今までに、日本語入力が使ったキーか（変換中・変換を決めた直後） */
+    private static final boolean[] imeUsed = new boolean[GLFW_KEYS.length];
     /** Minecraft に本当に届いたキー（GLFW キー番号 → 時刻） */
     private static final long[] realPress = new long[512];
     private static boolean synthetic;
@@ -56,7 +58,7 @@ public final class CaramelKeyPoller {
 
     /** 毎フレーム（ゲームのスレッド）。 */
     public static void poll() {
-        if (failed || !CaramelChatFixFeature.active()) {
+        if (failed || !CaramelChatFixFeature.keySupplementOn()) {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
@@ -88,7 +90,7 @@ public final class CaramelKeyPoller {
             return;
         }
         long now = System.nanoTime();
-        boolean composing = CaramelImeGuard.isComposing();
+        boolean composing = CaramelImeGuard.isComposing() || CaramelImeGuard.justDone(200_000_000L);
         for (int i = 0; i < GLFW_KEYS.length; i++) {
             int kc = keycodes[i];
             boolean pressed = kc != 0 && (map[kc >> 3] & (1 << (kc & 7))) != 0;
@@ -99,8 +101,12 @@ public final class CaramelKeyPoller {
                 down[i] = true;
                 downAt[i] = now;
                 sent[i] = false;
+                imeUsed[i] = composing;
             } else if (pressed) {
-                if (delivered || composing) {
+                if (composing) {
+                    imeUsed[i] = true;
+                }
+                if (delivered || imeUsed[i]) {
                     continue;
                 }
                 if (!sent[i] && now - downAt[i] >= 30_000_000L) {
@@ -113,7 +119,7 @@ public final class CaramelKeyPoller {
                 }
             } else if (down[i]) {
                 down[i] = false;
-                if (!delivered && !composing && !sent[i]) {
+                if (!delivered && !composing && !imeUsed[i] && !sent[i]) {
                     send(mc, window, key, GLFW.GLFW_PRESS); // すぐ離した
                     sent[i] = true;
                 }

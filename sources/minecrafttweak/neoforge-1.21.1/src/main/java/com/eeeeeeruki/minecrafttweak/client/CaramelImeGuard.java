@@ -28,6 +28,9 @@ public final class CaramelImeGuard {
     private static volatile long lastActivity = Long.MIN_VALUE / 2;
 
     public static void debug(String message) {
+        if (!CaramelChatFixFeature.active()) {
+            return;
+        }
         lastActivity = System.nanoTime();
         if (logged++ < 400) {
             com.eeeeeeruki.minecrafttweak.MinecraftTweak.LOGGER.info("[twEEk caramel] {}", message);
@@ -67,7 +70,7 @@ public final class CaramelImeGuard {
     /** いま届いた文字が、チャットを開いたキーの文字なら true（1回だけ）。 */
     public static boolean shouldDropChar(String input) {
         String c = openChar;
-        if (c == null || input == null || System.nanoTime() - chatOpenedAt > 300_000_000L || !CaramelChatFixFeature.active()) {
+        if (c == null || input == null || System.nanoTime() - chatOpenedAt > 300_000_000L || !CaramelChatFixFeature.dropOpenKeyOn()) {
             return false;
         }
         if (input.equalsIgnoreCase(c)) {
@@ -80,6 +83,11 @@ public final class CaramelImeGuard {
 
     /** 変換中か（変換前の文字や候補が出ている間）。 */
     private static volatile boolean composing;
+
+    /** 変換を決めてからまだ少ししか経っていないか。 */
+    public static boolean justDone(long withinNanos) {
+        return System.nanoTime() - lastDone <= withinNanos;
+    }
 
     public static boolean isComposing() {
         return composing;
@@ -104,7 +112,7 @@ public final class CaramelImeGuard {
         if (!imeKey && !editKey) {
             return false;
         }
-        if (!CaramelChatFixFeature.active()) {
+        if (!CaramelChatFixFeature.blockImeKeysOn()) {
             return false;
         }
         if (composing) {

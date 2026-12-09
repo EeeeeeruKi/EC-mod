@@ -372,7 +372,13 @@
   "minecrafttweak.side.client.tooltip": "Features that run only on your own game (client). The server doesn't need them.",
   "minecrafttweak.config.server_missing": "The server decides this feature. This server doesn't have this mod, so it can't be used.",
   "minecrafttweak.feature.caramel_chat_fix": "caramelChat fix",
-  "minecrafttweak.feature.caramel_chat_fix.desc": "Fixes problems with caramelChat: the crash (exit code 6) at startup on Linux X11 when no input method is running (only caramelChat's input helper is disabled then), and Enter, Tab and similar keys used to confirm an IME conversion also reaching the chat.",
+  "minecrafttweak.feature.caramel_chat_fix.desc": "Fixes problems with caramelChat (does nothing without caramelChat). Stops the crash (exit code 6) at startup on Linux X11 when no input method is running (only caramelChat's input helper is disabled then). The details can be switched in the settings below.",
   "minecrafttweak.feature.dice_bot.dice_effect": "Dice throw effect",
-  "minecrafttweak.feature.dice_bot.dice_effect.desc": "When dice are rolled, 3D dice are thrown from the player and land showing the same result as the chat (d4, d6, d8, d10, d12, d20; d100 as two d10s; rccb as two large d100s). Nearby players with this mod see them too."
+  "minecrafttweak.feature.dice_bot.dice_effect.desc": "When dice are rolled, 3D dice are thrown from the player and land showing the same result as the chat (d4, d6, d8, d10, d12, d20; d100 as two d10s; rccb as two large d100s). Nearby players with this mod see them too.",
+  "minecrafttweak.feature.caramel_chat_fix.block_ime_keys": "Block keys used for conversion",
+  "minecrafttweak.feature.caramel_chat_fix.block_ime_keys.desc": "Stops Enter, Tab and similar keys pressed while the input method is converting from also reaching the chat.",
+  "minecrafttweak.feature.caramel_chat_fix.drop_open_key": "Remove the chat-open key character",
+  "minecrafttweak.feature.caramel_chat_fix.drop_open_key.desc": "Removes the character of the key used to open the chat (such as T) from the chat box.",
+  "minecrafttweak.feature.caramel_chat_fix.key_supplement": "Pass missing keys",
+  "minecrafttweak.feature.caramel_chat_fix.key_supplement.desc": "Linux X11 only. When the input method keeps BackSpace, Esc, Enter and similar keys so they don't work in the chat, passes them to Minecraft instead. Keys used while converting are not passed."
 }
