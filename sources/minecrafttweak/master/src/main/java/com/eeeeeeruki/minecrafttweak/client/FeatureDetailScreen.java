@@ -79,7 +79,12 @@ public class FeatureDetailScreen extends Screen {
         toggle.active = !host;
         listTop = y + ROW_HEIGHT + 4;
 
-        List<FeatureOption> options = feature.options();
+        List<FeatureOption> options = new java.util.ArrayList<>();
+        for (FeatureOption o : feature.options()) {
+            if (o.visible()) {
+                options.add(o);
+            }
+        }
         int listBottom = height - 52;
         int perPage = Math.max(1, (listBottom - listTop) / ROW_HEIGHT);
         pageCount = Math.max(1, (options.size() + perPage - 1) / perPage);

@@ -47,6 +47,11 @@ public final class DiceThrow {
     /** 人ごとの、最後に音を鳴らした時刻（ミリ秒）。多くなったら空にする。 */
     private static final java.util.Map<UUID, Long> LAST_SOUND = java.util.Collections.synchronizedMap(new java.util.HashMap<>());
 
+    /** このMODが入っているクライアントか（1人プレイ・LAN を開いている本人も）。 */
+    public static boolean isModded(MinecraftServer server, ServerPlayer p) {
+        return MODDED.contains(p.getUUID()) || server.isSingleplayerOwner(p.getGameProfile());
+    }
+
     private static boolean soundEnabled() {
         try {
             return DiceBotFeature.INSTANCE != null && DiceBotFeature.INSTANCE.diceSound != null && DiceBotFeature.INSTANCE.diceSound.get();

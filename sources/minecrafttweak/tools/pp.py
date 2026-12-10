@@ -18,6 +18,8 @@ def make_env(t):
     env['MENTION'] = (env['FORGE'] and env['MC'] in (11802, 12001)) or (env['NEOFORGE'] and env['MC'] == 12101)
     # DICE_FX: BCDice で振ったダイスを投げる見た目（今は NeoForge 1.21.1 だけ。beta で試している）
     env['DICE_FX'] = env['NEOFORGE'] and env['MC'] == 12101
+    # CHATX: チャットの追加機能（右クリックメニュー・選んでコピー・削除・リンク・コマンド・太字など。今は NeoForge 1.21.1 だけの beta）
+    env['CHATX'] = env['NEOFORGE'] and env['MC'] == 12101
     return env
 
 def ev(expr, env, where):

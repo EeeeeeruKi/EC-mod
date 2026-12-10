@@ -17,6 +17,12 @@
     "compat.CaramelKeyGuardMixin",
     "compat.CaramelWrapperMixin",
 //#endif
+//#if CHATX
+    "chatx.ChatxComponentAccess",
+    "chatx.ChatxComponentMixin",
+    "chatx.ChatxListenerMixin",
+    "chatx.ChatxScreenAccess",
+//#endif
 //#if DICE_FX
     "compat.CaramelChatDebugMixin",
     "compat.CaramelChatOpenMixin",
@@ -43,6 +49,9 @@
     "defaultRequire": 0
   },
   "mixins": [
+//#if CHATX
+    "chatx.ChatxPlayerListMixin",
+//#endif
 //#if MEKANISM
     "mekanism.EnergyCubeContainerMixin",
 //#endif

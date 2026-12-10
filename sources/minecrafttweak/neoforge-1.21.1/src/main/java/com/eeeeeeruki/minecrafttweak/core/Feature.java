@@ -110,6 +110,11 @@ public abstract class Feature {
         return value;
     }
 
+    /** 直前に作った設定を、条件に合うときだけ詳細設定の画面に出す。 */
+    protected final void onlyShowWhen(java.util.function.BooleanSupplier visible) {
+        options.get(options.size() - 1).setVisible(visible);
+    }
+
     /** 文字の設定で、詳細設定の画面に「参照」ボタン（ファイルを選ぶ）を付けるもの。 */
     protected final ModConfigSpec.ConfigValue<String> fileOption(ModConfigSpec.Builder builder, String optionId,
                                                                  String comment, String def, String... patterns) {

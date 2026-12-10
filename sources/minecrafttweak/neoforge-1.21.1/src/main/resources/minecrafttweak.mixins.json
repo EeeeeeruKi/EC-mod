@@ -8,6 +8,10 @@
     "compat.CaramelX11DoneMixin",
     "compat.CaramelKeyGuardMixin",
     "compat.CaramelWrapperMixin",
+    "chatx.ChatxComponentAccess",
+    "chatx.ChatxComponentMixin",
+    "chatx.ChatxListenerMixin",
+    "chatx.ChatxScreenAccess",
     "compat.CaramelChatDebugMixin",
     "compat.CaramelChatOpenMixin",
     "AeNameSearchMixin",
@@ -18,6 +22,7 @@
     "defaultRequire": 0
   },
   "mixins": [
+    "chatx.ChatxPlayerListMixin",
     "mekanism.EnergyCubeContainerMixin",
     "compat.DeepAetherEotsGoalMixin",
     "cooldown.ItemCooldownsMixin",
