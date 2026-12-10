@@ -32,7 +32,7 @@ public final class ChatFormat {
     }
 
     private static final Pattern BOLD = Pattern.compile("\\*\\*(?=[^\\s*])([^\\u0000]+?)(?<=[^\\s*])\\*\\*");
-    private static final Pattern ITALIC = Pattern.compile("\\*(?=[^\\s*])([^*\\u0000]+?)(?<=[^\\s*])\\*");
+    private static final Pattern ITALIC = Pattern.compile("\\*(?=[^\\s*])([^*]+?)(?<=[^\\s*])\\*");
     private static final Pattern URL = Pattern.compile("https?://[^\\s<>\"'「」（）()]+");
 
     /**

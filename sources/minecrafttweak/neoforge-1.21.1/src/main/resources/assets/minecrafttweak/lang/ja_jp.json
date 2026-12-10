@@ -399,7 +399,7 @@
   "minecrafttweak.feature.chat_extras.markdown": "太字・斜体・補足",
   "minecrafttweak.feature.chat_extras.markdown.desc": "**太字**、*斜体*、行の頭の「-# 」（灰色の補足）を使えるようにします。",
   "minecrafttweak.feature.chat_extras.ai_prompt": "Call AI への書き方の指示",
-  "minecrafttweak.feature.chat_extras.ai_prompt.desc": "Call AI の AI への指示のうち「マークダウンは使わない」の行を、この文に置きかえます（Call AI 2.11.1 以降。太字・斜体・補足がオフのときは置きかえません）。",
+  "minecrafttweak.feature.chat_extras.ai_prompt.desc": "Call AI の AI への指示のうち「マークダウンは使わない」の行を、この文に置きかえます（Call AI 2.11.2 以降。太字・斜体・補足がオフのときは置きかえません）。",
   "minecrafttweak.chat_extras.copy": "コピー",
   "minecrafttweak.chat_extras.paste": "ペースト",
   "minecrafttweak.chat_extras.reply": "返信",

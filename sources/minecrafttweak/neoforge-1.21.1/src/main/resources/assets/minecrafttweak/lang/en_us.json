@@ -399,7 +399,7 @@
   "minecrafttweak.feature.chat_extras.markdown": "Bold, italic and notes",
   "minecrafttweak.feature.chat_extras.markdown.desc": "Supports **bold**, *italic* and \"-# \" at the start of a line (gray note).",
   "minecrafttweak.feature.chat_extras.ai_prompt": "Formatting instruction for Call AI",
-  "minecrafttweak.feature.chat_extras.ai_prompt.desc": "Replaces the 'no markdown' line of Call AI's instruction to the AI with this text (Call AI 2.11.1 or later; not replaced while bold/italic/notes is off).",
+  "minecrafttweak.feature.chat_extras.ai_prompt.desc": "Replaces the 'no markdown' line of Call AI's instruction to the AI with this text (Call AI 2.11.2 or later; not replaced while bold/italic/notes is off).",
   "minecrafttweak.chat_extras.copy": "Copy",
   "minecrafttweak.chat_extras.paste": "Paste",
   "minecrafttweak.chat_extras.reply": "Reply",

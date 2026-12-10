@@ -5,6 +5,10 @@
   "package": "com.eeeeeeruki.minecrafttweak.mixin",
   "compatibilityLevel": "JAVA_17",
   "client": [
+    "compat.CaramelX11ControllerMixin",
+    "compat.CaramelX11DoneMixin",
+    "compat.CaramelKeyGuardMixin",
+    "compat.CaramelWrapperMixin",
     "AeNameSearchMixin",
     "ChatComponentMixin",
     "ChatScreenMixin"
