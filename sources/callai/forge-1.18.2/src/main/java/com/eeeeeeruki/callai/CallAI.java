@@ -433,6 +433,44 @@ public class CallAI {
                                     ctx.getSource().sendSuccess(new net.minecraft.network.chat.TextComponent("1回の話しかけで検索できる回数を " + v + "回にしました。"), true);
                                     return 1;
                                 }))))
+                // OP: アドバイザー（相談役。Claude の時だけ）
+                .then(Commands.literal("advisor")
+                        .requires(s -> s.hasPermission(2))
+                        .executes(ctx -> {
+                            String m = ClaudeClient.advisorModel();
+                            ctx.getSource().sendSuccess(new net.minecraft.network.chat.TextComponent("アドバイザー: " + (m.isEmpty() ? "off" : m) + " / 1回の話しかけで相談できる回数: " + GeminiConfig.ADVISOR_MAX_USES.get() + "回 / 1回の助言の上限: " + GeminiConfig.ADVISOR_MAX_TOKENS.get() + "トークン" + (GeminiChat.useClaude() ? "" : "（つなぐ先が claude の時だけ使えます）")), false);
+                            return 1;
+                        })
+                        .then(Commands.literal("limit")
+                                .then(Commands.argument("count", IntegerArgumentType.integer(1, 10)).executes(ctx -> {
+                                    int v = IntegerArgumentType.getInteger(ctx, "count");
+                                    GeminiConfig.ADVISOR_MAX_USES.set(v);
+                                    GeminiConfig.ADVISOR_MAX_USES.save();
+                                    ctx.getSource().sendSuccess(new net.minecraft.network.chat.TextComponent("1回の話しかけでアドバイザーに相談できる回数を " + v + "回にしました。"), true);
+                                    return 1;
+                                })))
+                        .then(Commands.literal("tokens")
+                                .then(Commands.argument("count", IntegerArgumentType.integer(1024, 32000)).executes(ctx -> {
+                                    int v = IntegerArgumentType.getInteger(ctx, "count");
+                                    GeminiConfig.ADVISOR_MAX_TOKENS.set(v);
+                                    GeminiConfig.ADVISOR_MAX_TOKENS.save();
+                                    ctx.getSource().sendSuccess(new net.minecraft.network.chat.TextComponent("1回の助言の上限を " + v + "トークンにしました。"), true);
+                                    return 1;
+                                })))
+                        .then(Commands.argument("model", StringArgumentType.word())
+                                .suggests((ctx, b) -> SharedSuggestionProvider.suggest(ClaudeClient.ADVISOR_SUGGESTIONS, b))
+                                .executes(ctx -> {
+                                    String m = StringArgumentType.getString(ctx, "model").trim();
+                                    if (m.isEmpty()) {
+                                        ctx.getSource().sendFailure(new net.minecraft.network.chat.TextComponent("使い方: /ai advisor <モデル名|off>"));
+                                        return 0;
+                                    }
+                                    boolean off = m.equalsIgnoreCase("off");
+                                    GeminiConfig.ADVISOR_MODEL.set(off ? "off" : m);
+                                    GeminiConfig.ADVISOR_MODEL.save();
+                                    ctx.getSource().sendSuccess(new net.minecraft.network.chat.TextComponent(off ? "アドバイザーを使わないようにしました。" : "アドバイザーを " + m + " にしました。難しい頼みごとの時に、AIがこのモデルに相談します（相談した分は " + m + " の料金がかかります）。" + (GeminiChat.useClaude() ? "" : "つなぐ先が claude の時だけ使えます（/ai provider claude）。")), true);
+                                    return 1;
+                                })))
                 // OP: サブのモデル
                 .then(Commands.literal("sub")
                         .requires(s -> s.hasPermission(2))

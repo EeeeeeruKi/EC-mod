@@ -154,7 +154,6 @@ public final class GeminiChat {
                 + "今あなたは、サーバーのコンソールやコマンド（" + who + "）から話しかけられています。"
                 + "返事はサーバーのチャットで全員に見えるので、短く（3文くらいまで）してください。"
                 + "マークダウン（**や#や箇条書き）は使わず、普通の文章で書いてください。相手と同じ言語で返事してください。";
-        system = TweakChatBridge.apply(system);
         List<String> shared = Memory.server(server);
         if (!shared.isEmpty()) system = system + "\n\n【あなたの記憶】\n- " + String.join("\n- ", shared);
         JsonObject body = GeminiClient.buildBody(system, List.of(new GeminiClient.Turn(true, message)), (byte[]) null,
@@ -319,6 +318,9 @@ public final class GeminiChat {
         if (cmds) prompt = prompt + CommandRunner.promptAddendum(player) + GameInfo.commandList(player);
         boolean auto = GeminiConfig.MEMORY_AUTO.get();
         prompt = prompt + (!auto ? "" : memoryTool ? Memory.toolAddendum() : Memory.tagAddendum());
+        // アドバイザー（Claude の時だけ）
+        boolean advisor = !lite && useClaude() && !ClaudeClient.advisorModel().isEmpty();
+        if (advisor) prompt = prompt + ClaudeClient.advisorAddendum();
         String dynamic = Memory.promptFor(player) + GameInfo.promptFor(player);
         if (chat) {
             // チャットの @ai：ささやきではなく、返事は全員に見える
@@ -334,8 +336,6 @@ public final class GeminiChat {
                     ? "」とチャットで話しています。返事はサーバーの全員に見えます。\n"
                     : "」とささやき（/tell）で話しています。\n");
         }
-        // minEcraft twEEk のチャットの追加機能があれば、**太字** などの書き方を教える
-        prompt = TweakChatBridge.apply(prompt);
         JsonArray decls = new JsonArray();
         if (!lite && memoryTool && auto) decls.add(Memory.declaration());
         if (!lite && cmds) decls.addAll(CommandRunner.declarations());
@@ -388,6 +388,7 @@ public final class GeminiChat {
                     decls.isEmpty() ? null : decls);
             Backend.addDynamicSystem(built, dynamicPart);
             if (lite) Lite.mark(built);
+            if (advisor) built.addProperty("_advisor", true);
             return built;
         }).thenCompose(body -> {
             JsonObject backup = body.deepCopy();

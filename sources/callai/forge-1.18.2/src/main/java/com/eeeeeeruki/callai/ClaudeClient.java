@@ -27,26 +27,109 @@ public final class ClaudeClient {
 
     private ClaudeClient() {}
 
+    /** アドバイザーツール（ベータ） */
+    public static final String ADVISOR_BETA = "advisor-tool-2026-03-01";
+    /** /ai advisor の候補 */
+    public static final java.util.List<String> ADVISOR_SUGGESTIONS = java.util.List.of(
+            "off", "claude-opus-5-5", "claude-sonnet-5-5", "claude-opus-4-8", "claude-fable-5-1");
+
+    /** アドバイザーのモデル。使わないなら空文字 */
+    public static String advisorModel() {
+        String m = GeminiConfig.ADVISOR_MODEL.get().trim();
+        return m.isEmpty() || m.equalsIgnoreCase("off") ? "" : m;
+    }
+
+    /** アドバイザーを使う時に、AIへの指示に足す説明 */
+    public static String advisorAddendum() {
+        return "\n\n【相談】advisor ツールで、あなたより賢いAIに相談できます（入力はいりません。ここまでの会話がそのまま渡されます）。"
+                + "コマンドを2つ以上使う頼みごと、やり方がはっきりしない時、調べた結果がまとまらない時、失敗が続いた時だけ、作業を始める前に使ってください。"
+                + "あいさつ・雑談・すぐに答えられる質問では使わないでください。"
+                + "もらった助言は大事にして、返事はいつもどおり短く書いてください。"
+                + "（アドバイザーへ: 助言は日本語で、要点だけを150字以内で書いてください。）";
+    }
+
     public static CompletableFuture<JsonObject> call(String baseUrl, String apiKey, String model, JsonObject body,
                                                      int timeoutSeconds) {
+        return call(baseUrl, apiKey, model, body, timeoutSeconds, false);
+    }
+
+    public static CompletableFuture<JsonObject> call(String baseUrl, String apiKey, String model, JsonObject body,
+                                                     int timeoutSeconds, boolean advisor) {
         if (apiKey == null || apiKey.isBlank()) {
             return CompletableFuture.failedFuture(new GeminiClient.GeminiException(
                     "Claude のAPIキーが設定されていません（/ai claude key <キー>）"));
         }
+        String adv = advisor ? advisorModel() : "";
         JsonObject req = convert(model, body);
+        if (!adv.isEmpty()) addAdvisor(req, adv);
         String url = baseUrl == null || baseUrl.isBlank() ? DEFAULT_URL : baseUrl.trim();
         while (url.endsWith("/")) url = url.substring(0, url.length() - 1);
         if (url.endsWith("/v1")) url = url.substring(0, url.length() - 3);
         if (!url.endsWith("/v1/messages")) url = url + "/v1/messages";
-        HttpRequest r = HttpRequest.newBuilder(URI.create(url))
+        final String u = url;
+        CompletableFuture<JsonObject> sent = send(u, apiKey.trim(), req, timeoutSeconds, 0);
+        if (!adv.isEmpty()) {
+            // モデルの組み合わせが使えないなど、アドバイザーのせいで断られたら、アドバイザーなしで送り直す
+            sent = sent.exceptionallyCompose(err -> {
+                Throwable e = GeminiClient.unwrap(err);
+                String msg = e.getMessage() == null ? "" : e.getMessage();
+                if (msg.startsWith("HTTP 400") && msg.toLowerCase(java.util.Locale.ROOT).contains("advisor")) {
+                    CallAI.LOGGER.warn("[Call AI] アドバイザー（{}）が使えなかったので、相談なしで送り直します: {}", adv, msg);
+                    return send(u, apiKey.trim(), convert(model, body), timeoutSeconds, 0);
+                }
+                return CompletableFuture.failedFuture(e);
+            });
+        }
+        return sent.thenApply(ClaudeClient::toCandidate);
+    }
+
+    private static void addAdvisor(JsonObject req, String advisorModel) {
+        JsonObject tool = new JsonObject();
+        tool.addProperty("type", "advisor_20260301");
+        tool.addProperty("name", "advisor");
+        tool.addProperty("model", advisorModel);
+        tool.addProperty("max_uses", GeminiConfig.ADVISOR_MAX_USES.get());
+        tool.addProperty("max_tokens", GeminiConfig.ADVISOR_MAX_TOKENS.get());
+        JsonArray tools = req.has("tools") ? req.getAsJsonArray("tools") : new JsonArray();
+        tools.add(tool);
+        req.add("tools", tools);
+    }
+
+    /** 送って、返事（Claude の形のまま）を受け取ります。pause_turn で止まったら続きを頼みます */
+    private static CompletableFuture<JsonObject> send(String url, String apiKey, JsonObject req, int timeoutSeconds, int pauses) {
+        String json = req.toString();
+        HttpRequest.Builder rb = HttpRequest.newBuilder(URI.create(url))
                 .timeout(Duration.ofSeconds(timeoutSeconds))
                 .header("content-type", "application/json; charset=utf-8")
-                .header("x-api-key", apiKey.trim())
-                .header("anthropic-version", "2023-06-01")
-                .POST(HttpRequest.BodyPublishers.ofString(req.toString(), StandardCharsets.UTF_8))
-                .build();
+                .header("x-api-key", apiKey)
+                .header("anthropic-version", "2023-06-01");
+        // アドバイザーを使う時や、会話にアドバイザーの記録が残っている時はベータのヘッダーがいる
+        if (json.contains("\"advisor_20260301\"") || json.contains("\"advisor_tool_result\"")) {
+            rb.header("anthropic-beta", ADVISOR_BETA);
+        }
+        HttpRequest r = rb.POST(HttpRequest.BodyPublishers.ofString(json, StandardCharsets.UTF_8)).build();
         return HTTP.sendAsync(r, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8))
-                .thenApply(ClaudeClient::parse);
+                .thenApply(ClaudeClient::read)
+                .thenCompose(res -> {
+                    String stop = res.has("stop_reason") && !res.get("stop_reason").isJsonNull()
+                            ? res.get("stop_reason").getAsString() : "";
+                    if (!stop.equals("pause_turn") || pauses >= 3) return CompletableFuture.completedFuture(res);
+                    // アドバイザーの相談の途中で止まった：そのままの返事を付けて送り直すと続きが返ってくる
+                    JsonArray content = res.has("content") && res.get("content").isJsonArray()
+                            ? res.getAsJsonArray("content") : new JsonArray();
+                    JsonObject req2 = req.deepCopy();
+                    JsonObject asst = new JsonObject();
+                    asst.addProperty("role", "assistant");
+                    asst.add("content", content.deepCopy());
+                    req2.getAsJsonArray("messages").add(asst);
+                    return send(url, apiKey, req2, timeoutSeconds, pauses + 1).thenApply(next -> {
+                        // 止まる前と後の返事を1つにまとめる
+                        JsonArray merged = content.deepCopy();
+                        if (next.has("content") && next.get("content").isJsonArray()) merged.addAll(next.getAsJsonArray("content"));
+                        next.add("content", merged);
+                        return next;
+                    });
+                });
     }
 
     // ------------------------------------------------------------------
@@ -173,7 +256,8 @@ public final class ClaudeClient {
     // Claude 形式 → Gemini 形式
     // ------------------------------------------------------------------
 
-    private static JsonObject parse(HttpResponse<String> res) {
+    /** 返事を読んで、エラーなら例外にします。使ったトークン数もログに出します */
+    private static JsonObject read(HttpResponse<String> res) {
         JsonObject json;
         try {
             json = JsonParser.parseString(res.body()).getAsJsonObject();
@@ -192,7 +276,22 @@ public final class ClaudeClient {
             CallAI.LOGGER.info("[Call AI] Claude usage: input {} / cache read {} / cache write {} / output {}",
                     num(u, "input_tokens"), num(u, "cache_read_input_tokens"), num(u, "cache_creation_input_tokens"),
                     num(u, "output_tokens"));
+            if (u.has("iterations") && u.get("iterations").isJsonArray()) {
+                for (JsonElement ie : u.getAsJsonArray("iterations")) {
+                    if (!ie.isJsonObject()) continue;
+                    JsonObject it = ie.getAsJsonObject();
+                    if (!it.has("type") || !"advisor_message".equals(it.get("type").getAsString())) continue;
+                    CallAI.LOGGER.info("[Call AI] アドバイザーに相談しました（{}）: input {} / cache read {} / output {}",
+                            it.has("model") ? it.get("model").getAsString() : "?",
+                            num(it, "input_tokens"), num(it, "cache_read_input_tokens"), num(it, "output_tokens"));
+                }
+            }
         }
+        return json;
+    }
+
+    /** Claude の返事を Gemini 形式の candidate に直します */
+    private static JsonObject toCandidate(JsonObject json) {
         JsonArray content = json.has("content") && json.get("content").isJsonArray() ? json.getAsJsonArray("content") : new JsonArray();
         JsonArray calls = new JsonArray();
         StringBuilder text = new StringBuilder();
@@ -212,6 +311,9 @@ public final class ClaudeClient {
                 JsonObject p = new JsonObject();
                 p.add("functionCall", fc);
                 calls.add(p);
+            } else if (type.equals("server_tool_use") || type.equals("advisor_tool_result")) {
+                // アドバイザーの記録も、そのまま送り返す
+                tools = true;
             }
         }
         JsonArray parts = new JsonArray();
@@ -222,7 +324,7 @@ public final class ClaudeClient {
         }
         parts.addAll(calls);
         if (tools) {
-            // ツールを使う時は、Claude が返した形をそのまま次に送り返す（考えた内容の署名を消さないため）
+            // ツールを使う時は、Claude が返した形をそのまま次に送り返す（考えた内容の署名やアドバイザーの記録を消さないため）
             JsonObject p = new JsonObject();
             p.add("_claude", content.deepCopy());
             parts.add(p);

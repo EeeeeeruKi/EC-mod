@@ -53,6 +53,9 @@ public final class GeminiConfig {
     public static final ModConfigSpec.IntValue SEARCH_MAX_RESULTS;
     public static final ModConfigSpec.IntValue SEARCH_MAX_PER_MESSAGE;
     public static final ModConfigSpec.ConfigValue<String> SEARCH_FREQUENCY;
+    public static final ModConfigSpec.ConfigValue<String> ADVISOR_MODEL;
+    public static final ModConfigSpec.IntValue ADVISOR_MAX_USES;
+    public static final ModConfigSpec.IntValue ADVISOR_MAX_TOKENS;
     public static final ModConfigSpec.ConfigValue<String> OPENAI_BASE_URL;
     public static final ModConfigSpec.ConfigValue<String> OPENAI_MODEL;
     public static final ModConfigSpec.ConfigValue<String> OPENAI_API_KEY;
@@ -170,6 +173,18 @@ public final class GeminiConfig {
                 .defineInRange("maxPerMessage", 5, 0, 10);
         SEARCH_FREQUENCY = b.comment("AIが検索する頻度です。low = 最新のことだけ、normal = 知らないことも、high = 少しでも自信がなければ調べる。/ai search frequency <low|normal|high> でも変えられます。")
                 .define("frequency", "high");
+
+        b.pop();
+        b.push("advisor");
+
+        ADVISOR_MODEL = b.comment("アドバイザー（相談役）のモデルです。off = 使わない。つなぐ先が claude の時だけ使えます。"
+                + "AIが難しい頼みごとの途中で、ここに書いたもっと賢いモデル（例: claude-opus-5-5、claude-sonnet-5-5）に相談します。"
+                + "相談した分は、そのモデルの料金がかかります。/ai advisor <モデル名|off> でも変えられます。")
+                .define("model", "off");
+        ADVISOR_MAX_USES = b.comment("1回の話しかけで、AIがアドバイザーに相談できる回数です。/ai advisor limit <数> でも変えられます。")
+                .defineInRange("maxUses", 1, 1, 10);
+        ADVISOR_MAX_TOKENS = b.comment("1回の相談で、アドバイザーが書ける量（考える分も入れたトークン数）の上限です。1024以上。/ai advisor tokens <数> でも変えられます。")
+                .defineInRange("maxTokens", 2048, 1024, 32000);
 
         b.pop();
         b.push("commands");

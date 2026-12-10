@@ -318,6 +318,9 @@ public final class GeminiChat {
         if (cmds) prompt = prompt + CommandRunner.promptAddendum(player) + GameInfo.commandList(player);
         boolean auto = GeminiConfig.MEMORY_AUTO.get();
         prompt = prompt + (!auto ? "" : memoryTool ? Memory.toolAddendum() : Memory.tagAddendum());
+        // アドバイザー（Claude の時だけ）
+        boolean advisor = !lite && useClaude() && !ClaudeClient.advisorModel().isEmpty();
+        if (advisor) prompt = prompt + ClaudeClient.advisorAddendum();
         String dynamic = Memory.promptFor(player) + GameInfo.promptFor(player);
         if (chat) {
             // チャットの @ai：ささやきではなく、返事は全員に見える
@@ -385,6 +388,7 @@ public final class GeminiChat {
                     decls.isEmpty() ? null : decls);
             Backend.addDynamicSystem(built, dynamicPart);
             if (lite) Lite.mark(built);
+            if (advisor) built.addProperty("_advisor", true);
             return built;
         }).thenCompose(body -> {
             JsonObject backup = body.deepCopy();

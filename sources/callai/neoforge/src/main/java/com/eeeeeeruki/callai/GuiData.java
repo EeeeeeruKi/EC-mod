@@ -112,6 +112,9 @@ public final class GuiData {
             s.addProperty("searchResults", String.valueOf(GeminiConfig.SEARCH_MAX_RESULTS.get()));
             s.addProperty("searchFreq", GeminiConfig.SEARCH_FREQUENCY.get());
             s.addProperty("searchLimit", String.valueOf(GeminiConfig.SEARCH_MAX_PER_MESSAGE.get()));
+            s.addProperty("advisor", ClaudeClient.advisorModel().isEmpty() ? "off" : ClaudeClient.advisorModel());
+            s.addProperty("advisorLimit", String.valueOf(GeminiConfig.ADVISOR_MAX_USES.get()));
+            s.addProperty("advisorTokens", String.valueOf(GeminiConfig.ADVISOR_MAX_TOKENS.get()));
             s.addProperty("memoryAuto", String.valueOf(GeminiConfig.MEMORY_AUTO.get()));
             s.addProperty("chatImages", String.valueOf(GeminiConfig.CHAT_IMAGE_MINUTES.get()));
             root.add("server", s);

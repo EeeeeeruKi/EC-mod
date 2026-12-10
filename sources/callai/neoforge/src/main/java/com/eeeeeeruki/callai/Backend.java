@@ -17,11 +17,14 @@ public record Backend(String kind, String url, String key, String model, boolean
     public CompletableFuture<JsonObject> call(JsonObject body, int timeoutSeconds) {
         if (kind.equals("openai")) return OpenAIClient.call(url, key, model, body, timeoutSeconds);
         JsonObject b = body;
-        if (b.has("_lite")) {
+        // アドバイザーはメインのモデル（Claude）の時だけ
+        boolean advisor = b.has("_advisor") && !sub;
+        if (b.has("_lite") || b.has("_advisor")) {
             b = b.deepCopy();
             b.remove("_lite");
+            b.remove("_advisor");
         }
-        if (kind.equals("claude")) return ClaudeClient.call(url, key, model, b, timeoutSeconds);
+        if (kind.equals("claude")) return ClaudeClient.call(url, key, model, b, timeoutSeconds, advisor);
         return GeminiClient.call(key, model, b, timeoutSeconds);
     }
 

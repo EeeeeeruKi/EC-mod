@@ -123,6 +123,9 @@ public class CallAIScreen extends Screen {
             text("検索の結果の数", server("searchResults"), "ai search results %s");
             cycle("検索の頻度", server("searchFreq"), List.of("low", "normal", "high"), "ai search frequency %s");
             text("1回に検索できる回数", server("searchLimit"), "ai search limit %s");
+            text("アドバイザー（off かモデル名）", server("advisor"), "ai advisor %s");
+            text("アドバイザーに相談できる回数", server("advisorLimit"), "ai advisor limit %s");
+            text("1回の助言の上限（トークン）", server("advisorTokens"), "ai advisor tokens %s");
             cycle("自分から覚える", server("memoryAuto"), List.of("true", "false"), "ai memory auto %s");
             text("チャットの画像（分）", server("chatImages"), "ai chatimages %s");
         }
