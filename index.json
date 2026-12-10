@@ -1337,6 +1337,26 @@
       "versions": [
         {
           "version": "2.11.2",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.18.2-forge/callai-2.11.2.jar",
+          "fileName": "callai-2.11.2.jar",
+          "sha256": "21ea7fe61c17fc96e9fb36bb3740627e5d2d5fb7f652256e3c1f4c02a429f4cb",
+          "changelog": "版をほかのローダーとそろえました。Forge 1.18.2 版の中身は 2.11.1 と同じです。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "2.11.2",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.21.1-neoforge/callai-neoforge-1.21.1-2.11.2.jar",
+          "fileName": "callai-neoforge-1.21.1-2.11.2.jar",
+          "sha256": "313fad3b474dba1a49322b7a6f6eeec8613b609444b6d28106bc32e378bea451",
+          "changelog": "minEcraft twEEk 1.25.0 の「チャットの追加機能」がオンのとき、AI への指示の「マークダウンは使わない」の行を、twEEk の設定の文（**太字** や *斜体* を使ってよい、など）に置きかえるようにしました。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "2.11.2",
           "mc": "1.20.1",
           "loader": "forge",
           "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.20.1-forge/callai-2.11.2.jar",
