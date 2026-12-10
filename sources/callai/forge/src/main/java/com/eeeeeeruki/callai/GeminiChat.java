@@ -34,6 +34,10 @@ public final class GeminiChat {
     }
 
     private static final Map<UUID, Session> SESSIONS = new ConcurrentHashMap<>();
+    /** この話しかけで実行したコマンドと結果（会話の記録に残して、次の話しかけでもAIが見られるようにする） */
+    private static final Map<UUID, List<String>> CMD_LOG = new ConcurrentHashMap<>();
+    /** 会話の記録に残す、コマンドの結果の見出し */
+    private static final String RAN_NOTE = "（このとき実行したコマンドと結果。プレイヤーには見えていないメモ）";
     private static final long REPLY_DELAY_MIN_MS = 800L;
     private static final long REPLY_DELAY_MAX_MS = 4000L;
     /** 関数を呼んで結果を返す、の往復の上限 */
@@ -295,6 +299,8 @@ public final class GeminiChat {
             turns = new ArrayList<>(s.history);
         }
         boolean lite = Lite.enabled();
+        CMD_LOG.remove(player.getUUID());
+        boolean[] liteRan = {false};
         // かんたんモードでは、古い会話は短めに
         while (lite && turns.size() > Lite.HISTORY_TURNS * 2) turns.remove(0);
         turns.add(new GeminiClient.Turn(true, message));
@@ -386,13 +392,18 @@ public final class GeminiChat {
             return converse(main, body, server, uuid, botName, cmds && !lite, counts, 0)
                     .thenCompose(reply -> lite ? liteSearch(main, body, reply, server, uuid, botName)
                             : CompletableFuture.completedFuture(reply))
+                    .thenCompose(reply -> liteCmds ? liteRun(main, body, reply, server, uuid, botName, counts, liteRan)
+                            : CompletableFuture.completedFuture(reply))
                     .exceptionallyCompose(err -> {
                         // メインが動かなかったらサブで（コマンドをもう実行していたら、二重に実行しないように止める）
                         if (sub == null || counts[0] > 0) return CompletableFuture.failedFuture(err);
                         CallAI.LOGGER.warn("Main AI failed ({}), using sub model {}", describe(err), sub.model());
                         notifySub(server, uuid, sub.model());
-                        return converse(sub, backup, server, uuid, botName, cmds && !lite, new int[]{0, 0}, 0)
+                        int[] subCounts = {0, 0};
+                        return converse(sub, backup, server, uuid, botName, cmds && !lite, subCounts, 0)
                                 .thenCompose(reply -> lite ? liteSearch(sub, backup, reply, server, uuid, botName)
+                                        : CompletableFuture.completedFuture(reply))
+                                .thenCompose(reply -> liteCmds ? liteRun(sub, backup, reply, server, uuid, botName, subCounts, liteRan)
                                         : CompletableFuture.completedFuture(reply));
                     });
         }).whenComplete((reply, err) -> server.execute(() -> {
@@ -402,17 +413,95 @@ public final class GeminiChat {
                 return;
             }
             ServerPlayer now = player.getServer().getPlayerList().getPlayer(player.getUUID());
-            String raw = lite ? Lite.afterReply(now, reply, liteCmds, botName) : reply;
+            String raw = lite ? Lite.afterReply(now, reply, liteCmds && !liteRan[0], botName) : reply;
             String text = cleanup(Memory.takeTags(now, raw, botName));
             if (text.isEmpty()) text = "（返事がありませんでした）";
+            List<String> ran = CMD_LOG.remove(player.getUUID());
+            // 実行したコマンドと結果も会話の記録に残す（次に話しかけられた時に、AIが結果を思い出せるように）
+            String remembered = ran == null || ran.isEmpty() ? text
+                    : text + "\n\n" + RAN_NOTE + "\n- " + String.join("\n- ", ran);
             synchronized (s) {
                 s.history.addLast(new GeminiClient.Turn(true, message));
-                s.history.addLast(new GeminiClient.Turn(false, text));
+                s.history.addLast(new GeminiClient.Turn(false, remembered));
                 int max = GeminiConfig.HISTORY_TURNS.get() * 2;
                 while (s.history.size() > max) s.history.removeFirst();
             }
             callback.accept(text, null);
         }));
+    }
+
+    /** 実行したコマンドと結果を、サーバーのログと会話の記録に残します */
+    private static void logCommand(UUID uuid, String command, JsonObject result) {
+        String cmd = command == null ? "" : command.trim();
+        while (cmd.startsWith("/")) cmd = cmd.substring(1).trim();
+        boolean ok = result.has("success") && result.get("success").getAsBoolean();
+        String out = result.has("output") ? result.get("output").getAsString() : "";
+        CallAI.LOGGER.info("[Call AI] AIに返したコマンドの結果: /{} → {}: {}", cmd, ok ? "成功" : "失敗",
+                out.replace("\n", " / "));
+        String shortOut = out.replace("\n", " / ");
+        if (shortOut.length() > 300) shortOut = shortOut.substring(0, 300) + "…";
+        CMD_LOG.computeIfAbsent(uuid, k -> java.util.Collections.synchronizedList(new ArrayList<>()))
+                .add("/" + cmd + " → " + (ok ? "成功" : "失敗") + ": " + shortOut);
+    }
+
+    /**
+     * かんたんモードの /ai do：返事の中のコマンドを実行して、その結果をAIに見せてから、もう一度答えてもらいます。
+     * 実行した時は ran[0] を true にします（あとでコマンドをもう一度実行しないように）。
+     */
+    private static CompletableFuture<String> liteRun(Backend backend, JsonObject body, String reply, MinecraftServer server,
+                                                     UUID uuid, String botName, int[] counts, boolean[] ran) {
+        record Ran(String text, List<String> commands, List<JsonObject> results) {}
+        return CompletableFuture.supplyAsync(() -> {
+            ServerPlayer p = server.getPlayerList().getPlayer(uuid);
+            if (p == null) return (Ran) null;
+            Lite.Parsed parsed = Lite.parse(p, reply, botName);
+            if (parsed.commands().isEmpty()) return (Ran) null;
+            ran[0] = true;
+            ChatTap.start(uuid);
+            int max = GeminiConfig.MAX_COMMANDS.get();
+            List<String> cmds = new ArrayList<>();
+            List<JsonObject> results = new ArrayList<>();
+            for (int i = 0; i < parsed.commands().size() && i < max; i++) {
+                String c = parsed.commands().get(i);
+                cmds.add(c);
+                counts[0]++;
+                results.add(CommandRunner.run(p, c, botName));
+            }
+            return new Ran(parsed.text(), cmds, results);
+        }, server).thenCompose(r -> {
+            if (r == null) return CompletableFuture.completedFuture(reply);
+            return waitLate(server, uuid, r.results()).thenCompose(results -> {
+                StringBuilder sb = new StringBuilder("コマンドを実行した結果です。\n");
+                List<String> failed = new ArrayList<>();
+                for (int i = 0; i < r.commands().size(); i++) {
+                    JsonObject res = results.get(i);
+                    String c = r.commands().get(i);
+                    while (c.startsWith("/")) c = c.substring(1).trim();
+                    boolean ok = res.has("success") && res.get("success").getAsBoolean();
+                    if (!ok) failed.add("/" + c);
+                    logCommand(uuid, c, res);
+                    sb.append("/").append(c).append(" → ").append(ok ? "成功" : "失敗").append(": ")
+                            .append(res.has("output") ? res.get("output").getAsString() : "").append("\n");
+                }
+                sb.append("\nこの結果を見て、何をしたか（失敗した時はその理由）をプレイヤーに日本語で1〜2文で伝えてください。"
+                        + "結果に数や座標などが出ていたら、それも伝えてください。コマンドは書かないでください。");
+                // AIの返事が届かなかった時の返事（前と同じ）
+                String fallback = r.text().isEmpty() ? (failed.size() < r.commands().size() ? "やっておきました。" : "") : r.text();
+                if (!failed.isEmpty()) fallback = (fallback + "（うまくいかなかったコマンド: " + String.join(" ", failed) + "）").trim();
+                final String fb = fallback;
+                JsonArray contents = body.getAsJsonArray("contents");
+                contents.add(turn("model", reply));
+                contents.add(turn("user", sb.toString()));
+                return converse(backend, body, server, uuid, botName, false, new int[]{0, 0}, 0)
+                        .handle((r2, err) -> {
+                            if (err != null) {
+                                CallAI.LOGGER.warn("AI request after commands failed: {}", describe(err));
+                                return fb;
+                            }
+                            return r2;
+                        });
+            });
+        });
     }
 
     /** コマンドを実行したあと少し待って、あとから届いたメッセージも結果に足します */
@@ -561,6 +650,12 @@ public final class GeminiChat {
                 }
                 return results;
             }, server)).thenCompose(results0 -> waitLate(server, uuid, results0)).thenCompose(results -> {
+                for (int ci = 0; ci < calls.size(); ci++) {
+                    GeminiClient.FunctionCall call = calls.get(ci);
+                    if (!CommandRunner.TOOL_NAME.equals(call.name())) continue;
+                    String cmd = call.args().has("command") ? call.args().get("command").getAsString() : "";
+                    logCommand(uuid, cmd, results.get(ci));
+                }
                 contents.add(GeminiClient.functionResponses(calls, results));
                 return converse(backend, body, server, uuid, botName, cmds, commandsRun, round + 1);
             });
@@ -598,7 +693,10 @@ public final class GeminiChat {
     }
 
     private static String cleanup(String text) {
-        String t = text.replace("\r", "")
+        String t = text.replace("\r", "");
+        int note = t.indexOf(RAN_NOTE.substring(0, 12));
+        if (note >= 0) t = t.substring(0, note);
+        t = t
                 .replace("**", "")
                 .replaceAll("\n{3,}", "\n\n")
                 .trim();

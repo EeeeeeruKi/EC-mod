@@ -87,6 +87,33 @@ public final class Lite {
      * 返事を整えます（サーバーのスレッドで呼んでください）。
      * /ai do なら / から始まる行をコマンドとして実行し、それ以外では消します。
      */
+    /** 返事を、ふつうの文とコマンド（/ から始まる行）に分けたもの */
+    public record Parsed(String text, List<String> commands) {}
+
+    /** 返事をふつうの文とコマンドに分けます（同じコマンドは1回だけ） */
+    public static Parsed parse(ServerPlayer player, String reply, String bot) {
+        String name = player == null ? "" : player.getGameProfile().getName();
+        List<String> keep = new ArrayList<>();
+        List<String> cmds = new ArrayList<>();
+        for (String line : reply.replace("\r", "").split("\n")) {
+            String l = line.trim();
+            if (l.startsWith("```")) continue;
+            for (String who : new String[]{bot, "AI", "Assistant", "assistant"}) {
+                if (!who.isEmpty() && (l.startsWith(who + ":") || l.startsWith(who + "："))) {
+                    l = l.substring(who.length() + 1).trim();
+                }
+            }
+            if (!name.isEmpty() && (l.startsWith(name + ":") || l.startsWith(name + "："))) break;
+            if (l.startsWith("/")) {
+                cmds.add(l);
+                continue;
+            }
+            if (l.isEmpty() && keep.isEmpty()) continue;
+            keep.add(l);
+        }
+        return new Parsed(String.join("\n", keep).trim(), new ArrayList<>(new java.util.LinkedHashSet<>(cmds)));
+    }
+
     public static String afterReply(ServerPlayer player, String reply, boolean commands, String bot) {
         String name = player == null ? "" : player.getGameProfile().getName();
         List<String> keep = new ArrayList<>();
