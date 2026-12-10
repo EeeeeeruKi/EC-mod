@@ -2,6 +2,7 @@ package com.eeeeeeruki.minecrafttweak.client;
 
 import com.eeeeeeruki.minecrafttweak.core.Feature;
 import com.eeeeeeruki.minecrafttweak.core.FeatureCategory;
+import com.eeeeeeruki.minecrafttweak.core.FeatureSide;
 import com.eeeeeeruki.minecrafttweak.core.Features;
 import net.minecraft.ChatFormatting;
 import com.eeeeeeruki.minecrafttweak.compat.GuiGraphics;
@@ -32,6 +33,10 @@ public class TweakConfigScreen extends Screen {
         this.parent = parent;
     }
 
+    public static ItemStack icon(FeatureSide side) {
+        return IconButton.stack(side == FeatureSide.SERVER ? Items.COMMAND_BLOCK : Items.ENDER_EYE);
+    }
+
     public static ItemStack icon(FeatureCategory category) {
         return IconButton.stack(switch (category) {
             case TWEAKS -> Items.NAUTILUS_SHELL;
@@ -46,7 +51,7 @@ public class TweakConfigScreen extends Screen {
 
     @Override
     protected void init() {
-        int count = 1 + FeatureCategory.values().length;
+        int count = 1 + FeatureSide.values().length;
         List<Integer> xs = new ArrayList<>();
         for (int i = 0; i < count; i += 3) {
             xs.addAll(centeredRow(width / 2, Math.min(3, count - i)));
@@ -59,30 +64,35 @@ public class TweakConfigScreen extends Screen {
                 b -> open(new CodeScreen(this))));
         com.eeeeeeruki.minecrafttweak.compat.Buttons.setTooltip(codeButton, Tooltip.create(Component.translatable("minecrafttweak.config.code_screen.tooltip")));
 
-        // 分類
-        FeatureCategory[] categories = FeatureCategory.values();
-        for (int i = 0; i < categories.length; i++) {
-            FeatureCategory c = categories[i];
+        // サーバー（プレイヤーとサーバーのどちらにも要る機能も）とクライアント
+        FeatureSide[] sides = FeatureSide.values();
+        for (int i = 0; i < sides.length; i++) {
+            FeatureSide side = sides[i];
             int slot = i + 1;
             int x = xs.get(slot);
             int y = FIRST_ROW_Y + (slot / 3) * ROW_HEIGHT;
-            List<Feature> features = Features.visibleInCategory(c);
+            List<Feature> features = Features.visibleOnSide(side);
             long on = features.stream().filter(Feature::isEnabled).count();
-            Component label = Component.translatable(c.translationKey());
+            Component label = Component.translatable(side.translationKey());
             if (!features.isEmpty()) {
                 label = label.copy().append(Component.literal(" (" + on + "/" + features.size() + ")")
                         .withStyle(on > 0 ? ChatFormatting.GREEN : ChatFormatting.GRAY));
             }
-            Button button = addRenderableWidget(new IconButton(x, y, BUTTON_WIDTH, BUTTON_HEIGHT, label, icon(c),
-                    b -> open(new CategoryScreen(this, c))));
+            Button button = addRenderableWidget(new IconButton(x, y, BUTTON_WIDTH, BUTTON_HEIGHT, label, icon(side),
+                    b -> open(new CategoryScreen(this, side))));
+            com.eeeeeeruki.minecrafttweak.compat.Buttons.setTooltip(button, Tooltip.create(Component.translatable(features.isEmpty()
+                    ? "minecrafttweak.config.empty" : side.translationKey() + ".tooltip")));
             button.active = !features.isEmpty();
-            if (features.isEmpty()) {
-                com.eeeeeeruki.minecrafttweak.compat.Buttons.setTooltip(button, Tooltip.create(Component.translatable("minecrafttweak.config.empty")));
-            }
         }
 
         addRenderableWidget(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(CommonComponents.GUI_DONE, b -> onClose())
                 .bounds(width / 2 - 100, height - 30, 200, 20).build());
+
+        // 左下の小さいボタン: 意見箱（バグ報告と意見を送る）
+        addRenderableWidget(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(Component.translatable("minecrafttweak.feedback.button"), b -> open(new FeedbackScreen(this)))
+                .bounds(4, height - 24, 50, 20)
+                .tooltip(Tooltip.create(Component.translatable("minecrafttweak.feedback.button.tooltip")))
+                .build());
     }
 
     /** n 個のボタンを、中心 center のまわりに等しい間隔で並べたときの左端（Zeta と同じ計算）。 */

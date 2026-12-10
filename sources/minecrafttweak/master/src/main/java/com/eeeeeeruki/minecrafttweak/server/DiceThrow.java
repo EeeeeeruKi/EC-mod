@@ -49,7 +49,11 @@ public final class DiceThrow {
 
     /** このMODが入っているクライアントか（1人プレイ・LAN を開いている本人も）。 */
     public static boolean isModded(MinecraftServer server, ServerPlayer p) {
+//#if MC>=12109
+        return MODDED.contains(p.getUUID()) || server.isSingleplayerOwner(new net.minecraft.server.players.NameAndId(p.getGameProfile()));
+//#else
         return MODDED.contains(p.getUUID()) || server.isSingleplayerOwner(p.getGameProfile());
+//#endif
     }
 
     private static boolean soundEnabled() {

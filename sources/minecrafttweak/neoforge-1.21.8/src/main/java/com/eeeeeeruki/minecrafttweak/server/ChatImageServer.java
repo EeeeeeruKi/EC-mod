@@ -64,6 +64,11 @@ public final class ChatImageServer {
     }
 
     public static void onUpload(ServerPlayer player, int index, int total, String caption, byte[] data) {
+        if (com.eeeeeeruki.minecrafttweak.core.Feedback.UPLOAD_CAPTION.equals(caption)) {
+            // 画像ではなく、意見箱からの報告（チャットの画像の機能がオフでも受け取る）
+            FeedbackServer.onUpload(player, total, data);
+            return;
+        }
         UUID uuid = player.getUUID();
         if (!enabled()) {
             if (index == 0) {
@@ -171,6 +176,7 @@ public final class ChatImageServer {
     public static void onRequest(ServerPlayer player, String id) {
         if (com.eeeeeeruki.minecrafttweak.core.HostSettings.REQUEST_ID.equals(id)) {
             // 画像ではなく、ホストの設定をたずねられた（サーバーで動く機能を、ホストの設定に合わせるため）
+            DiceThrow.markModded(player); // このMODが入っているクライアント（ダイスを投げる見た目を送ってよい）
             ChatImageNetwork.sendData(player, id, 0, 1, com.eeeeeeruki.minecrafttweak.core.HostSettings.build());
             return;
         }

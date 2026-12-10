@@ -20,6 +20,11 @@ public class CoyoteTimeFeature extends Feature {
     }
 
     @Override
+    public com.eeeeeeruki.minecrafttweak.core.FeatureSide side() {
+        return com.eeeeeeruki.minecrafttweak.core.FeatureSide.CLIENT; // ジャンプは自分の画面で決まる
+    }
+
+    @Override
     protected void addOptions(ModConfigSpec.Builder builder) {
         ticks = intOption(builder, "ticks", "How long you can still jump after leaving the ground (ticks, 20 = 1 second).", 5, 1, 20);
     }

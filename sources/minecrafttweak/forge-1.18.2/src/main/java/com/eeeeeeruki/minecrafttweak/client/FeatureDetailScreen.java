@@ -74,12 +74,17 @@ public class FeatureDetailScreen extends Screen {
             feature.setEnabled(!feature.isEnabledLocally());
             this.init(this.minecraft, this.width, this.height);
         }).bounds(left + rowWidth - 80, y, 80, 20)
-                .tooltip(Tooltip.create(new net.minecraft.network.chat.TranslatableComponent(host ? "minecrafttweak.config.host_controlled" : "minecrafttweak.config.details.enabled")))
+                .tooltip(Tooltip.create(new net.minecraft.network.chat.TranslatableComponent(host ? feature.hostLockKey() : "minecrafttweak.config.details.enabled")))
                 .build());
         toggle.active = !host;
         listTop = y + ROW_HEIGHT + 4;
 
-        List<FeatureOption> options = feature.options();
+        List<FeatureOption> options = new java.util.ArrayList<>();
+        for (FeatureOption o : feature.options()) {
+            if (o.shown()) {
+                options.add(o);
+            }
+        }
         int listBottom = height - 52;
         int perPage = Math.max(1, (listBottom - listTop) / ROW_HEIGHT);
         pageCount = Math.max(1, (options.size() + perPage - 1) / perPage);
@@ -93,15 +98,20 @@ public class FeatureDetailScreen extends Screen {
             labels.add(new RowLabel(new net.minecraft.network.chat.TextComponent(option.number() + " ").withStyle(ChatFormatting.GOLD)
                     .append(new net.minecraft.network.chat.TranslatableComponent(option.nameKey()).withStyle(ChatFormatting.WHITE)),
                     left, rowY + 6));
-            Tooltip tooltip = Tooltip.create(I18n.exists(option.descriptionKey())
+            // ホスト（サーバー）が決めている間は、詳細設定もここでは変えられない（ホストの値を出す）
+            Tooltip tooltip = host ? Tooltip.create(new net.minecraft.network.chat.TranslatableComponent(feature.hostLockKey()))
+                    : Tooltip.create(I18n.exists(option.descriptionKey())
                     ? new net.minecraft.network.chat.TranslatableComponent(option.descriptionKey()).append("\n").append(rangeLine(option))
                     : rangeLine(option));
+            String hostValue = host ? com.eeeeeeruki.minecrafttweak.core.HostSettings.text(feature.id(), option.id()) : null;
 
             if (option.type() == FeatureOption.Type.BOOLEAN) {
-                addRenderableWidget(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(TextSettings.onOff(option.booleanValue()), b -> {
+                boolean shown = hostValue != null ? "t".equals(hostValue) : option.booleanValue();
+                Button optionButton = addRenderableWidget(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(TextSettings.onOff(shown), b -> {
                     option.apply(option.booleanValue() ? "f" : "t");
                     this.init(this.minecraft, this.width, this.height);
                 }).bounds(left + rowWidth - 80, rowY, 80, 20).tooltip(tooltip).build());
+                optionButton.active = !host;
             } else {
                 boolean text = option.type() == FeatureOption.Type.STRING;
                 boolean browse = text && option.filePatterns() != null;
@@ -111,10 +121,14 @@ public class FeatureDetailScreen extends Screen {
                 EditBox box = new EditBox(font, boxRight - boxWidth - 1, rowY + 1, boxWidth, 18,
                         new net.minecraft.network.chat.TranslatableComponent(option.nameKey()));
                 box.setMaxLength(text ? 2048 : 32);
-                box.setValue(pendingText.getOrDefault(option, option.editText()));
+                box.setValue(hostValue != null ? hostValue : pendingText.getOrDefault(option, option.editText()));
                 com.eeeeeeruki.minecrafttweak.compat.Buttons.setTooltip(box, tooltip);
                 addRenderableWidget(box);
-                boxes.put(option, box);
+                if (host) {
+                    box.setEditable(false);
+                } else {
+                    boxes.put(option, box);
+                }
                 if (browse) {
                     addRenderableWidget(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.config.browse"),
                                     b -> FilePicker.open(option.filePatterns(), box.getValue(), path -> {

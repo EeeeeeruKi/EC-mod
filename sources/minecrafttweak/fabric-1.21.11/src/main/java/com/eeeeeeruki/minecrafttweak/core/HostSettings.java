@@ -30,6 +30,8 @@ public final class HostSettings {
     /** 「機能の id.設定の id」→ 値（t / f / 数字 / 文字）。 */
     private static volatile Map<String, String> options = Collections.emptyMap();
     private static int ticks;
+    /** ほかの人のサーバーに入っているか（そのサーバーにこのMODがあるかは問わない）。 */
+    private static volatile boolean remote;
 
     private HostSettings() {
     }
@@ -43,6 +45,21 @@ public final class HostSettings {
     public static Boolean enabled(String featureId) {
         Map<String, Boolean> map = enabled;
         return map == null ? null : map.get(featureId);
+    }
+
+    /** クライアント: ほかの人のサーバーに入っているかを、毎 tick 知らせる。 */
+    public static void setRemote(boolean value) {
+        remote = value;
+    }
+
+    /** ほかの人のサーバーに入っているか（1人プレイと、LAN を開いている本人は false）。 */
+    public static boolean onRemoteServer() {
+        return remote;
+    }
+
+    /** ホストでの詳細設定の値（文字のまま）。分からなければ null。 */
+    public static String text(String featureId, String optionId) {
+        return enabled == null ? null : options.get(featureId + "." + optionId);
     }
 
     /** ホストでの詳細設定の数字。ホストに合わせていないか、分からなければ local をそのまま返す。 */

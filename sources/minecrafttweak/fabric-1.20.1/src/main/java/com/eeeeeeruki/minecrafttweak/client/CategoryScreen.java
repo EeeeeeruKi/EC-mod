@@ -1,7 +1,7 @@
 package com.eeeeeeruki.minecrafttweak.client;
 
 import com.eeeeeeruki.minecrafttweak.core.Feature;
-import com.eeeeeeruki.minecrafttweak.core.FeatureCategory;
+import com.eeeeeeruki.minecrafttweak.core.FeatureSide;
 import com.eeeeeeruki.minecrafttweak.core.Features;
 import com.eeeeeeruki.minecrafttweak.core.TextSettings;
 import net.minecraft.ChatFormatting;
@@ -23,23 +23,23 @@ public class CategoryScreen extends Screen {
     private static final int ROW_HEIGHT = 24, LIST_TOP = 40;
 
     private final Screen parent;
-    private final FeatureCategory category;
+    private final FeatureSide side;
     private final List<Row> rows = new ArrayList<>();
     private int page, pageCount = 1;
 
     private record Row(Feature feature, int x, int y, int width) {
     }
 
-    public CategoryScreen(Screen parent, FeatureCategory category) {
-        super(Component.translatable(category.translationKey()));
+    public CategoryScreen(Screen parent, FeatureSide side) {
+        super(Component.translatable(side.translationKey()));
         this.parent = parent;
-        this.category = category;
+        this.side = side;
     }
 
     @Override
     protected void init() {
         rows.clear();
-        List<Feature> all = Features.visibleInCategory(category);
+        List<Feature> all = Features.visibleOnSide(side);
         int rowWidth = Math.min(340, width - 40);
         int rowLeft = (width - rowWidth) / 2;
         int listBottom = height - 64;
@@ -57,7 +57,7 @@ public class CategoryScreen extends Screen {
                         feature.setEnabled(!feature.isEnabledLocally());
                         rebuildWidgets();
                     }).bounds(rowLeft + rowWidth - 60, y, 60, 20)
-                    .tooltip(Tooltip.create(Component.translatable(host ? "minecrafttweak.config.host_controlled" : feature.descriptionKey())))
+                    .tooltip(Tooltip.create(Component.translatable(host ? feature.hostLockKey() : feature.descriptionKey())))
                     .build());
             toggle.active = !host;
             if (!feature.options().isEmpty()) {
@@ -90,7 +90,7 @@ public class CategoryScreen extends Screen {
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
-        graphics.renderItem(TweakConfigScreen.icon(category), width / 2 - font.width(title) / 2 - 20, 10);
+        graphics.renderItem(TweakConfigScreen.icon(side), width / 2 - font.width(title) / 2 - 20, 10);
         graphics.drawCenteredString(font, title, width / 2, 15, 0xFFFFFF);
         for (Row row : rows) {
             Component label = Component.literal(row.feature().number() + ". ").withStyle(ChatFormatting.YELLOW)

@@ -14,6 +14,7 @@ public final class FeatureOption {
     private final double min;
     private final double max;
     private String[] filePatterns;
+    private java.util.function.BooleanSupplier visible;
 
     FeatureOption(Feature feature, String id, Type type, ModConfigSpec.ConfigValue<?> value, double min, double max) {
         this.feature = feature;
@@ -31,6 +32,19 @@ public final class FeatureOption {
 
     void setFilePatterns(String[] patterns) {
         this.filePatterns = patterns;
+    }
+
+    /** 詳細設定の画面に出すか（ほかのmodが入っているときだけ出す設定など）。 */
+    public boolean visible() {
+        try {
+            return visible == null || visible.getAsBoolean();
+        } catch (RuntimeException e) {
+            return true;
+        }
+    }
+
+    void setVisible(java.util.function.BooleanSupplier visible) {
+        this.visible = visible;
     }
 
     public Feature feature() {

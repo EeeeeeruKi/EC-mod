@@ -28,6 +28,11 @@ public class MentionFeature extends Feature {
     }
 
     @Override
+    public com.eeeeeeruki.minecrafttweak.core.FeatureSide side() {
+        return com.eeeeeeruki.minecrafttweak.core.FeatureSide.SERVER; // メンションはサーバーとプレイヤーの両方に要る
+    }
+
+    @Override
     public boolean available() {
         return !net.minecraftforge.fml.ModList.get().isLoaded("mentionmod");
     }

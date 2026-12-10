@@ -18,6 +18,11 @@ public class RecipeViewerFtbFixFeature extends Feature {
     }
 
     @Override
+    public com.eeeeeeruki.minecrafttweak.core.FeatureSide side() {
+        return com.eeeeeeruki.minecrafttweak.core.FeatureSide.CLIENT; // EMI・JEI のボタンは自分の画面だけ
+    }
+
+    @Override
     public boolean available() {
         // この版には EMI・JEI との連携が入っていない
         return false;

@@ -57,7 +57,7 @@ public class CategoryScreen extends Screen {
                         feature.setEnabled(!feature.isEnabledLocally());
                         rebuildWidgets();
                     }).bounds(rowLeft + rowWidth - 60, y, 60, 20)
-                    .tooltip(Tooltip.create(Component.translatable(host ? "minecrafttweak.config.host_controlled" : feature.descriptionKey())))
+                    .tooltip(Tooltip.create(Component.translatable(host ? feature.hostLockKey() : feature.descriptionKey())))
                     .build());
             toggle.active = !host;
             if (!feature.options().isEmpty()) {
