@@ -1,4 +1,4 @@
-//#file-if DICE_FX
+//#file-if CARAMEL_NEO
 package com.eeeeeeruki.minecrafttweak.mixin.compat;
 
 import com.eeeeeeruki.minecrafttweak.client.CaramelImeGuard;

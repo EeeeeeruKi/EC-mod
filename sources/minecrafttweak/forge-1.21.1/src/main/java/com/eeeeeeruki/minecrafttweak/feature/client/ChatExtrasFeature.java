@@ -48,7 +48,7 @@ public class ChatExtrasFeature extends Feature {
 
     @Override
     public boolean available() {
-        return false;
+        return true;
     }
 
     @Override
@@ -90,5 +90,6 @@ public class ChatExtrasFeature extends Feature {
 
     @Override
     public void registerClient(IEventBus modBus) {
+        com.eeeeeeruki.minecrafttweak.chat.ChatExtras.init();
     }
 }

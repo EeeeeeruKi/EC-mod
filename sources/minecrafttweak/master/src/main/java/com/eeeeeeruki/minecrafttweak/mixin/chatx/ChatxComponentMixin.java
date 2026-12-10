@@ -40,6 +40,7 @@ public abstract class ChatxComponentMixin {
         ChatExtras.afterAdd(allMessages);
     }
 
+//#if MC>=12005
     @Inject(method = "addMessageToDisplayQueue", at = @At("HEAD"))
     private void minecrafttweak$beforeLines(GuiMessage message, CallbackInfo ci) {
         ChatExtras.beforeDisplay(trimmedMessages);
@@ -49,4 +50,33 @@ public abstract class ChatxComponentMixin {
     private void minecrafttweak$afterLines(GuiMessage message, CallbackInfo ci) {
         ChatExtras.afterDisplay(message, trimmedMessages);
     }
+//#else
+    // 1.20.5 より前: 行を作るのとメッセージを覚えるのが1つのメソッド（onlyTrim なら行を作り直すだけ）
+    @Inject(method = "addMessage(Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/MessageSignature;ILnet/minecraft/client/GuiMessageTag;Z)V",
+            at = @At("HEAD"))
+    private void minecrafttweak$beforeLines(Component content, MessageSignature signature, int addedTime, GuiMessageTag tag,
+                                           boolean onlyTrim, CallbackInfo ci) {
+        ChatExtras.beforeDisplay(trimmedMessages);
+    }
+
+    @Inject(method = "addMessage(Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/MessageSignature;ILnet/minecraft/client/GuiMessageTag;Z)V",
+            at = @At("TAIL"))
+    private void minecrafttweak$afterLines(Component content, MessageSignature signature, int addedTime, GuiMessageTag tag,
+                                          boolean onlyTrim, CallbackInfo ci) {
+        GuiMessage owner = null;
+        if (!onlyTrim && !allMessages.isEmpty()) {
+            owner = allMessages.get(0);
+        } else {
+            for (GuiMessage m : allMessages) {
+                if (m.content() == content && m.addedTime() == addedTime) {
+                    owner = m;
+                    break;
+                }
+            }
+        }
+        if (owner != null) {
+            ChatExtras.afterDisplay(owner, trimmedMessages);
+        }
+    }
+//#endif
 }

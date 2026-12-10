@@ -8,6 +8,12 @@
     "compat.CaramelX11DoneMixin",
     "compat.CaramelKeyGuardMixin",
     "compat.CaramelWrapperMixin",
+    "chatx.ChatxComponentAccess",
+    "chatx.ChatxComponentMixin",
+    "chatx.ChatxListenerMixin",
+    "chatx.ChatxScreenAccess",
+    "chatx.ChatxScreenMixin",
+    "dice.DiceTickMixin",
     "ChatComponentMixin",
     "chat.GuiGraphicsTextMixin",
     "ChatScreenMixin"
@@ -16,6 +22,7 @@
     "defaultRequire": 0
   },
   "mixins": [
+    "chatx.ChatxPlayerListMixin",
     "cooldown.ItemCooldownsMixin",
     "cooldown.PlayerAttackDelayMixin",
     "cooldown.MeleeAttackGoalMixin",

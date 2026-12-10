@@ -165,7 +165,7 @@ public final class UpdaterCore {
             ModIndex.Release best = null;
             for (ModIndex.Release r : entry.versions) {
                 if (!usable(r)) continue;
-                if (best == null || Versions.compare(r.version, best.version) > 0) best = r;
+                if (best == null || compareRelease(r, best) > 0) best = r;
             }
             if (best == null) continue;
             // already put in the mods folder (e.g. by this screen earlier, before a restart loads it)
@@ -200,15 +200,41 @@ public final class UpdaterCore {
             ModIndex.Release best = null;
             for (ModIndex.Release r : entry.versions) {
                 if (!usable(r)) continue;
-                if (best == null || Versions.compare(r.version, best.version) > 0) best = r;
+                if (best == null || compareRelease(r, best) > 0) best = r;
             }
             if (best == null) continue;
-            if (Versions.compare(best.version, mod.version()) <= 0) continue;
+            int cmp = Versions.compare(best.version, mod.version());
+            if (cmp < 0 || (cmp == 0 && buildOf(best) <= installedBuild(mod.jar()))) continue;
             if (!includeHidden && config.hidden.contains(mod.id())) continue;
             String name = entry.name != null && !entry.name.isBlank() ? entry.name : mod.name();
             out.add(new UpdateCandidate(mod, name, best));
         }
         return out;
+    }
+
+    /** 版で比べて、同じ版なら作り直しの番号で比べる。 */
+    static int compareRelease(ModIndex.Release a, ModIndex.Release b) {
+        int c = Versions.compare(a.version, b.version);
+        return c != 0 ? c : Integer.compare(buildOf(a), buildOf(b));
+    }
+
+    static int buildOf(ModIndex.Release r) {
+        return r == null || r.build == null ? 0 : r.build;
+    }
+
+    /** 入っている jar の作り直しの番号（jar の中の claude-build.txt。無ければ 0）。 */
+    static int installedBuild(java.nio.file.Path jar) {
+        if (jar == null) return 0;
+        try (java.util.zip.ZipFile zip = new java.util.zip.ZipFile(jar.toFile())) {
+            java.util.zip.ZipEntry e = zip.getEntry("claude-build.txt");
+            if (e == null) return 0;
+            try (java.io.BufferedReader in = new java.io.BufferedReader(new java.io.InputStreamReader(zip.getInputStream(e), java.nio.charset.StandardCharsets.UTF_8))) {
+                String line = in.readLine();
+                return line == null ? 0 : Integer.parseInt(line.trim());
+            }
+        } catch (Exception ex) {
+            return 0;
+        }
     }
 
     private static boolean usable(ModIndex.Release r) {
@@ -416,7 +442,7 @@ public final class UpdaterCore {
             if (entry != null && entry.versions != null && !Boolean.FALSE.equals(entry.installable)) {
                 for (ModIndex.Release r : entry.versions) {
                     if (!usable(r)) continue;
-                    if (best == null || Versions.compare(r.version, best.version) > 0) best = r;
+                    if (best == null || compareRelease(r, best) > 0) best = r;
                 }
             }
             if (best != null) {

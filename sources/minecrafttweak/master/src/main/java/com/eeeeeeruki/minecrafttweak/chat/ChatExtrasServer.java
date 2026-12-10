@@ -49,8 +49,7 @@ public final class ChatExtrasServer {
             return;
         }
         String name = sender != null ? sender.getGameProfile().getName() : bound.name().getString();
-        SENT.put(ChatExtras.key(message.sender(), message.salt(), message.timeStamp().toEpochMilli()),
-                new Sent(message.sender(), name));
+        SENT.put(ChatKeys.key(message), new Sent(ChatKeys.sender(message), name));
     }
 
     /** プレイヤーから「消して」が届いた（サーバーのメインスレッド）。 */

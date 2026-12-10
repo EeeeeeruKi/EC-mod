@@ -17,10 +17,11 @@ import java.time.Instant;
 /** チャットの追加機能: プレイヤーのチャットを画面に出すとき、誰のどのメッセージかを知らせる。 */
 @Mixin(ChatListener.class)
 public abstract class ChatxListenerMixin {
+//#if MC>=11903
     @Inject(method = "showMessageToPlayer", at = @At("HEAD"))
     private void minecrafttweak$begin(ChatType.Bound bound, PlayerChatMessage message, Component decorated, GameProfile profile,
                                      boolean onlyShowSecure, Instant received, CallbackInfoReturnable<Boolean> cir) {
-        ChatExtras.beginPlayer(message, profile);
+        ChatExtras.beginPlayer(message, profile != null ? profile.getName() : null);
     }
 
     @Inject(method = "showMessageToPlayer", at = @At("RETURN"))
@@ -28,4 +29,19 @@ public abstract class ChatxListenerMixin {
                                    boolean onlyShowSecure, Instant received, CallbackInfoReturnable<Boolean> cir) {
         ChatExtras.endPlayer();
     }
+//#else
+    @Inject(method = "showMessageToPlayer", at = @At("HEAD"))
+    private void minecrafttweak$begin(ChatType.Bound bound, PlayerChatMessage message, Component decorated,
+                                     net.minecraft.client.multiplayer.PlayerInfo info, boolean onlyShowSecure, Instant received,
+                                     CallbackInfoReturnable<Boolean> cir) {
+        ChatExtras.beginPlayer(message, info != null ? info.getProfile().getName() : null);
+    }
+
+    @Inject(method = "showMessageToPlayer", at = @At("RETURN"))
+    private void minecrafttweak$end(ChatType.Bound bound, PlayerChatMessage message, Component decorated,
+                                   net.minecraft.client.multiplayer.PlayerInfo info, boolean onlyShowSecure, Instant received,
+                                   CallbackInfoReturnable<Boolean> cir) {
+        ChatExtras.endPlayer();
+    }
+//#endif
 }

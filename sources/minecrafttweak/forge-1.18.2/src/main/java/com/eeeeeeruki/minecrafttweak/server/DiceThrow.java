@@ -140,5 +140,40 @@ public final class DiceThrow {
 
     /** ダイスを投げる（サーバーのメインスレッドで呼ぶ）。size はブロック単位の大きさ。 */
     public static void send(MinecraftServer server, ServerPlayer thrower, List<int[]> dice, float size, int sound) {
+        if (!enabled() || dice.isEmpty()) {
+            dice = List.of();
+        }
+        int snd = soundFor(thrower, sound);
+        if (dice.isEmpty() && snd == SOUND_NONE) {
+            return;
+        }
+        JsonObject root = new JsonObject();
+        root.addProperty("e", thrower.getId());
+        root.addProperty("x", thrower.getX());
+        root.addProperty("y", thrower.getEyeY());
+        root.addProperty("z", thrower.getZ());
+        root.addProperty("yaw", thrower.getYRot());
+        root.addProperty("pitch", thrower.getXRot());
+        root.addProperty("s", size);
+        JsonArray list = new JsonArray();
+        for (int i = 0; i < dice.size() && i < MAX_DICE; i++) {
+            JsonArray d = new JsonArray();
+            d.add(dice.get(i)[0]);
+            d.add(dice.get(i)[1]);
+            d.add(dice.get(i)[2]);
+            list.add(d);
+        }
+        root.add("d", list);
+        if (snd != SOUND_NONE) {
+            root.addProperty("snd", snd);
+        }
+        byte[] data = root.toString().getBytes(StandardCharsets.UTF_8);
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            // このMODが入っている人（ホストの設定をたずねてきた人）と、1人プレイ・LAN を開いている本人
+            boolean modded = MODDED.contains(p.getUUID()) || server.isSingleplayerOwner(p.getGameProfile());
+            if (p.getLevel() == thrower.getLevel() && p.distanceToSqr(thrower) <= RANGE * RANGE && modded) {
+                com.eeeeeeruki.minecrafttweak.network.ChatImageNetwork.sendData(p, DATA_ID, 0, 1, data);
+            }
+        }
     }
 }

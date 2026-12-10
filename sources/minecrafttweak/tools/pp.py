@@ -17,9 +17,12 @@ def make_env(t):
     # MENTION: メンション（旧 Mention Mod）を入れる版。ゑるきが選んだ大事な版（Forge 1.18.2・1.20.1、NeoForge 1.21.1）だけ
     env['MENTION'] = (env['FORGE'] and env['MC'] in (11802, 12001)) or (env['NEOFORGE'] and env['MC'] == 12101)
     # DICE_FX: BCDice で振ったダイスを投げる見た目（今は NeoForge 1.21.1 だけ。beta で試している）
-    env['DICE_FX'] = env['NEOFORGE'] and env['MC'] == 12101
+    # 1.18.2〜1.21.8（Fabric 1.18.2 と 1.12.2 を除く）
+    env['DICE_FX'] = (not env['LEGACY']) and 11802 <= env['MC'] <= 12108 and not (env['FABRIC'] and env['MC'] < 11900)
+    # caramelChat の入力の手当て（NeoForge 1.21.1 だけ。caramelChat の中身に合わせているため）
+    env['CARAMEL_NEO'] = env['NEOFORGE'] and env['MC'] == 12101
     # CHATX: チャットの追加機能（右クリックメニュー・選んでコピー・削除・リンク・コマンド・太字など。今は NeoForge 1.21.1 だけの beta）
-    env['CHATX'] = env['NEOFORGE'] and env['MC'] == 12101
+    env['CHATX'] = (not env['LEGACY']) and 11902 <= env['MC'] <= 12108
     return env
 
 def ev(expr, env, where):

@@ -149,7 +149,11 @@ public final class ChatFormat {
                 } catch (Exception e) {
                     continue;
                 }
+//#if MC>=12105
+                ClickEvent click = new ClickEvent.OpenUrl(URI.create(url));
+//#else
                 ClickEvent click = new ClickEvent(ClickEvent.Action.OPEN_URL, url);
+//#endif
                 HoverEvent hover = new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.translatable("chat.link.open"));
                 for (int k = m.start(); k < m.start() + url.length(); k++) {
                     st[k] = st[k].withClickEvent(click).withHoverEvent(hover).withUnderlined(true);
@@ -242,7 +246,7 @@ public final class ChatFormat {
             return null;
         }
         try {
-            ParseResults<SharedSuggestionProvider> parse = c.getCommands().parse(command, c.getSuggestionsProvider());
+            var parse = c.getCommands().parse(command, c.getSuggestionsProvider());
             CommandSyntaxException e = Commands.getParseException(parse);
             if (e != null) {
                 MutableComponent msg = ComponentUtils.fromMessage(e.getRawMessage()).copy().withStyle(ChatFormatting.RED);

@@ -176,7 +176,11 @@ public final class DiceThrow {
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             // このMODが入っている人（ホストの設定をたずねてきた人）と、1人プレイ・LAN を開いている本人
             boolean modded = MODDED.contains(p.getUUID()) || server.isSingleplayerOwner(p.getGameProfile());
+//#if MC>=12000
             if (p.level() == thrower.level() && p.distanceToSqr(thrower) <= RANGE * RANGE && modded) {
+//#else
+            if (p.getLevel() == thrower.getLevel() && p.distanceToSqr(thrower) <= RANGE * RANGE && modded) {
+//#endif
                 com.eeeeeeruki.minecrafttweak.network.ChatImageNetwork.sendData(p, DATA_ID, 0, 1, data);
             }
         }

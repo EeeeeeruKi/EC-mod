@@ -15,18 +15,14 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
-import net.neoforged.neoforge.common.NeoForge;
-import org.joml.Matrix4f;
-import org.joml.Quaternionf;
-import org.joml.Vector3f;
+import com.eeeeeeruki.minecrafttweak.client.dice.Quaternionf;
+import com.eeeeeeruki.minecrafttweak.client.dice.Vector3f;
 
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -53,19 +49,71 @@ public final class DiceEffects {
     private static final List<Die> ALIVE = new ArrayList<>();
     private static final Random RANDOM = new Random();
     private static boolean initialized;
+    /** この版でダイスを描けるか（描けない版では、投げる計算もしない） */
+    private static boolean canRender = true;
 
     public static void init() {
         if (initialized) {
             return;
         }
         initialized = true;
-        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> tick());
-        NeoForge.EVENT_BUS.addListener((RenderLevelStageEvent e) -> {
-            if (e.getStage() == RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
-                render(e.getPoseStack(), e.getCamera(), e.getPartialTick().getGameTimeDeltaPartialTick(false));
+        // 動かすのは毎 tick（mixin/dice/DiceTickMixin）。描くのは版ごとのイベント。
+//#if NEO21 and MC>=12106
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                (net.neoforged.neoforge.client.event.RenderLevelStageEvent.AfterParticles e) ->
+                        render(e.getPoseStack(), Minecraft.getInstance().gameRenderer.getMainCamera(), partialTick()));
+//#elif NEO21
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RenderLevelStageEvent e) -> {
+            if (e.getStage() == net.neoforged.neoforge.client.event.RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
+                render(e.getPoseStack(), e.getCamera(), partialTick());
             }
         });
-        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> ALIVE.clear());
+//#elif FORGE and MC>=12104
+        // Forge 1.21.4 からは、ワールドを描いたあとのイベントがない（ダイスは見えない。音とチャットの結果はそのまま）
+        canRender = false;
+//#elif FORGE and MC>=12006
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.client.event.RenderLevelStageEvent e) -> {
+            if (e.getStage() == net.minecraftforge.client.event.RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
+                PoseStack pose = new PoseStack();
+                pose.last().pose().mul(e.getPoseStack());
+                render(pose, e.getCamera(), partialTick());
+            }
+        });
+//#elif FORGELIKE and MC>=11900
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.client.event.RenderLevelStageEvent e) -> {
+            if (e.getStage() == net.minecraftforge.client.event.RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
+                render(e.getPoseStack(), e.getCamera(), partialTick());
+            }
+        });
+//#elif FORGELIKE
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.client.event.RenderLevelLastEvent e) ->
+                render(e.getPoseStack(), Minecraft.getInstance().gameRenderer.getMainCamera(), partialTick()));
+//#else
+        net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.AFTER_ENTITIES.register(c -> {
+            if (c.matrixStack() != null) {
+                render(c.matrixStack(), c.camera(), partialTick());
+            }
+        });
+//#endif
+    }
+
+    /** いまのフレームの、tick の間の進み具合（0〜1）。 */
+    private static float partialTick() {
+        Minecraft mc = Minecraft.getInstance();
+//#if MC>=12102
+        return mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
+//#elif MC>=12100
+        return mc.getTimer().getGameTimeDeltaPartialTick(false);
+//#else
+        return mc.getFrameTime();
+//#endif
+    }
+
+    /** 毎 tick（Minecraft.tick の終わり）。 */
+    public static void clientTick() {
+        if (initialized) {
+            tick();
+        }
     }
 
     // ---------------------------------------------------------------- 受け取り
@@ -98,12 +146,17 @@ public final class DiceEffects {
         if (root.has("snd")) {
             int snd = root.get("snd").getAsInt();
             String name = snd == 1 ? "dice.roll1" : "dice.roll2";
+//#if MC>=11903
             net.minecraft.sounds.SoundEvent event = net.minecraft.sounds.SoundEvent.createVariableRangeEvent(
-                    net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("minecrafttweak", name));
+                    ResourceLocation.fromNamespaceAndPath("minecrafttweak", name));
+//#else
+            net.minecraft.sounds.SoundEvent event = new net.minecraft.sounds.SoundEvent(
+                    ResourceLocation.fromNamespaceAndPath("minecrafttweak", name));
+//#endif
             level.playLocalSound(eye.x, eye.y - 0.5, eye.z, event, net.minecraft.sounds.SoundSource.PLAYERS, 1f,
                     0.95f + RANDOM.nextFloat() * 0.1f, false);
         }
-        if (!root.has("d")) {
+        if (!root.has("d") || !canRender) {
             return;
         }
         float size = root.has("s") ? Math.max(0.2f, Math.min(2f, root.get("s").getAsFloat())) : 0.75f;
@@ -554,9 +607,13 @@ public final class DiceEffects {
             }
             poseStack.pushPose();
             poseStack.translate(x - cam.x, y - cam.y, z - cam.z);
-            poseStack.mulPose(q);
+            mulPose(poseStack, q);
             poseStack.scale(scale, scale, scale);
+//#if MC>=11903
             drawBody(poseStack, buffers.getBuffer(RenderType.debugQuads()), d, q);
+//#else
+            drawBody(poseStack, buffers.getBuffer(RenderType.lightning()), d, q);
+//#endif
             drawNumbers(poseStack, buffers, font, d);
             poseStack.popPose();
             if (d.resting()) {
@@ -567,7 +624,7 @@ public final class DiceEffects {
     }
 
     private static void drawBody(PoseStack poseStack, VertexConsumer vc, Die d, Quaternionf q) {
-        Matrix4f m = poseStack.last().pose();
+        var m = poseStack.last().pose();
         int r0 = (d.body >> 16) & 0xFF, g0 = (d.body >> 8) & 0xFF, b0 = d.body & 0xFF;
         Shape s = d.shape;
         for (int f = 0; f < s.faces.length; f++) {
@@ -578,10 +635,17 @@ public final class DiceEffects {
             Vector3f a = s.verts[poly[0]];
             for (int i = 1; i + 1 < poly.length; i++) {
                 Vector3f p1 = s.verts[poly[i]], p2 = s.verts[poly[i + 1]];
+//#if MC>=12100
                 vc.addVertex(m, a.x, a.y, a.z).setColor(r, g, b, 255);
                 vc.addVertex(m, p1.x, p1.y, p1.z).setColor(r, g, b, 255);
                 vc.addVertex(m, p2.x, p2.y, p2.z).setColor(r, g, b, 255);
                 vc.addVertex(m, p2.x, p2.y, p2.z).setColor(r, g, b, 255);
+//#else
+                vc.vertex(m, a.x, a.y, a.z).color(r, g, b, 255).endVertex();
+                vc.vertex(m, p1.x, p1.y, p1.z).color(r, g, b, 255).endVertex();
+                vc.vertex(m, p2.x, p2.y, p2.z).color(r, g, b, 255).endVertex();
+                vc.vertex(m, p2.x, p2.y, p2.z).color(r, g, b, 255).endVertex();
+//#endif
             }
         }
     }
@@ -593,15 +657,16 @@ public final class DiceEffects {
         Vector3f right = new Vector3f(up).cross(n);
         poseStack.pushPose();
         poseStack.translate(c.x + n.x * 0.004f, c.y + n.y * 0.004f, c.z + n.z * 0.004f);
-        poseStack.mulPose(new Matrix4f(
-                right.x, right.y, right.z, 0,
-                up.x, up.y, up.z, 0,
-                n.x, n.y, n.z, 0,
-                0, 0, 0, 1));
+        mulPose(poseStack, Quaternionf.fromBasis(right, up, n));
         poseStack.scale(fs, -fs, fs);
         // 文字の見える部分（右の1ドットのすきまを除く）が、ちょうどまん中に来るように置く
+//#if MC>=11904
         font.drawInBatch(label, -(w - 1) / 2f, -3.5f, color, false, poseStack.last().pose(), buffers,
                 Font.DisplayMode.POLYGON_OFFSET, 0, 0xF000F0);
+//#else
+        font.drawInBatch(label, -(w - 1) / 2f, -3.5f, color, false, poseStack.last().pose(), buffers,
+                false, 0, 0xF000F0);
+//#endif
         poseStack.popPose();
     }
 
@@ -662,6 +727,15 @@ public final class DiceEffects {
         return v >= 1 && v <= 100 ? text + "." : text;
     }
 
+    /** 自前の回転を、その版の PoseStack にかける。 */
+    private static void mulPose(PoseStack poseStack, Quaternionf q) {
+//#if MC>=11903
+        poseStack.mulPose(new org.joml.Quaternionf(q.x, q.y, q.z, q.w));
+//#else
+        poseStack.mulPose(new com.mojang.math.Quaternion(q.x, q.y, q.z, q.w));
+//#endif
+    }
+
     /** 止まったダイスの上に、出た目を大きく出す（どこから見ても読めるように、こちらを向ける）。 */
     private static void drawLabel(PoseStack poseStack, MultiBufferSource buffers, Font font, Camera camera, Die d, double x, double y, double z) {
         String label = d.shape.valueText(d.kind, d.value);
@@ -671,8 +745,13 @@ public final class DiceEffects {
         float s = 0.025f * Math.max(0.8f, d.size * 1.4f) * d.fade(0);
         poseStack.scale(s, -s, s);
         int w = font.width(label);
+//#if MC>=11904
         font.drawInBatch(label, -w / 2f, -9f, 0xFFFFD84A, false, poseStack.last().pose(), buffers,
                 Font.DisplayMode.NORMAL, 0x60000000, 0xF000F0);
+//#else
+        font.drawInBatch(label, -w / 2f, -9f, 0xFFFFD84A, false, poseStack.last().pose(), buffers,
+                false, 0x60000000, 0xF000F0);
+//#endif
         poseStack.popPose();
     }
 
@@ -835,7 +914,8 @@ public final class DiceEffects {
                     v1 = v;
                 }
             }
-            Matrix3fFrame a = Matrix3fFrame.of(v0, v1);
+            Quaternionf a = frame(v0, v1);
+            Quaternionf aInv = new Quaternionf(-a.x, -a.y, -a.z, a.w);
             for (Vector3f u0 : verts) {
                 if (Math.abs(u0.length() - v0.length()) > 1e-3f) {
                     continue;
@@ -845,7 +925,7 @@ public final class DiceEffects {
                             || new Vector3f(u1).cross(u0).length() < 1e-3f) {
                         continue;
                     }
-                    Quaternionf q = Matrix3fFrame.of(u0, u1).times(a.transpose()).getNormalizedRotation(new Quaternionf());
+                    Quaternionf q = frame(u0, u1).mul(aInv, new Quaternionf()).normalize();
                     boolean ok = true;
                     for (Vector3f v : verts) {
                         Vector3f m = v.rotate(q, new Vector3f());
@@ -1170,27 +1250,11 @@ public final class DiceEffects {
         }
     }
 
-    /** 2本のベクトルから作る、向きのそろった3本の軸（列）。 */
-    private static final class Matrix3fFrame {
-        final org.joml.Matrix3f m;
-
-        private Matrix3fFrame(org.joml.Matrix3f m) {
-            this.m = m;
-        }
-
-        static Matrix3fFrame of(Vector3f a, Vector3f b) {
-            Vector3f e1 = new Vector3f(a).normalize();
-            Vector3f e2 = new Vector3f(b).sub(new Vector3f(e1).mul(b.dot(e1))).normalize();
-            Vector3f e3 = new Vector3f(e1).cross(e2);
-            return new Matrix3fFrame(new org.joml.Matrix3f(e1, e2, e3));
-        }
-
-        org.joml.Matrix3f transpose() {
-            return new org.joml.Matrix3f(m).transpose();
-        }
-
-        org.joml.Matrix3f times(org.joml.Matrix3f other) {
-            return new org.joml.Matrix3f(m).mul(other);
-        }
+    /** 2本のベクトルから作る、向きのそろった3本の軸（列）の回転。 */
+    private static Quaternionf frame(Vector3f a, Vector3f b) {
+        Vector3f e1 = new Vector3f(a).normalize();
+        Vector3f e2 = new Vector3f(b).sub(new Vector3f(e1).mul(b.dot(e1))).normalize();
+        Vector3f e3 = new Vector3f(e1).cross(e2);
+        return Quaternionf.fromBasis(e1, e2, e3);
     }
 }

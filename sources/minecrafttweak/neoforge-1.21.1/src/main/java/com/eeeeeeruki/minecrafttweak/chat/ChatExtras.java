@@ -6,7 +6,6 @@ import com.eeeeeeruki.minecrafttweak.mixin.chatx.ChatxComponentAccess;
 import com.eeeeeeruki.minecrafttweak.mixin.chatx.ChatxScreenAccess;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.mojang.authlib.GameProfile;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.GuiMessage;
 import net.minecraft.client.Minecraft;
@@ -21,9 +20,6 @@ import net.minecraft.network.chat.PlayerChatMessage;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.ScreenEvent;
-import net.neoforged.neoforge.common.NeoForge;
 import org.lwjgl.glfw.GLFW;
 
 import java.nio.charset.StandardCharsets;
@@ -67,28 +63,19 @@ public final class ChatExtras {
     private static Info adding;
     private static GuiMessage.Line firstBefore;
 
+    /** マウスやキーは mixin/chatx/ChatxScreenMixin から（どのローダーでも同じ場所で受け取るため）。 */
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(ChatExtras::onMousePressed);
-        NeoForge.EVENT_BUS.addListener(ChatExtras::onMouseDragged);
-        NeoForge.EVENT_BUS.addListener(ChatExtras::onMouseReleased);
-        NeoForge.EVENT_BUS.addListener(ChatExtras::onKey);
-        NeoForge.EVENT_BUS.addListener(ChatExtras::onRender);
-        NeoForge.EVENT_BUS.addListener(ChatExtras::onClosing);
-        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
-            clearSelection();
-            menu = null;
-        });
     }
 
     // ---------------------------------------------------------------- 誰のメッセージか
 
     /** プレイヤーのチャットを画面に出す前（ChatListener から）。 */
-    public static void beginPlayer(PlayerChatMessage message, GameProfile profile) {
+    public static void beginPlayer(PlayerChatMessage message, String name) {
         Info info = new Info();
-        info.sender = message.sender();
-        info.name = profile != null ? profile.getName() : null;
-        info.key = key(message.sender(), message.salt(), message.timeStamp().toEpochMilli());
-        info.body = message.signedContent();
+        info.sender = ChatKeys.sender(message);
+        info.name = name;
+        info.key = ChatKeys.key(message);
+        info.body = ChatKeys.body(message);
         pendingPlayer = info;
     }
 
@@ -420,11 +407,11 @@ public final class ChatExtras {
         return ChatExtrasFeature.INSTANCE != null && option(true);
     }
 
-    private static void onMousePressed(ScreenEvent.MouseButtonPressed.Pre event) {
-        if (!(event.getScreen() instanceof ChatScreen screen) || !ChatExtrasFeature.on()) {
-            return;
+    /** マウスのボタンを押した。true ならここで使った（チャット画面には渡さない）。 */
+    public static boolean mousePressed(ChatScreen screen, double mx, double my, int button) {
+        if (!ChatExtrasFeature.on()) {
+            return false;
         }
-        double mx = event.getMouseX(), my = event.getMouseY();
         if (menu != null) {
             int i = itemAt(mx, my);
             Menu m = menu;
@@ -432,48 +419,47 @@ public final class ChatExtras {
             if (i >= 0 && m.items.get(i).enabled()) {
                 m.items.get(i).action().run();
             }
-            event.setCanceled(true);
-            return;
+            return true;
         }
-        if (event.getButton() == GLFW.GLFW_MOUSE_BUTTON_RIGHT && option(true)) {
+        if (button == GLFW.GLFW_MOUSE_BUTTON_RIGHT && option(true)) {
             openMenu(screen, mx, my);
-            event.setCanceled(true);
-            return;
+            return true;
         }
-        if (event.getButton() == GLFW.GLFW_MOUSE_BUTTON_LEFT && option(false)) {
+        if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT && option(false)) {
             int line = lineAt(mx, my, false);
             if (line < 0) {
                 clearSelection();
-                return;
+                return false;
             }
             Style style = chat().getClickedComponentStyleAt(mx, my);
             if (style != null && style.getClickEvent() != null) {
                 clearSelection(); // リンクやコマンドのクリックはそのまま
-                return;
+                return false;
             }
             GuiMessage.Line l = access().minecrafttweak$trimmed().get(line);
             selA = selB = l;
             charA = charB = charAt(l, chatX(mx));
             dragging = true;
         }
+        return false;
     }
 
-    private static void onMouseDragged(ScreenEvent.MouseDragged.Pre event) {
-        if (!dragging || !(event.getScreen() instanceof ChatScreen) || event.getMouseButton() != GLFW.GLFW_MOUSE_BUTTON_LEFT) {
-            return;
+    public static boolean mouseDragged(double mx, double my, int button) {
+        if (!dragging || button != GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+            return false;
         }
-        int line = lineAt(event.getMouseX(), event.getMouseY(), true);
+        int line = lineAt(mx, my, true);
         if (line < 0) {
-            return;
+            return false;
         }
         GuiMessage.Line l = access().minecrafttweak$trimmed().get(line);
         selB = l;
-        charB = charAt(l, chatX(event.getMouseX()));
-        event.setCanceled(true);
+        charB = charAt(l, chatX(mx));
+        return true;
     }
 
-    private static void onMouseReleased(ScreenEvent.MouseButtonReleased.Pre event) {
-        if (dragging && event.getButton() == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+    public static void mouseReleased(int button) {
+        if (dragging && button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
             dragging = false;
             if (!hasSelection()) {
                 clearSelection();
@@ -481,40 +467,39 @@ public final class ChatExtras {
         }
     }
 
-    private static void onKey(ScreenEvent.KeyPressed.Pre event) {
-        if (!(event.getScreen() instanceof ChatScreen screen) || !ChatExtrasFeature.on()) {
-            return;
+    /** キーを押した。true ならここで使った。 */
+    public static boolean keyPressed(ChatScreen screen, int key) {
+        if (!ChatExtrasFeature.on()) {
+            return false;
         }
-        if (menu != null && event.getKeyCode() == GLFW.GLFW_KEY_ESCAPE) {
+        if (menu != null && key == GLFW.GLFW_KEY_ESCAPE) {
             menu = null;
-            event.setCanceled(true);
-            return;
+            return true;
         }
-        if (Screen.isCopy(event.getKeyCode()) && hasSelection()) {
+        if (Screen.isCopy(key) && hasSelection()) {
             EditBox box = input(screen);
             if (box == null || box.getHighlighted().isEmpty()) {
                 copySelection();
-                event.setCanceled(true);
+                return true;
             }
         }
+        return false;
     }
 
-    private static void onClosing(ScreenEvent.Closing event) {
-        if (event.getScreen() instanceof ChatScreen) {
-            menu = null;
-            clearSelection();
-        }
+    public static void closed() {
+        menu = null;
+        clearSelection();
     }
 
     // ---------------------------------------------------------------- 描く
 
-    private static void onRender(ScreenEvent.Render.Post event) {
-        if (!(event.getScreen() instanceof ChatScreen screen) || !ChatExtrasFeature.on()) {
+    /** チャット画面を描き終わったとき。 */
+    public static void render(ChatScreen screen, GuiGraphics g, int mouseX, int mouseY) {
+        if (!ChatExtrasFeature.on()) {
             return;
         }
-        GuiGraphics g = event.getGuiGraphics();
         drawSelection(g);
-        drawMenu(g, screen, event.getMouseX(), event.getMouseY());
+        drawMenu(g, screen, mouseX, mouseY);
     }
 
     private static void drawSelection(GuiGraphics g) {
@@ -532,7 +517,7 @@ public final class ChatExtras {
         }
         float scale = (float) chat.getScale();
         int lh = lineHeight();
-        int bottom0 = Mth.floor((g.guiHeight() - 40) / scale);
+        int bottom0 = Mth.floor((Minecraft.getInstance().getWindow().getGuiScaledHeight() - 40) / scale);
         int scroll = access().minecrafttweak$scroll();
         int visible = Math.min(chat.getLinesPerPage(), trimmed.size());
         g.pose().pushPose();

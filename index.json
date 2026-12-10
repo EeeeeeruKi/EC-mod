@@ -6,6 +6,226 @@
       "summary": "ゲームの起動時に、このライブラリのMODの新しい版があるか確認し、選んだMODを自動で入れ替えるMOD。jarを毎回ダウンロードして置き換える手間がなくなります。",
       "versions": [
         {
+          "version": "1.9.0",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.18.2-forge/claudeupdater-1.9.0-forge-1.18.2.jar",
+          "fileName": "claudeupdater-1.9.0-forge-1.18.2.jar",
+          "sha256": "ab4e54a14ec989d23029d6253b1c7210819ad1a35e4d86dc1f76e1a721dfb405",
+          "changelog": "minEcraft twEEk など、版の数字を変えずに作り直した jar も更新として届くようにしました（作り直しの番号を見るようになりました）。",
+          "released": "2026-12-11"
+        },
+        {
+          "version": "1.9.0",
+          "mc": "1.19.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.19.2-forge/claudeupdater-1.9.0-forge-1.19.2.jar",
+          "fileName": "claudeupdater-1.9.0-forge-1.19.2.jar",
+          "sha256": "7a36a8f80653eb8bab63e4c2db505ac2702dc4f829d85076bdbc15706fa4ff3a",
+          "changelog": "minEcraft twEEk など、版の数字を変えずに作り直した jar も更新として届くようにしました（作り直しの番号を見るようになりました）。",
+          "released": "2026-12-11"
+        },
+        {
+          "version": "1.9.0",
+          "mc": "1.19.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.19.2-fabric/claudeupdater-1.9.0-fabric-1.19.2.jar",
+          "fileName": "claudeupdater-1.9.0-fabric-1.19.2.jar",
+          "sha256": "89d174b9fe9c6a30744fdfebeffe18c5d0208112e5895e407d41546e4e3c548c",
+          "changelog": "minEcraft twEEk など、版の数字を変えずに作り直した jar も更新として届くようにしました（作り直しの番号を見るようになりました）。",
+          "released": "2026-12-11"
+        },
+        {
+          "version": "1.9.0",
+          "mc": "1.19.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.19.4-forge/claudeupdater-1.9.0-forge-1.19.4.jar",
+          "fileName": "claudeupdater-1.9.0-forge-1.19.4.jar",
+          "sha256": "dba79c8469cb6d804a25533ed165cec8833b113d8d016b5c5c687f69f9fa385c",
+          "changelog": "minEcraft twEEk など、版の数字を変えずに作り直した jar も更新として届くようにしました（作り直しの番号を見るようになりました）。",
+          "released": "2026-12-11"
+        },
+        {
+          "version": "1.9.0",
+          "mc": "1.19.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.19.4-fabric/claudeupdater-1.9.0-fabric-1.19.4.jar",
+          "fileName": "claudeupdater-1.9.0-fabric-1.19.4.jar",
+          "sha256": "bd14d42a0d6f31c12bb9f4750c6160a21c122debcc54f363e6dc0a210024cdb9",
+          "changelog": "minEcraft twEEk など、版の数字を変えずに作り直した jar も更新として届くようにしました（作り直しの番号を見るようになりました）。",
+          "released": "2026-12-11"
+        },
+        {
+          "version": "1.9.0",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.20.1-forge/claudeupdater-1.9.0-forge-1.20.1.jar",
+          "fileName": "claudeupdater-1.9.0-forge-1.20.1.jar",
+          "sha256": "2b02a5459094f6d292d5410df632918bbbf8de6f1c18c3ff11a1d8020275941e",
+          "changelog": "minEcraft twEEk など、版の数字を変えずに作り直した jar も更新として届くようにしました（作り直しの番号を見るようになりました）。",
+          "released": "2026-12-11"
+        },
+        {
+          "version": "1.9.0",
+          "mc": "1.20.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.20.1-fabric/claudeupdater-1.9.0-fabric-1.20.1.jar",
+          "fileName": "claudeupdater-1.9.0-fabric-1.20.1.jar",
+          "sha256": "5bdca061ceba10efba5db92ccac196bcc89468ea71a4b8eec7ea6b06ba272b6f",
+          "changelog": "minEcraft twEEk など、版の数字を変えずに作り直した jar も更新として届くようにしました（作り直しの番号を見るようになりました）。",
+          "released": "2026-12-11"
+        },
+        {
+          "version": "1.9.0",
+          "mc": "1.20.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.20.4-neoforge/claudeupdater-1.9.0-neoforge-1.20.4.jar",
+          "fileName": "claudeupdater-1.9.0-neoforge-1.20.4.jar",
+          "sha256": "68ff52f00c277803bd42be7346df4bbba7b1912bf9c1eea8ba36c493d04a57ba",
+          "changelog": "minEcraft twEEk など、版の数字を変えずに作り直した jar も更新として届くようにしました（作り直しの番号を見るようになりました）。",
+          "released": "2026-12-11"
+        },
+        {
+          "version": "1.9.0",
+          "mc": "1.20.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.20.4-forge/claudeupdater-1.9.0-forge-1.20.4.jar",
+          "fileName": "claudeupdater-1.9.0-forge-1.20.4.jar",
+          "sha256": "41c570f919cf9a8ed78ff3012aa91f2693f41649f9ce8bddef6bc56d2e64c1f0",
+          "changelog": "minEcraft twEEk など、版の数字を変えずに作り直した jar も更新として届くようにしました（作り直しの番号を見るようになりました）。",
+          "released": "2026-12-11"
+        },
+        {
+          "version": "1.9.0",
+          "mc": "1.20.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.20.4-fabric/claudeupdater-1.9.0-fabric-1.20.4.jar",
+          "fileName": "claudeupdater-1.9.0-fabric-1.20.4.jar",
+          "sha256": "fcc0d8c2984c790bf729bb9be6cf409112872853ecc62cdfda51740e08be40d2",
+          "changelog": "minEcraft twEEk など、版の数字を変えずに作り直した jar も更新として届くようにしました（作り直しの番号を見るようになりました）。",
+          "released": "2026-12-11"
+        },
+        {
+          "version": "1.9.0",
+          "mc": "1.20.6",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.20.6-neoforge/claudeupdater-1.9.0-neoforge-1.20.6.jar",
+          "fileName": "claudeupdater-1.9.0-neoforge-1.20.6.jar",
+          "sha256": "052cb529d62252bfc7654148650e52caf63d2845f0d4337052e67bea942eadc0",
+          "changelog": "minEcraft twEEk など、版の数字を変えずに作り直した jar も更新として届くようにしました（作り直しの番号を見るようになりました）。",
+          "released": "2026-12-11"
+        },
+        {
+          "version": "1.9.0",
+          "mc": "1.20.6",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.20.6-forge/claudeupdater-1.9.0-forge-1.20.6.jar",
+          "fileName": "claudeupdater-1.9.0-forge-1.20.6.jar",
+          "sha256": "b1506fc62b7ef2b9f91df32108c7b999eb038bb8e77332aaf3fd70fa01a521ac",
+          "changelog": "minEcraft twEEk など、版の数字を変えずに作り直した jar も更新として届くようにしました（作り直しの番号を見るようになりました）。",
+          "released": "2026-12-11"
+        },
+        {
+          "version": "1.9.0",
+          "mc": "1.20.6",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.20.6-fabric/claudeupdater-1.9.0-fabric-1.20.6.jar",
+          "fileName": "claudeupdater-1.9.0-fabric-1.20.6.jar",
+          "sha256": "dac3330cd1e3bb430bb44fdc8a7ca72e9ecc7372c2d7ec14830d7ea9326c2355",
+          "changelog": "minEcraft twEEk など、版の数字を変えずに作り直した jar も更新として届くようにしました（作り直しの番号を見るようになりました）。",
+          "released": "2026-12-11"
+        },
+        {
+          "version": "1.9.0",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.1-neoforge/claudeupdater-1.9.0-neoforge-1.21.1.jar",
+          "fileName": "claudeupdater-1.9.0-neoforge-1.21.1.jar",
+          "sha256": "0b7e10526961bb292f49c501bb7e8387ef1da9c3ca69225c34426de4e9705c8b",
+          "changelog": "minEcraft twEEk など、版の数字を変えずに作り直した jar も更新として届くようにしました（作り直しの番号を見るようになりました）。",
+          "released": "2026-12-11"
+        },
+        {
+          "version": "1.9.0",
+          "mc": "1.21.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.1-forge/claudeupdater-1.9.0-forge-1.21.1.jar",
+          "fileName": "claudeupdater-1.9.0-forge-1.21.1.jar",
+          "sha256": "3129c674d591aeebf6cc7a75853b2702be5ca87e1dc8ced4062a9480a44194dd",
+          "changelog": "minEcraft twEEk など、版の数字を変えずに作り直した jar も更新として届くようにしました（作り直しの番号を見るようになりました）。",
+          "released": "2026-12-11"
+        },
+        {
+          "version": "1.9.0",
+          "mc": "1.21.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.1-fabric/claudeupdater-1.9.0-fabric-1.21.1.jar",
+          "fileName": "claudeupdater-1.9.0-fabric-1.21.1.jar",
+          "sha256": "3ea4c95cdbd3561dc22e53cde95f509a917d7d9afbe657807c3f57cea76a99cb",
+          "changelog": "minEcraft twEEk など、版の数字を変えずに作り直した jar も更新として届くようにしました（作り直しの番号を見るようになりました）。",
+          "released": "2026-12-11"
+        },
+        {
+          "version": "1.9.0",
+          "mc": "1.21.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.4-neoforge/claudeupdater-1.9.0-neoforge-1.21.4.jar",
+          "fileName": "claudeupdater-1.9.0-neoforge-1.21.4.jar",
+          "sha256": "44f445dec9bee07cd7f3c09184c319b83239b784335772ad21b977ffbd9983a5",
+          "changelog": "minEcraft twEEk など、版の数字を変えずに作り直した jar も更新として届くようにしました（作り直しの番号を見るようになりました）。",
+          "released": "2026-12-11"
+        },
+        {
+          "version": "1.9.0",
+          "mc": "1.21.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.4-forge/claudeupdater-1.9.0-forge-1.21.4.jar",
+          "fileName": "claudeupdater-1.9.0-forge-1.21.4.jar",
+          "sha256": "a799f4a44b935799bc6468682db3c8227fee6748edf84fe86468deeb7e4bbace",
+          "changelog": "minEcraft twEEk など、版の数字を変えずに作り直した jar も更新として届くようにしました（作り直しの番号を見るようになりました）。",
+          "released": "2026-12-11"
+        },
+        {
+          "version": "1.9.0",
+          "mc": "1.21.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.4-fabric/claudeupdater-1.9.0-fabric-1.21.4.jar",
+          "fileName": "claudeupdater-1.9.0-fabric-1.21.4.jar",
+          "sha256": "4a93720ee1e28d6b2586b25890d2133cd6888768d7c14cf1978419b2bd7b5dde",
+          "changelog": "minEcraft twEEk など、版の数字を変えずに作り直した jar も更新として届くようにしました（作り直しの番号を見るようになりました）。",
+          "released": "2026-12-11"
+        },
+        {
+          "version": "1.9.0",
+          "mc": "1.21.8",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.8-neoforge/claudeupdater-1.9.0-neoforge-1.21.8.jar",
+          "fileName": "claudeupdater-1.9.0-neoforge-1.21.8.jar",
+          "sha256": "b087bc42d1281f2cf03e04e4d0689e40e7d0ce221feb6402095e5fcd10304ddd",
+          "changelog": "minEcraft twEEk など、版の数字を変えずに作り直した jar も更新として届くようにしました（作り直しの番号を見るようになりました）。",
+          "released": "2026-12-11"
+        },
+        {
+          "version": "1.9.0",
+          "mc": "1.21.8",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.8-forge/claudeupdater-1.9.0-forge-1.21.8.jar",
+          "fileName": "claudeupdater-1.9.0-forge-1.21.8.jar",
+          "sha256": "2875d6d92844bd6b6efacadb1a2f5135ef2769492ee3d73a00618380e622179a",
+          "changelog": "minEcraft twEEk など、版の数字を変えずに作り直した jar も更新として届くようにしました（作り直しの番号を見るようになりました）。",
+          "released": "2026-12-11"
+        },
+        {
+          "version": "1.9.0",
+          "mc": "1.21.8",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.8-fabric/claudeupdater-1.9.0-fabric-1.21.8.jar",
+          "fileName": "claudeupdater-1.9.0-fabric-1.21.8.jar",
+          "sha256": "c9751c79e88fb3386dac86d4f427d6e46691645b1beb24d37aa3ea48440552db",
+          "changelog": "minEcraft twEEk など、版の数字を変えずに作り直した jar も更新として届くようにしました（作り直しの番号を見るようになりました）。",
+          "released": "2026-12-11"
+        },
+        {
           "version": "1.8.1",
           "mc": "26.3",
           "loader": "fabric",

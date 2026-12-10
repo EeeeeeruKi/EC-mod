@@ -129,6 +129,9 @@ public final class ReplyClient {
         if (entry == null) return;
 
         if (event.getButton() == GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
+            if (com.eeeeeeruki.minecrafttweak.chat.ChatExtras.menuEnabled()) {
+                return; // チャットの追加機能の右クリックメニューに「返信」を出す
+            }
             // 同じメッセージをもう一度右クリックすると解除
             setTarget((target != null && target.id() == entry.id()) ? null : entry);
             event.setCanceled(true);
@@ -180,6 +183,19 @@ public final class ReplyClient {
                 g.drawString(font, typing, 2 + WatutCompat.offsetX(), y, 0xFFFFFF);
             }
         }
+    }
+
+    /** チャットの追加機能のメニュー: その場所のメッセージに返信できるか。 */
+    public static boolean canReplyAt(Style style) {
+        if (!com.eeeeeeruki.minecrafttweak.feature.client.MentionFeature.option(com.eeeeeeruki.minecrafttweak.feature.client.MentionFeature.INSTANCE.reply)) return false;
+        return entryOf(style) != null;
+    }
+
+    /** チャットの追加機能のメニュー: 返信する（返信中のメッセージなら解除）。 */
+    public static void replyAt(Style style) {
+        Entry entry = entryOf(style);
+        if (entry == null) return;
+        setTarget((target != null && target.id() == entry.id()) ? null : entry);
     }
 
     /** 「Aが入力中　Bが返信中　Geminiが考え中...」 */

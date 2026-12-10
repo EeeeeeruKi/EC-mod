@@ -81,7 +81,7 @@ public class FeatureDetailScreen extends Screen {
 
         List<FeatureOption> options = new java.util.ArrayList<>();
         for (FeatureOption o : feature.options()) {
-            if (o.visible()) {
+            if (o.shown()) {
                 options.add(o);
             }
         }

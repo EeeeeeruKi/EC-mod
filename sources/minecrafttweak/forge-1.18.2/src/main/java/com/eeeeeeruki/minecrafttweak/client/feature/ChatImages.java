@@ -521,6 +521,7 @@ public final class ChatImages {
         }
         if (com.eeeeeeruki.minecrafttweak.server.DiceThrow.DATA_ID.equals(id)) {
             // 画像ではなく、BCDice で振ったダイス（投げる見た目）
+            com.eeeeeeruki.minecrafttweak.client.DiceEffects.spawn(data);
             return;
         }
         Img img = CACHE.get("id:" + id);

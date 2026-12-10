@@ -1,4 +1,4 @@
-//#file-if DICE_FX
+//#file-if CARAMEL_NEO
 package com.eeeeeeruki.minecrafttweak.client;
 
 import com.eeeeeeruki.minecrafttweak.feature.fixes.CaramelChatFixFeature;

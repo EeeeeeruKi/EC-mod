@@ -189,6 +189,19 @@ public final class ReplyClient {
         }
     }
 
+    /** チャットの追加機能のメニュー: その場所のメッセージに返信できるか。 */
+    public static boolean canReplyAt(Style style) {
+        if (!com.eeeeeeruki.minecrafttweak.feature.client.MentionFeature.option(com.eeeeeeruki.minecrafttweak.feature.client.MentionFeature.INSTANCE.reply)) return false;
+        return entryOf(style) != null;
+    }
+
+    /** チャットの追加機能のメニュー: 返信する（返信中のメッセージなら解除）。 */
+    public static void replyAt(Style style) {
+        Entry entry = entryOf(style);
+        if (entry == null) return;
+        setTarget((target != null && target.id() == entry.id()) ? null : entry);
+    }
+
     /** 「Aが入力中　Bが返信中　Geminiが考え中...」 */
     private static String typingLine(boolean watut) {
         Minecraft mc = Minecraft.getInstance();

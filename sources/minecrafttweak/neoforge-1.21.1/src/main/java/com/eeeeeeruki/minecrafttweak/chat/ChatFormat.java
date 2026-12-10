@@ -241,7 +241,7 @@ public final class ChatFormat {
             return null;
         }
         try {
-            ParseResults<SharedSuggestionProvider> parse = c.getCommands().parse(command, c.getSuggestionsProvider());
+            var parse = c.getCommands().parse(command, c.getSuggestionsProvider());
             CommandSyntaxException e = Commands.getParseException(parse);
             if (e != null) {
                 MutableComponent msg = ComponentUtils.fromMessage(e.getRawMessage()).copy().withStyle(ChatFormatting.RED);

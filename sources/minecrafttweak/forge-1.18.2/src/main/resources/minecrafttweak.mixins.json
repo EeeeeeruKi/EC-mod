@@ -9,6 +9,7 @@
     "compat.CaramelX11DoneMixin",
     "compat.CaramelKeyGuardMixin",
     "compat.CaramelWrapperMixin",
+    "dice.DiceTickMixin",
     "ChatComponentMixin",
     "ChatScreenMixin"
   ],

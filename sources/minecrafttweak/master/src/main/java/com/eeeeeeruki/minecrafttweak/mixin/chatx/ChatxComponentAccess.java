@@ -21,6 +21,11 @@ public interface ChatxComponentAccess {
     @Accessor("chatScrollbarPos")
     int minecrafttweak$scroll();
 
+//#if MC>=12005
     @Invoker("refreshTrimmedMessages")
     void minecrafttweak$refresh();
+//#else
+    @Invoker("refreshTrimmedMessage")
+    void minecrafttweak$refresh();
+//#endif
 }

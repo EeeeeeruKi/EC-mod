@@ -48,6 +48,8 @@ public class DiceBotFeature extends Feature {
 
     @Override
     public void registerClient(net.minecraftforge.eventbus.api.bus.BusGroup modBus) {
+        // サーバーから届いたダイスは、自分の設定に関係なく見せる（届いたこと自体が、サーバーで BCDice が動いているしるし）
+        com.eeeeeeruki.minecrafttweak.client.DiceEffects.init();
     }
 
     @Override

@@ -22,8 +22,12 @@
     "chatx.ChatxComponentMixin",
     "chatx.ChatxListenerMixin",
     "chatx.ChatxScreenAccess",
+    "chatx.ChatxScreenMixin",
 //#endif
 //#if DICE_FX
+    "dice.DiceTickMixin",
+//#endif
+//#if CARAMEL_NEO
     "compat.CaramelChatDebugMixin",
     "compat.CaramelChatOpenMixin",
 //#endif

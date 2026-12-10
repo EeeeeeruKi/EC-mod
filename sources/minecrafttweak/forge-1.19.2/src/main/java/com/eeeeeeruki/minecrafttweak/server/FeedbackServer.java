@@ -49,7 +49,7 @@ public final class FeedbackServer {
                 p.sendSystemMessage(note);
             }
         }
-        server.sendSystemMessage(note); // サーバーのログにも残す
+        com.eeeeeeruki.minecrafttweak.MinecraftTweak.LOGGER.info("{}", note.getString()); // サーバーのログにも残す
     }
 
     private static boolean isOp(ServerPlayer p) {

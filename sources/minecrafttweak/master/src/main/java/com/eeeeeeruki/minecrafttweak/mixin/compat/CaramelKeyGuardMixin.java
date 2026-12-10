@@ -26,7 +26,7 @@ public abstract class CaramelKeyGuardMixin {
     @Inject(method = "keyPress", at = @At("HEAD"), cancellable = true)
     private void minecrafttweak$guardImeKey(long window, int key, int scancode, int action, int modifiers, CallbackInfo ci) {
         boolean block = action != 0 && CaramelImeGuard.shouldBlock(key);
-//#if DICE_FX
+//#if CARAMEL_NEO
         com.eeeeeeruki.minecrafttweak.client.CaramelKeyPoller.sawKey(key, action);
 //#endif
         if (key == 257 || key == 258 || key == 256 || key == 259 || key == 32) {

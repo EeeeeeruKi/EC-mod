@@ -12,6 +12,8 @@
     "chatx.ChatxComponentMixin",
     "chatx.ChatxListenerMixin",
     "chatx.ChatxScreenAccess",
+    "chatx.ChatxScreenMixin",
+    "dice.DiceTickMixin",
     "compat.CaramelChatDebugMixin",
     "compat.CaramelChatOpenMixin",
     "AeNameSearchMixin",
