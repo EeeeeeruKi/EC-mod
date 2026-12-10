@@ -598,7 +598,8 @@ public final class DiceEffects {
                 n.x, n.y, n.z, 0,
                 0, 0, 0, 1));
         poseStack.scale(fs, -fs, fs);
-        font.drawInBatch(label, -w / 2f, -3.5f, color, false, poseStack.last().pose(), buffers,
+        // 文字の見える部分（右の1ドットのすきまを除く）が、ちょうどまん中に来るように置く
+        font.drawInBatch(label, -(w - 1) / 2f, -3.5f, color, false, poseStack.last().pose(), buffers,
                 Font.DisplayMode.POLYGON_OFFSET, 0, 0xF000F0);
         poseStack.popPose();
     }
@@ -611,7 +612,8 @@ public final class DiceEffects {
             // 100面: 1〜100 を全部書く。上を向いた場所が出た目になるように番号をずらす
             for (int i = 0; i < s.dirs.length; i++) {
                 int v = Math.floorMod(i - d.topLabel + d.value - 1, 100) + 1;
-                drawText(poseStack, buffers, font, mark(String.valueOf(v)), s.labelPos[i], s.labelNormal[i], s.labelUp[i], 0.0105f, color);
+                drawText(poseStack, buffers, font, mark(String.valueOf(v)), s.labelPos[i], s.labelNormal[i], s.labelUp[i],
+                        v == 100 ? 0.019f : 0.026f, color);
             }
             return;
         }
@@ -631,9 +633,9 @@ public final class DiceEffects {
         }
         for (int f = 0; f < s.faces.length; f++) {
             String label = s.label(f, d.kind);
-            int w = font.width(label);
-            float fs = Math.min(s.inradius[f] * 1.05f / 7f, s.inradius[f] * 1.7f / Math.max(1, w));
-            drawText(poseStack, buffers, font, label, s.centers[f], s.normals[f], s.ups[f], fs, color);
+            float[] fit = s.fit(f, font.width(label));
+            Vector3f at = new Vector3f(s.ups[f]).mul(fit[1]).add(s.centers[f]);
+            drawText(poseStack, buffers, font, label, at, s.normals[f], s.ups[f], fit[0], color);
         }
     }
 
@@ -755,6 +757,66 @@ public final class DiceEffects {
             for (int f = 0; f < n; f++) {
                 dirs[f] = new Vector3f(normals[f]);
             }
+        }
+
+        private final java.util.Map<Integer, float[]> fits = new java.util.HashMap<>();
+
+        /**
+         * 面 f に、幅 w ドットの数字を書くときの {文字の大きさ, 上下にずらす量}。
+         * 文字の四角が面からはみ出さない（ふちから少し離れる）いちばん大きな大きさを、上下の位置も変えながら探す。
+         */
+        float[] fit(int f, int w) {
+            int key = f * 128 + Math.min(w, 127);
+            float[] got = fits.get(key);
+            if (got != null) {
+                return got;
+            }
+            Vector3f c = centers[f], up = ups[f], right = new Vector3f(up).cross(normals[f]);
+            int[] poly = faces[f];
+            float[][] p = new float[poly.length][2];
+            for (int i = 0; i < poly.length; i++) {
+                Vector3f d = new Vector3f(verts[poly[i]]).sub(c);
+                p[i][0] = d.dot(right);
+                p[i][1] = d.dot(up);
+            }
+            float a = Math.max(1, w - 1) / 2f, b = 3.5f;
+            float best = 0, bestShift = 0;
+            for (int step = -25; step <= 25; step++) {
+                float shift = step * inradius[f] * 0.02f;
+                float max = Float.MAX_VALUE;
+                for (int i = 0; i < p.length; i++) {
+                    float[] p0 = p[i], p1 = p[(i + 1) % p.length];
+                    float ex = p1[0] - p0[0], ey = p1[1] - p0[1];
+                    float len = (float) Math.sqrt(ex * ex + ey * ey);
+                    float mx = -ey / len, my = ex / len;
+                    if (mx * -p0[0] + my * -p0[1] < 0) {
+                        mx = -mx;
+                        my = -my;
+                    }
+                    float k = mx * (0 - p0[0]) + my * (shift - p0[1]);
+                    if (k <= 0) {
+                        max = 0;
+                        break;
+                    }
+                    for (int sx = -1; sx <= 1; sx += 2) {
+                        for (int sy = -1; sy <= 1; sy += 2) {
+                            float dot = mx * sx * a + my * sy * b;
+                            if (dot < 0) {
+                                max = Math.min(max, k * 0.86f / -dot);
+                            }
+                        }
+                    }
+                }
+                // ほぼ同じ大きさなら、まん中に近い方
+                if (max > best * 1.01f || (max >= best * 0.99f && Math.abs(shift) < Math.abs(bestShift))) {
+                    best = Math.max(best, max);
+                    bestShift = shift;
+                }
+            }
+            best = Math.min(best, inradius[f] * 1.3f / 7f);
+            got = new float[]{best, bestShift};
+            fits.put(key, got);
+            return got;
         }
 
         /** 形を変えない回し方を全部（頂点が頂点に重なる回転）。 */
@@ -920,7 +982,15 @@ public final class DiceEffects {
                 v[i] = new Vector3f((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1);
             }
             int[][] f = {{1, 3, 5, 7}, {0, 2, 4, 6}, {2, 3, 6, 7}, {0, 1, 4, 5}, {4, 5, 6, 7}, {0, 1, 2, 3}};
-            return new Shape(v, f, new int[]{1, 6, 2, 5, 3, 4}, 0.6f, false); // 向かい合う面の和は 7
+            Shape s = new Shape(v, f, new int[]{1, 6, 2, 5, 3, 4}, 0.6f, false); // 向かい合う面の和は 7
+            // 6面の数字は角ではなく辺の方を上にする（斜めにならないように）
+            for (int i = 0; i < s.faces.length; i++) {
+                int[] poly = s.faces[i];
+                Vector3f up = new Vector3f(s.verts[poly[0]]).add(s.verts[poly[1]]).mul(0.5f).sub(s.centers[i]);
+                up.sub(new Vector3f(s.normals[i]).mul(up.dot(s.normals[i]))).normalize();
+                s.ups[i] = up;
+            }
+            return s;
         }
 
         private static Shape octa() {
