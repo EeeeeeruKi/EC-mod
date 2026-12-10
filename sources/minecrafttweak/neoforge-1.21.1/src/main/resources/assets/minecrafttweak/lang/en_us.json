@@ -271,7 +271,7 @@
   "minecrafttweak.feature.deep_aether_eots_fix": "Deep Aether: EOTS crash fix",
   "minecrafttweak.feature.deep_aether_eots_fix.desc": "Stops the game from crashing when Deep Aether's EOTS boss loses its target in the middle of an attack. Does nothing without Deep Aether.",
   "minecrafttweak.feature.dice_bot": "Dice Bot (BCDice)",
-  "minecrafttweak.feature.dice_bot.desc": "Dice commands in chat (2D6, 1D100<=50, CCB<=60, ...) are rolled with BCDice and the result is shown in chat. 'rccb' rolls a success value and then a CCB check with it. Commands starting with 'S' are secret rolls. Runs on the server, so the server also needs this feature on. Uses the BCDice-API (internet).",
+  "minecrafttweak.feature.dice_bot.desc": "Dice commands in chat (2D6, 1D100<=50, CCB<=60, ...) are rolled with BCDice and the result is shown in chat. 'rccb' rolls a success value and then a CCB check with it. Commands starting with 'S' are secret rolls. Runs on the server, so the server also needs this feature on. Uses the BCDice-API (internet). Put \"x<count>\" in front (such as \"x5 1d20\") to repeat a roll (rccb shows up to 10 in chat and others up to 20; the rest are whispered to the roller; at most 100).",
   "minecrafttweak.feature.dice_bot.game_system": "Game system",
   "minecrafttweak.feature.dice_bot.game_system.desc": "BCDice game system ID (Cthulhu, Cthulhu7th, SwordWorld2.5, DiceBot for common commands only, ...).",
   "minecrafttweak.feature.dice_bot.api_url": "BCDice-API URL",
@@ -380,5 +380,10 @@
   "minecrafttweak.feature.caramel_chat_fix.drop_open_key": "Remove the chat-open key character",
   "minecrafttweak.feature.caramel_chat_fix.drop_open_key.desc": "Removes the character of the key used to open the chat (such as T) from the chat box.",
   "minecrafttweak.feature.caramel_chat_fix.key_supplement": "Pass missing keys",
-  "minecrafttweak.feature.caramel_chat_fix.key_supplement.desc": "Linux X11 only. When the input method keeps BackSpace, Esc, Enter and similar keys so they don't work in the chat, passes them to Minecraft instead. Keys used while converting are not passed."
+  "minecrafttweak.feature.caramel_chat_fix.key_supplement.desc": "Linux X11 only. When the input method keeps BackSpace, Esc, Enter and similar keys so they don't work in the chat, passes them to Minecraft instead. Keys used while converting are not passed.",
+  "minecrafttweak.feature.dice_bot.dice_sound": "Dice sound",
+  "minecrafttweak.feature.dice_bot.dice_sound.desc": "Plays a sound when dice are rolled. One die and two or more dice (also rccb and repeats) have different sounds. Nearby players with this mod hear it too.",
+  "minecrafttweak.feature.dice_bot.sound_cooldown": "Sound cooldown (seconds)",
+  "minecrafttweak.feature.dice_bot.sound_cooldown.desc": "Time before the same player's dice sound plays again.",
+  "minecrafttweak.subtitle.dice_roll": "Dice roll"
 }

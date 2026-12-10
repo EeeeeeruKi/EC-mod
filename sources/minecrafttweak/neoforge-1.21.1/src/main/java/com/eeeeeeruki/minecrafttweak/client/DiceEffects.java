@@ -83,7 +83,7 @@ public final class DiceEffects {
     private static void spawnNow(JsonObject root) {
         Minecraft mc = Minecraft.getInstance();
         ClientLevel level = mc.level;
-        if (level == null || !root.has("d")) {
+        if (level == null) {
             return;
         }
         Vec3 eye = new Vec3(root.get("x").getAsDouble(), root.get("y").getAsDouble(), root.get("z").getAsDouble());
@@ -93,6 +93,17 @@ public final class DiceEffects {
             eye = thrower.getEyePosition();
             yaw = thrower.getYRot();
             pitch = thrower.getXRot();
+        }
+        if (root.has("snd")) {
+            int snd = root.get("snd").getAsInt();
+            String name = snd == 1 ? "dice.roll1" : "dice.roll2";
+            net.minecraft.sounds.SoundEvent event = net.minecraft.sounds.SoundEvent.createVariableRangeEvent(
+                    net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("minecrafttweak", name));
+            level.playLocalSound(eye.x, eye.y - 0.5, eye.z, event, net.minecraft.sounds.SoundSource.PLAYERS, 1f,
+                    0.95f + RANDOM.nextFloat() * 0.1f, false);
+        }
+        if (!root.has("d")) {
+            return;
         }
         float size = root.has("s") ? Math.max(0.2f, Math.min(2f, root.get("s").getAsFloat())) : 0.75f;
         float basePitch = Math.max(-30f, Math.min(pitch, 60f));

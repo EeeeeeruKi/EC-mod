@@ -141,6 +141,13 @@ def gen(t):
             rel = os.path.relpath(src, tree)
             if tree == MASTER and any(fnmatch.fnmatch(rel, g) for g in excludes):
                 continue
+            if os.path.splitext(f)[1].lower() in ('.ogg', '.png', '.wav', '.jar', '.zip'):
+                # 音や画像はそのまま写す
+                dst = os.path.join(out, rel)
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.copyfile(src, dst)
+                count += 1
+                continue
             text = process(open(src, encoding='utf-8').read(), env, rel)
             if text is None:
                 continue

@@ -42,6 +42,44 @@ public final class DiceThrow {
         MODDED.add(player.getUUID());
     }
 
+    /** 音: 0 なし / 1 ダイス1つ / 2 ダイス2つ以上・rccb */
+    public static final int SOUND_NONE = 0, SOUND_ONE = 1, SOUND_MANY = 2;
+    /** 人ごとの、最後に音を鳴らした時刻（ミリ秒）。多くなったら空にする。 */
+    private static final java.util.Map<UUID, Long> LAST_SOUND = java.util.Collections.synchronizedMap(new java.util.HashMap<>());
+
+    private static boolean soundEnabled() {
+        try {
+            return DiceBotFeature.INSTANCE != null && DiceBotFeature.INSTANCE.diceSound != null && DiceBotFeature.INSTANCE.diceSound.get();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private static long cooldownMs() {
+        try {
+            return (long) (DiceBotFeature.INSTANCE.soundCooldown.get() * 1000);
+        } catch (Exception e) {
+            return 3000;
+        }
+    }
+
+    /** クールダウン中でなければ鳴らす（鳴らすなら時刻を覚える）。 */
+    private static int soundFor(ServerPlayer thrower, int sound) {
+        if (sound == SOUND_NONE || !soundEnabled()) {
+            return SOUND_NONE;
+        }
+        long now = System.currentTimeMillis();
+        Long last = LAST_SOUND.get(thrower.getUUID());
+        if (last != null && now - last < cooldownMs()) {
+            return SOUND_NONE;
+        }
+        if (LAST_SOUND.size() > 1024) {
+            LAST_SOUND.clear();
+        }
+        LAST_SOUND.put(thrower.getUUID(), now);
+        return sound;
+    }
+
     private static boolean enabled() {
         try {
             return DiceBotFeature.INSTANCE != null && DiceBotFeature.INSTANCE.diceEffect != null && DiceBotFeature.INSTANCE.diceEffect.get();
@@ -96,9 +134,13 @@ public final class DiceThrow {
     }
 
     /** ダイスを投げる（サーバーのメインスレッドで呼ぶ）。size はブロック単位の大きさ。 */
-    public static void send(MinecraftServer server, ServerPlayer thrower, List<int[]> dice, float size) {
+    public static void send(MinecraftServer server, ServerPlayer thrower, List<int[]> dice, float size, int sound) {
 //#if DICE_FX
-        if (dice.isEmpty() || !enabled()) {
+        if (!enabled() || dice.isEmpty()) {
+            dice = List.of();
+        }
+        int snd = soundFor(thrower, sound);
+        if (dice.isEmpty() && snd == SOUND_NONE) {
             return;
         }
         JsonObject root = new JsonObject();
@@ -118,6 +160,9 @@ public final class DiceThrow {
             list.add(d);
         }
         root.add("d", list);
+        if (snd != SOUND_NONE) {
+            root.addProperty("snd", snd);
+        }
         byte[] data = root.toString().getBytes(StandardCharsets.UTF_8);
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             // このMODが入っている人（ホストの設定をたずねてきた人）と、1人プレイ・LAN を開いている本人

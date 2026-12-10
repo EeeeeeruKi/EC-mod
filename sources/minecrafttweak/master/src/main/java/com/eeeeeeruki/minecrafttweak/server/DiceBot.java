@@ -71,6 +71,17 @@ public final class DiceBot {
         }
     }
 
+    /** 繰り返し「x5 1d20」の「x5」 */
+    private static final Pattern REPEAT = Pattern.compile("^[xX](\\d{1,4})$");
+    /** チャットに出す回数の上限（それより後は振った人にささやく） */
+    private static final int RCCB_PUBLIC = 10, ROLL_PUBLIC = 20;
+    /** 繰り返しの回数の上限（BCDice と同じ） */
+    private static final int MAX_REPEAT = 100;
+    /** 1行に並べる回数（rccb 以外） */
+    private static final int PER_LINE = 3;
+    /** 投げて見せる rccb の回数（100面ダイスは大きいので） */
+    private static final int RCCB_THROWN = 4;
+
     /** チャットが送られたとき（サーバーのメインスレッド）。 */
     public static void onChat(ServerPlayer player, String message) {
         if (!enabled() || message == null) {
@@ -80,22 +91,50 @@ public final class DiceBot {
         if (text.isEmpty()) {
             return;
         }
-        String command = text.split("\\s+", 2)[0];
+        String[] words = text.split("\\s+", 3);
+        String command = words[0];
+        int times = 1;
+        java.util.regex.Matcher rep = REPEAT.matcher(command);
+        if (rep.matches() && words.length >= 2) {
+            times = Integer.parseInt(rep.group(1));
+            if (times < 1) {
+                return;
+            }
+            times = Math.min(times, MAX_REPEAT);
+            command = words[1];
+        }
         MinecraftServer server = player.getServer();
         if (server == null) {
             return;
         }
         if (command.equalsIgnoreCase("rccb")) {
-            int[] rolls = new int[2];
-            String result = rccb(rolls);
+            int n = times;
+            java.util.List<String> results = new java.util.ArrayList<>();
+            java.util.List<int[]> dice = new java.util.ArrayList<>();
+            for (int k = 0; k < n; k++) {
+                int[] rolls = new int[2];
+                results.add(rccb(rolls));
+                if (k < Math.min(RCCB_THROWN, RCCB_PUBLIC)) {
+                    // 100面ダイスを2つ（成功値と判定）、1ブロックくらいの大きさで投げる
+                    dice.add(new int[]{100, rolls[0], DiceThrow.D100});
+                    dice.add(new int[]{100, rolls[1], DiceThrow.D100});
+                }
+            }
             long sentAt = System.currentTimeMillis();
             POOL.submit(() -> afterChat(server, sentAt, () -> {
-                broadcast(server, player, Component.literal(result));
-                // 100面ダイスを2つ（成功値と判定）、1ブロックくらいの大きさで投げる
-                java.util.List<int[]> dice = new java.util.ArrayList<>();
-                dice.add(new int[]{100, rolls[0], DiceThrow.D100});
-                dice.add(new int[]{100, rolls[1], DiceThrow.D100});
-                DiceThrow.send(server, player, dice, 1.0f);
+                if (n == 1) {
+                    broadcast(server, player, Component.literal(results.get(0)));
+                } else {
+                    for (int k = 0; k < n; k++) {
+                        Component line = Component.literal(numbered(k) + results.get(k));
+                        if (k < RCCB_PUBLIC) {
+                            broadcast(server, player, line);
+                        } else {
+                            whisper(player, line);
+                        }
+                    }
+                }
+                DiceThrow.send(server, player, dice, 1.0f, DiceThrow.SOUND_MANY);
             }));
             return;
         }
@@ -104,25 +143,77 @@ public final class DiceBot {
         }
         String system = system();
         String api = api();
+        String cmd = command;
+        int n = times;
         long sentAt = System.currentTimeMillis();
         POOL.submit(() -> {
             try {
-                JsonObject result = roll(api, system, command);
-                if (result == null || !result.has("ok") || !result.get("ok").getAsBoolean() || !result.has("text")) {
+                java.util.List<JsonObject> results = rollMany(api, system, cmd, n);
+                JsonObject first = results.get(0);
+                if (!ok(first)) {
                     return; // コマンドではなかった
                 }
-                String out = result.get("text").getAsString();
-                boolean secret = result.has("secret") && result.get("secret").getAsBoolean();
+                boolean secret = false;
+                java.util.List<String> texts = new java.util.ArrayList<>();
+                for (JsonObject r : results) {
+                    if (!ok(r)) {
+                        texts.add("?");
+                        continue;
+                    }
+                    secret |= r.has("secret") && r.get("secret").getAsBoolean();
+                    texts.add(r.get("text").getAsString());
+                }
+                boolean isSecret = secret;
                 afterChat(server, sentAt, () -> {
-                    if (secret) {
-                        player.sendSystemMessage(prefix().append(Component.translatableWithFallback(
-                                "minecrafttweak.dicebot.secret_self", "(シークレット) %s", out)));
+                    if (n == 1) {
+                        String out = texts.get(0);
+                        if (isSecret) {
+                            player.sendSystemMessage(prefix().append(Component.translatableWithFallback(
+                                    "minecrafttweak.dicebot.secret_self", "(シークレット) %s", out)));
+                            broadcast(server, null, Component.translatableWithFallback("minecrafttweak.dicebot.secret_others",
+                                    "%s がシークレットダイスを振りました", player.getDisplayName()));
+                        } else {
+                            broadcast(server, player, Component.literal(out));
+                            int count = randCount(first);
+                            DiceThrow.send(server, player, DiceThrow.fromRands(first), 0.75f,
+                                    count <= 1 ? DiceThrow.SOUND_ONE : DiceThrow.SOUND_MANY);
+                        }
+                        return;
+                    }
+                    // 繰り返し: 1行に3回ずつ。上限より後は振った人にささやく
+                    for (int start = 0; start < n; start += PER_LINE) {
+                        boolean pub = !isSecret && start < ROLL_PUBLIC;
+                        int end = Math.min(n, start + PER_LINE);
+                        if (pub) {
+                            end = Math.min(end, ROLL_PUBLIC);
+                        }
+                        StringBuilder sb = new StringBuilder();
+                        for (int k = start; k < end; k++) {
+                            if (k > start) {
+                                sb.append("   ");
+                            }
+                            sb.append(numbered(k)).append(shortResult(texts.get(k)));
+                        }
+                        if (pub) {
+                            broadcast(server, player, Component.literal(sb.toString()));
+                        } else if (isSecret) {
+                            player.sendSystemMessage(prefix().append(Component.translatableWithFallback(
+                                    "minecrafttweak.dicebot.secret_self", "(シークレット) %s", sb.toString())));
+                        } else {
+                            whisper(player, Component.literal(sb.toString()));
+                        }
+                        start = end - PER_LINE;
+                    }
+                    if (isSecret) {
                         broadcast(server, null, Component.translatableWithFallback("minecrafttweak.dicebot.secret_others",
                                 "%s がシークレットダイスを振りました", player.getDisplayName()));
-                    } else {
-                        broadcast(server, player, Component.literal(out));
-                        DiceThrow.send(server, player, DiceThrow.fromRands(result), 0.75f);
+                        return;
                     }
+                    java.util.List<int[]> dice = new java.util.ArrayList<>();
+                    for (int k = 0; k < Math.min(n, ROLL_PUBLIC); k++) {
+                        dice.addAll(DiceThrow.fromRands(results.get(k)));
+                    }
+                    DiceThrow.send(server, player, dice, 0.75f, DiceThrow.SOUND_MANY);
                 });
             } catch (Exception e) {
                 MinecraftTweak.LOGGER.debug("minEcraft twEEk: BCDice request failed", e);
@@ -131,6 +222,35 @@ public final class DiceBot {
                         .withStyle(ChatFormatting.RED)));
             }
         });
+    }
+
+    private static boolean ok(JsonObject result) {
+        return result != null && result.has("ok") && result.get("ok").getAsBoolean() && result.has("text");
+    }
+
+    private static int randCount(JsonObject result) {
+        return result.has("rands") && result.get("rands").isJsonArray() ? result.getAsJsonArray("rands").size() : 0;
+    }
+
+    /** 「3回目:」 */
+    private static String numbered(int index) {
+        return (index + 1) + "回目: ";
+    }
+
+    /** 繰り返しのときは、頭の「(1D20) ＞ 」を省いて短くする。 */
+    private static String shortResult(String text) {
+        String t = text.replace('\n', ' ').strip();
+        int arrow = t.indexOf('＞');
+        if (t.startsWith("(") && arrow > 0 && arrow + 1 < t.length()) {
+            return t.substring(arrow + 1).strip();
+        }
+        return t;
+    }
+
+    /** 「BCDice があなたにささやきました」の形で、振った人にだけ見せる。 */
+    private static void whisper(ServerPlayer player, Component body) {
+        player.sendSystemMessage(Component.translatable("commands.message.display.incoming", Component.literal("BCDice"), body)
+                .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
     }
 
     /** 結果を出すまでに空ける時間（チャットの文がみんなの画面に出てから結果を出すため）。 */
@@ -209,6 +329,45 @@ public final class DiceBot {
         String url = api + "/v2/game_system/" + URLEncoder.encode(system, StandardCharsets.UTF_8)
                 + "/roll?command=" + URLEncoder.encode(command, StandardCharsets.UTF_8);
         return get(url);
+    }
+
+    /** 同じコマンドを n 回振る（5回ずつまとめて送る）。順番はそのまま。 */
+    private static java.util.List<JsonObject> rollMany(String api, String system, String command, int n) throws Exception {
+        java.util.List<JsonObject> out = new java.util.ArrayList<>();
+        if (n == 1) {
+            out.add(roll(api, system, command));
+            return out;
+        }
+        HttpClient http = client();
+        String url = api + "/v2/game_system/" + URLEncoder.encode(system, StandardCharsets.UTF_8)
+                + "/roll?command=" + URLEncoder.encode(command, StandardCharsets.UTF_8);
+        for (int start = 0; start < n; start += 5) {
+            java.util.List<java.util.concurrent.CompletableFuture<HttpResponse<String>>> batch = new java.util.ArrayList<>();
+            for (int k = start; k < Math.min(n, start + 5); k++) {
+                HttpRequest request = HttpRequest.newBuilder(URI.create(url))
+                        .timeout(Duration.ofSeconds(10))
+                        .header("User-Agent", "minEcraft-twEEk (Minecraft mod; https://github.com/EeeeeeruKi/EC-mod)")
+                        .GET().build();
+                batch.add(http.sendAsync(request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8)));
+            }
+            for (java.util.concurrent.CompletableFuture<HttpResponse<String>> f : batch) {
+                HttpResponse<String> response = f.get(15, java.util.concurrent.TimeUnit.SECONDS);
+                if (response.statusCode() >= 500) {
+                    throw new IllegalStateException("HTTP " + response.statusCode());
+                }
+                JsonObject o;
+                try {
+                    o = JsonParser.parseString(response.body()).getAsJsonObject();
+                } catch (Exception e) {
+                    o = null;
+                }
+                out.add(o);
+            }
+            if (start == 0 && !ok(out.get(0))) {
+                return out; // コマンドではなかった
+            }
+        }
+        return out;
     }
 
     /** そのゲームシステムのコマンドの正規表現。まだなら共通のものを使いながら、裏でもらいに行く。 */
