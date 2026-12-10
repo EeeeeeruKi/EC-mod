@@ -3276,6 +3276,396 @@
       "summary": "Quark にない小さな改善をたくさん詰め込んでいくためのMODです（Quark があれば連携します。なくても動きます）。機能は最初はすべてオフで、ひとつずつオンにできます。このMOD・Quark・バニラ・Sodium の設定を、短い設定コードでまとめてやりとりできます。",
       "versions": [
         {
+          "version": "1.25.0",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-neoforge/minecrafttweak-neoforge-1.21.1-1.25.0.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.1-1.25.0.jar",
+          "sha256": "099de7235e8d1fa2e99755b48f9cb15a445c12089214f8af9e3e0c01c8c35496",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-forge/minecrafttweak-forge-1.20.1-1.25.0.jar",
+          "fileName": "minecrafttweak-forge-1.20.1-1.25.0.jar",
+          "sha256": "f0c98cbeeeb8d168bc42080bd7fa3711ffd4478eba5b0463f6c0db1f832458e0",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-forge/minecrafttweak-forge-1.18.2-1.25.0.jar",
+          "fileName": "minecrafttweak-forge-1.18.2-1.25.0.jar",
+          "sha256": "9faa6d6eca6a3777202c42f26ccb355d27321b10ca21357a4352589c3049f30e",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "1.21.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-forge/minecrafttweak-forge-1.21.1-1.25.0.jar",
+          "fileName": "minecrafttweak-forge-1.21.1-1.25.0.jar",
+          "sha256": "2565694c0c8a4a60f389a5239ea53563d197ab4d775936458f56835c1e559c63",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "1.21.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-fabric/minecrafttweak-fabric-1.21.1-1.25.0.jar",
+          "fileName": "minecrafttweak-fabric-1.21.1-1.25.0.jar",
+          "sha256": "e66f5a96c7885ef7a172692a5b0ee4a8f183fc54f5bc376f7a010c1d3036a389",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "1.20.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-fabric/minecrafttweak-fabric-1.20.1-1.25.0.jar",
+          "fileName": "minecrafttweak-fabric-1.20.1-1.25.0.jar",
+          "sha256": "bd2eaa344c0eef28d5ca1971cf34c2ddc68bab099305c927c816b8fdc460e20d",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "1.20.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-neoforge/minecrafttweak-neoforge-1.20.4-1.25.0.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.4-1.25.0.jar",
+          "sha256": "7dfed7eb0e2f360e4244eaf292d7b623d3fc827522d98859dc3e56575e6ca421",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "1.20.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-forge/minecrafttweak-forge-1.20.4-1.25.0.jar",
+          "fileName": "minecrafttweak-forge-1.20.4-1.25.0.jar",
+          "sha256": "60b813d76fdc50b8b4bcbae15f2d7b06326e91866bffd65841fc8427c79c2d21",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "1.20.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-fabric/minecrafttweak-fabric-1.20.4-1.25.0.jar",
+          "fileName": "minecrafttweak-fabric-1.20.4-1.25.0.jar",
+          "sha256": "f154ccdc08848bf71d205e7be26749fc6152123efc480118bb2c3854c47c3d24",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "1.19.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.4-forge/minecrafttweak-forge-1.19.4-1.25.0.jar",
+          "fileName": "minecrafttweak-forge-1.19.4-1.25.0.jar",
+          "sha256": "1f59f01d0d1f0e59d7ebad765e56efe26bdc68135547f381f021fc6ee47a07ae",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "1.19.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.4-fabric/minecrafttweak-fabric-1.19.4-1.25.0.jar",
+          "fileName": "minecrafttweak-fabric-1.19.4-1.25.0.jar",
+          "sha256": "817c259c8c635d0dac0788eed5a5607ab1c8c71be450ae625aea2369c8b517d8",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "1.19.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.2-forge/minecrafttweak-forge-1.19.2-1.25.0.jar",
+          "fileName": "minecrafttweak-forge-1.19.2-1.25.0.jar",
+          "sha256": "169d36b826d6c703a7407bdd771da47c7faccac3bf50fd283569a92522888f0c",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "1.19.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.2-fabric/minecrafttweak-fabric-1.19.2-1.25.0.jar",
+          "fileName": "minecrafttweak-fabric-1.19.2-1.25.0.jar",
+          "sha256": "e17b02a3dc947b5438d28eff16933105ee90730633786bf3f3df59689d2eb0d9",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "1.18.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-fabric/minecrafttweak-fabric-1.18.2-1.25.0.jar",
+          "fileName": "minecrafttweak-fabric-1.18.2-1.25.0.jar",
+          "sha256": "cd5a814836aa877b26810a65148ac854b68931361771f711f9ec0aaf124cbea0",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "1.21.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-neoforge/minecrafttweak-neoforge-1.21.4-1.25.0.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.4-1.25.0.jar",
+          "sha256": "9dd3a5a69997fe1b17ec57db3bbb95fa35b9a50ac5b0ecf581ae663e2c131843",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "1.21.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-forge/minecrafttweak-forge-1.21.4-1.25.0.jar",
+          "fileName": "minecrafttweak-forge-1.21.4-1.25.0.jar",
+          "sha256": "68e7ce100a0c8e23bd445c51e3360f9d40eb95d525061bdb3fa8c8f57cc32617",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "1.21.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-fabric/minecrafttweak-fabric-1.21.4-1.25.0.jar",
+          "fileName": "minecrafttweak-fabric-1.21.4-1.25.0.jar",
+          "sha256": "39068f99f0d8938539a4ae7409e1b2d2b88fa9155fe15262836ffbeee65e68fd",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "1.20.6",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-neoforge/minecrafttweak-neoforge-1.20.6-1.25.0.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.6-1.25.0.jar",
+          "sha256": "f7b2cbc3dca1f3355189cb2d19053b4f4a09821ef7a0955993bd5ce44e776ab9",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "1.20.6",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-forge/minecrafttweak-forge-1.20.6-1.25.0.jar",
+          "fileName": "minecrafttweak-forge-1.20.6-1.25.0.jar",
+          "sha256": "bd4f0a3ad86a01aaed22d3d6564c00ed62f613dffdc2d9a3f1788d9b7f6ed818",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "1.20.6",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-fabric/minecrafttweak-fabric-1.20.6-1.25.0.jar",
+          "fileName": "minecrafttweak-fabric-1.20.6-1.25.0.jar",
+          "sha256": "adbcb38b3491a0f54125b3020f3c6d63bec994afd21c66609c4690fad03d5f63",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "1.21.8",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-neoforge/minecrafttweak-neoforge-1.21.8-1.25.0.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.8-1.25.0.jar",
+          "sha256": "29992e633f8d4c9861cf237cf077c552d405910cda6c6fab4a2b108bb6bd6411",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "1.21.8",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-forge/minecrafttweak-forge-1.21.8-1.25.0.jar",
+          "fileName": "minecrafttweak-forge-1.21.8-1.25.0.jar",
+          "sha256": "7faf4fee0c1ae15e23b3879e2596fb501058af46aa65ce79ef2886e9544d20d3",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "1.21.8",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-fabric/minecrafttweak-fabric-1.21.8-1.25.0.jar",
+          "fileName": "minecrafttweak-fabric-1.21.8-1.25.0.jar",
+          "sha256": "3360ac9632dca482ec0fb0a74ac94cfb12ee0c263f5f02cf64dd5aea2f325f31",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "1.21.11",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-neoforge/minecrafttweak-neoforge-1.21.11-1.25.0.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.11-1.25.0.jar",
+          "sha256": "9bb2d5be36dcf62bbe00b8a34ab6e22d5c64f635bbdf745af16dbf6903b9350b",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "1.21.11",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-forge/minecrafttweak-forge-1.21.11-1.25.0.jar",
+          "fileName": "minecrafttweak-forge-1.21.11-1.25.0.jar",
+          "sha256": "b49278fac1b1b892dde5891268d4545519a737c5a6d369ef384b824c8a6ca4ee",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "1.21.11",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-fabric/minecrafttweak-fabric-1.21.11-1.25.0.jar",
+          "fileName": "minecrafttweak-fabric-1.21.11-1.25.0.jar",
+          "sha256": "94e3d8f0d753db0d3ef83f7601b823fb26c1962153bf886032f9cb67ca77bf2d",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "26.1.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-neoforge/minecrafttweak-neoforge-26.1.2-1.25.0.jar",
+          "fileName": "minecrafttweak-neoforge-26.1.2-1.25.0.jar",
+          "sha256": "2725642cb95dba427665af28ae40844ff32aee8cee362427c6003c5bc2590ce7",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "26.1.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-forge/minecrafttweak-forge-26.1.2-1.25.0.jar",
+          "fileName": "minecrafttweak-forge-26.1.2-1.25.0.jar",
+          "sha256": "05008839f36a325f30b5982c9f8c06f498209862e75a5022ebae47cb3866e64c",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "26.1.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-fabric/minecrafttweak-fabric-26.1.2-1.25.0.jar",
+          "fileName": "minecrafttweak-fabric-26.1.2-1.25.0.jar",
+          "sha256": "2a3b7a57173963e6e58346116ef1452aaabc94c0b23d1d5b48607d943c948a17",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "26.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-neoforge/minecrafttweak-neoforge-26.2-1.25.0.jar",
+          "fileName": "minecrafttweak-neoforge-26.2-1.25.0.jar",
+          "sha256": "c999587c89a610df5323f0d7a0968d82fc7bf0839711255daa7bebfa9cb357d9",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "26.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-forge/minecrafttweak-forge-26.2-1.25.0.jar",
+          "fileName": "minecrafttweak-forge-26.2-1.25.0.jar",
+          "sha256": "0fe1086b6a11fe29f2926588c89c5b61c9c0446d5ffe23595687c1119a559482",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "26.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-fabric/minecrafttweak-fabric-26.2-1.25.0.jar",
+          "fileName": "minecrafttweak-fabric-26.2-1.25.0.jar",
+          "sha256": "fead8d271c5e806ad2473ffb5e5ceb627daff19d5be15aaace5849f45ac6c06a",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "26.3",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-neoforge/minecrafttweak-neoforge-26.3-1.25.0.jar",
+          "fileName": "minecrafttweak-neoforge-26.3-1.25.0.jar",
+          "sha256": "2eaf4a55d59e3b9ca58790037e4b9ae5a61e5e8f59d3285135547957c705d171",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "26.3",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-forge/minecrafttweak-forge-26.3-1.25.0.jar",
+          "fileName": "minecrafttweak-forge-26.3-1.25.0.jar",
+          "sha256": "ed03fefb14e49b09e5df695702183016bcaa93bedfda6f9d0a2021bf1463ad2d",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "26.3",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-fabric/minecrafttweak-fabric-26.3-1.25.0.jar",
+          "fileName": "minecrafttweak-fabric-26.3-1.25.0.jar",
+          "sha256": "1b858f30272d42a283d893434e3308b4c218cc1776a61f6454affc1037f70c81",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "1.16.5",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.16.5-forge/minecrafttweak-forge-1.16.5-1.25.0.jar",
+          "fileName": "minecrafttweak-forge-1.16.5-1.25.0.jar",
+          "sha256": "3977c74f7648dc8da521cfb0dd1ef3845ede262d6ddf0b161fdb2507f35972eb",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "1.16.5",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.16.5-fabric/minecrafttweak-fabric-1.16.5-1.25.0.jar",
+          "fileName": "minecrafttweak-fabric-1.16.5-1.25.0.jar",
+          "sha256": "1ed20c10111073339ca02730fdf38b7b84f63ee57fffa7dbd148a6316ba82003",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "1.12.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.12.2-forge/minecrafttweak-forge-1.12.2-1.25.0.jar",
+          "fileName": "minecrafttweak-forge-1.12.2-1.25.0.jar",
+          "sha256": "e68e7de679d61cee2b2a4cf81d30ee1c6642a0152836f7738e6fa0ed7bb54995",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
+          "version": "1.25.0",
+          "mc": "26.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.4-fabric/minecrafttweak-fabric-26.4-1.25.0.jar",
+          "fileName": "minecrafttweak-fabric-26.4-1.25.0.jar",
+          "sha256": "23060f95c609817f352a3b3dce19395bbdfb33527befeb176aa0b154ea9f43d8",
+          "changelog": "意見箱（設定画面の左下から、バグ報告や意見を送れます）、設定のホームのサーバー/クライアント分け、Fabric 26.4 対応、カスタムクールダウンをサーバーが決めるように、caramelChat の修正（最初はオフ）を追加しました。NeoForge 1.21.1 では、BCDice のダイスを投げる見た目・ダイスの音・繰り返しロール（x5 1d20 など）と、チャットの追加機能（右クリックメニュー、選んでコピー、メッセージの削除、URL、コマンドの色、**太字**・*斜体*・-# の補足）も使えます。",
+          "released": "2026-12-10"
+        },
+        {
           "version": "1.24.1",
           "mc": "1.21.1",
           "loader": "neoforge",
