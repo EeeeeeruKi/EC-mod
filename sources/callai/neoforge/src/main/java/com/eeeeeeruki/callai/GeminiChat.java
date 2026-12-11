@@ -154,6 +154,7 @@ public final class GeminiChat {
                 + "今あなたは、サーバーのコンソールやコマンド（" + who + "）から話しかけられています。"
                 + "返事はサーバーのチャットで全員に見えるので、短く（3文くらいまで）してください。"
                 + "マークダウン（**や#や箇条書き）は使わず、普通の文章で書いてください。相手と同じ言語で返事してください。";
+        system = TweakChatBridge.apply(system);
         List<String> shared = Memory.server(server);
         if (!shared.isEmpty()) system = system + "\n\n【あなたの記憶】\n- " + String.join("\n- ", shared);
         JsonObject body = GeminiClient.buildBody(system, List.of(new GeminiClient.Turn(true, message)), (byte[]) null,
@@ -336,6 +337,8 @@ public final class GeminiChat {
                     ? "」とチャットで話しています。返事はサーバーの全員に見えます。\n"
                     : "」とささやき（/tell）で話しています。\n");
         }
+        // minEcraft twEEk のチャットの追加機能があれば、**太字** などの書き方を教える
+        prompt = TweakChatBridge.apply(prompt);
         JsonArray decls = new JsonArray();
         if (!lite && memoryTool && auto) decls.add(Memory.declaration());
         if (!lite && cmds) decls.addAll(CommandRunner.declarations());
