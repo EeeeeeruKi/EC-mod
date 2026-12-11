@@ -1,0 +1,11 @@
+name: CallAI
+version: '${version}'
+main: com.eeeeeeruki.callai.CallAI
+api-version: '26.4'
+description: /tell @ai でAI（Gemini・OpenAI互換・Claude）と話せます。
+author: EeeeeeruKi
+website: https://eeeeeeruki.github.io/EC-mod/
+permissions:
+  callai.admin:
+    description: Call AI の設定（/ai provider・/ai search など）を変えられます。
+    default: op

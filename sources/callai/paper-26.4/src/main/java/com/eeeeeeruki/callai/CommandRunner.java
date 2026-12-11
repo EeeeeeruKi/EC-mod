@@ -1,0 +1,328 @@
+package com.eeeeeeruki.callai;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Locale;
+import java.util.Set;
+
+/**
+ * Geminiが頼んだコマンドを、話しかけたプレイヤーとして実行します。
+ * 権限は「そのプレイヤーの権限」と設定の上限の低い方です。
+ */
+public final class CommandRunner {
+    public static final String TOOL_NAME = "run_command";
+
+    public static final String DEFAULT_BLOCKED =
+            "stop,op,deop,ban,ban-ip,pardon,pardon-ip,whitelist,save-off,save-on,save-all,debug,perf,jfr,publish,transfer,ai,gemini";
+
+    /** 実行の結果をプレイヤーの画面に出す最大行数 */
+    private static final int MAX_SHOWN_LINES = 5;
+    /** Geminiに返す結果の最大文字数 */
+    private static final int MAX_OUTPUT_CHARS = 2000;
+
+    public enum Mode { ALL, DO, OFF }
+
+    private CommandRunner() {}
+
+    public static Mode mode() {
+        String m = GeminiConfig.COMMAND_MODE.get().trim().toLowerCase(Locale.ROOT);
+        return switch (m) {
+            case "do" -> Mode.DO;
+            case "off" -> Mode.OFF;
+            default -> Mode.ALL;
+        };
+    }
+
+    /** /ai do のとき true。それ以外（/tell・チャット）は false */
+    public static boolean allowed(boolean viaDo) {
+        Mode m = mode();
+        return m == Mode.ALL || (m == Mode.DO && viaDo);
+    }
+
+    /** このプレイヤーのために実行するときの権限レベル */
+    public static int levelFor(ServerPlayer player) {
+        int own = player.permissionLevel();
+        return Math.max(0, Math.min(own, GeminiConfig.COMMAND_MAX_LEVEL.get()));
+    }
+
+    // ------------------------------------------------------------------
+    // 禁止リスト
+    // ------------------------------------------------------------------
+
+    public static Set<String> blocked() {
+        Set<String> set = new LinkedHashSet<>();
+        for (String s : GeminiConfig.BLOCKED_COMMANDS.get().split(",")) {
+            String n = normalizeName(s);
+            if (!n.isEmpty()) set.add(n);
+        }
+        return set;
+    }
+
+    public static boolean block(String name) {
+        Set<String> set = blocked();
+        boolean added = set.add(normalizeName(name));
+        saveBlocked(set);
+        return added;
+    }
+
+    public static boolean unblock(String name) {
+        Set<String> set = blocked();
+        boolean removed = set.remove(normalizeName(name));
+        saveBlocked(set);
+        return removed;
+    }
+
+    private static void saveBlocked(Set<String> set) {
+        GeminiConfig.BLOCKED_COMMANDS.set(String.join(",", set));
+        GeminiConfig.BLOCKED_COMMANDS.save();
+    }
+
+    private static String normalizeName(String s) {
+        String n = s.trim().toLowerCase(Locale.ROOT);
+        if (n.startsWith("/")) n = n.substring(1);
+        if (n.startsWith("minecraft:")) n = n.substring("minecraft:".length());
+        return n;
+    }
+
+    /** 禁止されているコマンドが入っていれば、その名前を返します（execute ... run の後ろも見ます） */
+    static String findBlocked(String command) {
+        Set<String> set = blocked();
+        List<String> tokens = Arrays.asList(command.trim().split("\\s+"));
+        for (int i = 0; i < tokens.size(); i++) {
+            if (i == 0 || tokens.get(i - 1).equalsIgnoreCase("run")) {
+                String name = normalizeName(tokens.get(i));
+                if (set.contains(name) || name.equals("ai") || name.equals("gemini")) return name;
+            }
+        }
+        return null;
+    }
+
+    // ------------------------------------------------------------------
+    // Geminiに渡す説明
+    // ------------------------------------------------------------------
+
+    /** Geminiに渡す関数の宣言 */
+    public static JsonArray declarations() {
+        JsonObject command = new JsonObject();
+        command.addProperty("type", "string");
+        command.addProperty("description",
+                "実行するMinecraft（Java版）のコマンド。先頭の / は付けない。例: time set day / give @s minecraft:bread 16 / tp @s 0 80 0");
+        JsonObject props = new JsonObject();
+        props.add("command", command);
+        JsonArray required = new JsonArray();
+        required.add("command");
+        JsonObject params = new JsonObject();
+        params.addProperty("type", "object");
+        params.add("properties", props);
+        params.add("required", required);
+
+        JsonObject fn = new JsonObject();
+        fn.addProperty("name", TOOL_NAME);
+        fn.addProperty("description",
+                "話しかけてきたプレイヤーとして、Minecraftのサーバーでコマンドを1つ実行し、実行結果のメッセージを返す。");
+        fn.add("parameters", params);
+
+        JsonArray arr = new JsonArray();
+        arr.add(fn);
+        return arr;
+    }
+
+    /** systemPrompt の後ろに付ける、コマンドについての説明 */
+    public static String promptAddendum(ServerPlayer player) {
+        int level = levelFor(player);
+        String levelText = switch (level) {
+            case 0 -> "0（一般のプレイヤーと同じ。/time や /give などのOP用のコマンドは使えません）";
+            case 1 -> "1";
+            case 2 -> "2（OP相当。/time /weather /give /tp /gamemode /effect /summon などが使えます）";
+            default -> level + "（管理者）";
+        };
+        return "\n\n【コマンドの実行】あなたは run_command ツールで、Minecraftのコマンドを実行できます。"
+                + "コマンドはプレイヤー「" + player.getGameProfile().getName() + "」として実行され、権限レベルは " + levelText + " です。"
+                + "権限が足りないコマンドは失敗します。"
+                + "プレイヤーに頼まれた時や、頼まれたことをするのに必要な時だけ使ってください。"
+                + "コマンドは先頭の / を付けずに書いてください。@s はこのプレイヤー、~ ~ ~ はこのプレイヤーの今の位置です。"
+                + "1回の話しかけで実行できるのは " + GeminiConfig.MAX_COMMANDS.get() + " 個までです。"
+                + "実行結果を確かめてから、何をしたかを短く伝えてください。失敗したら、その理由を伝えてください。"
+                + "同じコマンドを何度も実行しないでください。頼まれたことができたら、それ以上コマンドは使わずに返事を書いてください。"
+                + "サーバーを止める、ほかのプレイヤーの物を壊す・奪うなど、迷惑になることは頼まれてもしないでください。";
+    }
+
+    // ------------------------------------------------------------------
+    // 実行（サーバーのスレッドで呼んでください）
+    // ------------------------------------------------------------------
+
+    public static JsonObject run(ServerPlayer player, String rawCommand, String botName) {
+        JsonObject result = new JsonObject();
+        String command = rawCommand == null ? "" : rawCommand.trim();
+        while (command.startsWith("/")) command = command.substring(1).trim();
+
+        if (command.isEmpty()) {
+            result.addProperty("success", false);
+            result.addProperty("output", "コマンドが空です。");
+            return result;
+        }
+        if (command.toLowerCase(Locale.ROOT).matches("(?s).*@ai(?![a-z0-9_]).*")) {
+            result.addProperty("success", false);
+            result.addProperty("output", "@ai を使うコマンドは実行できません。");
+            return result;
+        }
+        String blockedName = findBlocked(command);
+        if (blockedName != null) {
+            player.sendSystemMessage(Component.literal(botName + "が /" + command + " を実行しようとしましたが、/" + blockedName
+                            + " は禁止されているので止めました。")
+                    .withStyle(ChatFormatting.YELLOW));
+            result.addProperty("success", false);
+            result.addProperty("output", "/" + blockedName + " はこのサーバーの設定で禁止されているので、実行しませんでした。");
+            return result;
+        }
+
+        player.sendSystemMessage(Component.literal("⚙ " + botName + "がコマンドを実行しました: /" + command)
+                .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+        CallAI.LOGGER.info("[Call AI] {} が AI 経由で実行: /{}", player.getGameProfile().getName(), command);
+
+        Capture capture = new Capture(player);
+        String denied = deniedReason(player, command);
+        if (denied != null) {
+            capture.lines.add(denied);
+            capture.failed = true;
+        } else {
+            try {
+                runCaptured(player, command, capture);
+            } catch (Exception e) {
+                capture.lines.add("エラー: " + e.getMessage());
+                capture.failed = true;
+            }
+        }
+
+        String output = capture.lines.isEmpty() ? "（メッセージは出ませんでした）" : String.join("\n", capture.lines);
+        if (output.length() > MAX_OUTPUT_CHARS) output = output.substring(0, MAX_OUTPUT_CHARS) + "…";
+        result.addProperty("success", !capture.failed);
+        result.addProperty("output", output);
+        PENDING.put(result, new Pending(capture, capture.lines.size()));
+        return result;
+    }
+
+    private record Pending(Capture capture, int seen) {}
+
+    /** 実行したあとで、あとからメッセージが届くかもしれないコマンドの結果 */
+    private static final Map<JsonObject, Pending> PENDING =
+            java.util.Collections.synchronizedMap(new java.util.IdentityHashMap<>());
+
+    public static boolean pending(JsonObject result) {
+        return PENDING.containsKey(result);
+    }
+
+    /** 実行のあとから届いたメッセージを結果に足します（少し待ってから、サーバーのスレッドで呼んでください） */
+    public static void addLate(JsonObject result) {
+        Pending pd = PENDING.remove(result);
+        if (pd == null) return;
+        List<String> lines = pd.capture().lines;
+        if (lines.size() <= pd.seen()) return;
+        List<String> later = new ArrayList<>(lines.subList(pd.seen(), lines.size()));
+        String out = result.has("output") ? result.get("output").getAsString() : "";
+        if (out.startsWith("（メッセージは出ませんでした）")) out = "";
+        out = (out + "\n（あとから届いたメッセージ）\n" + String.join("\n", later)).trim();
+        if (out.length() > MAX_OUTPUT_CHARS) out = out.substring(0, MAX_OUTPUT_CHARS) + "…";
+        result.addProperty("output", out);
+    }
+
+    // ------------------------------------------------------------------
+    // Paper での実行
+    // ------------------------------------------------------------------
+
+    /** コマンドの名前（先頭と、execute ... run の後ろ）を全部返します */
+    private static List<String> rootNames(String command) {
+        List<String> names = new ArrayList<>();
+        List<String> tokens = Arrays.asList(command.trim().split("\\s+"));
+        for (int i = 0; i < tokens.size(); i++) {
+            if (i == 0 || tokens.get(i - 1).equalsIgnoreCase("run")) names.add(normalizeName(tokens.get(i)));
+        }
+        return names;
+    }
+
+    /** そのプレイヤーの権限と、設定の上限で使えないコマンドなら、その理由を返します */
+    static String deniedReason(ServerPlayer player, String command) {
+        org.bukkit.entity.Player p = player.bukkit();
+        int cap = levelFor(player);
+        for (String name : rootNames(command)) {
+            org.bukkit.command.Command cmd = org.bukkit.Bukkit.getCommandMap().getCommand(name);
+            if (cmd == null) return "/" + name + " というコマンドはありません。";
+            if (!cmd.testPermissionSilent(p)) return "/" + name + " を使う権限がありません。";
+            if (cap < 2 && !openToEveryone(cmd)) {
+                return "/" + name + " はOP用のコマンドなので、今の権限レベル（" + cap + "）では使えません。";
+            }
+        }
+        return null;
+    }
+
+    /** OP でなくても使えるコマンドなら true */
+    static boolean openToEveryone(org.bukkit.command.Command cmd) {
+        String perm = cmd.getPermission();
+        if (perm == null || perm.isBlank()) return true;
+        for (String one : perm.split(";")) {
+            org.bukkit.permissions.Permission pm = org.bukkit.Bukkit.getPluginManager().getPermission(one.trim());
+            if (pm != null && pm.getDefault() == org.bukkit.permissions.PermissionDefault.TRUE) return true;
+        }
+        return false;
+    }
+
+    /** バニラのコマンドなら true（execute ... run で動かせる） */
+    static boolean isVanilla(String name) {
+        org.bukkit.command.Command cmd = org.bukkit.Bukkit.getCommandMap().getCommand(name);
+        return cmd != null && cmd == org.bukkit.Bukkit.getCommandMap().getKnownCommands().get("minecraft:" + name);
+    }
+
+    /**
+     * バニラのコマンドは、結果を受け取れる送り主から「execute as プレイヤー at @s run …」で動かして、メッセージを集めます。
+     * プラグインのコマンドはプレイヤーとして動かします（結果のメッセージはプレイヤーの画面に出ます）。
+     */
+    private static void runCaptured(ServerPlayer player, String command, Capture capture) {
+        String first = rootNames(command).get(0);
+        org.bukkit.entity.Player p = player.bukkit();
+        if (isVanilla(first)) {
+            org.bukkit.command.CommandSender fb = org.bukkit.Bukkit.createCommandSender(capture::accept);
+            org.bukkit.Bukkit.dispatchCommand(fb, "execute as " + p.getUniqueId() + " at @s run " + command);
+        } else {
+            boolean ok = org.bukkit.Bukkit.dispatchCommand(p, command);
+            capture.lines.add(ok ? "（プラグインのコマンドなので、結果のメッセージは読めません。プレイヤーの画面には出ています）"
+                    : "コマンドを実行できませんでした。");
+            if (!ok) capture.failed = true;
+        }
+    }
+
+    /** コマンドの結果のメッセージを集めつつ、プレイヤーにも見せます */
+    private static final class Capture {
+        final ServerPlayer player;
+        final List<String> lines = java.util.Collections.synchronizedList(new ArrayList<>());
+        boolean failed;
+        int shown;
+
+        Capture(ServerPlayer player) {
+            this.player = player;
+        }
+
+        void accept(net.kyori.adventure.text.Component message) {
+            lines.add(net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(message));
+            if (isRed(message)) failed = true;
+            if (shown < MAX_SHOWN_LINES) {
+                shown++;
+                org.bukkit.entity.Player p = player.bukkit();
+                if (p.isOnline()) p.sendMessage(message);
+            }
+        }
+
+        private static boolean isRed(net.kyori.adventure.text.Component c) {
+            if (net.kyori.adventure.text.format.NamedTextColor.RED.equals(c.color())) return true;
+            for (net.kyori.adventure.text.Component ch : c.children()) {
+                if (net.kyori.adventure.text.format.NamedTextColor.RED.equals(ch.color())) return true;
+            }
+            return false;
+        }
+    }
+}

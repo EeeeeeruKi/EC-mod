@@ -1556,6 +1556,16 @@
       "summary": "/tell @ai でささやくと、AI（Google の Gemini か、OpenAI・Ollama・LM Studio などの OpenAI互換API）がささやき返してくれるMOD。頼めばコマンドも実行してくれます。",
       "versions": [
         {
+          "version": "2.12.1",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.21.1-neoforge/callai-neoforge-1.21.1-2.12.1.jar",
+          "fileName": "callai-neoforge-1.21.1-2.12.1.jar",
+          "sha256": "81cac2f9920f6702f83c3cb605c37e28d979a991e9e9fe5e966ba06c3533f660",
+          "changelog": "2.12.0 の NeoForge 版で消えてしまっていた、minEcraft twEEk のチャットの追加機能（**太字** など）との連携（2.11.2 で入ったもの）を戻しました。",
+          "released": "2026-12-12"
+        },
+        {
           "version": "2.12.0",
           "mc": "1.21.1",
           "loader": "neoforge",
