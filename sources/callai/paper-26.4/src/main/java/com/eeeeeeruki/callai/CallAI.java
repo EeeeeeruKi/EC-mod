@@ -36,6 +36,7 @@ public class CallAI extends org.bukkit.plugin.java.JavaPlugin implements org.buk
     @Override
     public void onEnable() {
         instance = this;
+        KeyLogFilter.install();
         getDataFolder().mkdirs();
         ModConfigSpec spec = GeminiConfig.SPEC; // 設定の項目を作る
         ModConfigSpec.load(new java.io.File(getDataFolder(), "config.yml"));

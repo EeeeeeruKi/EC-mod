@@ -201,6 +201,7 @@ public final class CommandRunner {
         }
 
         String output = capture.lines.isEmpty() ? "（メッセージは出ませんでした）" : String.join("\n", capture.lines);
+        if (capture.note != null) output = output + "\n" + capture.note;
         if (output.length() > MAX_OUTPUT_CHARS) output = output.substring(0, MAX_OUTPUT_CHARS) + "…";
         result.addProperty("success", !capture.failed);
         result.addProperty("output", output);
@@ -272,27 +273,34 @@ public final class CommandRunner {
         return false;
     }
 
-    /** バニラのコマンドなら true（execute ... run で動かせる） */
+    /** バニラのコマンドなら true（execute ... run で、プレイヤーとして動かせる） */
     static boolean isVanilla(String name) {
         org.bukkit.command.Command cmd = org.bukkit.Bukkit.getCommandMap().getCommand(name);
-        return cmd != null && cmd == org.bukkit.Bukkit.getCommandMap().getKnownCommands().get("minecraft:" + name);
+        if (cmd == null || cmd instanceof org.bukkit.command.PluginCommand) return false;
+        if (cmd.getClass().getName().contains("Vanilla")) return true;
+        return org.bukkit.Bukkit.getCommandMap().getKnownCommands().containsKey("minecraft:" + name);
     }
 
     /**
-     * バニラのコマンドは、結果を受け取れる送り主から「execute as プレイヤー at @s run …」で動かして、メッセージを集めます。
-     * プラグインのコマンドはプレイヤーとして動かします（結果のメッセージはプレイヤーの画面に出ます）。
+     * 結果を受け取れる送り主からコマンドを動かして、メッセージを集めます。
+     * バニラのコマンドは「execute as プレイヤー at @s run …」でプレイヤーとして、
+     * プラグインのコマンドはその送り主（コンソールと同じ扱い）として動かします。
+     * どちらも先に、話しかけた人の権限で使えるかを確かめています。
      */
     private static void runCaptured(ServerPlayer player, String command, Capture capture) {
         String first = rootNames(command).get(0);
         org.bukkit.entity.Player p = player.bukkit();
+        org.bukkit.command.CommandSender fb = org.bukkit.Bukkit.createCommandSender(capture::accept);
+        boolean ok;
         if (isVanilla(first)) {
-            org.bukkit.command.CommandSender fb = org.bukkit.Bukkit.createCommandSender(capture::accept);
-            org.bukkit.Bukkit.dispatchCommand(fb, "execute as " + p.getUniqueId() + " at @s run " + command);
+            ok = org.bukkit.Bukkit.dispatchCommand(fb, "execute as " + p.getUniqueId() + " at @s run " + command);
         } else {
-            boolean ok = org.bukkit.Bukkit.dispatchCommand(p, command);
-            capture.lines.add(ok ? "（プラグインのコマンドなので、結果のメッセージは読めません。プレイヤーの画面には出ています）"
-                    : "コマンドを実行できませんでした。");
-            if (!ok) capture.failed = true;
+            ok = org.bukkit.Bukkit.dispatchCommand(fb, command);
+            capture.note = "（プラグインのコマンドなので、プレイヤーとしてではなくサーバーとして実行しました）";
+        }
+        if (!ok && capture.lines.isEmpty()) {
+            capture.lines.add("コマンドを実行できませんでした。");
+            capture.failed = true;
         }
     }
 
@@ -302,6 +310,7 @@ public final class CommandRunner {
         final List<String> lines = java.util.Collections.synchronizedList(new ArrayList<>());
         boolean failed;
         int shown;
+        String note;
 
         Capture(ServerPlayer player) {
             this.player = player;
