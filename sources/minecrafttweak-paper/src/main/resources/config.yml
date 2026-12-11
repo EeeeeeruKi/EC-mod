@@ -1,0 +1,53 @@
+# minEcraft twEEk（Paper 版）の設定です。
+# どの機能も、最初はオフ（enabled: false）です。変えたら /tweak reload で読みなおせます。
+# twEEk を入れているプレイヤーには、ここの設定（サーバーで動く機能のオン/オフと詳細設定）が送られ、
+# プレイヤーの twEEk もこのサーバーの設定に合わせて動きます。
+features:
+  # 経験値オーブを吸い込むときの待ち時間（tick。バニラは 2）
+  xp_pickup:
+    enabled: false
+    delay: 0
+  # クールダウンの倍率（1.0 でそのまま、0.0 でなし）
+  # item: エンダーパール・盾などアイテムのクールダウン / weapon: 攻撃の溜め
+  # mob: mob の攻撃の間隔（Paper 版では使えません。twEEk の mod 版だけです）
+  custom_cooldown:
+    enabled: false
+    item: 1.0
+    weapon: 1.0
+    mob: 1.0
+  # 自然に湧く mob の数
+  custom_spawn:
+    enabled: false
+    hostile_only: false
+    multiplier: 1.0
+    near_player_multiplier: 1.0
+    near_player_radius: 32
+  # 256 文字より長いチャット・コマンド（twEEk を入れているプレイヤーだけ）
+  longer_chat:
+    enabled: false
+    max_length: 2048
+  # チャットの画像（twEEk を入れているプレイヤーが送ったものを、ほかのプレイヤーに中継します）
+  chat_images:
+    enabled: false
+    max_height: 60
+    max_upload_kb: 1024
+    load_links: true
+  # BCDice（チャットのダイスコマンドを BCDice-API で振ります）
+  dice_bot:
+    enabled: false
+    game_system: Cthulhu
+    api_url: https://bcdice.onlinesession.app
+    dice_effect: true
+    dice_sound: true
+    sound_cooldown: 3.0
+  # メンション（@プレイヤー・@OP・@everyone）
+  mention:
+    enabled: false
+  # チャットの追加機能（メッセージの削除など）
+  chat_extras:
+    enabled: false
+    menu: true
+    select: true
+    links: true
+    commands: true
+    markdown: true
