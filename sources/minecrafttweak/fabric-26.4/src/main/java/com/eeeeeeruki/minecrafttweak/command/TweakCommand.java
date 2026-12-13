@@ -37,9 +37,10 @@ public final class TweakCommand {
                     return 1;
                 }))
                 .then(Commands.literal("import")
-                        .then(Commands.argument("code", StringArgumentType.greedyString()).executes(ctx -> {
+                        // 26.4 では Brigadier の文字列引数がそのまま登録できなくなったので、バニラの StringArgument を使う
+                        .then(Commands.argument("code", net.minecraft.commands.arguments.StringArgument.greedyString()).executes(ctx -> {
                             CommandSourceStack source = ctx.getSource();
-                            TextSettings.Result result = TextSettings.apply(StringArgumentType.getString(ctx, "code"));
+                            TextSettings.Result result = TextSettings.apply(net.minecraft.commands.arguments.StringArgument.getString(ctx, "code"));
                             for (Component msg : result.messages()) {
                                 source.sendSuccess(() -> msg, true);
                             }

@@ -3568,6 +3568,17 @@
         {
           "version": "1.25.0",
           "build": 1,
+          "mc": "26.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.4-fabric/minecrafttweak-fabric-26.4-1.25.0-build1.jar",
+          "fileName": "minecrafttweak-fabric-26.4-1.25.0-build1.jar",
+          "sha256": "eabd5d2003adc5761ce57ecf0f2ad55ace2027f1ac5eff4c13bc067182360938",
+          "changelog": "Minecraft 26.4 で、ワールドを作る・入るときにこのMODのコマンドの登録で止まってしまう不具合を直しました（26.4 で変わった文字列の引数の書き方に合わせました）。版の数字は 1.25.0 のままで、Claude MOD Updater 1.9.0 以降で更新が届きます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.0",
+          "build": 1,
           "mc": "1.18.2",
           "loader": "forge",
           "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-forge/minecrafttweak-forge-1.18.2-1.25.0-build1.jar",
