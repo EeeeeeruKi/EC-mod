@@ -58,6 +58,12 @@ public class CustomSpawnFeature extends Feature {
         return true;
     }
 
+    /** サーバーで動く機能なので、ほかの人のサーバーでは自分の設定を使わず、サーバーにこのMODがなければ動かさない。 */
+    @Override
+    public boolean serverDecides() {
+        return true;
+    }
+
     @Override
     protected void addOptions(ModConfigSpec.Builder builder) {
         hostileOnly = boolOption(builder, "hostile_only", "Apply the spawn multiplier to hostile mobs only (off = all mobs).", false);

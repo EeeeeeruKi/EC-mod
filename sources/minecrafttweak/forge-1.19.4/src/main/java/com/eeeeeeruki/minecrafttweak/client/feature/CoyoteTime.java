@@ -61,7 +61,7 @@ public final class CoyoteTime {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
-        if (used || player.isOnGround() || airTicks == 0 || airTicks > CoyoteTimeFeature.INSTANCE.ticks.get()) {
+        if (used || player.isOnGround() || airTicks == 0 || airTicks > CoyoteTimeFeature.INSTANCE.currentTicks()) {
             return;
         }
         if (!mc.options.keyJump.isDown() || mc.screen != null) {

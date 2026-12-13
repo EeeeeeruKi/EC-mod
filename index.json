@@ -3566,6 +3566,396 @@
       "summary": "Quark にない小さな改善をたくさん詰め込んでいくためのMODです（Quark があれば連携します。なくても動きます）。機能は最初はすべてオフで、ひとつずつオンにできます。このMOD・Quark・バニラ・Sodium の設定を、短い設定コードでまとめてやりとりできます。",
       "versions": [
         {
+          "version": "1.25.1",
+          "mc": "26.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.4-fabric/minecrafttweak-fabric-26.4-1.25.1.jar",
+          "fileName": "minecrafttweak-fabric-26.4-1.25.1.jar",
+          "sha256": "601d926f8584f3241817948d1b0eec6e4e9d007205ee0d2fb81773d450574d6b",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "26.3",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-fabric/minecrafttweak-fabric-26.3-1.25.1.jar",
+          "fileName": "minecrafttweak-fabric-26.3-1.25.1.jar",
+          "sha256": "044e46ca7ed23324c03cd655664d01dbd288986a92189b31954b9e4b409f7756",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "26.3",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-forge/minecrafttweak-forge-26.3-1.25.1.jar",
+          "fileName": "minecrafttweak-forge-26.3-1.25.1.jar",
+          "sha256": "e24c65ccaeab706051f2ac9116cf5e0b508ccf3c042f13bd75d096ed40900e25",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "26.3",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-neoforge/minecrafttweak-neoforge-26.3-1.25.1.jar",
+          "fileName": "minecrafttweak-neoforge-26.3-1.25.1.jar",
+          "sha256": "10430328064e39f93c6ac1d3782381fd9083f7ebd700d77fefac007d2a148d5a",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "26.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-fabric/minecrafttweak-fabric-26.2-1.25.1.jar",
+          "fileName": "minecrafttweak-fabric-26.2-1.25.1.jar",
+          "sha256": "4004aee305308cc87cb3f42aca5536901242ddd4fc6f772d215169689bf3c8fd",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "26.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-forge/minecrafttweak-forge-26.2-1.25.1.jar",
+          "fileName": "minecrafttweak-forge-26.2-1.25.1.jar",
+          "sha256": "e9766369410405199f92398217ceb33d6887746e28013236121d4c72cd65c827",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "26.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-neoforge/minecrafttweak-neoforge-26.2-1.25.1.jar",
+          "fileName": "minecrafttweak-neoforge-26.2-1.25.1.jar",
+          "sha256": "67975ab5eb7b386d21a3cd17d43795cf9a983242b0cc69dbb8ef5b069dcb86c5",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "26.1.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-fabric/minecrafttweak-fabric-26.1.2-1.25.1.jar",
+          "fileName": "minecrafttweak-fabric-26.1.2-1.25.1.jar",
+          "sha256": "b6277fb6247dd1af4a4fa38688baf12cd33a396e60cba7a7490db85c3beee43c",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "26.1.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-forge/minecrafttweak-forge-26.1.2-1.25.1.jar",
+          "fileName": "minecrafttweak-forge-26.1.2-1.25.1.jar",
+          "sha256": "83de5ee1f8f48b09249bf0557b01f174af4e698da90560aef7d22345746a0aea",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "26.1.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-neoforge/minecrafttweak-neoforge-26.1.2-1.25.1.jar",
+          "fileName": "minecrafttweak-neoforge-26.1.2-1.25.1.jar",
+          "sha256": "4b8bfc0e509f0a5842331fb10fdc3081e3927705e92cd030f3599e2fa0a97fea",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "1.21.11",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-fabric/minecrafttweak-fabric-1.21.11-1.25.1.jar",
+          "fileName": "minecrafttweak-fabric-1.21.11-1.25.1.jar",
+          "sha256": "befa9c4aa48fbcb7f8f1178cb3309f7254571a956a8b9fc719e68bb6148bade1",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "1.21.11",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-forge/minecrafttweak-forge-1.21.11-1.25.1.jar",
+          "fileName": "minecrafttweak-forge-1.21.11-1.25.1.jar",
+          "sha256": "7c0e80ebf52df7f67a3df8a72d3b37a4d66f3c225f281f0878dcc4af130493f2",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "1.21.11",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-neoforge/minecrafttweak-neoforge-1.21.11-1.25.1.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.11-1.25.1.jar",
+          "sha256": "8ea9195ccef24f95bec74c69ca58e626303f1680b9452fbf79b389fbc2215777",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "1.21.8",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-fabric/minecrafttweak-fabric-1.21.8-1.25.1.jar",
+          "fileName": "minecrafttweak-fabric-1.21.8-1.25.1.jar",
+          "sha256": "14e7d37dfe1b6a470ed5df01d68a5a79298a8d9986d7d207894953c9621de412",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "1.21.8",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-forge/minecrafttweak-forge-1.21.8-1.25.1.jar",
+          "fileName": "minecrafttweak-forge-1.21.8-1.25.1.jar",
+          "sha256": "a251a41c232d9544336fe4834a6a66f49c2e9f05edf2f651426c0a23972a5670",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "1.21.8",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-neoforge/minecrafttweak-neoforge-1.21.8-1.25.1.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.8-1.25.1.jar",
+          "sha256": "d668556edb3304475981d507795bda736d22d620b3857c501e1a475524c01434",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "1.21.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-fabric/minecrafttweak-fabric-1.21.4-1.25.1.jar",
+          "fileName": "minecrafttweak-fabric-1.21.4-1.25.1.jar",
+          "sha256": "a68e930543abbb6c77c3ddfad44935fd6d6fb954e634da0aaed8d685c23f4a51",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "1.21.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-forge/minecrafttweak-forge-1.21.4-1.25.1.jar",
+          "fileName": "minecrafttweak-forge-1.21.4-1.25.1.jar",
+          "sha256": "1c87d5676b92390e5cb40d518e3bc7b115e3d7ff0b133fda4b1144c90cecce65",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "1.21.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-neoforge/minecrafttweak-neoforge-1.21.4-1.25.1.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.4-1.25.1.jar",
+          "sha256": "697bf96a9a16b78b737d4edf08eca03cfec6f7e23b67fb2ae7d43ced5f0bf155",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "1.21.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-fabric/minecrafttweak-fabric-1.21.1-1.25.1.jar",
+          "fileName": "minecrafttweak-fabric-1.21.1-1.25.1.jar",
+          "sha256": "95cbaaa64c1f68ba36ba225ef63211dd3f93db0b84506e4aee48f4f54b86ea4d",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "1.21.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-forge/minecrafttweak-forge-1.21.1-1.25.1.jar",
+          "fileName": "minecrafttweak-forge-1.21.1-1.25.1.jar",
+          "sha256": "03d2bdef3f4c96f7d10ec24a09436a0b69065e5f73c6761b661bce03601a3837",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-neoforge/minecrafttweak-neoforge-1.21.1-1.25.1.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.1-1.25.1.jar",
+          "sha256": "e596b6eac14253bab28993fd51c012f8891922959963eb98e467c0f2ae22232c",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "1.20.6",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-fabric/minecrafttweak-fabric-1.20.6-1.25.1.jar",
+          "fileName": "minecrafttweak-fabric-1.20.6-1.25.1.jar",
+          "sha256": "a48b91465b59d8ee697ed8cf6e993b3b899d057af4ff73c6ced34f9efa73f16f",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "1.20.6",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-forge/minecrafttweak-forge-1.20.6-1.25.1.jar",
+          "fileName": "minecrafttweak-forge-1.20.6-1.25.1.jar",
+          "sha256": "d9d397763d095722600e03efb466c51c7c01b8b4391b1d546e22001545628f41",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "1.20.6",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-neoforge/minecrafttweak-neoforge-1.20.6-1.25.1.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.6-1.25.1.jar",
+          "sha256": "0ded0a11bcf85ca06763590055fbcca462b1430a8bbf648f5b03dfdcbbc48ff1",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "1.20.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-fabric/minecrafttweak-fabric-1.20.4-1.25.1.jar",
+          "fileName": "minecrafttweak-fabric-1.20.4-1.25.1.jar",
+          "sha256": "8fdf17bb4ee988ae8ad132e63d1770137a4f01a74f89877cef0cafd87040a683",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "1.20.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-forge/minecrafttweak-forge-1.20.4-1.25.1.jar",
+          "fileName": "minecrafttweak-forge-1.20.4-1.25.1.jar",
+          "sha256": "833c04484668a4855a2bea4d4ff4cd43152bec2d33841640ece784e7457b879e",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "1.20.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-neoforge/minecrafttweak-neoforge-1.20.4-1.25.1.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.4-1.25.1.jar",
+          "sha256": "8f9737f2d1098e9f704bd37d948ec88ddf163e8c6965f430fca475618dd563f5",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "1.20.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-fabric/minecrafttweak-fabric-1.20.1-1.25.1.jar",
+          "fileName": "minecrafttweak-fabric-1.20.1-1.25.1.jar",
+          "sha256": "28ccc8a020fcd1b5c6fb72eb6a9e20378602acec28b4a0b92d1c3cf23c1758f5",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-forge/minecrafttweak-forge-1.20.1-1.25.1.jar",
+          "fileName": "minecrafttweak-forge-1.20.1-1.25.1.jar",
+          "sha256": "b0a4132bed40a44a777778aaa50664aa855aa7e5f7e95e47efe883dd66807519",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "1.19.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.4-fabric/minecrafttweak-fabric-1.19.4-1.25.1.jar",
+          "fileName": "minecrafttweak-fabric-1.19.4-1.25.1.jar",
+          "sha256": "08d9b8b7959f95bd9aafa2b574926644b1cb6530ef61891ab8da4c1c60713b5e",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "1.19.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.4-forge/minecrafttweak-forge-1.19.4-1.25.1.jar",
+          "fileName": "minecrafttweak-forge-1.19.4-1.25.1.jar",
+          "sha256": "55766cb2d9f3842a0c0f3e2283a2e6798e0a9f0f4aa0ae15362e3450c47d20dc",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "1.19.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.2-fabric/minecrafttweak-fabric-1.19.2-1.25.1.jar",
+          "fileName": "minecrafttweak-fabric-1.19.2-1.25.1.jar",
+          "sha256": "ed4825497a3aa194e0652436d59dc06dfae37bd4dd162296fd4815470830fc2d",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "1.19.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.2-forge/minecrafttweak-forge-1.19.2-1.25.1.jar",
+          "fileName": "minecrafttweak-forge-1.19.2-1.25.1.jar",
+          "sha256": "510fa1dde042af07c8be0e2e380f58fb1f49717f987aafdbbdfc8f7f7daaa2cc",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "1.18.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-fabric/minecrafttweak-fabric-1.18.2-1.25.1.jar",
+          "fileName": "minecrafttweak-fabric-1.18.2-1.25.1.jar",
+          "sha256": "cc6cc8cae13aa379d5f424ae554b3aef5e616f7ca2f2c004fb63ad7dd97673f7",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-forge/minecrafttweak-forge-1.18.2-1.25.1.jar",
+          "fileName": "minecrafttweak-forge-1.18.2-1.25.1.jar",
+          "sha256": "1a3dac30ca68f30f4625d910774c02dfe9c857623d7e63e5e5a85768ae5ef2fb",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "1.16.5",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.16.5-fabric/minecrafttweak-fabric-1.16.5-1.25.1.jar",
+          "fileName": "minecrafttweak-fabric-1.16.5-1.25.1.jar",
+          "sha256": "be93b7f6a3904df09499a25349775d422f30263697e06df7afd36b56cd31370a",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "1.16.5",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.16.5-forge/minecrafttweak-forge-1.16.5-1.25.1.jar",
+          "fileName": "minecrafttweak-forge-1.16.5-1.25.1.jar",
+          "sha256": "83ae652deace37e32b8849d7ceb161f8300d2809bea98d8c2ba49d63ee6315ca",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
+          "version": "1.25.1",
+          "mc": "1.12.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.12.2-forge/minecrafttweak-forge-1.12.2-1.25.1.jar",
+          "fileName": "minecrafttweak-forge-1.12.2-1.25.1.jar",
+          "sha256": "be350eeddfdb388eea0ca46e76eb71b0ff05051f93a0eed6d14650cfed71c7ad",
+          "changelog": "ほかの人のサーバーでは、経験値オーブの素早い吸収・カスタムスポーン・コヨーテタイムを、そのサーバーにもこのMODが入っているときだけ使えるようにしました（設定画面でも押せなくなります）。コヨーテタイムは設定画面のホームで「サーバー」の側に移り、使えるかどうかと時間をサーバーが決めます。",
+          "released": "2026-12-13"
+        },
+        {
           "version": "1.25.0",
           "build": 1,
           "mc": "26.4",

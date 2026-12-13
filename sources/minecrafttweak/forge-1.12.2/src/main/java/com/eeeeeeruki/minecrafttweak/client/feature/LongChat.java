@@ -168,8 +168,9 @@ public final class LongChat {
     private static void onTick() {
         // ほかの人のサーバー（このmodあり）に入っている間は、ときどきホストの設定をたずねる
         Minecraft hostMc = Minecraft.getMinecraft();
-        boolean remote = hostMc.getConnection() != null && !hostMc.isIntegratedServerRunning()
-                && ChatImages.serverSupportsFiles();
+        boolean onServer = hostMc.getConnection() != null && !hostMc.isIntegratedServerRunning();
+        com.eeeeeeruki.minecrafttweak.core.HostSettings.setRemote(onServer);
+        boolean remote = onServer && ChatImages.serverSupportsFiles();
         if (com.eeeeeeruki.minecrafttweak.core.HostSettings.shouldRequest(remote)) {
             com.eeeeeeruki.minecrafttweak.network.ChatImageNetwork.sendRequest(com.eeeeeeruki.minecrafttweak.core.HostSettings.REQUEST_ID);
         }

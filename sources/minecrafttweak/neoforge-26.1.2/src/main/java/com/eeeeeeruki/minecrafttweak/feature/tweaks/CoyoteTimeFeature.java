@@ -7,7 +7,8 @@ import com.eeeeeeruki.minecrafttweak.platform.ModConfigSpec;
 
 /**
  * コヨーテタイム。足場から歩いて落ちたあと、少しのあいだならまだジャンプできる。
- * ジャンプは自分の画面（クライアント）で決まるので、クライアントだけで動く。
+ * ジャンプの動き自体は自分の画面（クライアント）で起きるが、使えるかどうかと時間はサーバー（ホスト）が決める。
+ * ほかの人のサーバーでは、そのサーバーにこのMODがなければ使えない。
  */
 public class CoyoteTimeFeature extends Feature {
     public static CoyoteTimeFeature INSTANCE;
@@ -19,9 +20,25 @@ public class CoyoteTimeFeature extends Feature {
         INSTANCE = this;
     }
 
+    /** サーバーが決める機能。ほかの人のサーバーではホストのオン/オフと時間を使う。 */
     @Override
-    public com.eeeeeeruki.minecrafttweak.core.FeatureSide side() {
-        return com.eeeeeeruki.minecrafttweak.core.FeatureSide.CLIENT; // ジャンプは自分の画面で決まる
+    public boolean hostControlled() {
+        return true;
+    }
+
+    /** サーバーにこのMODがなければ使えない（設定画面でも変えられない）。 */
+    @Override
+    public boolean serverDecides() {
+        return true;
+    }
+
+    /** いまのジャンプできる時間（ティック）。ほかの人のサーバーでは、ホストの値を使う。 */
+    public int currentTicks() {
+        try {
+            return (int) Math.round(com.eeeeeeruki.minecrafttweak.core.HostSettings.number(id(), "ticks", ticks.get()));
+        } catch (Exception e) {
+            return 5;
+        }
     }
 
     @Override

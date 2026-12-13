@@ -106,7 +106,7 @@ public final class DiceEffects {
             String name = snd == 1 ? "dice.roll1" : "dice.roll2";
             net.minecraft.sounds.SoundEvent event = net.minecraft.sounds.SoundEvent.createVariableRangeEvent(
                     ResourceLocation.fromNamespaceAndPath("minecrafttweak", name));
-            level.playLocalSound(eye.x, eye.y - 0.5, eye.z, event, net.minecraft.sounds.SoundSource.PLAYERS, 1f,
+            level.playLocalSound(eye.x, eye.y - 0.5, eye.z, event, net.minecraft.sounds.SoundSource.PLAYERS, 0.5f,
                     0.95f + RANDOM.nextFloat() * 0.1f, false);
         }
         if (!root.has("d") || !canRender) {

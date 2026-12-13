@@ -150,8 +150,12 @@ public abstract class Feature {
      * いまこの機能が動くか。ほかの人のサーバーに入っている間は、{@link #hostControlled()} の機能はホストの設定に合わせる。
      */
     public final boolean isEnabled() {
-        if (serverDecides() && HostSettings.onRemoteServer() && !HostSettings.active()) {
-            return false; // サーバーにこのMODがないので、サーバーが決められない → 動かさない
+        if (serverDecides() && HostSettings.onRemoteServer()) {
+            if (!HostSettings.active()) {
+                return false; // サーバーにこのMODがないので、サーバーが決められない → 動かさない
+            }
+            Boolean host = HostSettings.enabled(id);
+            return host != null && host; // サーバーのMODが古くてこの機能を知らせてこないときも動かさない
         }
         if (hostControlled() && HostSettings.active()) {
             Boolean host = HostSettings.enabled(id);
@@ -193,7 +197,10 @@ public abstract class Feature {
 
     /** 設定画面で変えられないときに出す説明の lang キー。 */
     public final String hostLockKey() {
-        return HostSettings.active() ? "minecrafttweak.config.host_controlled" : "minecrafttweak.config.server_missing";
+        if (!HostSettings.active()) {
+            return "minecrafttweak.config.server_missing";
+        }
+        return HostSettings.enabled(id) != null ? "minecrafttweak.config.host_controlled" : "minecrafttweak.config.server_old";
     }
 
     /** オフにしたときに、持っているもの（キャッシュなど）を捨てる処理。クライアントの準備のときに登録する。 */
