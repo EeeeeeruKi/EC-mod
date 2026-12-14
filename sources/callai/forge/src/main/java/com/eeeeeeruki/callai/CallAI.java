@@ -430,6 +430,74 @@ public class CallAI {
                                     ctx.getSource().sendSuccess(() -> Component.literal("1回の話しかけで検索できる回数を " + v + "回にしました。"), true);
                                     return 1;
                                 }))))
+                // 会話の要約（圧縮）。/ai compact だけは誰でも（自分の会話）
+                .then(Commands.literal("compact")
+                        .executes(ctx -> {
+                            GeminiChat.compactNow(ctx.getSource().getPlayerOrException());
+                            return 1;
+                        })
+                        .then(Commands.literal("status")
+                                .requires(s -> s.hasPermission(2))
+                                .executes(ctx -> {
+                                    String m = Compact.model();
+                                    ctx.getSource().sendSuccess(() -> Component.literal("会話の要約: " + (GeminiConfig.COMPACT_ENABLED.get() ? "on" : "off") + " / 要約する量: " + Compact.threshold() + "トークン" + (GeminiChat.useClaude() ? "（Claude の純正の機能。Claude では最低" + Compact.CLAUDE_MIN + "）" : "") + " / 要約するモデル: " + (m.isEmpty() ? "メインと同じ" : m) + "\n要約のシステムプロンプト: " + Compact.system() + "\n要約の指示: " + Compact.prompt()), false);
+                                    return 1;
+                                }))
+                        .then(Commands.literal("on")
+                                .requires(s -> s.hasPermission(2))
+                                .executes(ctx -> {
+                                    GeminiConfig.COMPACT_ENABLED.set(true);
+                                    GeminiConfig.COMPACT_ENABLED.save();
+                                    ctx.getSource().sendSuccess(() -> Component.literal("会話が長くなったら要約するようにしました。"), true);
+                                    return 1;
+                                }))
+                        .then(Commands.literal("off")
+                                .requires(s -> s.hasPermission(2))
+                                .executes(ctx -> {
+                                    GeminiConfig.COMPACT_ENABLED.set(false);
+                                    GeminiConfig.COMPACT_ENABLED.save();
+                                    ctx.getSource().sendSuccess(() -> Component.literal("会話を自動で要約しないようにしました（/ai compact で手動ではできます）。"), true);
+                                    return 1;
+                                }))
+                        .then(Commands.literal("threshold")
+                                .requires(s -> s.hasPermission(2))
+                                .then(Commands.argument("tokens", IntegerArgumentType.integer(10000, 2000000)).executes(ctx -> {
+                                    int v = IntegerArgumentType.getInteger(ctx, "tokens");
+                                    GeminiConfig.COMPACT_THRESHOLD.set(v);
+                                    GeminiConfig.COMPACT_THRESHOLD.save();
+                                    ctx.getSource().sendSuccess(() -> Component.literal("入力が " + v + "トークンを超えたら要約するようにしました。" + (v < Compact.CLAUDE_MIN ? "（Claude の純正の機能では " + Compact.CLAUDE_MIN + "トークンになります）" : "")), true);
+                                    return 1;
+                                })))
+                        .then(Commands.literal("model")
+                                .requires(s -> s.hasPermission(2))
+                                .then(Commands.argument("model", StringArgumentType.greedyString()).executes(ctx -> {
+                                    String m = StringArgumentType.getString(ctx, "model").trim();
+                                    boolean def = m.isEmpty() || m.equalsIgnoreCase("default");
+                                    GeminiConfig.COMPACT_MODEL.set(def ? "" : m);
+                                    GeminiConfig.COMPACT_MODEL.save();
+                                    ctx.getSource().sendSuccess(() -> Component.literal(def ? "要約するモデルを、メインと同じにしました。" : "要約するモデルを " + m + " にしました（Gemini・OpenAI互換の時と、手動の /ai compact の時に使います）。"), true);
+                                    return 1;
+                                })))
+                        .then(Commands.literal("system")
+                                .requires(s -> s.hasPermission(2))
+                                .then(Commands.argument("text", StringArgumentType.greedyString()).executes(ctx -> {
+                                    String v = StringArgumentType.getString(ctx, "text").trim();
+                                    boolean def = v.isEmpty() || v.equalsIgnoreCase("default");
+                                    GeminiConfig.COMPACT_SYSTEM.set(def ? Compact.DEFAULT_SYSTEM : v);
+                                    GeminiConfig.COMPACT_SYSTEM.save();
+                                    ctx.getSource().sendSuccess(() -> Component.literal(def ? "要約のシステムプロンプトを最初のものに戻しました。" : "要約のシステムプロンプトを変えました: " + v), true);
+                                    return 1;
+                                })))
+                        .then(Commands.literal("prompt")
+                                .requires(s -> s.hasPermission(2))
+                                .then(Commands.argument("text", StringArgumentType.greedyString()).executes(ctx -> {
+                                    String v = StringArgumentType.getString(ctx, "text").trim();
+                                    boolean def = v.isEmpty() || v.equalsIgnoreCase("default");
+                                    GeminiConfig.COMPACT_PROMPT.set(def ? Compact.DEFAULT_PROMPT : v);
+                                    GeminiConfig.COMPACT_PROMPT.save();
+                                    ctx.getSource().sendSuccess(() -> Component.literal(def ? "要約の指示を最初のものに戻しました。" : "要約の指示を変えました: " + v), true);
+                                    return 1;
+                                }))))
                 // OP: アドバイザー（相談役。Claude の時だけ）
                 .then(Commands.literal("advisor")
                         .requires(s -> s.hasPermission(2))

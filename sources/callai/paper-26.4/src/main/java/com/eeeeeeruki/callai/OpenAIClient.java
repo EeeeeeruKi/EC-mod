@@ -316,6 +316,12 @@ public final class OpenAIClient {
         candidate.add("content", content);
         String raw = res.body();
         candidate.addProperty("_raw", raw.length() > 2000 ? raw.substring(0, 2000) : raw);
+        if (json.has("usage") && json.get("usage").isJsonObject()) {
+            JsonObject u = json.getAsJsonObject("usage");
+            if (u.has("prompt_tokens") && u.get("prompt_tokens").isJsonPrimitive()) {
+                candidate.addProperty("_inputTokens", u.get("prompt_tokens").getAsInt());
+            }
+        }
         if (choice.has("finish_reason") && !choice.get("finish_reason").isJsonNull()) {
             candidate.addProperty("finishReason", choice.get("finish_reason").getAsString());
         }

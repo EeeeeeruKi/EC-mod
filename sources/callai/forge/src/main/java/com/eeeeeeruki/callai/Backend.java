@@ -19,12 +19,15 @@ public record Backend(String kind, String url, String key, String model, boolean
         JsonObject b = body;
         // アドバイザーはメインのモデル（Claude）の時だけ
         boolean advisor = b.has("_advisor") && !sub;
-        if (b.has("_lite") || b.has("_advisor")) {
+        JsonObject compact = null;
+        if (b.has("_lite") || b.has("_advisor") || b.has("_compact")) {
             b = b.deepCopy();
+            if (b.has("_compact") && b.get("_compact").isJsonObject()) compact = b.getAsJsonObject("_compact");
             b.remove("_lite");
             b.remove("_advisor");
+            b.remove("_compact");
         }
-        if (kind.equals("claude")) return ClaudeClient.call(url, key, model, b, timeoutSeconds, advisor);
+        if (kind.equals("claude")) return ClaudeClient.call(url, key, model, b, timeoutSeconds, advisor, compact);
         return GeminiClient.call(key, model, b, timeoutSeconds);
     }
 

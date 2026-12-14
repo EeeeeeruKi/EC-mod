@@ -126,6 +126,9 @@ public class CallAIScreen extends Screen {
             text("アドバイザー（off かモデル名）", server("advisor"), "ai advisor %s");
             text("アドバイザーに相談できる回数", server("advisorLimit"), "ai advisor limit %s");
             text("1回の助言の上限（トークン）", server("advisorTokens"), "ai advisor tokens %s");
+            text("会話の要約（on / off）", server("compact"), "ai compact %s");
+            text("要約する量（入力のトークン数）", server("compactThreshold"), "ai compact threshold %s");
+            text("要約するモデル（default = メイン）", server("compactModel"), "ai compact model %s");
             cycle("自分から覚える", server("memoryAuto"), List.of("true", "false"), "ai memory auto %s");
             text("チャットの画像（分）", server("chatImages"), "ai chatimages %s");
         }

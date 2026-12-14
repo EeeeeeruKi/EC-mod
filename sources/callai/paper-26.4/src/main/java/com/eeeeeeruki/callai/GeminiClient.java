@@ -262,7 +262,12 @@ public final class GeminiClient {
             }
             throw new CompletionException(new GeminiException(reason));
         }
-        return candidates.get(0).getAsJsonObject();
+        JsonObject candidate = candidates.get(0).getAsJsonObject();
+        if (json.has("usageMetadata") && json.get("usageMetadata").isJsonObject()) {
+            JsonObject u = json.getAsJsonObject("usageMetadata");
+            if (u.has("promptTokenCount")) candidate.addProperty("_inputTokens", u.get("promptTokenCount").getAsInt());
+        }
+        return candidate;
     }
 
     public static final class GeminiException extends RuntimeException {

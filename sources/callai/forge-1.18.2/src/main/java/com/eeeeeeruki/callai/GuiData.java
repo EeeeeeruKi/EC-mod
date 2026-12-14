@@ -115,6 +115,9 @@ public final class GuiData {
             s.addProperty("advisor", ClaudeClient.advisorModel().isEmpty() ? "off" : ClaudeClient.advisorModel());
             s.addProperty("advisorLimit", String.valueOf(GeminiConfig.ADVISOR_MAX_USES.get()));
             s.addProperty("advisorTokens", String.valueOf(GeminiConfig.ADVISOR_MAX_TOKENS.get()));
+            s.addProperty("compact", GeminiConfig.COMPACT_ENABLED.get() ? "on" : "off");
+            s.addProperty("compactThreshold", String.valueOf(GeminiConfig.COMPACT_THRESHOLD.get()));
+            s.addProperty("compactModel", Compact.model().isEmpty() ? "default" : Compact.model());
             s.addProperty("memoryAuto", String.valueOf(GeminiConfig.MEMORY_AUTO.get()));
             s.addProperty("chatImages", String.valueOf(GeminiConfig.CHAT_IMAGE_MINUTES.get()));
             root.add("server", s);

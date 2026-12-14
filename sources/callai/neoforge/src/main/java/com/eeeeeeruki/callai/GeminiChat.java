@@ -31,6 +31,10 @@ public final class GeminiChat {
         long lastChatMs;
         /** もうAIに見せたチャットの画像（同じ画像を2回送らないため） */
         final java.util.Set<String> seenImages = ConcurrentHashMap.newKeySet();
+        /** 古い会話の要約（無ければ null） */
+        String summary;
+        /** いま要約しているところ */
+        boolean compacting;
     }
 
     private static final Map<UUID, Session> SESSIONS = new ConcurrentHashMap<>();
@@ -296,14 +300,19 @@ public final class GeminiChat {
     private static void request(ServerPlayer player, Session s, String message, boolean viaDo, boolean chat,
                                 BiConsumer<String, String> callback) {
         List<GeminiClient.Turn> turns;
+        String summary;
         synchronized (s) {
             turns = new ArrayList<>(s.history);
+            summary = GeminiConfig.HISTORY_TURNS.get() > 0 ? s.summary : null;
         }
         boolean lite = Lite.enabled();
         CMD_LOG.remove(player.getUUID());
+        Compact.begin(player.getUUID());
         boolean[] liteRan = {false};
         // かんたんモードでは、古い会話は短めに
         while (lite && turns.size() > Lite.HISTORY_TURNS * 2) turns.remove(0);
+        // 古い会話の要約があれば、会話の先頭に入れる
+        turns.addAll(0, Compact.summaryTurns(summary));
         turns.add(new GeminiClient.Turn(true, message));
 
         Backend main = Backend.main(player);
@@ -392,6 +401,8 @@ public final class GeminiChat {
             Backend.addDynamicSystem(built, dynamicPart);
             if (lite) Lite.mark(built);
             if (advisor) built.addProperty("_advisor", true);
+            // Claude の時は、会話が長くなったら Claude が自分で要約する（純正の機能）
+            if (Compact.enabled()) built.add("_compact", Compact.claudeEdit());
             return built;
         }).thenCompose(body -> {
             JsonObject backup = body.deepCopy();
@@ -427,12 +438,22 @@ public final class GeminiChat {
             // 実行したコマンドと結果も会話の記録に残す（次に話しかけられた時に、AIが結果を思い出せるように）
             String remembered = ran == null || ran.isEmpty() ? text
                     : text + "\n\n" + RAN_NOTE + "\n- " + String.join("\n- ", ran);
+            String compacted = Compact.takeCompacted(player.getUUID());
+            int input = Compact.takeInput(player.getUUID());
             synchronized (s) {
+                if (compacted != null && GeminiConfig.HISTORY_TURNS.get() > 0) {
+                    // Claude が会話を要約した：ここまでの会話を要約に置き換える
+                    s.summary = compacted;
+                    s.history.clear();
+                    CallAI.LOGGER.info("[Call AI] Claude の要約で会話を短くしました（{}字）", compacted.length());
+                }
                 s.history.addLast(new GeminiClient.Turn(true, message));
                 s.history.addLast(new GeminiClient.Turn(false, remembered));
                 int max = GeminiConfig.HISTORY_TURNS.get() * 2;
                 while (s.history.size() > max) s.history.removeFirst();
             }
+            // Gemini・OpenAI互換の時（Claude が要約しなかった時も）は、長くなっていたら裏で要約する
+            if (compacted == null) Compact.afterReply(s, main, input);
             callback.accept(text, null);
         }));
     }
@@ -569,6 +590,7 @@ public final class GeminiChat {
         int timeout = GeminiConfig.TIMEOUT_SECONDS.get();
         CompletableFuture<JsonObject> sent = backend.call(body, timeout);
         return sent.thenCompose(candidate -> {
+            Compact.note(uuid, candidate);
             List<GeminiClient.FunctionCall> calls = GeminiClient.functionCalls(candidate);
             if (calls.isEmpty()) {
                 return CompletableFuture.completedFuture(GeminiClient.requireText(candidate));
@@ -686,8 +708,35 @@ public final class GeminiChat {
         if (s != null) {
             synchronized (s) {
                 s.history.clear();
+                s.summary = null;
             }
         }
+    }
+
+    /** /ai compact：このプレイヤーの会話を今すぐ要約します。終わったらプレイヤーに知らせます */
+    public static void compactNow(ServerPlayer player) {
+        MinecraftServer server = player.getServer();
+        UUID uuid = player.getUUID();
+        Session s = SESSIONS.get(uuid);
+        if (s == null || GeminiConfig.HISTORY_TURNS.get() <= 0) {
+            notice(server, uuid, "要約できる会話がありません。");
+            return;
+        }
+        notice(server, uuid, "会話を要約しています…");
+        Compact.run(s, Backend.main(player), 0).whenComplete((summary, err) -> {
+            if (err != null) notice(server, uuid, "要約できませんでした: " + describe(err));
+            else if (summary == null) notice(server, uuid, "要約できる会話がありません。");
+            else notice(server, uuid, "会話を要約しました（" + summary.length() + "字）。これまでの会話は、この要約として覚えています。");
+        });
+    }
+
+    private static void notice(MinecraftServer server, UUID uuid, String msg) {
+        server.execute(() -> {
+            ServerPlayer p = server.getPlayerList().getPlayer(uuid);
+            if (p != null) {
+                p.sendSystemMessage(Component.literal(msg).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+            }
+        });
     }
 
     public static void forget(UUID uuid) {

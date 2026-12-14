@@ -55,6 +55,12 @@ public final class ClaudeClient {
 
     public static CompletableFuture<JsonObject> call(String baseUrl, String apiKey, String model, JsonObject body,
                                                      int timeoutSeconds, boolean advisor) {
+        return call(baseUrl, apiKey, model, body, timeoutSeconds, advisor, null);
+    }
+
+    /** compact が null でなければ、会話の圧縮（純正の機能）を使います */
+    public static CompletableFuture<JsonObject> call(String baseUrl, String apiKey, String model, JsonObject body,
+                                                     int timeoutSeconds, boolean advisor, JsonObject compact) {
         if (apiKey == null || apiKey.isBlank()) {
             return CompletableFuture.failedFuture(new GeminiClient.GeminiException(
                     "Claude のAPIキーが設定されていません（/ai claude key <キー>）"));
@@ -62,6 +68,7 @@ public final class ClaudeClient {
         String adv = advisor ? advisorModel() : "";
         JsonObject req = convert(model, body);
         if (!adv.isEmpty()) addAdvisor(req, adv);
+        if (compact != null) addCompact(req, compact);
         String url = baseUrl == null || baseUrl.isBlank() ? DEFAULT_URL : baseUrl.trim();
         while (url.endsWith("/")) url = url.substring(0, url.length() - 1);
         if (url.endsWith("/v1")) url = url.substring(0, url.length() - 3);
@@ -75,7 +82,24 @@ public final class ClaudeClient {
                 String msg = e.getMessage() == null ? "" : e.getMessage();
                 if (msg.startsWith("HTTP 400") && msg.toLowerCase(java.util.Locale.ROOT).contains("advisor")) {
                     CallAI.LOGGER.warn("[Call AI] アドバイザー（{}）が使えなかったので、相談なしで送り直します: {}", adv, msg);
-                    return send(u, apiKey.trim(), convert(model, body), timeoutSeconds, 0);
+                    JsonObject again = convert(model, body);
+                    if (compact != null) addCompact(again, compact);
+                    return send(u, apiKey.trim(), again, timeoutSeconds, 0);
+                }
+                return CompletableFuture.failedFuture(e);
+            });
+        }
+        if (compact != null) {
+            // モデルが対応していないなど、圧縮のせいで断られたら、圧縮なしで送り直す
+            sent = sent.exceptionallyCompose(err -> {
+                Throwable e = GeminiClient.unwrap(err);
+                String msg = e.getMessage() == null ? "" : e.getMessage();
+                String low = msg.toLowerCase(java.util.Locale.ROOT);
+                if (msg.startsWith("HTTP 400") && (low.contains("compact") || low.contains("context_management"))) {
+                    CallAI.LOGGER.warn("[Call AI] Claude の会話の圧縮が使えなかったので、圧縮なしで送り直します: {}", msg);
+                    JsonObject again = convert(model, body);
+                    if (!adv.isEmpty()) addAdvisor(again, adv);
+                    return send(u, apiKey.trim(), again, timeoutSeconds, 0);
                 }
                 return CompletableFuture.failedFuture(e);
             });
@@ -95,6 +119,14 @@ public final class ClaudeClient {
         req.add("tools", tools);
     }
 
+    private static void addCompact(JsonObject req, JsonObject edit) {
+        JsonArray edits = new JsonArray();
+        edits.add(edit.deepCopy());
+        JsonObject cm = new JsonObject();
+        cm.add("edits", edits);
+        req.add("context_management", cm);
+    }
+
     /** 送って、返事（Claude の形のまま）を受け取ります。pause_turn で止まったら続きを頼みます */
     private static CompletableFuture<JsonObject> send(String url, String apiKey, JsonObject req, int timeoutSeconds, int pauses) {
         String json = req.toString();
@@ -104,9 +136,11 @@ public final class ClaudeClient {
                 .header("x-api-key", apiKey)
                 .header("anthropic-version", "2023-06-01");
         // アドバイザーを使う時や、会話にアドバイザーの記録が残っている時はベータのヘッダーがいる
-        if (json.contains("\"advisor_20260301\"") || json.contains("\"advisor_tool_result\"")) {
-            rb.header("anthropic-beta", ADVISOR_BETA);
-        }
+        java.util.List<String> betas = new java.util.ArrayList<>();
+        if (json.contains("\"advisor_20260301\"") || json.contains("\"advisor_tool_result\"")) betas.add(ADVISOR_BETA);
+        // 会話の圧縮を使う時や、会話に圧縮の記録が残っている時もベータのヘッダーがいる
+        if (json.contains("\"compact_20260112\"") || json.contains("\"compaction\"")) betas.add(Compact.BETA);
+        if (!betas.isEmpty()) rb.header("anthropic-beta", String.join(",", betas));
         HttpRequest r = rb.POST(HttpRequest.BodyPublishers.ofString(json, StandardCharsets.UTF_8)).build();
         return HTTP.sendAsync(r, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8))
                 .thenApply(ClaudeClient::read)
@@ -280,7 +314,13 @@ public final class ClaudeClient {
                 for (JsonElement ie : u.getAsJsonArray("iterations")) {
                     if (!ie.isJsonObject()) continue;
                     JsonObject it = ie.getAsJsonObject();
-                    if (!it.has("type") || !"advisor_message".equals(it.get("type").getAsString())) continue;
+                    String itType = it.has("type") ? it.get("type").getAsString() : "";
+                    if (itType.equals("compaction")) {
+                        CallAI.LOGGER.info("[Call AI] Claude が会話を圧縮しました: input {} / output {}",
+                                num(it, "input_tokens"), num(it, "output_tokens"));
+                        continue;
+                    }
+                    if (!"advisor_message".equals(itType)) continue;
                     CallAI.LOGGER.info("[Call AI] アドバイザーに相談しました（{}）: input {} / cache read {} / output {}",
                             it.has("model") ? it.get("model").getAsString() : "?",
                             num(it, "input_tokens"), num(it, "cache_read_input_tokens"), num(it, "output_tokens"));
@@ -296,6 +336,7 @@ public final class ClaudeClient {
         JsonArray calls = new JsonArray();
         StringBuilder text = new StringBuilder();
         boolean tools = false;
+        String compacted = null;
         for (JsonElement be : content) {
             if (!be.isJsonObject()) continue;
             JsonObject b = be.getAsJsonObject();
@@ -314,6 +355,11 @@ public final class ClaudeClient {
             } else if (type.equals("server_tool_use") || type.equals("advisor_tool_result")) {
                 // アドバイザーの記録も、そのまま送り返す
                 tools = true;
+            } else if (type.equals("compaction")) {
+                // 会話の圧縮（純正の機能）：要約を拾う。この話しかけの続きでは、この記録を送り返す
+                tools = true;
+                if (b.has("content") && b.get("content").isJsonPrimitive()) compacted = Compact.clean(b.get("content").getAsString());
+                else CallAI.LOGGER.warn("[Call AI] Claude が会話を圧縮しようとしましたが、要約がありませんでした");
             }
         }
         JsonArray parts = new JsonArray();
@@ -334,6 +380,12 @@ public final class ClaudeClient {
         c.add("parts", parts);
         JsonObject candidate = new JsonObject();
         candidate.add("content", c);
+        if (compacted != null && !compacted.isEmpty()) candidate.addProperty("_compacted", compacted);
+        if (json.has("usage") && json.get("usage").isJsonObject()) {
+            JsonObject u = json.getAsJsonObject("usage");
+            candidate.addProperty("_inputTokens", num(u, "input_tokens") + num(u, "cache_read_input_tokens")
+                    + num(u, "cache_creation_input_tokens"));
+        }
         if (json.has("stop_reason") && !json.get("stop_reason").isJsonNull()) {
             candidate.addProperty("finishReason", json.get("stop_reason").getAsString());
         }

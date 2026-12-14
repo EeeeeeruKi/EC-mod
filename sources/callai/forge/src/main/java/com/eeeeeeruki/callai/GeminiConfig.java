@@ -56,6 +56,11 @@ public final class GeminiConfig {
     public static final ForgeConfigSpec.ConfigValue<String> ADVISOR_MODEL;
     public static final ForgeConfigSpec.IntValue ADVISOR_MAX_USES;
     public static final ForgeConfigSpec.IntValue ADVISOR_MAX_TOKENS;
+    public static final ForgeConfigSpec.BooleanValue COMPACT_ENABLED;
+    public static final ForgeConfigSpec.IntValue COMPACT_THRESHOLD;
+    public static final ForgeConfigSpec.ConfigValue<String> COMPACT_MODEL;
+    public static final ForgeConfigSpec.ConfigValue<String> COMPACT_SYSTEM;
+    public static final ForgeConfigSpec.ConfigValue<String> COMPACT_PROMPT;
     public static final ForgeConfigSpec.ConfigValue<String> OPENAI_BASE_URL;
     public static final ForgeConfigSpec.ConfigValue<String> OPENAI_MODEL;
     public static final ForgeConfigSpec.ConfigValue<String> OPENAI_API_KEY;
@@ -185,6 +190,23 @@ public final class GeminiConfig {
                 .defineInRange("maxUses", 1, 1, 10);
         ADVISOR_MAX_TOKENS = b.comment("1回の相談で、アドバイザーが書ける量（考える分も入れたトークン数）の上限です。1024以上。/ai advisor tokens <数> でも変えられます。")
                 .defineInRange("maxTokens", 2048, 1024, 32000);
+
+        b.pop();
+        b.push("compact");
+
+        COMPACT_ENABLED = b.comment("会話が長くなったら、古い会話を要約して短くします。/ai compact on|off でも変えられます。")
+                .define("enabled", true);
+        COMPACT_THRESHOLD = b.comment("AIに送る量（入力のトークン数）がこれを超えたら要約します。"
+                + "Claude の時は API の純正の機能で要約します（5万より小さくしても、Claude では5万になります）。/ai compact threshold <数> でも変えられます。")
+                .defineInRange("threshold", 85000, 10000, 2000000);
+        COMPACT_MODEL = b.comment("Gemini・OpenAI互換の時に要約を書くモデルです（つなぐ先はメインと同じ）。空ならメインのモデルです。"
+                + "手動の /ai compact では Claude の時もこのモデルを使います。/ai compact model <名前|default> でも変えられます。")
+                .define("model", "");
+        COMPACT_SYSTEM = b.comment("要約を書くモデルへのシステムプロンプトです（Gemini・OpenAI互換の時と、手動の /ai compact の時）。空なら最初の文章を使います。/ai compact system <文章|default> でも変えられます。")
+                .define("systemPrompt", Compact.DEFAULT_SYSTEM);
+        COMPACT_PROMPT = b.comment("要約の指示です。Claude の純正の機能では、この文章がそのまま要約の指示（instructions）になります。"
+                + "ツールを呼ばないように、という一文は消さないでください（消すと要約に失敗することがあります）。/ai compact prompt <文章|default> でも変えられます。")
+                .define("prompt", Compact.DEFAULT_PROMPT);
 
         b.pop();
         b.push("commands");
