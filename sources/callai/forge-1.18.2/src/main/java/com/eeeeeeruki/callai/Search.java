@@ -32,7 +32,12 @@ public final class Search {
     private Search() {}
 
     public static boolean available() {
-        return GeminiConfig.SEARCH_ENABLED.get() && !Secrets.dec(GeminiConfig.TAVILY_API_KEY.get()).isBlank();
+        return available(KeyStore.serverKey("search"));
+    }
+
+    /** このキーで検索できるか（key は話しかけた人が使う Tavily のキー） */
+    public static boolean available(String key) {
+        return GeminiConfig.SEARCH_ENABLED.get() && key != null && !key.isBlank();
     }
 
     /** low = 最新のことだけ、normal = 知らないことも、high = 少しでも自信がなければ調べる */
@@ -88,6 +93,10 @@ public final class Search {
 
     /** 検索して、AIに渡す結果（success と output）を返します。失敗しても例外にはしません */
     public static CompletableFuture<JsonObject> run(String query) {
+        return run(query, KeyStore.serverKey("search"));
+    }
+
+    public static CompletableFuture<JsonObject> run(String query, String apiKey) {
         String q = query == null ? "" : query.trim();
         if (q.length() > 300) q = q.substring(0, 300);
         if (q.isEmpty()) return CompletableFuture.completedFuture(result(false, "検索する言葉が空です。"));
@@ -101,7 +110,7 @@ public final class Search {
         HttpRequest req = HttpRequest.newBuilder(URI.create(ENDPOINT))
                 .timeout(Duration.ofSeconds(30))
                 .header("Content-Type", "application/json; charset=utf-8")
-                .header("Authorization", "Bearer " + Secrets.dec(GeminiConfig.TAVILY_API_KEY.get()).trim())
+                .header("Authorization", "Bearer " + (apiKey == null ? "" : apiKey.trim()))
                 .POST(HttpRequest.BodyPublishers.ofString(body.toString(), StandardCharsets.UTF_8))
                 .build();
         final String query0 = q;

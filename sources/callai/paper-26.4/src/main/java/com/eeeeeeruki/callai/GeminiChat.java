@@ -36,6 +36,12 @@ public final class GeminiChat {
     private static final Map<UUID, Session> SESSIONS = new ConcurrentHashMap<>();
     /** この話しかけで実行したコマンドと結果（会話の記録に残して、次の話しかけでもAIが見られるようにする） */
     private static final Map<UUID, List<String>> CMD_LOG = new ConcurrentHashMap<>();
+    /** この話しかけで使う検索（Tavily）のキー */
+    private static final Map<UUID, String> SEARCH_KEYS = new ConcurrentHashMap<>();
+
+    private static String searchKey(UUID uuid) {
+        return SEARCH_KEYS.getOrDefault(uuid, KeyStore.serverKey("search"));
+    }
     /** 会話の記録に残す、コマンドの結果の見出し */
     private static final String RAN_NOTE = "（このとき実行したコマンドと結果。プレイヤーには見えていないメモ）";
     private static final long REPLY_DELAY_MIN_MS = 800L;
@@ -206,13 +212,13 @@ public final class GeminiChat {
                                                        MinecraftServer server, UUID uuid, String botName, int used) {
         java.util.regex.Matcher m = Search.TAG.matcher(reply);
         int limit = GeminiConfig.SEARCH_MAX_PER_MESSAGE.get();
-        if (!Search.available() || used >= limit || !m.find()) {
+        if (!Search.available(searchKey(uuid)) || used >= limit || !m.find()) {
             return CompletableFuture.completedFuture(used == 0 ? reply : Search.TAG.matcher(reply).replaceAll("").trim());
         }
         String q = m.group(1).trim();
         notifySearch(server, uuid, q);
         int left = limit - used - 1;
-        return Search.run(q).thenCompose(res -> {
+        return Search.run(q, searchKey(uuid)).thenCompose(res -> {
             JsonArray contents = body.getAsJsonArray("contents");
             contents.add(turn("model", reply));
             contents.add(turn("user", res.get("output").getAsString()
@@ -313,6 +319,8 @@ public final class GeminiChat {
         Backend main = Backend.main(player);
         Backend sub = Backend.sub(player);
         boolean cmds = CommandRunner.allowed(viaDo);
+        String searchKey = KeyStore.keyFor(player, "search");
+        SEARCH_KEYS.put(player.getUUID(), searchKey);
         // かんたんモードでコマンドを実行するのは /ai do の時だけ
         boolean liteCmds = lite && viaDo && cmds;
         // 覚える: Gemini はツールで、OpenAI互換（ツールに対応していないモデルが多い）は返事の中の目印で
@@ -344,11 +352,11 @@ public final class GeminiChat {
         JsonArray decls = new JsonArray();
         if (!lite && memoryTool && auto) decls.add(Memory.declaration());
         if (!lite && cmds) decls.addAll(CommandRunner.declarations());
-        if (!lite && Search.available()) {
+        if (!lite && Search.available(searchKey)) {
             decls.add(Search.declaration());
             prompt = prompt + Search.toolAddendum();
         }
-        if (lite && Search.available()) prompt = prompt.replaceFirst("\n【例】\n", java.util.regex.Matcher.quoteReplacement(Search.tagAddendum()) + "\n【例】\n");
+        if (lite && Search.available(searchKey)) prompt = prompt.replaceFirst("\n【例】\n", java.util.regex.Matcher.quoteReplacement(Search.tagAddendum()) + "\n【例】\n");
         MinecraftServer server = player.getServer();
         UUID uuid = player.getUUID();
         String botName = GeminiConfig.BOT_NAME.get();
@@ -614,7 +622,7 @@ public final class GeminiChat {
                 notifySearch(server, uuid, q);
                 // あと何回調べられるかもAIに伝えて、見つからなかった時にすぐあきらめないようにする
                 final int left = GeminiConfig.SEARCH_MAX_PER_MESSAGE.get() - commandsRun[1];
-                searches.put(i, Search.run(q).thenApply(res -> {
+                searches.put(i, Search.run(q, searchKey(uuid)).thenApply(res -> {
                     JsonObject r = res.deepCopy();
                     String out = r.has("output") ? r.get("output").getAsString() : "";
                     out += left > 0

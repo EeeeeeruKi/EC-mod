@@ -75,8 +75,11 @@ public class CallAIScreen extends Screen {
         rows.clear();
         if (!serverTab || !isOp()) {
             info("使っているキー", self("keySource"));
-            secret("自分のキー（みんなに貸す）", self("key"), "ai key set %s public", "ai key clear");
-            secret("自分のキー（自分だけ）", self("key"), "ai key set %s private", "ai key clear");
+            secret("自分のキー（Gemini）", self("key_gemini"), "ai key set gemini %s", "ai key clear gemini");
+            secret("自分のキー（Claude）", self("key_claude"), "ai key set claude %s", "ai key clear claude");
+            secret("自分のキー（OpenAI互換）", self("key_openai"), "ai key set openai %s", "ai key clear openai");
+            secret("自分のキー（検索・Tavily）", self("key_search"), "ai key set search %s", "ai key clear search");
+            cycle("自分のキーをみんなに貸す", self("keyShare"), List.of("true", "false"), "ai key share %s");
             text("人のキーを借りる（名前）", "", "ai key use %s");
             action("借りるのをやめる", "やめる", "ai key use");
             cycle("画面の読み取り", self("read"), List.of("true", "false"), "ai read %s");
@@ -96,13 +99,13 @@ public class CallAIScreen extends Screen {
             cycle("つなぐ先", server("provider"), List.of("gemini", "openai", "claude"), "ai provider %s");
             text("モデル", server("model"), "ai model %s");
             text("OpenAI互換のURL", server("openaiUrl"), "ai openai url %s");
-            secret("Claudeのキー", server("claudeKey"), "ai claude key %s", "ai claude key clear");
-            secret("OpenAI互換のキー", server("openaiKey"), "ai openai key %s", "ai openai key clear");
-            secret("デフォルトのキー（Gemini）", server("defaultKey"), "ai default_key set %s", "ai default_key clear");
+            secret("Claudeのキー", server("claudeKey"), "ai key server claude %s", "ai key server claude clear");
+            secret("OpenAI互換のキー", server("openaiKey"), "ai key server openai %s", "ai key server openai clear");
+            secret("サーバーのキー（Gemini）", server("defaultKey"), "ai key server gemini %s", "ai key server gemini clear");
             cycle("サブのつなぐ先", server("subProvider"), List.of("none", "gemini", "openai", "claude"), "ai sub provider %s");
             text("サブのモデル", server("subModel"), "ai sub model %s");
             text("サブのURL（空はメインと同じ）", server("subUrl"), "ai sub url %s");
-            secret("サブのキー", server("subKey"), "ai sub key %s", "ai sub key clear");
+            secret("サブのキー", server("subKey"), "ai key server sub %s", "ai key server sub clear");
             text("AIの名前", server("botName"), "ai name %s");
             cycle("かんたんモード", server("lite"), List.of("auto", "on", "off"), "ai lite %s");
             cycle("考える量", server("thinking"), List.of("default", "minimal", "low", "medium", "high"), "ai thinking %s");
@@ -119,7 +122,7 @@ public class CallAIScreen extends Screen {
             text("反応の確率（%）", server("reactChance"), "ai react chance %s");
             text("反応の間隔（秒）", server("reactCooldown"), "ai react cooldown %s");
             cycle("Web検索", server("search"), List.of("on", "off"), "ai search %s");
-            secret("Tavilyのキー", server("tavilyKey"), "ai search key %s", "ai search key clear");
+            secret("Tavilyのキー", server("tavilyKey"), "ai key server search %s", "ai key server search clear");
             text("検索の結果の数", server("searchResults"), "ai search results %s");
             cycle("検索の頻度", server("searchFreq"), List.of("low", "normal", "high"), "ai search frequency %s");
             text("1回に検索できる回数", server("searchLimit"), "ai search limit %s");

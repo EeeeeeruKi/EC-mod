@@ -70,9 +70,12 @@ public final class GuiData {
 
         JsonObject self = new JsonObject();
         KeyStore.Entry e = KeyStore.entry(player);
-        String own = e == null || e.key.isBlank() ? "なし" : mask(e.key) + (e.isPublic ? "（みんなに貸す）" : "（自分だけ）");
-        self.addProperty("key", own);
-        self.addProperty("keySource", KeyStore.resolve(player).source());
+        for (String k : KeyStore.KINDS) {
+            String own = KeyStore.ownKey(player, k);
+            self.addProperty("key_" + k, own.isEmpty() ? "なし" : mask(own));
+        }
+        self.addProperty("keyShare", String.valueOf(e != null && e.isPublic));
+        self.addProperty("keySource", KeyStore.resolve(player, KeyStore.currentKind()).source());
         self.addProperty("read", ReadSettings.isEnabled(player));
         self.addProperty("reactMe", !Reactions.isOptedOut(player));
         JsonArray mem = new JsonArray();

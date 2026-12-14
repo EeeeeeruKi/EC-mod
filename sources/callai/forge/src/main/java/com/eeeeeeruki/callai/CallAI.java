@@ -211,23 +211,75 @@ public class CallAI {
                                     ctx.getSource().sendSuccess(() -> Component.literal("デフォルトのキーを削除しました。"), false);
                                     return 1;
                                 })))
-                // 誰でも: 自分のキー・キーを借りる
+                // 誰でも: APIキー（自分のキー・人に貸す・人のキーを借りる）。OP はサーバーのキーも
                 .then(Commands.literal("key")
+                        .executes(CallAI::keyStatus)
                         .then(Commands.literal("set")
                                 .then(Commands.argument("apiKey", StringArgumentType.word())
-                                        .executes(ctx -> setKey(ctx, true))
-                                        .then(Commands.literal("public").executes(ctx -> setKey(ctx, true)))
-                                        .then(Commands.literal("private").executes(ctx -> setKey(ctx, false)))))
+                                        .executes(ctx -> setKey(ctx, "gemini", null))
+                                        .then(Commands.literal("public").executes(ctx -> setKey(ctx, "gemini", true)))
+                                        .then(Commands.literal("private").executes(ctx -> setKey(ctx, "gemini", false))))
+                                .then(Commands.literal("gemini")
+                                        .then(Commands.argument("apiKey", StringArgumentType.word())
+                                                .executes(ctx -> setKey(ctx, "gemini", null))
+                                                .then(Commands.literal("public").executes(ctx -> setKey(ctx, "gemini", true)))
+                                                .then(Commands.literal("private").executes(ctx -> setKey(ctx, "gemini", false)))))
+                                .then(Commands.literal("claude")
+                                        .then(Commands.argument("apiKey", StringArgumentType.word())
+                                                .executes(ctx -> setKey(ctx, "claude", null))
+                                                .then(Commands.literal("public").executes(ctx -> setKey(ctx, "claude", true)))
+                                                .then(Commands.literal("private").executes(ctx -> setKey(ctx, "claude", false)))))
+                                .then(Commands.literal("openai")
+                                        .then(Commands.argument("apiKey", StringArgumentType.word())
+                                                .executes(ctx -> setKey(ctx, "openai", null))
+                                                .then(Commands.literal("public").executes(ctx -> setKey(ctx, "openai", true)))
+                                                .then(Commands.literal("private").executes(ctx -> setKey(ctx, "openai", false)))))
+                                .then(Commands.literal("search")
+                                        .then(Commands.argument("apiKey", StringArgumentType.word())
+                                                .executes(ctx -> setKey(ctx, "search", null))
+                                                .then(Commands.literal("public").executes(ctx -> setKey(ctx, "search", true)))
+                                                .then(Commands.literal("private").executes(ctx -> setKey(ctx, "search", false))))))
                         .then(Commands.literal("clear")
                                 .executes(ctx -> {
-                                    ServerPlayer p = ctx.getSource().getPlayerOrException();
-                                    KeyStore.clearOwnKey(p);
-                                    ctx.getSource().sendSuccess(() -> Component.literal("あなたのキーを削除しました。"), false);
+                                    KeyStore.clearAllOwnKeys(ctx.getSource().getPlayerOrException());
+                                    ctx.getSource().sendSuccess(() -> Component.literal("あなたのキーを全部削除しました。"), false);
+                                    return 1;
+                                })
+                                .then(Commands.literal("gemini").executes(ctx -> {
+                                    KeyStore.clearOwnKey(ctx.getSource().getPlayerOrException(), "gemini");
+                                    ctx.getSource().sendSuccess(() -> Component.literal("あなたの" + KeyStore.kindName("gemini") + "のキーを削除しました。"), false);
                                     return 1;
                                 }))
+                                .then(Commands.literal("claude").executes(ctx -> {
+                                    KeyStore.clearOwnKey(ctx.getSource().getPlayerOrException(), "claude");
+                                    ctx.getSource().sendSuccess(() -> Component.literal("あなたの" + KeyStore.kindName("claude") + "のキーを削除しました。"), false);
+                                    return 1;
+                                }))
+                                .then(Commands.literal("openai").executes(ctx -> {
+                                    KeyStore.clearOwnKey(ctx.getSource().getPlayerOrException(), "openai");
+                                    ctx.getSource().sendSuccess(() -> Component.literal("あなたの" + KeyStore.kindName("openai") + "のキーを削除しました。"), false);
+                                    return 1;
+                                }))
+                                .then(Commands.literal("search").executes(ctx -> {
+                                    KeyStore.clearOwnKey(ctx.getSource().getPlayerOrException(), "search");
+                                    ctx.getSource().sendSuccess(() -> Component.literal("あなたの" + KeyStore.kindName("search") + "のキーを削除しました。"), false);
+                                    return 1;
+                                })))
+                        .then(Commands.literal("share")
+                                .then(Commands.literal("true").executes(ctx -> {
+                                    ServerPlayer p = ctx.getSource().getPlayerOrException();
+                                    KeyStore.setPublic(p, true);
+                                    ctx.getSource().sendSuccess(() -> Component.literal("あなたのキーを、みんなに貸すようにしました（/ai key use " + p.getGameProfile().getName() + " で借りられます）。"), false);
+                                    return 1;
+                                }))
+                                .then(Commands.literal("false").executes(ctx -> {
+                                    KeyStore.setPublic(ctx.getSource().getPlayerOrException(), false);
+                                    ctx.getSource().sendSuccess(() -> Component.literal("あなたのキーを、自分だけで使うようにしました。"), false);
+                                    return 1;
+                                })))
                         .then(Commands.literal("list")
                                 .executes(ctx -> {
-                                    List<String> names = KeyStore.lenders(ctx.getSource().getServer());
+                                    List<String> names = KeyStore.lenderInfo(ctx.getSource().getServer());
                                     String msg = names.isEmpty()
                                             ? "借りられるキーはまだありません。"
                                             : "借りられるキー（/ai key use <名前>）: " + String.join("、", names);
@@ -238,8 +290,7 @@ public class CallAI {
                                 .executes(ctx -> {
                                     ServerPlayer p = ctx.getSource().getPlayerOrException();
                                     KeyStore.stopUsing(p);
-                                    ctx.getSource().sendSuccess(() -> Component.literal(
-                                            "キーを借りるのをやめました。自分のキー（無ければデフォルトのキー）を使います。"), false);
+                                    ctx.getSource().sendSuccess(() -> Component.literal("キーを借りるのをやめました。自分のキー（無ければサーバーのキー）を使います。"), false);
                                     return 1;
                                 })
                                 .then(Commands.argument("name", StringArgumentType.word())
@@ -249,15 +300,29 @@ public class CallAI {
                                             String name = StringArgumentType.getString(ctx, "name");
                                             String lender = KeyStore.use(p, name);
                                             if (lender == null) {
-                                                ctx.getSource().sendFailure(Component.literal(
-                                                        name + " さんの借りられる（public の）キーが見つかりません。/ai key list で確認できます。"));
+                                                ctx.getSource().sendFailure(Component.literal(name + " さんの借りられるキーが見つかりません。/ai key list で確認できます。"));
                                                 return 0;
                                             }
-                                            ctx.getSource().sendSuccess(() -> Component.literal(
-                                                    lender + "さんのキーを借りました。これからは" + lender + "さんのキーでAIと話します。やめる時は /ai key use です。")
-                                                    .withStyle(ChatFormatting.GREEN), false);
+                                            ctx.getSource().sendSuccess(() -> Component.literal(lender + "さんのキーを借りました。" + lender + "さんが持っている種類のキーは、" + lender + "さんのキーで話します。やめる時は /ai key use です。"), false);
                                             return 1;
-                                        }))))
+                                        })))
+                        .then(Commands.literal("server")
+                                .requires(s -> s.hasPermission(2))
+                                .then(Commands.literal("gemini")
+                                        .then(Commands.argument("apiKey", StringArgumentType.word())
+                                                .executes(ctx -> setServerKey(ctx, "gemini"))))
+                                .then(Commands.literal("claude")
+                                        .then(Commands.argument("apiKey", StringArgumentType.word())
+                                                .executes(ctx -> setServerKey(ctx, "claude"))))
+                                .then(Commands.literal("openai")
+                                        .then(Commands.argument("apiKey", StringArgumentType.word())
+                                                .executes(ctx -> setServerKey(ctx, "openai"))))
+                                .then(Commands.literal("search")
+                                        .then(Commands.argument("apiKey", StringArgumentType.word())
+                                                .executes(ctx -> setServerKey(ctx, "search"))))
+                                .then(Commands.literal("sub")
+                                        .then(Commands.argument("apiKey", StringArgumentType.word())
+                                                .executes(ctx -> setServerKey(ctx, "sub"))))))
                 // OP: 返事を待つ最大秒数
                 .then(Commands.literal("timeout")
                         .requires(s -> s.hasPermission(2))
@@ -696,28 +761,17 @@ public class CallAI {
 
     private static int status(CommandContext<CommandSourceStack> ctx) {
         CommandSourceStack src = ctx.getSource();
-        String def = KeyStore.defaultKey();
-        String defShown = def.isEmpty() ? "未設定" : (src.hasPermission(2) ? mask(def) : "設定済み");
-        StringBuilder sb = new StringBuilder("デフォルトのキー: " + defShown);
+        boolean op = src.hasPermission(2);
+        String kind = KeyStore.currentKind();
+        StringBuilder sb = new StringBuilder("つなぐ先: ");
+        if (kind.equals("claude")) sb.append("Claude（プロンプトキャッシングあり）");
+        else if (kind.equals("openai")) sb.append("OpenAI互換API（" + (op ? GeminiConfig.OPENAI_BASE_URL.get() : "設定済み") + "）");
+        else sb.append("Gemini");
+        String server = KeyStore.serverKey(kind);
+        sb.append(" / サーバーのキー: ").append(server.isEmpty() ? "未設定" : (op ? mask(server) : "設定済み"));
         if (src.getEntity() instanceof ServerPlayer p) {
-            KeyStore.Entry e = KeyStore.entry(p);
-            String own = (e == null || e.key.isBlank()) ? "未設定" : mask(e.key) + "（" + (e.isPublic ? "public" : "private") + "）";
-            sb.append(" / あなたのキー: ").append(own);
-            KeyStore.Resolved r = KeyStore.resolve(p);
+            KeyStore.Resolved r = KeyStore.resolve(p, kind);
             sb.append(" / 使われるキー: ").append(r.key().isEmpty() ? "なし" : r.source());
-        }
-        if (GeminiChat.useClaude()) {
-            String k = Secrets.dec(GeminiConfig.CLAUDE_API_KEY.get()).trim();
-            sb.setLength(0);
-            sb.append("つなぐ先: Claude（プロンプトキャッシングあり）")
-                    .append(" / キー: ").append(k.isEmpty() ? "なし" : (src.hasPermission(2) ? mask(k) : "設定済み"));
-        } else if (GeminiChat.useOpenAI()) {
-            String k = Secrets.dec(GeminiConfig.OPENAI_API_KEY.get()).trim();
-            sb.setLength(0);
-            sb.append("つなぐ先: OpenAI互換API（" + (src.hasPermission(2) ? GeminiConfig.OPENAI_BASE_URL.get() : "設定済み") + "）")
-                    .append(" / キー: ").append(k.isEmpty() ? "なし" : (src.hasPermission(2) ? mask(k) : "設定済み"));
-        } else {
-            sb.insert(0, "つなぐ先: Gemini / ");
         }
         sb.append(" / モデル: ").append(GeminiChat.currentModel());
         src.sendSuccess(() -> Component.literal(sb.toString()), false);
@@ -828,15 +882,48 @@ public class CallAI {
         });
     }
 
-    private static int setKey(CommandContext<CommandSourceStack> ctx, boolean isPublic) throws CommandSyntaxException {
+    private static int setKey(CommandContext<CommandSourceStack> ctx, String kind, Boolean isPublic) throws CommandSyntaxException {
         ServerPlayer p = ctx.getSource().getPlayerOrException();
         String key = StringArgumentType.getString(ctx, "apiKey").trim();
-        KeyStore.setOwnKey(p, key, isPublic);
-        String note = isPublic
-                ? "（public：他の人も /ai key use " + p.getGameProfile().getName() + " で借りられます）"
-                : "（private：あなただけが使います）";
-        ctx.getSource().sendSuccess(() -> Component.literal("あなたのキーを設定しました（" + mask(key) + "）" + note)
-                .withStyle(ChatFormatting.GREEN), false);
+        KeyStore.setOwnKey(p, kind, key, isPublic);
+        KeyStore.Entry e = KeyStore.entry(p);
+        boolean shared = e != null && e.isPublic;
+        String note = shared
+                ? "（みんなに貸しています：/ai key use " + p.getGameProfile().getName() + " で借りられます。やめる時は /ai key share false）"
+                : "（自分だけで使います。貸す時は /ai key share true）";
+        ctx.getSource().sendSuccess(() -> Component.literal("あなたの" + KeyStore.kindName(kind) + "のキーを設定しました（" + mask(key) + "）" + note), false);
+        return 1;
+    }
+
+    /** /ai key：自分が使うキーの一覧 */
+    private static int keyStatus(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        CommandSourceStack src = ctx.getSource();
+        ServerPlayer p = src.getPlayerOrException();
+        boolean op = src.hasPermission(2);
+        KeyStore.Entry e = KeyStore.entry(p);
+        StringBuilder sb = new StringBuilder("APIキー（今のつなぐ先: " + KeyStore.kindName(KeyStore.currentKind()) + "）");
+        for (String k : KeyStore.KINDS) {
+            String own = KeyStore.ownKey(p, k);
+            String server = KeyStore.serverKey(k);
+            KeyStore.Resolved r = KeyStore.resolve(p, k);
+            sb.append("\n").append(KeyStore.kindName(k)).append(": 自分 ").append(own.isEmpty() ? "なし" : mask(own))
+                    .append(" / サーバー ").append(server.isEmpty() ? "なし" : (op ? mask(server) : "あり"))
+                    .append(" → 使うのは ").append(r.key().isEmpty() ? "なし" : r.source());
+        }
+        String borrow = KeyStore.borrowing(p);
+        sb.append("\n人に貸す: ").append(e != null && e.isPublic ? "はい（/ai key share false でやめる）" : "いいえ（/ai key share true で貸す）");
+        if (!borrow.isEmpty()) sb.append(" / 借りている: ").append(borrow).append("さん");
+        sb.append("\n設定: /ai key set <gemini|claude|openai|search> <キー>" + (op ? "、サーバーのキー: /ai key server <種類> <キー|clear>" : ""));
+        src.sendSuccess(() -> Component.literal(sb.toString()), false);
+        return 1;
+    }
+
+    /** /ai key server <種類> <キー|clear>（OP） */
+    private static int setServerKey(CommandContext<CommandSourceStack> ctx, String kind) {
+        String key = StringArgumentType.getString(ctx, "apiKey").trim();
+        boolean clear = key.equalsIgnoreCase("clear");
+        KeyStore.setServerKey(kind, clear ? "" : key);
+        ctx.getSource().sendSuccess(() -> Component.literal(clear ? "サーバーの" + KeyStore.kindName(kind) + "のキーを削除しました。" : "サーバーの" + KeyStore.kindName(kind) + "のキーを設定しました（" + mask(key) + "）。自分のキーが無い人は、このキーを使います。"), false);
         return 1;
     }
 

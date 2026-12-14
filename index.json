@@ -1556,6 +1556,36 @@
       "summary": "/tell @ai でささやくと、AI（Google の Gemini か、OpenAI・Ollama・LM Studio などの OpenAI互換API）がささやき返してくれるMOD。頼めばコマンドも実行してくれます。",
       "versions": [
         {
+          "version": "2.14.0",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.21.1-neoforge/callai-neoforge-1.21.1-2.14.0.jar",
+          "fileName": "callai-neoforge-1.21.1-2.14.0.jar",
+          "sha256": "427405bb0ae02e67c51784d71a7c430299463147f3f3a5edda8eb939220f1b2d",
+          "changelog": "APIキーの設定を /ai key にまとめました。Gemini だけでなく Claude・OpenAI互換・検索（Tavily）も、自分のキーを設定でき（/ai key set <種類> <キー>）、/ai key share true で人に貸したり、/ai key use <名前> で借りたりできるようになりました。サーバーのキーは /ai key server <種類> <キー> です。",
+          "released": "2026-12-14"
+        },
+        {
+          "version": "2.14.0",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.20.1-forge/callai-2.14.0.jar",
+          "fileName": "callai-2.14.0.jar",
+          "sha256": "68d8945a099d585dcbb7c3106cf754653c248e0d1ff70110fe4241ed18fc7be0",
+          "changelog": "APIキーの設定を /ai key にまとめました。Gemini だけでなく Claude・OpenAI互換・検索（Tavily）も、自分のキーを設定でき（/ai key set <種類> <キー>）、/ai key share true で人に貸したり、/ai key use <名前> で借りたりできるようになりました。サーバーのキーは /ai key server <種類> <キー> です。",
+          "released": "2026-12-14"
+        },
+        {
+          "version": "2.14.0",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.18.2-forge/callai-2.14.0.jar",
+          "fileName": "callai-2.14.0.jar",
+          "sha256": "496e26fcdfb4a18375e45e3faf7727a511d62af9fb14beede22ab7e501a42b52",
+          "changelog": "APIキーの設定を /ai key にまとめました。Gemini だけでなく Claude・OpenAI互換・検索（Tavily）も、自分のキーを設定でき（/ai key set <種類> <キー>）、/ai key share true で人に貸したり、/ai key use <名前> で借りたりできるようになりました。サーバーのキーは /ai key server <種類> <キー> です。",
+          "released": "2026-12-14"
+        },
+        {
           "version": "2.13.0",
           "mc": "1.21.1",
           "loader": "neoforge",
@@ -2321,6 +2351,16 @@
       "name": "Call AI（旧 Gemini Tell）",
       "installable": false,
       "versions": [
+        {
+          "version": "2.14.0",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.20.1-forge/callai-2.14.0.jar",
+          "fileName": "callai-2.14.0.jar",
+          "sha256": "68d8945a099d585dcbb7c3106cf754653c248e0d1ff70110fe4241ed18fc7be0",
+          "changelog": "Gemini Tell は Call AI に名前が変わりました。更新すると古い jar は消えます。設定ファイルが新しくなるので、もう一度 /gemini key set でAPIキーを設定してください。",
+          "released": "2026-12-14"
+        },
         {
           "version": "2.13.0",
           "mc": "1.20.1",

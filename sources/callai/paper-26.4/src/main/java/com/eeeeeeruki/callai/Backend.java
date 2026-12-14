@@ -40,15 +40,19 @@ public record Backend(String kind, String url, String key, String model, boolean
     public static Backend main(ServerPlayer player) {
         String p = GeminiConfig.PROVIDER.get().trim().toLowerCase(Locale.ROOT);
         if (p.equals("claude")) {
-            return new Backend("claude", ClaudeClient.DEFAULT_URL, Secrets.dec(GeminiConfig.CLAUDE_API_KEY.get()).trim(),
+            return new Backend("claude", ClaudeClient.DEFAULT_URL, keyOf(player, "claude"),
                     GeminiConfig.CLAUDE_MODEL.get().trim(), false);
         }
         if (p.equals("openai")) {
             return new Backend("openai", GeminiConfig.OPENAI_BASE_URL.get().trim(),
-                    Secrets.dec(GeminiConfig.OPENAI_API_KEY.get()).trim(), GeminiConfig.OPENAI_MODEL.get().trim(), false);
+                    keyOf(player, "openai"), GeminiConfig.OPENAI_MODEL.get().trim(), false);
         }
-        String key = player != null ? KeyStore.keyFor(player) : KeyStore.defaultKey();
-        return new Backend("gemini", "", key, GeminiConfig.MODEL.get().trim(), false);
+        return new Backend("gemini", "", keyOf(player, "gemini"), GeminiConfig.MODEL.get().trim(), false);
+    }
+
+    /** プレイヤーが使うキー（借りているキー → 自分のキー → サーバーのキー）。player が null ならサーバーのキー */
+    static String keyOf(ServerPlayer player, String kind) {
+        return player != null ? KeyStore.keyFor(player, kind) : KeyStore.serverKey(kind);
     }
 
     /** サブのモデル。設定されていなければ null */
@@ -61,13 +65,11 @@ public record Backend(String kind, String url, String key, String model, boolean
         String key;
         if (p.equals("openai")) {
             if (url.isEmpty()) url = GeminiConfig.OPENAI_BASE_URL.get().trim();
-            key = !subKey.isEmpty() ? subKey : Secrets.dec(GeminiConfig.OPENAI_API_KEY.get()).trim();
         } else if (p.equals("claude")) {
             if (url.isEmpty()) url = ClaudeClient.DEFAULT_URL;
-            key = !subKey.isEmpty() ? subKey : Secrets.dec(GeminiConfig.CLAUDE_API_KEY.get()).trim();
-        } else {
-            key = !subKey.isEmpty() ? subKey : player != null ? KeyStore.keyFor(player) : KeyStore.defaultKey();
         }
+        // サブのキーが無ければ、メインと同じ順番（借りているキー → 自分のキー → サーバーのキー）で探す
+        key = !subKey.isEmpty() ? subKey : keyOf(player, p);
         Backend b = new Backend(p, url, key, model, true);
         return b.usable() ? b : null;
     }
