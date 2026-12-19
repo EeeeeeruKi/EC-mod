@@ -3106,6 +3106,46 @@
       "summary": "画面右上のトースト（進捗・レシピ解除などの通知）をコンパクトにするMOD。たくさん出たときは1件ずつ1行にまとめ、同時に表示できる数も 5 から 20 に増えます。",
       "versions": [
         {
+          "version": "1.2.2",
+          "mc": "1.21.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/compacttoasts/1.21.1-fabric/compacttoasts-fabric-1.21.1-1.2.2.jar",
+          "fileName": "compacttoasts-fabric-1.21.1-1.2.2.jar",
+          "sha256": "ab5f3d11dc6cf9a25dfbb9c58d3c99ffba379c38b234e38ff6f718c6ac953eca",
+          "changelog": "Toast Control と一緒に入れるとコンパクト表示にならなかったのを直しました。Toast Control の「止めるトースト」の設定（進捗・レシピ・チュートリアルなど）は、そのまま効きます。ほかのMODがあとからトーストの表示を差し替えても、自動で戻すようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.2.2",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/compacttoasts/1.21.1-neoforge/compacttoasts-neoforge-1.21.1-1.2.2.jar",
+          "fileName": "compacttoasts-neoforge-1.21.1-1.2.2.jar",
+          "sha256": "5d837b625ed17e9a090672157422bbb0ac07c86169a03391ef5ae52d633bd2d3",
+          "changelog": "Toast Control と一緒に入れるとコンパクト表示にならなかったのを直しました。Toast Control の「止めるトースト」の設定（進捗・レシピ・チュートリアルなど）は、そのまま効きます。ほかのMODがあとからトーストの表示を差し替えても、自動で戻すようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.2.2",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/compacttoasts/1.20.1-forge/compacttoasts-forge-1.20.1-1.2.2.jar",
+          "fileName": "compacttoasts-forge-1.20.1-1.2.2.jar",
+          "sha256": "6789a56724c1c97e43b1a41529cf9b8cdcfb370539cd455c0180e5fdca33871b",
+          "changelog": "Toast Control と一緒に入れるとコンパクト表示にならなかったのを直しました。Toast Control の「止めるトースト」の設定（進捗・レシピ・チュートリアルなど）は、そのまま効きます。ほかのMODがあとからトーストの表示を差し替えても、自動で戻すようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.2.2",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/compacttoasts/1.18.2-forge/compacttoasts-forge-1.18.2-1.2.2.jar",
+          "fileName": "compacttoasts-forge-1.18.2-1.2.2.jar",
+          "sha256": "acc974cae527bdc7941b51efbab83749c9aad51f90bec825e06eb6c7a9da2ca4",
+          "changelog": "Toast Control と一緒に入れるとコンパクト表示にならなかったのを直しました。Toast Control の「止めるトースト」の設定（進捗・レシピ・チュートリアルなど）は、そのまま効きます。ほかのMODがあとからトーストの表示を差し替えても、自動で戻すようにしました。",
+          "released": "2026-12-19"
+        },
+        {
           "version": "1.2.1",
           "mc": "1.21.1",
           "loader": "fabric",

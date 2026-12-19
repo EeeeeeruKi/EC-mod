@@ -44,6 +44,7 @@ public class CompactToastComponent extends ToastComponent {
 
     @Override
     public void addToast(Toast toast) {
+        if (this.isExternallyBlocked(toast)) return;
         if (net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.client.event.ToastAddEvent(toast)).isCanceled()) return;
         this.queuedToasts.add(toast);
     }
@@ -72,6 +73,42 @@ public class CompactToastComponent extends ToastComponent {
         super.clear();
     }
 
+
+    // Toast Control などが入れていた「止めるトーストを選ぶキュー」。引き継いで同じトーストを止める
+    @Nullable private Object externalFilter;
+    @Nullable private java.lang.reflect.Method externalFilterMethod;
+
+    private void rememberFilter(@Nullable Object queue) {
+        if (queue == null || this.externalFilter != null) return;
+        if (queue.getClass().getName().startsWith("java.")) return;
+        for (Class<?> c = queue.getClass(); c != null && c != Object.class; c = c.getSuperclass()) {
+            for (java.lang.reflect.Method m : c.getDeclaredMethods()) {
+                if (!m.getName().equals("isBlocked") || m.getParameterCount() != 1) continue;
+                if (m.getReturnType() != boolean.class) continue;
+                if (!m.getParameterTypes()[0].isAssignableFrom(Toast.class)) continue;
+                try {
+                    m.setAccessible(true);
+                    this.externalFilter = queue;
+                    this.externalFilterMethod = m;
+                    CompactToasts.LOGGER.info("Compact Toasts: using toast filter from {}", queue.getClass().getName());
+                } catch (Throwable ignored) {}
+                return;
+            }
+        }
+    }
+
+    private boolean isExternallyBlocked(Toast toast) {
+        if (this.externalFilterMethod == null) return false;
+        try {
+            return (boolean) this.externalFilterMethod.invoke(this.externalFilter, toast);
+        } catch (Throwable t) {
+            CompactToasts.LOGGER.warn("Compact Toasts: toast filter failed, ignoring it", t);
+            this.externalFilterMethod = null;
+            this.externalFilter = null;
+            return false;
+        }
+    }
+
     /** 置き換え前のバニラの ToastComponent に残っていたトーストを引き継ぐ。 */
     void adopt(ToastComponent old) {
         try {
@@ -80,6 +117,7 @@ public class CompactToastComponent extends ToastComponent {
                 if (!Collection.class.isAssignableFrom(f.getType())) continue;
                 f.setAccessible(true);
                 Object value = f.get(old);
+                this.rememberFilter(value);
                 if (!(value instanceof Collection<?> col)) continue;
                 for (Object o : col) {
                     Toast t = o instanceof Toast toast ? toast : unwrapInstance(o);
@@ -94,11 +132,13 @@ public class CompactToastComponent extends ToastComponent {
     @Nullable
     private static Toast unwrapInstance(@Nullable Object instance) throws IllegalAccessException {
         if (instance == null) return null;
-        for (Field f : instance.getClass().getDeclaredFields()) {
-            if (Modifier.isStatic(f.getModifiers())) continue;
-            if (Toast.class.isAssignableFrom(f.getType())) {
-                f.setAccessible(true);
-                return (Toast) f.get(instance);
+        for (Class<?> c = instance.getClass(); c != null && c != Object.class; c = c.getSuperclass()) {
+            for (Field f : c.getDeclaredFields()) {
+                if (Modifier.isStatic(f.getModifiers())) continue;
+                if (Toast.class.isAssignableFrom(f.getType())) {
+                    f.setAccessible(true);
+                    return (Toast) f.get(instance);
+                }
             }
         }
         return null;
