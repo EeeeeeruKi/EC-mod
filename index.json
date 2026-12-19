@@ -4036,6 +4036,36 @@
       "summary": "Quark にない小さな改善をたくさん詰め込んでいくためのMODです（Quark があれば連携します。なくても動きます）。機能は最初はすべてオフで、ひとつずつオンにできます。このMOD・Quark・バニラ・Sodium の設定を、短い設定コードでまとめてやりとりできます。",
       "versions": [
         {
+          "version": "1.26.1",
+          "mc": "1.21.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-fabric/minecrafttweak-fabric-1.21.1-1.26.1.jar",
+          "fileName": "minecrafttweak-fabric-1.21.1-1.26.1.jar",
+          "sha256": "2f3112062f066f37dab5d1427757b9197aee87554cb62c0a1bbbea140d1a548d",
+          "changelog": "ワールドの保存画面で、「もう一度保存」のチャンクの書き込み待ちが動かなかったのを直しました（NeoForge 1.21.1）。1.21.1 の版だけの更新です。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.1",
+          "mc": "1.21.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-forge/minecrafttweak-forge-1.21.1-1.26.1.jar",
+          "fileName": "minecrafttweak-forge-1.21.1-1.26.1.jar",
+          "sha256": "ed4d49d3883da362ec29215eb5ca6592a2b7035ad921669f7257eaf4410378db",
+          "changelog": "ワールドの保存画面で、「もう一度保存」のチャンクの書き込み待ちが動かなかったのを直しました（NeoForge 1.21.1）。1.21.1 の版だけの更新です。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.1",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-neoforge/minecrafttweak-neoforge-1.21.1-1.26.1.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.1-1.26.1.jar",
+          "sha256": "d6752316afd975516c859bd4b0c8427e0dbd73537dbfee9a143d03f6f218f519",
+          "changelog": "ワールドの保存画面で、「もう一度保存」のチャンクの書き込み待ちが動かなかったのを直しました（NeoForge 1.21.1）。1.21.1 の版だけの更新です。",
+          "released": "2026-12-20"
+        },
+        {
           "version": "1.26.0",
           "mc": "1.18.2",
           "loader": "fabric",

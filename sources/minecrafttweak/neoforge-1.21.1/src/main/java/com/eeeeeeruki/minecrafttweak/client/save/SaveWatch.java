@@ -2,7 +2,6 @@ package com.eeeeeeruki.minecrafttweak.client.save;
 
 import com.eeeeeeruki.minecrafttweak.MinecraftTweak;
 import com.eeeeeeruki.minecrafttweak.feature.client.SaveScreenFeature;
-import com.eeeeeeruki.minecrafttweak.mixin.save.SaveChunkStorageAccess;
 import com.eeeeeeruki.minecrafttweak.mixin.save.SaveServerAccess;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.toasts.SystemToast;
@@ -317,7 +316,7 @@ public final class SaveWatch {
                     String dim = level.dimension().location().toString();
                     add(new Entry("retry_chunks", false, dim));
                     try {
-                        ((SaveChunkStorageAccess) level.getChunkSource().chunkMap).minecrafttweak$synchronize(true).get(15, TimeUnit.SECONDS);
+                        flushChunks(level.getChunkSource().chunkMap).get(15, TimeUnit.SECONDS);
                         add(new Entry("retry_chunks_done", false, dim));
                     } catch (Throwable e) {
                         fail(e);
@@ -330,6 +329,33 @@ public final class SaveWatch {
         }, "twEEk-save-retry");
         t.setDaemon(true);
         t.start();
+    }
+
+    /**
+     * チャンクの書き込み待ちを流しなおす。版によって synchronize の場所が違うので、名前で探す
+     * （チャンクの保存のクラスか、その中の IOWorker）。見つからなければ何もしない。
+     */
+    @SuppressWarnings("unchecked")
+    private static java.util.concurrent.CompletableFuture<?> flushChunks(Object chunkMap) throws Exception {
+        for (Class<?> c = chunkMap.getClass(); c != null; c = c.getSuperclass()) {
+            for (java.lang.reflect.Method m : c.getDeclaredMethods()) {
+                if (m.getName().equals("synchronize") && m.getParameterCount() == 1 && m.getParameterTypes()[0] == boolean.class) {
+                    m.setAccessible(true);
+                    return (java.util.concurrent.CompletableFuture<?>) m.invoke(chunkMap, true);
+                }
+            }
+            for (java.lang.reflect.Field f : c.getDeclaredFields()) {
+                if (f.getType().getSimpleName().equals("IOWorker")) {
+                    f.setAccessible(true);
+                    Object worker = f.get(chunkMap);
+                    if (worker != null) {
+                        java.lang.reflect.Method m = worker.getClass().getMethod("synchronize", boolean.class);
+                        return (java.util.concurrent.CompletableFuture<?>) m.invoke(worker, true);
+                    }
+                }
+            }
+        }
+        return java.util.concurrent.CompletableFuture.completedFuture(null);
     }
 
     private static void fail(Throwable e) {

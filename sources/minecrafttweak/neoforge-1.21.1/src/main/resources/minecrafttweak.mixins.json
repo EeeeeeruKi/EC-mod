@@ -19,7 +19,6 @@
     "streamer.StreamerAddressMixin",
     "streamer.StreamerDirectJoinMixin",
     "save.SaveChunkMapMixin",
-    "save.SaveChunkStorageAccess",
     "save.SaveEntityMixin",
     "save.SaveEntityStorageMixin",
     "save.SaveMinecraftMixin",
