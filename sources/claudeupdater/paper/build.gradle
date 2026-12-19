@@ -1,0 +1,33 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.eeeeeeruki.claudeupdater'
+version = mod_version
+base { archivesName = "claudeupdater-paper-${minecraft_version}" }
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+}
+
+dependencies {
+    // Paper 26.4 はまだアルファ版なので、出ている中で一番新しいビルドを使う
+    compileOnly 'io.papermc.paper:paper-api:26.4.build.+'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 25
+}
+
+processResources {
+    filteringCharset = 'UTF-8'
+    def props = [version: project.version, mc: minecraft_version]
+    inputs.properties props
+    filesMatching('plugin.yml') { expand props }
+}

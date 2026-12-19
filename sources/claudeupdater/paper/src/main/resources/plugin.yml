@@ -1,0 +1,16 @@
+name: ClaudeUpdater
+version: '${version}'
+main: com.eeeeeeruki.claudeupdater.paper.ClaudeUpdaterPaper
+api-version: '${mc}'
+author: EeeeeeruKi
+description: MODライブラリ（EC-mod）にあるプラグインの新しい版を確認して、サーバーを止めたときに入れ替えます。
+commands:
+  cupdate:
+    description: プラグインの更新を確認・ダウンロードします。
+    usage: /update [all|<名前> [版]|check|install|status|cancel|auto|restart]
+    aliases: [claudeupdater, cu, update]
+    permission: claudeupdater.admin
+permissions:
+  claudeupdater.admin:
+    description: 更新の確認・ダウンロード・入れ替えができます。起動時に更新があれば、参加したときに知らせます。
+    default: op
