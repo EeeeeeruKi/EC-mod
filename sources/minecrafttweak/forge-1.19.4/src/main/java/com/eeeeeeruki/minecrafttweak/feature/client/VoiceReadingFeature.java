@@ -1,0 +1,84 @@
+package com.eeeeeeruki.minecrafttweak.feature.client;
+
+import com.eeeeeeruki.minecrafttweak.core.Feature;
+import com.eeeeeeruki.minecrafttweak.core.FeatureCategory;
+import net.minecraftforge.eventbus.api.IEventBus;
+import com.eeeeeeruki.minecrafttweak.platform.ModConfigSpec;
+
+/**
+ * チャットの読み上げ（自分の画面だけ）。VOICEVOX と、同じ仕組みのソフト（AivisSpeech・COEIROINK など）に
+ * チャットの文を送って声を作ってもらい、このmodで再生する。送り先は最初は自分のPC（127.0.0.1）だけ。
+ * ほかの人のチャット・自分の発言・システムメッセージ・Call AI の返事を、それぞれオン/オフできる。
+ */
+public class VoiceReadingFeature extends Feature {
+    public static VoiceReadingFeature INSTANCE;
+    public ModConfigSpec.BooleanValue webApi;
+    public ModConfigSpec.ConfigValue<String> apiKey;
+    public ModConfigSpec.BooleanValue fastApi;
+    public ModConfigSpec.ConfigValue<String> host;
+    public ModConfigSpec.IntValue port;
+    public ModConfigSpec.IntValue speaker;
+    public ModConfigSpec.IntValue aiSpeaker;
+    public ModConfigSpec.BooleanValue voicePerPlayer;
+    public ModConfigSpec.ConfigValue<String> voices;
+    public ModConfigSpec.BooleanValue others;
+    public ModConfigSpec.BooleanValue self;
+    public ModConfigSpec.BooleanValue system;
+    public ModConfigSpec.BooleanValue callAi;
+    public ModConfigSpec.BooleanValue readName;
+    public ModConfigSpec.BooleanValue skipLinks;
+    public ModConfigSpec.BooleanValue skipCommands;
+    public ModConfigSpec.BooleanValue skipSeed;
+    public ModConfigSpec.IntValue maxChars;
+    public ModConfigSpec.IntValue queue;
+    public ModConfigSpec.IntValue volume;
+    public ModConfigSpec.IntValue speed;
+
+    public VoiceReadingFeature() {
+        super("voice_reading", FeatureCategory.CLIENT,
+                "Read chat aloud with VOICEVOX or a compatible engine (AivisSpeech, COEIROINK, ...).");
+        INSTANCE = this;
+    }
+
+    @Override
+    public boolean available() {
+        return false;
+    }
+
+    @Override
+    protected void addOptions(ModConfigSpec.Builder builder) {
+        webApi = boolOption(builder, "web_api",
+                "Use the web VOICEVOX API (TTS QUEST / su-shiki.com) instead of an engine on your PC. Chat text is sent to that service.", false);
+        apiKey = stringOption(builder, "api_key",
+                "API key for the web API (from su-shiki.com). Empty: the slow free mode. Not included in settings codes.", "");
+        secretOption();
+        fastApi = boolOption(builder, "fast_api",
+                "With an API key, use the fast web API (su-shiki.com, deprecatedapis.tts.quest v2). It uses many points per message (1500 + 100 per character) but supports speed.", true);
+        host = stringOption(builder, "host", "Address of the engine. Keep 127.0.0.1 unless the engine runs on another PC.", "127.0.0.1");
+        port = intOption(builder, "port", "Port of the engine. VOICEVOX: 50021, AivisSpeech: 10101, COEIROINK (v1): 50031.", 50021, 1, 65535);
+        speaker = intOption(builder, "speaker", "Voice (speaker id) for your own messages and system messages. VOICEVOX 3 = Zundamon.", 3, 0, 1000000000);
+        aiSpeaker = intOption(builder, "ai_speaker", "Voice (speaker id) for Call AI replies.", 2, 0, 1000000000);
+        voicePerPlayer = boolOption(builder, "voice_per_player", "Give each other player their own voice, picked from the list below by UUID.", true);
+        voices = stringOption(builder, "voices", "Voices (speaker ids) for other players, separated by commas.", "3,2,8,13,14,10,11");
+        others = boolOption(builder, "others", "Read other players' chat.", true);
+        self = boolOption(builder, "self", "Read your own messages.", true);
+        system = boolOption(builder, "system", "Read system messages (join, leave, death, ...).", true);
+        callAi = boolOption(builder, "call_ai", "Read replies from Call AI.", true);
+        readName = boolOption(builder, "read_name", "Read the sender's name first.", true);
+        skipLinks = boolOption(builder, "skip_links", "Read links (the same ones Chat extras makes clickable) as \"link skipped\".", true);
+        skipSeed = boolOption(builder, "skip_seed", "Read the seed value from /seed as \"skipped\".", true);
+        skipCommands = boolOption(builder, "skip_commands", "Read commands (the same ones Chat extras highlights: / after a space, to the end of the line) as \"command skipped\".", true);
+        maxChars = intOption(builder, "max_chars", "Longest text to read. Longer text is cut.", 80, 10, 500);
+        queue = intOption(builder, "queue", "How many messages may wait. Older ones are skipped when more arrive.", 5, 1, 50);
+        volume = intOption(builder, "volume", "Volume (%).", 100, 0, 200);
+        speed = intOption(builder, "speed", "Speed (%).", 120, 50, 200);
+    }
+
+    public static boolean on() {
+        return INSTANCE != null && INSTANCE.available() && INSTANCE.isEnabled();
+    }
+
+    @Override
+    public void registerClient(IEventBus modBus) {
+    }
+}

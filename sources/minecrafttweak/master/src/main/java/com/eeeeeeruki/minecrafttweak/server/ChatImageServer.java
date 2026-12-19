@@ -70,11 +70,6 @@ public final class ChatImageServer {
             return;
         }
 //#endif
-        if (com.eeeeeeruki.minecrafttweak.core.HostSettings.EDIT_CAPTION.equals(caption)) {
-            // 画像ではなく、OP（レベル3以上）が設定画面からサーバーの設定を変えた
-            HostEditServer.onUpload(player, data);
-            return;
-        }
         if (com.eeeeeeruki.minecrafttweak.core.Feedback.UPLOAD_CAPTION.equals(caption)) {
             // 画像ではなく、意見箱からの報告（チャットの画像の機能がオフでも受け取る）
             FeedbackServer.onUpload(player, total, data);

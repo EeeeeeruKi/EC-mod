@@ -26,7 +26,7 @@ public abstract class ChatxScreenMixin extends Screen {
 
     @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
     private void minecrafttweak$key(int key, int scancode, int modifiers, CallbackInfoReturnable<Boolean> cir) {
-        if (ChatExtras.keyPressed((ChatScreen) (Object) this, key)) {
+        if (ChatExtras.keyPressed((ChatScreen) (Object) this, key, Screen.isCopy(key))) {
             cir.setReturnValue(true);
         }
     }

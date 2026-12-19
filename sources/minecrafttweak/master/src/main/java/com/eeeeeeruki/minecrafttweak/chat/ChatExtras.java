@@ -12,6 +12,10 @@ import net.minecraft.client.GuiMessage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+//#if MC>=260100
+import net.minecraft.client.gui.ActiveTextCollector;
+import net.minecraft.client.multiplayer.chat.GuiMessageSource;
+//#endif
 import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.ChatScreen;
@@ -21,7 +25,7 @@ import net.minecraft.network.chat.PlayerChatMessage;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -55,6 +59,8 @@ public final class ChatExtras {
         String plain;
         /** プレイヤーが書いた文（名前などの飾りを除いた部分） */
         String body;
+        /** システムメッセージ（「<名前> 本文」）として届いたプレイヤーのチャット（No Chat Reports など） */
+        boolean disguised;
         boolean deleted;
     }
 
@@ -93,6 +99,9 @@ public final class ChatExtras {
         Info info = pendingPlayer != null ? pendingPlayer : new Info();
         pendingPlayer = null;
         info.plain = content.getString();
+        if (info.key == null && info.sender == null) {
+            fillDisguised(info);
+        }
         adding = info;
         if (!ChatExtrasFeature.on()) {
             return content;
@@ -101,6 +110,38 @@ public final class ChatExtras {
             return ChatFormat.transform(content, info.body, info.key != null);
         } catch (RuntimeException e) {
             return content;
+        }
+    }
+
+    private static final java.util.regex.Pattern DISGUISED = java.util.regex.Pattern.compile("^<([^<>\\s]{1,40})> ");
+
+    /** 「<名前> 本文」の形で、その名前の人がいま入っていれば、その人のチャットとして覚える。 */
+    private static void fillDisguised(Info info) {
+        if (info.plain == null) {
+            return;
+        }
+        java.util.regex.Matcher m = DISGUISED.matcher(info.plain);
+        if (!m.find()) {
+            return;
+        }
+        try {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.getConnection() == null) {
+                return;
+            }
+            net.minecraft.client.multiplayer.PlayerInfo p = mc.getConnection().getPlayerInfo(m.group(1));
+            if (p == null) {
+                return;
+            }
+//#if MC>=12109
+            info.sender = p.getProfile().id();
+//#else
+            info.sender = p.getProfile().getId();
+//#endif
+            info.name = m.group(1);
+            info.body = info.plain.substring(m.end());
+            info.disguised = true;
+        } catch (RuntimeException ignored) {
         }
     }
 
@@ -135,6 +176,43 @@ public final class ChatExtras {
         return (ChatxComponentAccess) chat();
     }
 
+    /** チャットの大きさ（設定の「チャットの大きさ」）。版で ChatComponent の呼び方が違うので、設定から直接読む。 */
+    private static double scale() {
+        return Minecraft.getInstance().options.chatScale().get();
+    }
+
+    /** チャットの幅（画面の点）。 */
+    private static int widthPx() {
+        return ChatComponent.getWidth(Minecraft.getInstance().options.chatWidth().get());
+    }
+
+    /** OP レベル（1 以上・4）を持っているか。26.x は権限の書き方が変わった。 */
+    private static boolean hasLevel(int level) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null) {
+            return false;
+        }
+//#if MC>=260400
+        return mc.player.permissions().hasPermission(level >= 4
+                ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER
+                : net.minecraft.server.permissions.Permissions.COMMANDS_MODERATOR);
+//#else
+        return mc.player.hasPermissions(level);
+//#endif
+    }
+
+    /** マウスの下にあるチャットの文字の見た目（クリックできるもの）。なければ null。 */
+    private static Style clickedStyle(double x, double y) {
+//#if MC>=260200
+        Minecraft mc = Minecraft.getInstance();
+        ActiveTextCollector.ClickableStyleFinder finder = new ActiveTextCollector.ClickableStyleFinder(mc.font, (int) x, (int) y);
+        chat().captureClickableText(finder, mc.getWindow().getGuiScaledHeight(), mc.gui.hud.getGuiTicks(), ChatComponent.DisplayMode.FOREGROUND);
+        return finder.result();
+//#else
+        return chat().getClickedComponentStyleAt(x, y);
+//#endif
+    }
+
     private static int indexOfLine(GuiMessage.Line line) {
         List<GuiMessage.Line> trimmed = access().minecrafttweak$trimmed();
         for (int i = 0; i < trimmed.size(); i++) {
@@ -164,7 +242,7 @@ public final class ChatExtras {
     }
 
     private static double chatX(double mouseX) {
-        return mouseX / chat().getScale() - 4.0;
+        return mouseX / scale() - 4.0;
     }
 
     /** マウスの下の行（clamp なら、上や下にはみ出しても端の行にする）。なければ -1。 */
@@ -176,11 +254,11 @@ public final class ChatExtras {
             return -1;
         }
         double x = chatX(mouseX);
-        double y = (Minecraft.getInstance().getWindow().getGuiScaledHeight() - mouseY - 40.0) / (chat.getScale() * lineHeight());
-        if (!clamp && (x < -4.0 || x > Mth.floor(chat.getWidth() / chat.getScale()) || y < 0 || y >= visible)) {
+        double y = (Minecraft.getInstance().getWindow().getGuiScaledHeight() - mouseY - 40.0) / (scale() * lineHeight());
+        if (!clamp && (x < -4.0 || x > Mth.floor(widthPx() / scale()) || y < 0 || y >= visible)) {
             return -1;
         }
-        int r = Mth.clamp(Mth.floor(y), 0, visible - 1);
+        int r = Math.max(0, Math.min(visible - 1, Mth.floor(y)));
         return r + access().minecrafttweak$scroll();
     }
 
@@ -328,7 +406,7 @@ public final class ChatExtras {
         GuiMessage target = line >= 0 ? messageAt(line) : null;
         Info info = target != null ? INFO.get(target) : null;
 //#if MENTION
-        Style style = chat().getClickedComponentStyleAt(mouseX, mouseY);
+        Style style = clickedStyle(mouseX, mouseY);
         if (com.eeeeeeruki.minecrafttweak.mention.client.ReplyClient.canReplyAt(style)) {
             m.items.add(new Item(Component.translatable("minecrafttweak.chat_extras.reply"), true,
                     () -> com.eeeeeeruki.minecrafttweak.mention.client.ReplyClient.replyAt(style)));
@@ -338,9 +416,10 @@ public final class ChatExtras {
         boolean deletable = false;
         if (target != null && info != null && !info.deleted && server && mc.player != null) {
             if (info.key != null) {
-                deletable = mc.player.getUUID().equals(info.sender) || mc.player.hasPermissions(1);
+                deletable = mc.player.getUUID().equals(info.sender) || hasLevel(1);
             } else {
-                deletable = mc.player.hasPermissions(1) && info.plain != null && !info.plain.isEmpty();
+                deletable = info.plain != null && !info.plain.isEmpty()
+                        && (hasLevel(1) || (info.disguised && mc.player.getUUID().equals(info.sender)));
             }
         }
         Info targetInfo = info;
@@ -355,7 +434,7 @@ public final class ChatExtras {
             }
             send(o);
         }));
-        if (mc.player != null && mc.player.hasPermissions(4)) {
+        if (mc.player != null && hasLevel(4)) {
             boolean ok = server && info != null && info.sender != null;
             m.items.add(new Item(Component.translatable("minecrafttweak.chat_extras.delete_all",
                     info != null && info.name != null ? info.name : "?"), ok, () -> {
@@ -424,17 +503,17 @@ public final class ChatExtras {
             }
             return true;
         }
-        if (button == GLFW.GLFW_MOUSE_BUTTON_RIGHT && option(true)) {
+        if (button == InputConstants.MOUSE_BUTTON_RIGHT && option(true)) {
             openMenu(screen, mx, my);
             return true;
         }
-        if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT && option(false)) {
+        if (button == InputConstants.MOUSE_BUTTON_LEFT && option(false)) {
             int line = lineAt(mx, my, false);
             if (line < 0) {
                 clearSelection();
                 return false;
             }
-            Style style = chat().getClickedComponentStyleAt(mx, my);
+            Style style = clickedStyle(mx, my);
             if (style != null && style.getClickEvent() != null) {
                 clearSelection(); // リンクやコマンドのクリックはそのまま
                 return false;
@@ -448,7 +527,7 @@ public final class ChatExtras {
     }
 
     public static boolean mouseDragged(double mx, double my, int button) {
-        if (!dragging || button != GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+        if (!dragging || button != InputConstants.MOUSE_BUTTON_LEFT) {
             return false;
         }
         int line = lineAt(mx, my, true);
@@ -462,7 +541,7 @@ public final class ChatExtras {
     }
 
     public static void mouseReleased(int button) {
-        if (dragging && button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+        if (dragging && button == InputConstants.MOUSE_BUTTON_LEFT) {
             dragging = false;
             if (!hasSelection()) {
                 clearSelection();
@@ -471,15 +550,15 @@ public final class ChatExtras {
     }
 
     /** キーを押した。true ならここで使った。 */
-    public static boolean keyPressed(ChatScreen screen, int key) {
+    public static boolean keyPressed(ChatScreen screen, int key, boolean copy) {
         if (!ChatExtrasFeature.on()) {
             return false;
         }
-        if (menu != null && key == GLFW.GLFW_KEY_ESCAPE) {
+        if (menu != null && key == InputConstants.KEY_ESCAPE) {
             menu = null;
             return true;
         }
-        if (Screen.isCopy(key) && hasSelection()) {
+        if (copy && hasSelection()) {
             EditBox box = input(screen);
             if (box == null || box.getHighlighted().isEmpty()) {
                 copySelection();
@@ -518,7 +597,7 @@ public final class ChatExtras {
             cHi = Math.min(charA, charB);
             cLo = Math.max(charA, charB);
         }
-        float scale = (float) chat.getScale();
+        float scale = (float) scale();
         int lh = lineHeight();
         int bottom0 = Mth.floor((Minecraft.getInstance().getWindow().getGuiScaledHeight() - 40) / scale);
         int scroll = access().minecrafttweak$scroll();
@@ -581,7 +660,11 @@ public final class ChatExtras {
             if (i == hover && item.enabled()) {
                 g.fill(m.x + 1, y, m.x + m.width - 1, y + ITEM_HEIGHT, 0x40FFFFFF);
             }
+//#if MC>=260100
+            g.text(font, item.label(), m.x + 6, y + 2, item.enabled() ? 0xFFFFFFFF : 0xFF6E6E6E, false);
+//#else
             g.drawString(font, item.label(), m.x + 6, y + 2, item.enabled() ? 0xFFFFFFFF : 0xFF6E6E6E, false);
+//#endif
         }
 //#if MC<12106
         g.pose().popPose();
@@ -622,10 +705,15 @@ public final class ChatExtras {
             if (!hit) {
                 continue;
             }
-            Component marker = info.key != null
+            Component marker = info.key != null || info.disguised
                     ? Component.translatable("minecrafttweak.chat_extras.deleted", info.name != null ? info.name : name)
                     : Component.translatable("minecrafttweak.chat_extras.deleted_system");
+//#if MC>=260100
+            GuiMessage replaced = new GuiMessage(m.addedTime(), marker.copy().withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC), null,
+                    GuiMessageSource.SYSTEM_SERVER, null);
+//#else
             GuiMessage replaced = new GuiMessage(m.addedTime(), marker.copy().withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC), null, null);
+//#endif
             Info dead = new Info();
             dead.deleted = true;
             dead.sender = info.sender;

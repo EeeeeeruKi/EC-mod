@@ -3,7 +3,12 @@ package com.eeeeeeruki.minecrafttweak.mixin.chatx;
 
 import com.eeeeeeruki.minecrafttweak.chat.ChatExtras;
 import net.minecraft.client.GuiMessage;
+//#if MC>=260100
+import net.minecraft.client.multiplayer.chat.GuiMessageSource;
+import net.minecraft.client.multiplayer.chat.GuiMessageTag;
+//#else
 import net.minecraft.client.GuiMessageTag;
+//#endif
 import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MessageSignature;
@@ -28,6 +33,19 @@ public abstract class ChatxComponentMixin {
     @Final
     private List<GuiMessage.Line> trimmedMessages;
 
+//#if MC>=260100
+    @ModifyVariable(method = "addMessage(Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/MessageSignature;Lnet/minecraft/client/multiplayer/chat/GuiMessageSource;Lnet/minecraft/client/multiplayer/chat/GuiMessageTag;)V",
+            at = @At("HEAD"), argsOnly = true, ordinal = 0)
+    private Component minecrafttweak$format(Component content) {
+        return ChatExtras.onAdd(content);
+    }
+
+    @Inject(method = "addMessage(Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/MessageSignature;Lnet/minecraft/client/multiplayer/chat/GuiMessageSource;Lnet/minecraft/client/multiplayer/chat/GuiMessageTag;)V",
+            at = @At("TAIL"))
+    private void minecrafttweak$remember(Component content, MessageSignature signature, GuiMessageSource source, GuiMessageTag tag, CallbackInfo ci) {
+        ChatExtras.afterAdd(allMessages);
+    }
+//#else
     @ModifyVariable(method = "addMessage(Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/MessageSignature;Lnet/minecraft/client/GuiMessageTag;)V",
             at = @At("HEAD"), argsOnly = true, ordinal = 0)
     private Component minecrafttweak$format(Component content) {
@@ -39,6 +57,7 @@ public abstract class ChatxComponentMixin {
     private void minecrafttweak$remember(Component content, MessageSignature signature, GuiMessageTag tag, CallbackInfo ci) {
         ChatExtras.afterAdd(allMessages);
     }
+//#endif
 
 //#if MC>=12005
     @Inject(method = "addMessageToDisplayQueue", at = @At("HEAD"))

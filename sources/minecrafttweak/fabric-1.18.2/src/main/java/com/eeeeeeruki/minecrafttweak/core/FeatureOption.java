@@ -15,6 +15,7 @@ public final class FeatureOption {
     private final double max;
     private String[] filePatterns;
     private java.util.function.BooleanSupplier shownWhen;
+    private boolean secret;
 
     FeatureOption(Feature feature, String id, Type type, ModConfigSpec.ConfigValue<?> value, double min, double max) {
         this.feature = feature;
@@ -41,6 +42,15 @@ public final class FeatureOption {
         } catch (RuntimeException e) {
             return true;
         }
+    }
+
+    /** APIキーなど人に見せない設定か（設定コードに入れず、画面では伏せ字にする）。 */
+    public boolean secret() {
+        return secret;
+    }
+
+    void setSecret() {
+        this.secret = true;
     }
 
     void setVisible(java.util.function.BooleanSupplier visible) {
@@ -180,6 +190,9 @@ public final class FeatureOption {
             String t = editText();
             if (t.isEmpty()) {
                 return new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.config.empty_text");
+            }
+            if (secret) {
+                return new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.config.secret_set");
             }
             return new net.minecraft.network.chat.TextComponent(t.length() > 40 ? t.substring(0, 37) + "..." : t);
         }

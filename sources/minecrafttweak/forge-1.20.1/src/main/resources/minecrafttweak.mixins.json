@@ -15,6 +15,10 @@
     "chatx.ChatxScreenAccess",
     "chatx.ChatxScreenMixin",
     "dice.DiceTickMixin",
+    "streamer.StreamerFontMixin",
+    "streamer.StreamerSkinMixin",
+    "streamer.StreamerAddressMixin",
+    "streamer.StreamerDirectJoinMixin",
     "AeNameSearchMixin",
     "ChatComponentMixin",
     "ChatScreenMixin"

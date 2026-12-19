@@ -21,7 +21,11 @@ public abstract class ChatxListenerMixin {
     @Inject(method = "showMessageToPlayer", at = @At("HEAD"))
     private void minecrafttweak$begin(ChatType.Bound bound, PlayerChatMessage message, Component decorated, GameProfile profile,
                                      boolean onlyShowSecure, Instant received, CallbackInfoReturnable<Boolean> cir) {
+//#if MC>=12109
+        ChatExtras.beginPlayer(message, profile != null ? profile.name() : null);
+//#else
         ChatExtras.beginPlayer(message, profile != null ? profile.getName() : null);
+//#endif
     }
 
     @Inject(method = "showMessageToPlayer", at = @At("RETURN"))

@@ -26,6 +26,9 @@ import java.util.Map;
 public class FeatureDetailScreen extends Screen {
     private static final int ROW_HEIGHT = 24;
 
+    /** 詳細設定のほかに専用の画面を持つ機能（機能の id → 画面を作る）。オン/オフの左にボタンが出る。 */
+    public static final Map<String, java.util.function.Function<Screen, Screen>> EXTRA = new java.util.HashMap<>();
+
     private final Screen parent;
     private final Feature feature;
     private final Map<FeatureOption, EditBox> boxes = new LinkedHashMap<>();
@@ -55,8 +58,8 @@ public class FeatureDetailScreen extends Screen {
         for (Map.Entry<FeatureOption, EditBox> e : boxes.entrySet()) {
             pendingText.put(e.getKey(), e.getValue().getValue());
         }
-        boxes.clear();
         hostBoxes.clear();
+        boxes.clear();
         labels.clear();
 
         int rowWidth = Math.min(320, width - 40);
@@ -87,6 +90,15 @@ public class FeatureDetailScreen extends Screen {
                         : host ? feature.hostLockKey() : "minecrafttweak.config.details.enabled")))
                 .build());
         toggle.active = !host || hostEdit;
+        java.util.function.Function<Screen, Screen> extra = EXTRA.get(feature.id());
+        if (extra != null) {
+            addRenderableWidget(Button.builder(Component.translatable(feature.nameKey() + ".screen"), b -> {
+                saveBoxes();
+                if (minecraft != null) {
+                    minecraft.setScreen(extra.apply(this));
+                }
+            }).bounds(left + rowWidth - 80 - 4 - 130, y, 130, 20).build());
+        }
         listTop = y + ROW_HEIGHT + 4;
 
         List<FeatureOption> options = new java.util.ArrayList<>();

@@ -22,7 +22,14 @@ def make_env(t):
     # caramelChat の入力の手当て（NeoForge 1.21.1 だけ。caramelChat の中身に合わせているため）
     env['CARAMEL_NEO'] = env['NEOFORGE'] and env['MC'] == 12101
     # CHATX: チャットの追加機能（右クリックメニュー・選んでコピー・削除・リンク・コマンド・太字など。今は NeoForge 1.21.1 だけの beta）
-    env['CHATX'] = (not env['LEGACY']) and 11902 <= env['MC'] <= 12108
+    # 26.4 の Fabric にも入れた（26.x は入力イベントの形・描く仕組み・権限の書き方が変わったので、master に 26.x 用の分かれ道がある）
+    env['CHATX'] = ((not env['LEGACY']) and 11902 <= env['MC'] <= 12108) or (env['FABRIC'] and env['MC'] >= 260400)
+    # STREAMER: 配信者モード（名前・スキンの置きかえ、IP を隠す）。1.19.2〜1.21.8 で作って beta で試している
+    env['STREAMER'] = (not env['LEGACY']) and 11902 <= env['MC'] <= 12108
+    # VOICE: チャットの読み上げ（VOICEVOX と互換ソフト）。まず NeoForge 1.21.1 だけで作って beta で試している
+    env['VOICE'] = env['NEO21'] and env['MC'] == 12101
+    # SAVESCREEN: ワールドの保存画面（作業の表示・もう一度保存・強制終了）。まず NeoForge 1.21.1 だけで beta で試している
+    env['SAVESCREEN'] = env['NEO21'] and env['MC'] == 12101
     return env
 
 def ev(expr, env, where):

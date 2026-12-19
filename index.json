@@ -3886,6 +3886,306 @@
       "summary": "Quark にない小さな改善をたくさん詰め込んでいくためのMODです（Quark があれば連携します。なくても動きます）。機能は最初はすべてオフで、ひとつずつオンにできます。このMOD・Quark・バニラ・Sodium の設定を、短い設定コードでまとめてやりとりできます。",
       "versions": [
         {
+          "version": "1.26.0",
+          "mc": "1.18.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-fabric/minecrafttweak-fabric-1.18.2-1.26.0.jar",
+          "fileName": "minecrafttweak-fabric-1.18.2-1.26.0.jar",
+          "sha256": "79015c827cefefca35951f8bc78f033c15255596fe17ce1dfa771cadb894dfe3",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.0",
+          "mc": "1.19.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.2-fabric/minecrafttweak-fabric-1.19.2-1.26.0.jar",
+          "fileName": "minecrafttweak-fabric-1.19.2-1.26.0.jar",
+          "sha256": "5635f835d946ab4f3b4c00fb444221115b1d275001dab7bad555ef36da069d92",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.0",
+          "mc": "1.19.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.4-fabric/minecrafttweak-fabric-1.19.4-1.26.0.jar",
+          "fileName": "minecrafttweak-fabric-1.19.4-1.26.0.jar",
+          "sha256": "734066a17da96979475aeccad31f000e42067660a0fb66df2da424845aaacfd4",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.0",
+          "mc": "1.20.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-fabric/minecrafttweak-fabric-1.20.1-1.26.0.jar",
+          "fileName": "minecrafttweak-fabric-1.20.1-1.26.0.jar",
+          "sha256": "7b6abc84478109809bcd5e4e8edd3e1fdc63268ed18092d20812f33882c58ecd",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.0",
+          "mc": "1.20.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-fabric/minecrafttweak-fabric-1.20.4-1.26.0.jar",
+          "fileName": "minecrafttweak-fabric-1.20.4-1.26.0.jar",
+          "sha256": "c3c49239a94a5d2cfcc803ed4eb8f4822f3b6411aa8c541a9039d2a5b55278ec",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.0",
+          "mc": "1.20.6",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-fabric/minecrafttweak-fabric-1.20.6-1.26.0.jar",
+          "fileName": "minecrafttweak-fabric-1.20.6-1.26.0.jar",
+          "sha256": "eebdf4b4abc01c4bdd1c7440e201fa8d96246cdce9ac3b46bb8af8207a552961",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.0",
+          "mc": "1.21.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-fabric/minecrafttweak-fabric-1.21.1-1.26.0.jar",
+          "fileName": "minecrafttweak-fabric-1.21.1-1.26.0.jar",
+          "sha256": "07145c76a46e22e9d5286edb26b3caf4cb59416c564fa18c1dea80626573b726",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.0",
+          "mc": "1.21.11",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-fabric/minecrafttweak-fabric-1.21.11-1.26.0.jar",
+          "fileName": "minecrafttweak-fabric-1.21.11-1.26.0.jar",
+          "sha256": "874c36fd1eec1959da94d8c140b3b985ea50a002f3cbfd8a6cfd891f29b93f05",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.0",
+          "mc": "1.21.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-fabric/minecrafttweak-fabric-1.21.4-1.26.0.jar",
+          "fileName": "minecrafttweak-fabric-1.21.4-1.26.0.jar",
+          "sha256": "90f3a1da311bbd3f5d1818449d804c41f99236fe5e7764f0124e2d772e647dab",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.0",
+          "mc": "1.21.8",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-fabric/minecrafttweak-fabric-1.21.8-1.26.0.jar",
+          "fileName": "minecrafttweak-fabric-1.21.8-1.26.0.jar",
+          "sha256": "53bbf79b0466cafdd07608dc19c61e6afbd675313c80cda66499cad06cdb7e22",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.0",
+          "mc": "26.1.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-fabric/minecrafttweak-fabric-26.1.2-1.26.0.jar",
+          "fileName": "minecrafttweak-fabric-26.1.2-1.26.0.jar",
+          "sha256": "7aef63a79c2652ebe7ab93dd03a3df37bc95e8096814ddcb9dc78868f8145600",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.0",
+          "mc": "26.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-fabric/minecrafttweak-fabric-26.2-1.26.0.jar",
+          "fileName": "minecrafttweak-fabric-26.2-1.26.0.jar",
+          "sha256": "4363d23054526a4ebdf3450e3566cd94c1de991bf90e0e769cadbb3dc8928eb9",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.0",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-forge/minecrafttweak-forge-1.18.2-1.26.0.jar",
+          "fileName": "minecrafttweak-forge-1.18.2-1.26.0.jar",
+          "sha256": "5411f43758034879e62babd0e4f2e760fc3c2aee1fe7ac2f51702f0d42d57780",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.0",
+          "mc": "1.19.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.2-forge/minecrafttweak-forge-1.19.2-1.26.0.jar",
+          "fileName": "minecrafttweak-forge-1.19.2-1.26.0.jar",
+          "sha256": "ba41e3c33e72d50a781ddb965940d1bd0e2c8ce3844b9f43e786a64da9e825ae",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.0",
+          "mc": "1.19.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.4-forge/minecrafttweak-forge-1.19.4-1.26.0.jar",
+          "fileName": "minecrafttweak-forge-1.19.4-1.26.0.jar",
+          "sha256": "19fbe3d457954944ad996da00a837715e9f6f996476b22512ce9c05bb9f44307",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.0",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-forge/minecrafttweak-forge-1.20.1-1.26.0.jar",
+          "fileName": "minecrafttweak-forge-1.20.1-1.26.0.jar",
+          "sha256": "20f1a378babccc3352e9c044c96ffc3c81e4a1c6c920fa4561b6acf2bfd67243",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.0",
+          "mc": "1.20.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-forge/minecrafttweak-forge-1.20.4-1.26.0.jar",
+          "fileName": "minecrafttweak-forge-1.20.4-1.26.0.jar",
+          "sha256": "6e8927dd97e1e5eeef4f12ad858d34f01cf48360dbda6e36ffcd991248fd8463",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.0",
+          "mc": "1.20.6",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-forge/minecrafttweak-forge-1.20.6-1.26.0.jar",
+          "fileName": "minecrafttweak-forge-1.20.6-1.26.0.jar",
+          "sha256": "fd33cdacddfcb36fda51d06d26cd85757c9983212d83becf7b3587122286c2c7",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.0",
+          "mc": "1.21.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-forge/minecrafttweak-forge-1.21.1-1.26.0.jar",
+          "fileName": "minecrafttweak-forge-1.21.1-1.26.0.jar",
+          "sha256": "a8b0e790ab7f5067e3bc5bb940a6f48cb25b9341648dc88d116f1d6a68e4bbd4",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.0",
+          "mc": "1.21.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-forge/minecrafttweak-forge-1.21.4-1.26.0.jar",
+          "fileName": "minecrafttweak-forge-1.21.4-1.26.0.jar",
+          "sha256": "935f9c0cde2eb8f033b6f716afa0f95e713810b32ee3e8bc0f683d3d418fec71",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.0",
+          "mc": "1.21.8",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-forge/minecrafttweak-forge-1.21.8-1.26.0.jar",
+          "fileName": "minecrafttweak-forge-1.21.8-1.26.0.jar",
+          "sha256": "c833e06d85ef8c2a78a647dc0761b81542cc3fddc7955b1ed1f5d3ab63f63155",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.0",
+          "mc": "1.20.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-neoforge/minecrafttweak-neoforge-1.20.4-1.26.0.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.4-1.26.0.jar",
+          "sha256": "01205da24b17010ffbc3554fe0cf558f9d411bb2605108d88a918480be601ace",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.0",
+          "mc": "1.20.6",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-neoforge/minecrafttweak-neoforge-1.20.6-1.26.0.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.6-1.26.0.jar",
+          "sha256": "b3d6b9be1f8851c6c2c3e719792010751e0eb0fc55651b96fee14307a19b3c8f",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.0",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-neoforge/minecrafttweak-neoforge-1.21.1-1.26.0.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.1-1.26.0.jar",
+          "sha256": "96b52272047b9362165742afe96fdfb1211b9688577a064e460da379c77df672",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.0",
+          "mc": "1.21.11",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-neoforge/minecrafttweak-neoforge-1.21.11-1.26.0.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.11-1.26.0.jar",
+          "sha256": "e047c577a774bef1eae007b19c3bbe45d6e85bea5d87ff1ab34f103b197e6a26",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.0",
+          "mc": "1.21.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-neoforge/minecrafttweak-neoforge-1.21.4-1.26.0.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.4-1.26.0.jar",
+          "sha256": "98953f9f2f2d5c082d51ae123c0007919ce805cbed700b6895263ff480fb72e0",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.0",
+          "mc": "1.21.8",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-neoforge/minecrafttweak-neoforge-1.21.8-1.26.0.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.8-1.26.0.jar",
+          "sha256": "f8aa2b10a68440ac4672507a957020be16b2ea75479b343a4de86170098171db",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.0",
+          "mc": "26.1.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-neoforge/minecrafttweak-neoforge-26.1.2-1.26.0.jar",
+          "fileName": "minecrafttweak-neoforge-26.1.2-1.26.0.jar",
+          "sha256": "3e037072d8b689fb8aa4279f1ae0119b9ef60dd7154dd33ff959daed7bef5cbb",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.0",
+          "mc": "26.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-neoforge/minecrafttweak-neoforge-26.2-1.26.0.jar",
+          "fileName": "minecrafttweak-neoforge-26.2-1.26.0.jar",
+          "sha256": "ad7bfe90d61e9142b45561a9ddac93e19c70eedfe1a7ff3786404933cddf49ef",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.0",
+          "mc": "26.3",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-neoforge/minecrafttweak-neoforge-26.3-1.26.0.jar",
+          "fileName": "minecrafttweak-neoforge-26.3-1.26.0.jar",
+          "sha256": "3d92a435799b16dd5dbe8b15a56c94b089fd1deb15c5652b9a18bc4d91854151",
+          "changelog": "配信者モード（相手の名前・スキンの置きかえ、サーバーのアドレスを隠す。1.19.2〜1.21.8）、チャットの読み上げ（VOICEVOX と互換ソフト、Web API。NeoForge 1.21.1）、ワールドの保存画面（作業の表示・もう一度保存・強制終了。NeoForge 1.21.1）を追加しました。チャットの追加機能で、スペースなしでもリンクとコマンドを見分け、リンクを青で表示するようにしました。No Chat Reports などでチャットがシステムメッセージとして届くときも、コマンドの色付けと自分の発言の削除ができるようにしました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
           "version": "1.25.2",
           "mc": "1.16.5",
           "loader": "fabric",

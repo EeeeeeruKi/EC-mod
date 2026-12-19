@@ -71,6 +71,12 @@ public final class Features {
         add(new com.eeeeeeruki.minecrafttweak.feature.fixes.CaramelChatFixFeature());
         // 20
         add(new com.eeeeeeruki.minecrafttweak.feature.client.ChatExtrasFeature());
+        // 21
+        add(new com.eeeeeeruki.minecrafttweak.feature.client.StreamerModeFeature());
+        // 22
+        add(new com.eeeeeeruki.minecrafttweak.feature.client.VoiceReadingFeature());
+        // 23
+        add(new com.eeeeeeruki.minecrafttweak.feature.client.SaveScreenFeature());
     }
 
     private Features() {

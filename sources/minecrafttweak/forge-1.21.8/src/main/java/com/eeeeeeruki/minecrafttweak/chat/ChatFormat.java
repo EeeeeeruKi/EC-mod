@@ -7,7 +7,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
@@ -32,16 +31,30 @@ public final class ChatFormat {
 
     private static final Pattern BOLD = Pattern.compile("\\*\\*(?=[^\\s*])([^\\u0000]+?)(?<=[^\\s*])\\*\\*");
     private static final Pattern ITALIC = Pattern.compile("\\*(?=[^\\s*])([^*]+?)(?<=[^\\s*])\\*");
-    private static final Pattern URL = Pattern.compile("https?://[^\\s<>\"'「」（）()]+");
+    // URL は英数字と記号（ASCII）だけ。すぐ後ろに日本語が続いても（「https://…を見て」）そこで切れる
+    private static final Pattern URL = Pattern.compile("https?://[!-~&&[^<>\"'()]]+");
+    /** リンクの色（青）。 */
+    private static final net.minecraft.network.chat.TextColor LINK_COLOR = net.minecraft.network.chat.TextColor.fromRgb(0x5599FF);
 
     /**
      * 変えるところがなければ、そのまま返す。
      * body は「プレイヤーが書いた文」（名前などの飾りを除いた部分。分からなければ null で、全部を文として見る）。
      */
+    private static final java.util.regex.Pattern DISGUISED = java.util.regex.Pattern.compile("^<[^<>\\s]{1,40}> ");
+
+    /** 「<名前> 本文」の形なら本文の始まり、違えば -1。 */
+    private static int disguisedBodyStart(String text) {
+        java.util.regex.Matcher m = DISGUISED.matcher(text);
+        return m.find() ? m.end() : -1;
+    }
+
     public static Component transform(Component original, String body, boolean playerChat) {
         boolean md = ChatExtrasFeature.option(ChatExtrasFeature.INSTANCE.markdown);
         boolean links = ChatExtrasFeature.option(ChatExtrasFeature.INSTANCE.links);
-        boolean cmds = playerChat && ChatExtrasFeature.option(ChatExtrasFeature.INSTANCE.commands);
+        boolean cmdsOption = ChatExtrasFeature.option(ChatExtrasFeature.INSTANCE.commands);
+        // No Chat Reports などで、プレイヤーのチャットがシステムメッセージ（「<名前> 本文」）として届くこともある
+        int disguised = !playerChat && cmdsOption ? disguisedBodyStart(original.getString()) : -1;
+        boolean cmds = cmdsOption && (playerChat || disguised >= 0);
         if (!md && !links && !cmds) {
             return original;
         }
@@ -65,6 +78,9 @@ public final class ChatFormat {
             if (at >= 0) {
                 bodyStart = at;
             }
+        }
+        if (!playerChat && disguised >= 0) {
+            bodyStart = disguised;
         }
         Style[] st = styles.toArray(new Style[0]);
         boolean[] removed = new boolean[n];
@@ -151,7 +167,7 @@ public final class ChatFormat {
                 ClickEvent click = new ClickEvent.OpenUrl(URI.create(url));
                 HoverEvent hover = new HoverEvent.ShowText(Component.translatable("chat.link.open"));
                 for (int k = m.start(); k < m.start() + url.length(); k++) {
-                    st[k] = st[k].withClickEvent(click).withHoverEvent(hover).withUnderlined(true);
+                    st[k] = st[k].withClickEvent(click).withHoverEvent(hover).withUnderlined(true).withColor(LINK_COLOR);
                 }
                 changed = true;
             }
@@ -165,14 +181,26 @@ public final class ChatFormat {
                     break;
                 }
                 from = p + 1;
-                // 文の途中（前が空白）で、すぐ後ろが英字のもの
-                if (p <= bodyStart || !Character.isWhitespace(s.charAt(p - 1)) || p + 1 >= n
-                        || !Character.isLetter(s.charAt(p + 1)) || removed[p] || inClick(st, p, p + 1)) {
+                // 文の途中で、すぐ後ろが英字のもの。前は空白か、日本語などの文字（「見て/spawn」）。
+                // 「and/or」のように前が英数字のものはコマンドにしない
+                if (p <= bodyStart || p + 1 >= n || !Character.isLetter(s.charAt(p + 1)) || removed[p] || inClick(st, p, p + 1)) {
+                    continue;
+                }
+                char before = s.charAt(p - 1);
+                if (!Character.isWhitespace(before) && before < 0x80) {
                     continue;
                 }
                 int end = s.indexOf('\n', p);
                 if (end < 0) {
                     end = n;
+                }
+                // コマンド名のすぐ後ろに日本語などが続くとき（「/spawnで戻れる」）は、名前のところまでにする
+                int name = p + 1;
+                while (name < end && name < n && isCommandNameChar(s.charAt(name))) {
+                    name++;
+                }
+                if (name < end && s.charAt(name) >= 0x80 && !Character.isWhitespace(s.charAt(name))) {
+                    end = name;
                 }
                 // 印として消した文字は飛ばして、コマンドの文字だけにする
                 StringBuilder cmd = new StringBuilder();
@@ -223,6 +251,10 @@ public final class ChatFormat {
             out.append(Component.literal(run.toString()).setStyle(runStyle));
         }
         return out;
+    }
+
+    private static boolean isCommandNameChar(char c) {
+        return c < 0x80 && (Character.isLetterOrDigit(c) || c == '_' || c == ':' || c == '.' || c == '-');
     }
 
     private static boolean inClick(Style[] st, int from, int to) {

@@ -18,6 +18,21 @@ public abstract class ChatxScreenMixin extends Screen {
         super(title);
     }
 
+//#if MC>=12109
+    @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
+    private void minecrafttweak$click(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick, CallbackInfoReturnable<Boolean> cir) {
+        if (ChatExtras.mousePressed((ChatScreen) (Object) this, event.x(), event.y(), event.button())) {
+            cir.setReturnValue(true);
+        }
+    }
+
+    @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
+    private void minecrafttweak$key(net.minecraft.client.input.KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
+        if (ChatExtras.keyPressed((ChatScreen) (Object) this, event.key(), event.isCopy())) {
+            cir.setReturnValue(true);
+        }
+    }
+//#else
     @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
     private void minecrafttweak$click(double x, double y, int button, CallbackInfoReturnable<Boolean> cir) {
         if (ChatExtras.mousePressed((ChatScreen) (Object) this, x, y, button)) {
@@ -27,12 +42,18 @@ public abstract class ChatxScreenMixin extends Screen {
 
     @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
     private void minecrafttweak$key(int key, int scancode, int modifiers, CallbackInfoReturnable<Boolean> cir) {
-        if (ChatExtras.keyPressed((ChatScreen) (Object) this, key)) {
+        if (ChatExtras.keyPressed((ChatScreen) (Object) this, key, Screen.isCopy(key))) {
             cir.setReturnValue(true);
         }
     }
+//#endif
 
-//#if MC>=12000
+//#if MC>=260400
+    @Inject(method = "extractRenderState", at = @At("TAIL"))
+    private void minecrafttweak$render(net.minecraft.client.gui.GuiGraphicsExtractor graphics, CallbackInfo ci) {
+        ChatExtras.render((ChatScreen) (Object) this, graphics, graphics.mouseX(), graphics.mouseY());
+    }
+//#elif MC>=12000
     @Inject(method = "render", at = @At("TAIL"))
     private void minecrafttweak$render(net.minecraft.client.gui.GuiGraphics graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
         ChatExtras.render((ChatScreen) (Object) this, graphics, mouseX, mouseY);
@@ -49,6 +70,21 @@ public abstract class ChatxScreenMixin extends Screen {
         ChatExtras.closed();
     }
 
+//#if MC>=12109
+    @Override
+    public boolean mouseDragged(net.minecraft.client.input.MouseButtonEvent event, double dx, double dy) {
+        if (ChatExtras.mouseDragged(event.x(), event.y(), event.button())) {
+            return true;
+        }
+        return super.mouseDragged(event, dx, dy);
+    }
+
+    @Override
+    public boolean mouseReleased(net.minecraft.client.input.MouseButtonEvent event) {
+        ChatExtras.mouseReleased(event.button());
+        return super.mouseReleased(event);
+    }
+//#else
     @Override
     public boolean mouseDragged(double x, double y, int button, double dx, double dy) {
         if (ChatExtras.mouseDragged(x, y, button)) {
@@ -62,4 +98,5 @@ public abstract class ChatxScreenMixin extends Screen {
         ChatExtras.mouseReleased(button);
         return super.mouseReleased(x, y, button);
     }
+//#endif
 }

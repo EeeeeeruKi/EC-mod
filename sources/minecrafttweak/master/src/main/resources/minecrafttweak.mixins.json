@@ -27,6 +27,22 @@
 //#if DICE_FX
     "dice.DiceTickMixin",
 //#endif
+//#if STREAMER
+    "streamer.StreamerFontMixin",
+    "streamer.StreamerSkinMixin",
+    "streamer.StreamerAddressMixin",
+    "streamer.StreamerDirectJoinMixin",
+//#endif
+//#if SAVESCREEN
+    "save.SaveChunkMapMixin",
+    "save.SaveChunkStorageAccess",
+    "save.SaveEntityMixin",
+    "save.SaveEntityStorageMixin",
+    "save.SaveMinecraftMixin",
+    "save.SaveServerAccess",
+    "save.SaveSkipMixin",
+    "save.SaveStopMixin",
+//#endif
 //#if CARAMEL_NEO
     "compat.CaramelChatDebugMixin",
     "compat.CaramelChatOpenMixin",

@@ -48,12 +48,21 @@ public final class ChatExtrasServer {
             return;
         }
         try {
-            String name = sender != null ? sender.getGameProfile().getName() : bound.name().getString();
+            String name = sender != null ? nameOf(sender) : bound.name().getString();
             SENT.put(ChatKeys.key(message), new Sent(ChatKeys.sender(message), name));
         } catch (Throwable e) {
             // 覚えられなくても、チャットそのものは必ず流す
             MinecraftTweak.LOGGER.warn("[twEEk] Could not remember a chat message for deletion: {}", e.toString());
         }
+    }
+
+    private static String nameOf(ServerPlayer p) {
+        return p.getGameProfile().getName();
+    }
+
+    /** OP レベル 1 以上か（level=1）、4 か（level=4）。26.x は権限の書き方が変わった。 */
+    private static boolean hasLevel(ServerPlayer p, int level) {
+        return p.hasPermissions(level);
     }
 
     /** 見分け（送った人:salt:時刻）から送った人を取り出す。形が違えば null。 */
@@ -98,28 +107,30 @@ public final class ChatExtrasServer {
                         return;
                     }
                     ServerPlayer online = server.getPlayerList().getPlayer(owner);
-                    sent = new Sent(owner, online != null ? online.getGameProfile().getName() : "?");
+                    sent = new Sent(owner, online != null ? nameOf(online) : "?");
                 }
-                if (!player.getUUID().equals(sent.sender()) && !player.hasPermissions(1)) {
+                if (!player.getUUID().equals(sent.sender()) && !hasLevel(player, 1)) {
                     return;
                 }
                 out.addProperty("k", key);
                 out.addProperty("n", sent.name());
-                MinecraftTweak.LOGGER.info("[twEEk] {} deleted a chat message from {}", player.getGameProfile().getName(), sent.name());
+                MinecraftTweak.LOGGER.info("[twEEk] {} deleted a chat message from {}", nameOf(player), sent.name());
             }
             case "sys" -> {
-                if (!player.hasPermissions(1)) {
+                String text = in.get("t").getAsString();
+                // OP（レベル1以上）か、システムメッセージとして届いた自分のチャット（「<自分の名前> 本文」）なら消せる
+                boolean own = text.startsWith("<" + nameOf(player) + "> ");
+                if (!hasLevel(player, 1) && !own) {
                     return;
                 }
-                String text = in.get("t").getAsString();
                 if (text.length() > 4096) {
                     return;
                 }
                 out.addProperty("t", text);
-                MinecraftTweak.LOGGER.info("[twEEk] {} deleted a system message", player.getGameProfile().getName());
+                MinecraftTweak.LOGGER.info("[twEEk] {} deleted a system message", nameOf(player));
             }
             case "all" -> {
-                if (!player.hasPermissions(4)) {
+                if (!hasLevel(player, 4)) {
                     return;
                 }
                 UUID target;
@@ -138,7 +149,7 @@ public final class ChatExtrasServer {
                 }
                 out.addProperty("u", target.toString());
                 out.addProperty("n", name);
-                MinecraftTweak.LOGGER.info("[twEEk] {} deleted all chat messages from {}", player.getGameProfile().getName(), name);
+                MinecraftTweak.LOGGER.info("[twEEk] {} deleted all chat messages from {}", nameOf(player), name);
             }
             default -> {
                 return;

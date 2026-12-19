@@ -117,6 +117,11 @@ public abstract class Feature {
     }
 
     /** 直前に作った設定を、条件に合うときだけ詳細設定の画面に出す。 */
+    /** 直前に作った設定を、人に見せないもの（APIキーなど）にする。設定コードに入らず、画面では伏せ字になる。 */
+    protected final void secretOption() {
+        options.get(options.size() - 1).setSecret();
+    }
+
     protected final void onlyShowWhen(java.util.function.BooleanSupplier visible) {
         options.get(options.size() - 1).setVisible(visible);
     }
