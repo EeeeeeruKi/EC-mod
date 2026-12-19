@@ -53,13 +53,20 @@ public class CategoryScreen extends Screen {
             rows.add(new Row(feature, rowLeft, y, rowWidth));
             // ほかの人のサーバーでホストの設定に合わせている機能は、ここでは変えられない（ホストのオン/オフを出す）
             boolean host = feature.followingHost();
+            // OP（レベル3以上）なら、ここでサーバーの設定として変えられる
+            boolean hostEdit = host && HostEditClient.editable(feature);
             Button toggle = addRenderableWidget(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(TextSettings.onOff(feature.isEnabled()), b -> {
-                        feature.setEnabled(!feature.isEnabledLocally());
+                        if (hostEdit) {
+                            HostEditClient.toggle(feature);
+                        } else {
+                            feature.setEnabled(!feature.isEnabledLocally());
+                        }
                         this.init(this.minecraft, this.width, this.height);
                     }).bounds(rowLeft + rowWidth - 60, y, 60, 20)
-                    .tooltip(Tooltip.create(new net.minecraft.network.chat.TranslatableComponent(host ? feature.hostLockKey() : feature.descriptionKey())))
+                    .tooltip(Tooltip.create(new net.minecraft.network.chat.TranslatableComponent(hostEdit ? "minecrafttweak.config.host_editable"
+                            : host ? feature.hostLockKey() : feature.descriptionKey())))
                     .build());
-            toggle.active = !host;
+            toggle.active = !host || hostEdit;
             if (!feature.options().isEmpty()) {
                 addRenderableWidget(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.config.details"), b -> {
                             if (minecraft != null) {

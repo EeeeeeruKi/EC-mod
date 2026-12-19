@@ -44,7 +44,7 @@ public final class ChatExtras {
     }
 
     /** サーバーとのやりとりの印（チャットの画像の送り道を借りる） */
-    public static final String DATA_ID = "@chatx";
+    public static final String DATA_ID = ChatKeys.DATA_ID;
 
     /** 1つのメッセージについて覚えておくこと */
     public static final class Info {
@@ -85,7 +85,7 @@ public final class ChatExtras {
     }
 
     public static String key(UUID sender, long salt, long time) {
-        return sender + ":" + salt + ":" + time;
+        return ChatKeys.key(sender, salt, time);
     }
 
     /** ChatComponent.addMessage の頭。見た目を変えたものを返す。 */

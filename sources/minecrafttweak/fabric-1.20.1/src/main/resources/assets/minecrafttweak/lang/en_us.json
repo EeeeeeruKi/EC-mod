@@ -408,5 +408,10 @@
   "minecrafttweak.chat_extras.delete_all": "Delete all messages from %s",
   "minecrafttweak.chat_extras.deleted": "[%s's message was deleted]",
   "minecrafttweak.chat_extras.deleted_system": "[Message was deleted]",
-  "minecrafttweak.chat_extras.command_copy": "Click to copy"
+  "minecrafttweak.chat_extras.command_copy": "Click to copy",
+  "minecrafttweak.config.host_editable": "This is a server setting. You are OP level 3 or higher, so changing it here changes the server's setting (for everyone on the server).",
+  "minecrafttweak.host_edit.no_permission": "You need OP level 3 or higher to change server settings.",
+  "minecrafttweak.host_edit.done": "Changed the server setting: %s → %s",
+  "minecrafttweak.host_edit.error": "Could not change the server setting: %s",
+  "minecrafttweak.host_edit.unknown": "The server does not have this setting: %s"
 }

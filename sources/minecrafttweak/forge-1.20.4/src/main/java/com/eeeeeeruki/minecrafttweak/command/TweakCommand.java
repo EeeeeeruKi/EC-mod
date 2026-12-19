@@ -20,7 +20,7 @@ public final class TweakCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("minecrafttweak")
-                .requires(s -> s.hasPermission(2))
+                .requires(s -> s.hasPermission(3))
                 .then(Commands.literal("list").executes(ctx -> {
                     CommandSourceStack source = ctx.getSource();
                     source.sendSuccess(() -> Component.translatable("minecrafttweak.command.list_header")

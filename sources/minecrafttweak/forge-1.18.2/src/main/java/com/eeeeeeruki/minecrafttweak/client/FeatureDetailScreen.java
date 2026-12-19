@@ -29,6 +29,8 @@ public class FeatureDetailScreen extends Screen {
     private final Screen parent;
     private final Feature feature;
     private final Map<FeatureOption, EditBox> boxes = new LinkedHashMap<>();
+    /** サーバーの設定として変える入力欄（OP レベル3以上のとき） */
+    private final Map<FeatureOption, EditBox> hostBoxes = new LinkedHashMap<>();
     private final Map<FeatureOption, String> pendingText = new LinkedHashMap<>();
     private final List<RowLabel> labels = new ArrayList<>();
     private List<FormattedCharSequence> description = List.of();
@@ -54,6 +56,7 @@ public class FeatureDetailScreen extends Screen {
             pendingText.put(e.getKey(), e.getValue().getValue());
         }
         boxes.clear();
+        hostBoxes.clear();
         labels.clear();
 
         int rowWidth = Math.min(320, width - 40);
@@ -70,13 +73,20 @@ public class FeatureDetailScreen extends Screen {
                 left, y + 6));
         // ほかの人のサーバーでホストの設定に合わせている機能は、オン/オフをここでは変えられない
         boolean host = feature.followingHost();
+        // OP（レベル3以上）なら、ここでサーバーの設定として変えられる
+        boolean hostEdit = host && HostEditClient.editable(feature);
         Button toggle = addRenderableWidget(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(TextSettings.onOff(feature.isEnabled()), b -> {
-            feature.setEnabled(!feature.isEnabledLocally());
+            if (hostEdit) {
+                HostEditClient.toggle(feature);
+            } else {
+                feature.setEnabled(!feature.isEnabledLocally());
+            }
             this.init(this.minecraft, this.width, this.height);
         }).bounds(left + rowWidth - 80, y, 80, 20)
-                .tooltip(Tooltip.create(new net.minecraft.network.chat.TranslatableComponent(host ? feature.hostLockKey() : "minecrafttweak.config.details.enabled")))
+                .tooltip(Tooltip.create(new net.minecraft.network.chat.TranslatableComponent(hostEdit ? "minecrafttweak.config.host_editable"
+                        : host ? feature.hostLockKey() : "minecrafttweak.config.details.enabled")))
                 .build());
-        toggle.active = !host;
+        toggle.active = !host || hostEdit;
         listTop = y + ROW_HEIGHT + 4;
 
         List<FeatureOption> options = new java.util.ArrayList<>();
@@ -99,7 +109,8 @@ public class FeatureDetailScreen extends Screen {
                     .append(new net.minecraft.network.chat.TranslatableComponent(option.nameKey()).withStyle(ChatFormatting.WHITE)),
                     left, rowY + 6));
             // ホスト（サーバー）が決めている間は、詳細設定もここでは変えられない（ホストの値を出す）
-            Tooltip tooltip = host ? Tooltip.create(new net.minecraft.network.chat.TranslatableComponent(feature.hostLockKey()))
+            boolean optionEdit = host && HostEditClient.editable(option);
+            Tooltip tooltip = host && !optionEdit ? Tooltip.create(new net.minecraft.network.chat.TranslatableComponent(feature.hostLockKey()))
                     : Tooltip.create(I18n.exists(option.descriptionKey())
                     ? new net.minecraft.network.chat.TranslatableComponent(option.descriptionKey()).append("\n").append(rangeLine(option))
                     : rangeLine(option));
@@ -108,10 +119,14 @@ public class FeatureDetailScreen extends Screen {
             if (option.type() == FeatureOption.Type.BOOLEAN) {
                 boolean shown = hostValue != null ? "t".equals(hostValue) : option.booleanValue();
                 Button optionButton = addRenderableWidget(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(TextSettings.onOff(shown), b -> {
-                    option.apply(option.booleanValue() ? "f" : "t");
+                    if (optionEdit) {
+                        HostEditClient.setOption(option, shown ? "f" : "t");
+                    } else {
+                        option.apply(option.booleanValue() ? "f" : "t");
+                    }
                     this.init(this.minecraft, this.width, this.height);
                 }).bounds(left + rowWidth - 80, rowY, 80, 20).tooltip(tooltip).build());
-                optionButton.active = !host;
+                optionButton.active = !host || optionEdit;
             } else {
                 boolean text = option.type() == FeatureOption.Type.STRING;
                 boolean browse = text && option.filePatterns() != null;
@@ -124,7 +139,9 @@ public class FeatureDetailScreen extends Screen {
                 box.setValue(hostValue != null ? hostValue : pendingText.getOrDefault(option, option.editText()));
                 com.eeeeeeruki.minecrafttweak.compat.Buttons.setTooltip(box, tooltip);
                 addRenderableWidget(box);
-                if (host) {
+                if (optionEdit) {
+                    hostBoxes.put(option, box);
+                } else if (host) {
                     box.setEditable(false);
                 } else {
                     boxes.put(option, box);
@@ -189,6 +206,14 @@ public class FeatureDetailScreen extends Screen {
 
     /** 入力欄の値を保存する。全部うまくいけば true。 */
     private boolean saveBoxes() {
+        // サーバーの設定は、変わったものだけサーバーへ送る（だめならサーバーから理由が届く）
+        for (Map.Entry<FeatureOption, EditBox> e : hostBoxes.entrySet()) {
+            String text = e.getValue().getValue().trim();
+            String now = com.eeeeeeruki.minecrafttweak.core.HostSettings.text(feature.id(), e.getKey().id());
+            if (!text.isEmpty() && !text.equals(now)) {
+                HostEditClient.setOption(e.getKey(), text);
+            }
+        }
         Component firstError = null;
         for (Map.Entry<FeatureOption, EditBox> e : boxes.entrySet()) {
             String text = e.getValue().getValue().trim();
@@ -210,7 +235,9 @@ public class FeatureDetailScreen extends Screen {
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         if (keyCode == 257 || keyCode == 335) {
-            for (EditBox box : boxes.values()) {
+            java.util.List<EditBox> all = new java.util.ArrayList<>(boxes.values());
+            all.addAll(hostBoxes.values());
+            for (EditBox box : all) {
                 if (box.isFocused()) {
                     if (saveBoxes()) {
                         message = new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.config.details.saved").withStyle(ChatFormatting.GREEN);

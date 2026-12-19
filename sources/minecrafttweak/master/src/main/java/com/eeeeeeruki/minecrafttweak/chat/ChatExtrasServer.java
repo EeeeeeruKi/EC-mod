@@ -48,8 +48,29 @@ public final class ChatExtrasServer {
         if (!enabled() || message == null) {
             return;
         }
-        String name = sender != null ? sender.getGameProfile().getName() : bound.name().getString();
-        SENT.put(ChatKeys.key(message), new Sent(ChatKeys.sender(message), name));
+        try {
+            String name = sender != null ? sender.getGameProfile().getName() : bound.name().getString();
+            SENT.put(ChatKeys.key(message), new Sent(ChatKeys.sender(message), name));
+        } catch (Throwable e) {
+            // 覚えられなくても、チャットそのものは必ず流す
+            MinecraftTweak.LOGGER.warn("[twEEk] Could not remember a chat message for deletion: {}", e.toString());
+        }
+    }
+
+    /** 見分け（送った人:salt:時刻）から送った人を取り出す。形が違えば null。 */
+    private static UUID ownerOf(String key) {
+        if (key == null || key.length() > 128) {
+            return null;
+        }
+        int c = key.indexOf(':');
+        if (c <= 0 || key.indexOf(':', c + 1) < 0) {
+            return null;
+        }
+        try {
+            return UUID.fromString(key.substring(0, c));
+        } catch (RuntimeException e) {
+            return null;
+        }
     }
 
     /** プレイヤーから「消して」が届いた（サーバーのメインスレッド）。 */
@@ -72,7 +93,13 @@ public final class ChatExtrasServer {
                 String key = in.get("k").getAsString();
                 Sent sent = SENT.get(key);
                 if (sent == null) {
-                    return; // 覚えていない（古すぎる）メッセージ
+                    // 覚えていない（古い・別の経路で流れた）メッセージは、見分けの頭に入っている送った人で判断する
+                    UUID owner = ownerOf(key);
+                    if (owner == null) {
+                        return;
+                    }
+                    ServerPlayer online = server.getPlayerList().getPlayer(owner);
+                    sent = new Sent(owner, online != null ? online.getGameProfile().getName() : "?");
                 }
                 if (!player.getUUID().equals(sent.sender()) && !player.hasPermissions(1)) {
                     return;
@@ -121,7 +148,7 @@ public final class ChatExtrasServer {
         byte[] bytes = out.toString().getBytes(StandardCharsets.UTF_8);
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             if (DiceThrow.isModded(server, p)) {
-                com.eeeeeeruki.minecrafttweak.network.ChatImageNetwork.sendData(p, ChatExtras.DATA_ID, 0, 1, bytes);
+                com.eeeeeeruki.minecrafttweak.network.ChatImageNetwork.sendData(p, ChatKeys.DATA_ID, 0, 1, bytes);
             }
         }
     }

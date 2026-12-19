@@ -26,7 +26,18 @@ public final class ChatKeys {
 //#endif
     }
 
+    /** サーバーとのやりとりの印（チャットの画像の送り道を借りる） */
+    public static final String DATA_ID = "@chatx";
+
     public static String key(PlayerChatMessage m) {
-        return ChatExtras.key(sender(m), m.salt(), m.timeStamp().toEpochMilli());
+        return key(sender(m), m.salt(), m.timeStamp().toEpochMilli());
+    }
+
+    /**
+     * 見分け（送った人:salt:時刻）。サーバーでも使うので、ここに置く
+     * （クライアント専用の ChatExtras を呼ぶと、専用サーバーでクラスが読めずにチャットが止まる）。
+     */
+    public static String key(UUID sender, long salt, long time) {
+        return sender + ":" + salt + ":" + time;
     }
 }

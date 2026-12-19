@@ -22,6 +22,8 @@ import java.util.Map;
 public final class HostSettings {
     /** 「ホストの設定をください」の印（チャットの画像の番号の代わりに入れる）。画像の番号には使わない形。 */
     public static final String REQUEST_ID = "@host";
+    /** OP（レベル3以上）がクライアントからサーバーの設定を変えるときの印（チャットの画像の送り道を借りる）。 */
+    public static final String EDIT_CAPTION = "@hostset";
     /** たずねる間（tick）。 */
     private static final int INTERVAL = 20 * 60;
 
@@ -123,6 +125,27 @@ public final class HostSettings {
         } catch (RuntimeException ignored) {
             // こわれたデータは使わない（自分の設定のまま）
         }
+    }
+
+    /** 変更を送ったあと、サーバーの返事を待たずに画面へ出す（返事が来たら正しい値に置きかわる）。 */
+    public static void localSet(String featureId, boolean on) {
+        Map<String, Boolean> map = enabled;
+        if (map == null) {
+            return;
+        }
+        Map<String, Boolean> copy = new HashMap<>(map);
+        copy.put(featureId, on);
+        enabled = copy;
+    }
+
+    /** 詳細設定を変えたあと、サーバーの返事を待たずに画面へ出す。 */
+    public static void localSetOption(String featureId, String optionId, String value) {
+        if (enabled == null) {
+            return;
+        }
+        Map<String, String> copy = new HashMap<>(options);
+        copy.put(featureId + "." + optionId, value);
+        options = copy;
     }
 
     /** サーバーから抜けたとき。 */
