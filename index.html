@@ -231,7 +231,7 @@ code {
 <div class="wrap">
   <header>
     <h1>MODライブラリ</h1>
-    <p class="lead">Claude が作った Minecraft のMODを置いています。MODを選び、使っている Minecraft のバージョンとMODの版を選ぶと、ダウンロードボタンが出ます。統合版のアドオンは「その他」→「アドオン」、データパックは「その他」→「データパック」、ほかの人のMODの移植版は「その他」→「移植」にあります。</p>
+    <p class="lead">Claude が作った Minecraft のMODを置いています。MODを選び、使っている Minecraft のバージョンとMODの版を選ぶと、ダウンロードボタンが出ます。統合版のアドオンは「その他」→「アドオン」、データパックは「その他」→「データパック」、ほかの人のMODの移植版は「その他」→「移植」に、Paper・Purpur のサーバー用プラグインは「Paper / Purpur」にあります。</p>
   </header>
 
   <section class="step" aria-labelledby="s1">
@@ -10900,6 +10900,41 @@ const CATALOG = [
 ];
 
 // ---------------------------------------------------------------------------
+// Paper / Purpur folder: every entry that has Paper versions shows up here too, as a server plugin,
+// with only those versions. Nothing to add by hand: give a version loader "Paper" and it appears.
+(function addPluginFolder() {
+  const plugins = [];
+  const seen = new Set();
+  (function scan(nodes) {
+    for (const n of nodes) {
+      if (Array.isArray(n.children)) { scan(n.children); continue; }
+      const vs = (n.versions || []).filter(v => /^(paper|purpur)$/i.test(v.loader));
+      if (!vs.length || seen.has(n.id)) continue;
+      seen.add(n.id);
+      plugins.push({
+        ...n,
+        id: n.id + "-plugin",
+        word: "プラグイン",
+        pluginFolder: true,
+        versions: vs.map(v => ({ ...v, loader: "Paper / Purpur" })),
+        install: [
+          "Paper（または Purpur）{mc} のサーバーを用意します。",
+          "ダウンロードした <code>{jar}</code> を、サーバーの <code>plugins</code> フォルダに入れます。",
+          "サーバーを起動（起動中なら再起動）すると読み込まれます。"
+        ]
+      });
+    }
+  })(CATALOG);
+  const folder = {
+    id: "plugins",
+    name: "Paper / Purpur",
+    summary: "Paper・Purpur のサーバーに入れるプラグイン版です。サーバーの plugins フォルダに入れるだけで使えます（Purpur は Paper のプラグインがそのまま動きます）。",
+    children: plugins
+  };
+  const other = CATALOG.findIndex(n => n.id === "other");
+  if (other >= 0) CATALOG.splice(other, 0, folder); else CATALOG.push(folder);
+})();
+
 const state = { folder: [], mod: null, mc: null, version: null }; // folder: path of open folders
 const crumbs = document.getElementById("crumbs");
 const stepTitle = document.getElementById("s1");
@@ -11053,7 +11088,7 @@ function render() {
     const s3 = document.createElement("section");
     s3.className = "step";
     s3.innerHTML = `
-      <div class="step-head"><span class="step-no">STEP 3</span><h2 id="s3">${mod.kind === "addon" ? "アドオン" : mod.kind === "datapack" ? "データパック" : "MOD"}の版を選ぶ</h2></div>
+      <div class="step-head"><span class="step-no">STEP 3</span><h2 id="s3">${mod.word || (mod.kind === "addon" ? "アドオン" : mod.kind === "datapack" ? "データパック" : "MOD")}の版を選ぶ</h2></div>
       <div class="options" id="ver-options"></div>`;
     const vBox = s3.querySelector("#ver-options");
     versions.forEach((v, i) => {
@@ -11088,7 +11123,7 @@ function downloadBlock(mod, v) {
   const saveName = url ? url.split("/").pop() : v.fileName;
   const isJar = /\.jar$/i.test(saveName);
   const renameNote = isJar
-    ? `<p class="hint" style="margin:0;font-size:14px">ダウンロードされるのは jar ファイル（<code>${esc(saveName)}</code>）です。ZIPの展開は不要で、そのまま mods フォルダに入れてください。</p>`
+    ? `<p class="hint" style="margin:0;font-size:14px">ダウンロードされるのは jar ファイル（<code>${esc(saveName)}</code>）です。ZIPの展開は不要で、そのまま${mod.pluginFolder ? "サーバーの plugins" : " mods"} フォルダに入れてください。</p>`
     : "";
   const sec = document.createElement("section");
   sec.className = "step";
