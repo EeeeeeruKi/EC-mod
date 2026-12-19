@@ -1566,6 +1566,46 @@
       "summary": "/tell @ai でささやくと、AI（Google の Gemini か、OpenAI・Ollama・LM Studio などの OpenAI互換API）がささやき返してくれるMOD。頼めばコマンドも実行してくれます。",
       "versions": [
         {
+          "version": "2.12.1",
+          "mc": "26.4",
+          "loader": "paper",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/26.4-paper/callai-paper-26.4-2.12.1.jar",
+          "fileName": "callai-paper-26.4-2.12.1.jar",
+          "sha256": "c33d6ddf0ad81051209ef50aa497a0da2b96c00ee6b4a76a5a1c0a22f19228fc",
+          "changelog": "Paper 26.4 用のプラグイン版です。",
+          "released": "2026-12-12"
+        },
+        {
+          "version": "2.12.2",
+          "mc": "26.4",
+          "loader": "paper",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/26.4-paper/callai-paper-26.4-2.12.2.jar",
+          "fileName": "callai-paper-26.4-2.12.2.jar",
+          "sha256": "58f823c6787cc091af39a1992e6ba41bad25df735f0ffa0a9c8c11217cc04bc6",
+          "changelog": "Paper 26.4 用のプラグイン版です。",
+          "released": "2026-12-12"
+        },
+        {
+          "version": "2.13.0",
+          "mc": "26.4",
+          "loader": "paper",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/26.4-paper/callai-paper-26.4-2.13.0.jar",
+          "fileName": "callai-paper-26.4-2.13.0.jar",
+          "sha256": "8e045fdcc1107da777431ef6ced09e2775c33f1274e67b00a565b0f78dbbb4ea",
+          "changelog": "Paper 26.4 用のプラグイン版です。",
+          "released": "2026-12-14"
+        },
+        {
+          "version": "2.14.0",
+          "mc": "26.4",
+          "loader": "paper",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/26.4-paper/callai-paper-26.4-2.14.0.jar",
+          "fileName": "callai-paper-26.4-2.14.0.jar",
+          "sha256": "3ddbd45f102cfa7c7247685d80f93460dd543df5abac174005eaec8ecc3cdba7",
+          "changelog": "Paper 26.4 用のプラグイン版です。",
+          "released": "2026-12-14"
+        },
+        {
           "version": "2.14.0",
           "mc": "1.21.1",
           "loader": "neoforge",

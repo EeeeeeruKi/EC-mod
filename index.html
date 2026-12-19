@@ -1446,6 +1446,7 @@ const CATALOG = [
       ["設定", "ワールドの serverconfig/callai-server.toml（v1.1.0 は geminitell-server.toml）で、表示名・Geminiへの指示・覚える往復数・クールダウン・返事の最大文字数などを変えられます。"]
     ],
     notes: [
+      "Paper 版は、Claude MOD Updater の Paper 版（v1.0.0 以降）を入れると、サーバーで /update all や /update callai で更新できるようになりました。",
       "v2.14.0 で、APIキーの設定を /ai key にまとめました。前は Gemini のキーしか自分で設定・貸し借りできず、Claude や OpenAI互換を使っている時は貸し借りが効いていませんでした。今は Gemini・Claude・OpenAI互換・検索（Tavily）のどれも、/ai key set <gemini|claude|openai|search> <キー> で自分のキーを設定できます。/ai key share true|false で自分のキーをみんなに貸すかを決め、/ai key use <名前> で人のキーを借ります（借りた人が持っている種類だけ借ります）。使う順番は種類ごとに「借りているキー → 自分のキー → サーバーのキー」です。/ai key で、どの種類にどのキーを使うかが分かります。OP は /ai key server <gemini|claude|openai|search|sub> <キー|clear> でサーバーのキーを設定できます（前の /ai default_key・/ai claude key なども、そのまま使えます）。設定画面（MOD 版）もこの形にしました。",
       "v2.13.0 で、会話が長くなったら古い会話を要約して短くするようにしました（AIに毎回送る量が減って、料金が下がります）。Claude の時は API の純正の機能を使い、AIに送る量が 8.5万トークン（/ai compact threshold で変えられます。Claude では5万以上）を超えたら、Claude が自分で要約します。Gemini・OpenAI互換の時は、話しかけが終わった後に、/ai compact model <モデル名> で決めたモデル（default ならメインと同じ）が裏で要約します。/ai compact で、自分の会話を今すぐ要約することもできます。/ai compact on|off・status、/ai compact prompt <文章>（要約の指示。Claude ではそのまま instructions になります）、/ai compact system <文章>（要約するモデルへのシステムプロンプト）で設定でき、長い文章は設定ファイルの [compact] で書けます。設定画面（MOD 版）にも項目を足しました。",
       "v2.11.2 で、minEcraft twEEk 1.25.0 のチャットの追加機能（**太字** など）と版をそろえましたNeoForge 1.21.1 版は、twEEk のチャットの追加機能がオンのとき、AI への指示の「マークダウンは使わない」の行を twEEk の設定の文に置きかえます（Forge 版の中身は 2.11.1 と同じです）。",
