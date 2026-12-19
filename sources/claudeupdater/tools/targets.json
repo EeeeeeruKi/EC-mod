@@ -1,5 +1,5 @@
 {
-  "mod_version": "1.9.0",
+  "mod_version": "1.10.0",
   "common_props": {
     "mod_id": "claudeupdater",
     "mod_name": "Claude MOD Updater",
@@ -1329,6 +1329,7 @@
       ],
       "exclude": [
         "src/main/java/com/eeeeeeruki/claudeupdater/compat/*",
+        "src/main/java/com/eeeeeeruki/claudeupdater/command/*",
         "src/main/java/com/eeeeeeruki/claudeupdater/client/BaseScreen.java",
         "src/main/java/com/eeeeeeruki/claudeupdater/client/ClientHooks.java",
         "src/main/java/com/eeeeeeruki/claudeupdater/client/Keys.java",

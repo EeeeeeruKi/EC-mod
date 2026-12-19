@@ -74,6 +74,21 @@ public class ForgeEntry {
         readMods(mods, installed, loaded);
         UpdaterCore.start(env, installed, loaded, FMLEnvironment.dist.isDedicatedServer());
 
+        // /update (dedicated servers and single player worlds)
+//#if NEO21
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.RegisterCommandsEvent e) ->
+                com.eeeeeeruki.claudeupdater.command.UpdateCommand.register(e.getDispatcher()));
+//#elif NEOFORGE
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.RegisterCommandsEvent e) ->
+                com.eeeeeeruki.claudeupdater.command.UpdateCommand.register(e.getDispatcher()));
+//#elif FEB7
+        net.minecraftforge.event.RegisterCommandsEvent.BUS.addListener((net.minecraftforge.event.RegisterCommandsEvent e) ->
+                com.eeeeeeruki.claudeupdater.command.UpdateCommand.register(e.getDispatcher()));
+//#else
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.RegisterCommandsEvent e) ->
+                com.eeeeeeruki.claudeupdater.command.UpdateCommand.register(e.getDispatcher()));
+//#endif
+
         if (FMLEnvironment.dist == Dist.CLIENT) {
 //#if NEO21
             ForgeClient.init(modBus, container);

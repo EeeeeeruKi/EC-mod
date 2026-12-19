@@ -45,6 +45,15 @@ public class FabricEntry implements ModInitializer {
             loaded.addAll(c.getMetadata().getProvides()); // e.g. Fabric API also answers to "fabric"
         }
         UpdaterCore.start(env, installedMods(fl, mods), loaded, fl.getEnvironmentType() == EnvType.SERVER);
+
+        // /update (dedicated servers and single player worlds)
+//#if MC>=11900
+        net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
+                com.eeeeeeruki.claudeupdater.command.UpdateCommand.register(dispatcher));
+//#else
+        net.fabricmc.fabric.api.command.v1.CommandRegistrationCallback.EVENT.register((dispatcher, dedicated) ->
+                com.eeeeeeruki.claudeupdater.command.UpdateCommand.register(dispatcher));
+//#endif
     }
 
     private static List<InstalledMod> installedMods(FabricLoader fl, Path mods) {

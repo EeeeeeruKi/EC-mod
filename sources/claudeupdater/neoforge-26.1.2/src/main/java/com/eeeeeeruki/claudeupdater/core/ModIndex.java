@@ -40,6 +40,8 @@ public class ModIndex {
 
     public static class Release {
         public String version;
+        /** 同じ版の中の作り直しの番号（版の数字は変えずに、更新だけ届けたいとき。無ければ 0） */
+        public Integer build;
         public String mc;
         public String loader;
         public String url;

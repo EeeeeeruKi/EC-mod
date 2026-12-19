@@ -29,7 +29,7 @@ public final class UpdaterCore {
 
     private static volatile boolean checked;
     /** The index from the latest check, reused to look up required mods after a download. */
-    private static volatile ModIndex lastIndex;
+    static volatile ModIndex lastIndex;
     private static volatile boolean dedicated;
     private static volatile List<UpdateCandidate> found = List.of();
     private static volatile String checkError;
@@ -63,7 +63,7 @@ public final class UpdaterCore {
      * Mods downloaded in this session, by ID. They stay installed at the old version until the game restarts,
      * so the index still looks newer: without this they would be offered (and downloaded) again.
      */
-    private static final Set<String> downloaded = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    static final Set<String> downloaded = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
     /** Downloaded this session, or waiting in pending.txt for the game to exit. */
     private static Set<String> alreadyHandled() {
@@ -165,7 +165,7 @@ public final class UpdaterCore {
             ModIndex.Release best = null;
             for (ModIndex.Release r : entry.versions) {
                 if (!usable(r)) continue;
-                if (best == null || Versions.compare(r.version, best.version) > 0) best = r;
+                if (best == null || compareRelease(r, best) > 0) best = r;
             }
             if (best == null) continue;
             // already put in the mods folder (e.g. by this screen earlier, before a restart loads it)
@@ -177,7 +177,7 @@ public final class UpdaterCore {
         return out;
     }
 
-    private static ModIndex fetchIndex() throws IOException {
+    static ModIndex fetchIndex() throws IOException {
         String url = config.indexUrl + (config.indexUrl.contains("?") ? "&" : "?") + "t=" + System.currentTimeMillis() / 60000;
         int[] status = new int[1];
         String body = Http.getText(url, USER_AGENT, config.timeoutSeconds, status);
@@ -200,10 +200,11 @@ public final class UpdaterCore {
             ModIndex.Release best = null;
             for (ModIndex.Release r : entry.versions) {
                 if (!usable(r)) continue;
-                if (best == null || Versions.compare(r.version, best.version) > 0) best = r;
+                if (best == null || compareRelease(r, best) > 0) best = r;
             }
             if (best == null) continue;
-            if (Versions.compare(best.version, mod.version()) <= 0) continue;
+            int cmp = Versions.compare(best.version, mod.version());
+            if (cmp < 0 || (cmp == 0 && buildOf(best) <= installedBuild(mod.jar()))) continue;
             if (!includeHidden && config.hidden.contains(mod.id())) continue;
             String name = entry.name != null && !entry.name.isBlank() ? entry.name : mod.name();
             out.add(new UpdateCandidate(mod, name, best));
@@ -211,7 +212,32 @@ public final class UpdaterCore {
         return out;
     }
 
-    private static boolean usable(ModIndex.Release r) {
+    /** 版で比べて、同じ版なら作り直しの番号で比べる。 */
+    static int compareRelease(ModIndex.Release a, ModIndex.Release b) {
+        int c = Versions.compare(a.version, b.version);
+        return c != 0 ? c : Integer.compare(buildOf(a), buildOf(b));
+    }
+
+    static int buildOf(ModIndex.Release r) {
+        return r == null || r.build == null ? 0 : r.build;
+    }
+
+    /** 入っている jar の作り直しの番号（jar の中の claude-build.txt。無ければ 0）。 */
+    static int installedBuild(java.nio.file.Path jar) {
+        if (jar == null) return 0;
+        try (java.util.zip.ZipFile zip = new java.util.zip.ZipFile(jar.toFile())) {
+            java.util.zip.ZipEntry e = zip.getEntry("claude-build.txt");
+            if (e == null) return 0;
+            try (java.io.BufferedReader in = new java.io.BufferedReader(new java.io.InputStreamReader(zip.getInputStream(e), java.nio.charset.StandardCharsets.UTF_8))) {
+                String line = in.readLine();
+                return line == null ? 0 : Integer.parseInt(line.trim());
+            }
+        } catch (Exception ex) {
+            return 0;
+        }
+    }
+
+    static boolean usable(ModIndex.Release r) {
         return r != null && r.version != null
                 && env.mcVersion().equals(r.mc)
                 && env.loader().equalsIgnoreCase(r.loader)
@@ -416,7 +442,7 @@ public final class UpdaterCore {
             if (entry != null && entry.versions != null && !Boolean.FALSE.equals(entry.installable)) {
                 for (ModIndex.Release r : entry.versions) {
                     if (!usable(r)) continue;
-                    if (best == null || Versions.compare(r.version, best.version) > 0) best = r;
+                    if (best == null || compareRelease(r, best) > 0) best = r;
                 }
             }
             if (best != null) {

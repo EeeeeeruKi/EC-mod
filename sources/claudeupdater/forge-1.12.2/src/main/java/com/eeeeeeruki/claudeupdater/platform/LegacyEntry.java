@@ -9,6 +9,7 @@ import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.ModContainer;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
 import net.minecraftforge.fml.common.network.NetworkCheckHandler;
 import net.minecraftforge.fml.relauncher.Side;
 import org.apache.logging.log4j.LogManager;
@@ -24,7 +25,7 @@ import java.util.Map;
 import java.util.Set;
 
 /** Forge 1.12.2 entry point. */
-@Mod(modid = ClaudeUpdater.MODID, name = "Claude MOD Updater", version = "1.8.1",
+@Mod(modid = ClaudeUpdater.MODID, name = "Claude MOD Updater", version = "1.10.0",
         acceptedMinecraftVersions = "[1.12.2]",
         guiFactory = "com.eeeeeeruki.claudeupdater.client.LegacyGuiFactory")
 public class LegacyEntry {
@@ -55,6 +56,12 @@ public class LegacyEntry {
         UpdaterCore.start(env, installed, loaded, event.getSide().isServer());
 
         if (event.getSide().isClient()) com.eeeeeeruki.claudeupdater.client.LegacyClient.init();
+    }
+
+    /** /update (dedicated servers and single player worlds). */
+    @Mod.EventHandler
+    public void serverStarting(FMLServerStartingEvent event) {
+        event.registerServerCommand(new com.eeeeeeruki.claudeupdater.command.UpdateCommand());
     }
 
     /** Optional on the other side: clients and servers do not both need it. */

@@ -43,6 +43,10 @@ public class ForgeEntry {
         readMods(mods, installed, loaded);
         UpdaterCore.start(env, installed, loaded, FMLEnvironment.dist.isDedicatedServer());
 
+        // /update (dedicated servers and single player worlds)
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.RegisterCommandsEvent e) ->
+                com.eeeeeeruki.claudeupdater.command.UpdateCommand.register(e.getDispatcher()));
+
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ForgeClient.init(modBus);
         }

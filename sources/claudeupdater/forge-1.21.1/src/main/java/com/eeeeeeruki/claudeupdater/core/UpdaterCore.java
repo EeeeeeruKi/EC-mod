@@ -29,7 +29,7 @@ public final class UpdaterCore {
 
     private static volatile boolean checked;
     /** The index from the latest check, reused to look up required mods after a download. */
-    private static volatile ModIndex lastIndex;
+    static volatile ModIndex lastIndex;
     private static volatile boolean dedicated;
     private static volatile List<UpdateCandidate> found = List.of();
     private static volatile String checkError;
@@ -63,7 +63,7 @@ public final class UpdaterCore {
      * Mods downloaded in this session, by ID. They stay installed at the old version until the game restarts,
      * so the index still looks newer: without this they would be offered (and downloaded) again.
      */
-    private static final Set<String> downloaded = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    static final Set<String> downloaded = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
     /** Downloaded this session, or waiting in pending.txt for the game to exit. */
     private static Set<String> alreadyHandled() {
@@ -177,7 +177,7 @@ public final class UpdaterCore {
         return out;
     }
 
-    private static ModIndex fetchIndex() throws IOException {
+    static ModIndex fetchIndex() throws IOException {
         String url = config.indexUrl + (config.indexUrl.contains("?") ? "&" : "?") + "t=" + System.currentTimeMillis() / 60000;
         int[] status = new int[1];
         String body = Http.getText(url, USER_AGENT, config.timeoutSeconds, status);
@@ -237,7 +237,7 @@ public final class UpdaterCore {
         }
     }
 
-    private static boolean usable(ModIndex.Release r) {
+    static boolean usable(ModIndex.Release r) {
         return r != null && r.version != null
                 && env.mcVersion().equals(r.mc)
                 && env.loader().equalsIgnoreCase(r.loader)
