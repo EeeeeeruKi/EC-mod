@@ -6,6 +6,16 @@
       "summary": "ゲームの起動時に、このライブラリのMODの新しい版があるか確認し、選んだMODを自動で入れ替えるMOD。jarを毎回ダウンロードして置き換える手間がなくなります。",
       "versions": [
         {
+          "version": "1.0.0",
+          "mc": "26.4",
+          "loader": "paper",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.4-paper/claudeupdater-1.0.0-paper-26.4.jar",
+          "fileName": "claudeupdater-1.0.0-paper-26.4.jar",
+          "sha256": "5859220e1f9d7b7a34560ca703f660a1749205faa0b2210d9f7d19fc1fb94f82",
+          "changelog": "Paper 26.4 用のプラグイン版を出しました。サーバーの起動時に、plugins フォルダのプラグインの新しい版を確認して、サーバーを止めたときに入れ替えます。/update all・/update <名前> <版>・/update auto に対応しています。",
+          "released": "2026-12-19"
+        },
+        {
           "version": "1.9.0",
           "mc": "1.18.2",
           "loader": "forge",
