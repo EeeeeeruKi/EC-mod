@@ -7,11 +7,61 @@
       "versions": [
         {
           "version": "1.10.0",
+          "mc": "26.3",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.3-fabric/claudeupdater-1.10.0-fabric-26.3.jar",
+          "fileName": "claudeupdater-1.10.0-fabric-26.3.jar",
+          "sha256": "c351efc655e6ee8ff6e18422d6548fd41dd159b63f5e963f74775f9834e3e24f",
+          "changelog": "サーバーで /update が使えるようになりました（専用サーバーと、1人用のワールドで使えます。権限レベル3以上）。/update all で新しい版をすべてダウンロード、/update <MOD> でダウンロードできる版の一覧（今入っている版には「導入済み」と出ます）、/update <MOD> <版> でその版をダウンロードします（古い版に戻すこともできます）。入れ替えはサーバーを止めたときに行われます。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.10.0",
+          "mc": "26.3",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.3-neoforge/claudeupdater-1.10.0-neoforge-26.3.jar",
+          "fileName": "claudeupdater-1.10.0-neoforge-26.3.jar",
+          "sha256": "69de851f1acdfcf4d071a14b8d1e4e29fbfea4bf495db4d25056f010a416ed84",
+          "changelog": "サーバーで /update が使えるようになりました（専用サーバーと、1人用のワールドで使えます。権限レベル3以上）。/update all で新しい版をすべてダウンロード、/update <MOD> でダウンロードできる版の一覧（今入っている版には「導入済み」と出ます）、/update <MOD> <版> でその版をダウンロードします（古い版に戻すこともできます）。入れ替えはサーバーを止めたときに行われます。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.10.0",
+          "mc": "26.3",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.3-forge/claudeupdater-1.10.0-forge-26.3.jar",
+          "fileName": "claudeupdater-1.10.0-forge-26.3.jar",
+          "sha256": "5d560c70f56dab3b260b23edd4d70cf5a7ee473c29216f4aa4aba2a2d1942bc0",
+          "changelog": "サーバーで /update が使えるようになりました（専用サーバーと、1人用のワールドで使えます。権限レベル3以上）。/update all で新しい版をすべてダウンロード、/update <MOD> でダウンロードできる版の一覧（今入っている版には「導入済み」と出ます）、/update <MOD> <版> でその版をダウンロードします（古い版に戻すこともできます）。入れ替えはサーバーを止めたときに行われます。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.10.0",
+          "mc": "26.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.2-fabric/claudeupdater-1.10.0-fabric-26.2.jar",
+          "fileName": "claudeupdater-1.10.0-fabric-26.2.jar",
+          "sha256": "6bf84b9d28be42f988ef87bb23c124c2d0fa44f80aa2767223c5c765a278a843",
+          "changelog": "サーバーで /update が使えるようになりました（専用サーバーと、1人用のワールドで使えます。権限レベル3以上）。/update all で新しい版をすべてダウンロード、/update <MOD> でダウンロードできる版の一覧（今入っている版には「導入済み」と出ます）、/update <MOD> <版> でその版をダウンロードします（古い版に戻すこともできます）。入れ替えはサーバーを止めたときに行われます。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.10.0",
           "mc": "26.2",
           "loader": "neoforge",
           "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.2-neoforge/claudeupdater-1.10.0-neoforge-26.2.jar",
           "fileName": "claudeupdater-1.10.0-neoforge-26.2.jar",
           "sha256": "4e0f0b7ae4b1363f43de1836fdfcbb3b937a17e6a7305e6455e42936ee2c0399",
+          "changelog": "サーバーで /update が使えるようになりました（専用サーバーと、1人用のワールドで使えます。権限レベル3以上）。/update all で新しい版をすべてダウンロード、/update <MOD> でダウンロードできる版の一覧（今入っている版には「導入済み」と出ます）、/update <MOD> <版> でその版をダウンロードします（古い版に戻すこともできます）。入れ替えはサーバーを止めたときに行われます。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.10.0",
+          "mc": "26.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.2-forge/claudeupdater-1.10.0-forge-26.2.jar",
+          "fileName": "claudeupdater-1.10.0-forge-26.2.jar",
+          "sha256": "95c83956a13693d1444c21090ca958c3e0ba6675cce7ac97fb2c390d15c14e42",
           "changelog": "サーバーで /update が使えるようになりました（専用サーバーと、1人用のワールドで使えます。権限レベル3以上）。/update all で新しい版をすべてダウンロード、/update <MOD> でダウンロードできる版の一覧（今入っている版には「導入済み」と出ます）、/update <MOD> <版> でその版をダウンロードします（古い版に戻すこともできます）。入れ替えはサーバーを止めたときに行われます。",
           "released": "2026-12-19"
         },
