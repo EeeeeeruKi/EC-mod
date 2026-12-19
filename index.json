@@ -7,6 +7,26 @@
       "versions": [
         {
           "version": "1.10.0",
+          "mc": "1.21.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.4-fabric/claudeupdater-1.10.0-fabric-1.21.4.jar",
+          "fileName": "claudeupdater-1.10.0-fabric-1.21.4.jar",
+          "sha256": "c4e36a13a89565e00657e70851828e131a74604e4ec394347edf6b5c24d37967",
+          "changelog": "サーバーで /update が使えるようになりました（専用サーバーと、1人用のワールドで使えます。権限レベル3以上）。/update all で新しい版をすべてダウンロード、/update <MOD> でダウンロードできる版の一覧（今入っている版には「導入済み」と出ます）、/update <MOD> <版> でその版をダウンロードします（古い版に戻すこともできます）。入れ替えはサーバーを止めたときに行われます。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.10.0",
+          "mc": "1.21.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.4-neoforge/claudeupdater-1.10.0-neoforge-1.21.4.jar",
+          "fileName": "claudeupdater-1.10.0-neoforge-1.21.4.jar",
+          "sha256": "f8ed655191f14262bf951e7606c0807527759197d4e63a885c413ad54786bd9b",
+          "changelog": "サーバーで /update が使えるようになりました（専用サーバーと、1人用のワールドで使えます。権限レベル3以上）。/update all で新しい版をすべてダウンロード、/update <MOD> でダウンロードできる版の一覧（今入っている版には「導入済み」と出ます）、/update <MOD> <版> でその版をダウンロードします（古い版に戻すこともできます）。入れ替えはサーバーを止めたときに行われます。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.10.0",
           "mc": "1.21.1",
           "loader": "fabric",
           "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.1-fabric/claudeupdater-1.10.0-fabric-1.21.1.jar",
@@ -32,6 +52,16 @@
           "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.1-forge/claudeupdater-1.10.0-forge-1.21.1.jar",
           "fileName": "claudeupdater-1.10.0-forge-1.21.1.jar",
           "sha256": "1eab4503dd0328477ae8ea74f927a8713f2dc7dbc2a1aa3e7d657b330675ad67",
+          "changelog": "サーバーで /update が使えるようになりました（専用サーバーと、1人用のワールドで使えます。権限レベル3以上）。/update all で新しい版をすべてダウンロード、/update <MOD> でダウンロードできる版の一覧（今入っている版には「導入済み」と出ます）、/update <MOD> <版> でその版をダウンロードします（古い版に戻すこともできます）。入れ替えはサーバーを止めたときに行われます。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.10.0",
+          "mc": "1.20.6",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.20.6-neoforge/claudeupdater-1.10.0-neoforge-1.20.6.jar",
+          "fileName": "claudeupdater-1.10.0-neoforge-1.20.6.jar",
+          "sha256": "0121082107020f2f7d818aa684a7cad6ab52ee900c03d8f0da0b0d1a0195283f",
           "changelog": "サーバーで /update が使えるようになりました（専用サーバーと、1人用のワールドで使えます。権限レベル3以上）。/update all で新しい版をすべてダウンロード、/update <MOD> でダウンロードできる版の一覧（今入っている版には「導入済み」と出ます）、/update <MOD> <版> でその版をダウンロードします（古い版に戻すこともできます）。入れ替えはサーバーを止めたときに行われます。",
           "released": "2026-12-19"
         },
@@ -97,11 +127,31 @@
         },
         {
           "version": "1.10.0",
+          "mc": "1.19.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.19.4-forge/claudeupdater-1.10.0-forge-1.19.4.jar",
+          "fileName": "claudeupdater-1.10.0-forge-1.19.4.jar",
+          "sha256": "f2192962453b73569b40f7a252ed9dca518f93f652f682aadc8973f11f44a58e",
+          "changelog": "サーバーで /update が使えるようになりました（専用サーバーと、1人用のワールドで使えます。権限レベル3以上）。/update all で新しい版をすべてダウンロード、/update <MOD> でダウンロードできる版の一覧（今入っている版には「導入済み」と出ます）、/update <MOD> <版> でその版をダウンロードします（古い版に戻すこともできます）。入れ替えはサーバーを止めたときに行われます。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.10.0",
           "mc": "1.19.2",
           "loader": "fabric",
           "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.19.2-fabric/claudeupdater-1.10.0-fabric-1.19.2.jar",
           "fileName": "claudeupdater-1.10.0-fabric-1.19.2.jar",
           "sha256": "0a0778c3fee1c3046c09c613273f00c8a09ef46b9309e8355c70da54b36ad4fc",
+          "changelog": "サーバーで /update が使えるようになりました（専用サーバーと、1人用のワールドで使えます。権限レベル3以上）。/update all で新しい版をすべてダウンロード、/update <MOD> でダウンロードできる版の一覧（今入っている版には「導入済み」と出ます）、/update <MOD> <版> でその版をダウンロードします（古い版に戻すこともできます）。入れ替えはサーバーを止めたときに行われます。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.10.0",
+          "mc": "1.18.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.18.2-fabric/claudeupdater-1.10.0-fabric-1.18.2.jar",
+          "fileName": "claudeupdater-1.10.0-fabric-1.18.2.jar",
+          "sha256": "78905e3e28b44ad16e82a96a266285a635f37fd0b267a95b9942771fffc35a2a",
           "changelog": "サーバーで /update が使えるようになりました（専用サーバーと、1人用のワールドで使えます。権限レベル3以上）。/update all で新しい版をすべてダウンロード、/update <MOD> でダウンロードできる版の一覧（今入っている版には「導入済み」と出ます）、/update <MOD> <版> でその版をダウンロードします（古い版に戻すこともできます）。入れ替えはサーバーを止めたときに行われます。",
           "released": "2026-12-19"
         },
