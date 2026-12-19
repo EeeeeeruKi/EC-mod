@@ -356,6 +356,36 @@
           "released": "2026-12-19"
         },
         {
+          "version": "1.10.0",
+          "mc": "1.16.5",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.16.5-fabric/claudeupdater-1.10.0-fabric-1.16.5.jar",
+          "fileName": "claudeupdater-1.10.0-fabric-1.16.5.jar",
+          "sha256": "169943ed4acc375fe9d8ac3cb31612c5a6362edb7ef5059410bbd389e511f0c8",
+          "changelog": "サーバーで /update が使えるようになりました（専用サーバーと、1人用のワールドで使えます。権限レベル3以上）。/update all で新しい版をすべてダウンロード、/update <MOD> でダウンロードできる版の一覧（今入っている版には「導入済み」と出ます）、/update <MOD> <版> でその版をダウンロードします（古い版に戻すこともできます）。入れ替えはサーバーを止めたときに行われます。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.10.0",
+          "mc": "1.16.5",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.16.5-forge/claudeupdater-1.10.0-forge-1.16.5.jar",
+          "fileName": "claudeupdater-1.10.0-forge-1.16.5.jar",
+          "sha256": "1b59a7e41d89e309b60803f24f7a66eaae84dd67645b6f762e53c6f711eca7f5",
+          "changelog": "サーバーで /update が使えるようになりました（専用サーバーと、1人用のワールドで使えます。権限レベル3以上）。/update all で新しい版をすべてダウンロード、/update <MOD> でダウンロードできる版の一覧（今入っている版には「導入済み」と出ます）、/update <MOD> <版> でその版をダウンロードします（古い版に戻すこともできます）。入れ替えはサーバーを止めたときに行われます。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.10.0",
+          "mc": "1.12.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.12.2-forge/claudeupdater-1.10.0-forge-1.12.2.jar",
+          "fileName": "claudeupdater-1.10.0-forge-1.12.2.jar",
+          "sha256": "bcb3f436a5d63302786d524a1c3fb96d724f3b2f1d82cc534f04e755d3a7c589",
+          "changelog": "サーバーで /update が使えるようになりました（専用サーバーと、1人用のワールドで使えます。権限レベル3以上）。/update all で新しい版をすべてダウンロード、/update <MOD> でダウンロードできる版の一覧（今入っている版には「導入済み」と出ます）、/update <MOD> <版> でその版をダウンロードします（古い版に戻すこともできます）。入れ替えはサーバーを止めたときに行われます。",
+          "released": "2026-12-19"
+        },
+        {
           "version": "1.0.0",
           "mc": "26.4",
           "loader": "paper",
