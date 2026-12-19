@@ -3687,6 +3687,366 @@
       "versions": [
         {
           "version": "1.25.2",
+          "mc": "1.16.5",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.16.5-fabric/minecrafttweak-fabric-1.16.5-1.25.2.jar",
+          "fileName": "minecrafttweak-fabric-1.16.5-1.25.2.jar",
+          "sha256": "690d781d5ccfac1cb3a66155561ae55daa433a34dd884dab9e9fd5beac81965a",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "1.18.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-fabric/minecrafttweak-fabric-1.18.2-1.25.2.jar",
+          "fileName": "minecrafttweak-fabric-1.18.2-1.25.2.jar",
+          "sha256": "6b58246bcaf9d003583654eb63fbe7416d581a3b7b0908c9a0b59c0d924ab7da",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "1.19.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.2-fabric/minecrafttweak-fabric-1.19.2-1.25.2.jar",
+          "fileName": "minecrafttweak-fabric-1.19.2-1.25.2.jar",
+          "sha256": "10cb5b1c73c393f53115f47cf0c1a6def9e66391accc0a06c15620b98c043be5",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "1.19.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.4-fabric/minecrafttweak-fabric-1.19.4-1.25.2.jar",
+          "fileName": "minecrafttweak-fabric-1.19.4-1.25.2.jar",
+          "sha256": "52cfd33376bc82ac63ece1f987c1c5134440930c1a2ca68630be9aa148df9687",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "1.20.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-fabric/minecrafttweak-fabric-1.20.1-1.25.2.jar",
+          "fileName": "minecrafttweak-fabric-1.20.1-1.25.2.jar",
+          "sha256": "544f5bc0c167577a393f4147dbc565cb8926ee2b59d7d4cc4440f06550ace14d",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "1.20.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-fabric/minecrafttweak-fabric-1.20.4-1.25.2.jar",
+          "fileName": "minecrafttweak-fabric-1.20.4-1.25.2.jar",
+          "sha256": "ff1c7c638858a8c53bc398efae1362b97ee4c46a33efb53844064f46168d1ead",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "1.20.6",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-fabric/minecrafttweak-fabric-1.20.6-1.25.2.jar",
+          "fileName": "minecrafttweak-fabric-1.20.6-1.25.2.jar",
+          "sha256": "f91f123e840e83332aa5bd6e0e4e06c55eded08b46378aa906acfc161e5d523e",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "1.21.11",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-fabric/minecrafttweak-fabric-1.21.11-1.25.2.jar",
+          "fileName": "minecrafttweak-fabric-1.21.11-1.25.2.jar",
+          "sha256": "7f568f23e8aea96d9b11c08186d1b0e264fc661e04ef98ee532cd1c3a3e9cf75",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "1.21.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-fabric/minecrafttweak-fabric-1.21.4-1.25.2.jar",
+          "fileName": "minecrafttweak-fabric-1.21.4-1.25.2.jar",
+          "sha256": "da64bc2f34f9d813af0d742741815dc292022394ad9bb51c13110e01a203f014",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "1.21.8",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-fabric/minecrafttweak-fabric-1.21.8-1.25.2.jar",
+          "fileName": "minecrafttweak-fabric-1.21.8-1.25.2.jar",
+          "sha256": "d229a7f3d7a4c830aea59c92bb211936b7f204a550c7a8c1a5946ca8fa577f09",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "26.1.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-fabric/minecrafttweak-fabric-26.1.2-1.25.2.jar",
+          "fileName": "minecrafttweak-fabric-26.1.2-1.25.2.jar",
+          "sha256": "0e2ba28d0ab39db9db39cf9497e807c17d8bd92050a5bdd0a830f50a9e804fd4",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "26.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-fabric/minecrafttweak-fabric-26.2-1.25.2.jar",
+          "fileName": "minecrafttweak-fabric-26.2-1.25.2.jar",
+          "sha256": "440a90df91dfdf6615bb15bad43a1647fdd5962ee0be2417f2ef15632c35f85c",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "26.3",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-fabric/minecrafttweak-fabric-26.3-1.25.2.jar",
+          "fileName": "minecrafttweak-fabric-26.3-1.25.2.jar",
+          "sha256": "c76a5a9a64c94214f6f05de493fae6f42c19104dad1f94f5089d347c7333de5a",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "26.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.4-fabric/minecrafttweak-fabric-26.4-1.25.2.jar",
+          "fileName": "minecrafttweak-fabric-26.4-1.25.2.jar",
+          "sha256": "5d400cffd9886528a38ab6a29a6cfcd871dfa0c000ace7169b21b8aaf37d6e59",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "1.12.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.12.2-forge/minecrafttweak-forge-1.12.2-1.25.2.jar",
+          "fileName": "minecrafttweak-forge-1.12.2-1.25.2.jar",
+          "sha256": "ed17039e10cba426036162d752368a95e0fa28db32eda660151d2e190b30e565",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "1.16.5",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.16.5-forge/minecrafttweak-forge-1.16.5-1.25.2.jar",
+          "fileName": "minecrafttweak-forge-1.16.5-1.25.2.jar",
+          "sha256": "389157ecc4e08233ac94c043e2622c4fde425994728b3fd32fc1c28f1899f4bf",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-forge/minecrafttweak-forge-1.18.2-1.25.2.jar",
+          "fileName": "minecrafttweak-forge-1.18.2-1.25.2.jar",
+          "sha256": "09aecc78a0b7b6990f23745cd7444b8745a74c66ff10daab12b2251860985afd",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "1.19.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.2-forge/minecrafttweak-forge-1.19.2-1.25.2.jar",
+          "fileName": "minecrafttweak-forge-1.19.2-1.25.2.jar",
+          "sha256": "96657fc346c75a1f811432feff78b5f92499e9d7c007301113fcd3ec86d2d2a4",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "1.19.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.4-forge/minecrafttweak-forge-1.19.4-1.25.2.jar",
+          "fileName": "minecrafttweak-forge-1.19.4-1.25.2.jar",
+          "sha256": "46856721abe7941ccb8ea2a280183522863cde38fe059403750f0bd3854fff8c",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-forge/minecrafttweak-forge-1.20.1-1.25.2.jar",
+          "fileName": "minecrafttweak-forge-1.20.1-1.25.2.jar",
+          "sha256": "e59fb8e144c8cf7e2efde830593fe8ada8610aefa2d6282417ec3207278f14a8",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "1.20.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-forge/minecrafttweak-forge-1.20.4-1.25.2.jar",
+          "fileName": "minecrafttweak-forge-1.20.4-1.25.2.jar",
+          "sha256": "9fa9b6aa9a6eebba791b0d0dad6e69eb6090d2fdaf54655942b735b56a4e1333",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "1.20.6",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-forge/minecrafttweak-forge-1.20.6-1.25.2.jar",
+          "fileName": "minecrafttweak-forge-1.20.6-1.25.2.jar",
+          "sha256": "59a36c32320704d229e9f07504e964d24a8dfc46432728c7c8e19a5eebfc046f",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "1.21.11",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-forge/minecrafttweak-forge-1.21.11-1.25.2.jar",
+          "fileName": "minecrafttweak-forge-1.21.11-1.25.2.jar",
+          "sha256": "52472b12d1924286178c08624e601899ccd29598bbf444a5c5e7eaf4a3a71f1e",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "1.21.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-forge/minecrafttweak-forge-1.21.4-1.25.2.jar",
+          "fileName": "minecrafttweak-forge-1.21.4-1.25.2.jar",
+          "sha256": "20e72e76e39644388c896b72351d095124c5645d0e4ac96e281389405065daa6",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "1.21.8",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-forge/minecrafttweak-forge-1.21.8-1.25.2.jar",
+          "fileName": "minecrafttweak-forge-1.21.8-1.25.2.jar",
+          "sha256": "055b3ca0d32727141dbf6aa6b8a51d7469291b7d9f54ee53fc2bb7dbd284eec0",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "26.1.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-forge/minecrafttweak-forge-26.1.2-1.25.2.jar",
+          "fileName": "minecrafttweak-forge-26.1.2-1.25.2.jar",
+          "sha256": "ba1ef08d9a03e647807ed8382e42c677e798e86bf78606e6c8a9cdda8f9acc7d",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "26.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-forge/minecrafttweak-forge-26.2-1.25.2.jar",
+          "fileName": "minecrafttweak-forge-26.2-1.25.2.jar",
+          "sha256": "453c5dfc8be671cd3b95644b0432b96b12fc77c7521b23c67c5d40220295e6e4",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "26.3",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-forge/minecrafttweak-forge-26.3-1.25.2.jar",
+          "fileName": "minecrafttweak-forge-26.3-1.25.2.jar",
+          "sha256": "caea63b0290d7040ed468e06c31de9a770547adc5605767e7345e0a9beb8d07f",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "1.20.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-neoforge/minecrafttweak-neoforge-1.20.4-1.25.2.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.4-1.25.2.jar",
+          "sha256": "e6c818c6cecf01f4f2553bcfd787749f54c3c4aec858e84535f83dcd1e9ccfbd",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "1.20.6",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-neoforge/minecrafttweak-neoforge-1.20.6-1.25.2.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.6-1.25.2.jar",
+          "sha256": "39d55e2126d0f42ab4c317e0a906c83994d8b5166f510fe9e4c6e73b03584efa",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "1.21.11",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-neoforge/minecrafttweak-neoforge-1.21.11-1.25.2.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.11-1.25.2.jar",
+          "sha256": "602f8e3df904b0a5bbcb8d69f6c0c3ef5f660bf7c03bb52b729ac7f2e20618f4",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "1.21.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-neoforge/minecrafttweak-neoforge-1.21.4-1.25.2.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.4-1.25.2.jar",
+          "sha256": "4a7a85d04a4f9bcf2f5460732d7d086007945f3823298e2c46de6ed366741b5b",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "1.21.8",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-neoforge/minecrafttweak-neoforge-1.21.8-1.25.2.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.8-1.25.2.jar",
+          "sha256": "eedc6ccb3b75b84002416ce64151976c554eb3bd05146931cbce78cb05930065",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "26.1.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-neoforge/minecrafttweak-neoforge-26.1.2-1.25.2.jar",
+          "fileName": "minecrafttweak-neoforge-26.1.2-1.25.2.jar",
+          "sha256": "4afa7e44662c5e308312c95cfbdab5ee27d0e08e92e37fecd7d3509cd14acbb2",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "26.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-neoforge/minecrafttweak-neoforge-26.2-1.25.2.jar",
+          "fileName": "minecrafttweak-neoforge-26.2-1.25.2.jar",
+          "sha256": "2021bb657a6ee18def15c48f7b58145c9192187e7762b5faf317adde227779a0",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
+          "mc": "26.3",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-neoforge/minecrafttweak-neoforge-26.3-1.25.2.jar",
+          "fileName": "minecrafttweak-neoforge-26.3-1.25.2.jar",
+          "sha256": "77704440771b0c7b508a54d2d8f747b80bd43cc4e73f03e9b7c931aafc3a420f",
+          "changelog": "専用サーバーで「チャットの追加機能」をオンにしていると、チャットや /say が流れなくなる不具合を直しました（1.19.2 以降の版）。サーバーが覚えていないメッセージも、1つずつ削除できるようにしました。OPレベル3以上のプレイヤーは、設定画面からサーバーの twEEk の設定（サーバーに合わせている機能のオン/オフと詳細設定）を変えられるようになりました（1.12.2 版を除く）。サーバーの設定を変えるコマンド /minecrafttweak も、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-19"
+        },
+        {
+          "version": "1.25.2",
           "mc": "1.21.1",
           "loader": "fabric",
           "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-fabric/minecrafttweak-fabric-1.21.1-1.25.2.jar",

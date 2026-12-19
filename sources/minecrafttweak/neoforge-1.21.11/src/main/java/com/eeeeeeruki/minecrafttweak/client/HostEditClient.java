@@ -23,7 +23,7 @@ public final class HostEditClient {
         if (mc.player == null || !HostSettings.onRemoteServer() || !HostSettings.active()) {
             return false;
         }
-        return mc.player.hasPermissions(3);
+        return net.minecraft.commands.Commands.LEVEL_ADMINS.check(mc.player.permissions());
     }
 
     /** この機能を、ここでサーバーの設定として変えられるか。 */

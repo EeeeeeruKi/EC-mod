@@ -1,3 +1,4 @@
+//#file-if not LEGACY
 package com.eeeeeeruki.minecrafttweak.client;
 
 import com.eeeeeeruki.minecrafttweak.core.Feature;
@@ -25,6 +26,8 @@ public final class HostEditClient {
         }
 //#if MC>=260400
         return mc.player.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_ADMIN);
+//#elif MC>=12111
+        return net.minecraft.commands.Commands.LEVEL_ADMINS.check(mc.player.permissions());
 //#else
         return mc.player.hasPermissions(3);
 //#endif

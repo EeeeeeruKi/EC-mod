@@ -1,3 +1,4 @@
+//#file-if not LEGACY
 package com.eeeeeeruki.minecrafttweak.server;
 
 import com.eeeeeeruki.minecrafttweak.MinecraftTweak;
@@ -31,6 +32,8 @@ public final class HostEditServer {
     private static boolean allowed(ServerPlayer p) {
 //#if MC>=260400
         return p.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_ADMIN);
+//#elif MC>=12111
+        return net.minecraft.commands.Commands.LEVEL_ADMINS.check(p.permissions());
 //#else
         return p.hasPermissions(LEVEL);
 //#endif

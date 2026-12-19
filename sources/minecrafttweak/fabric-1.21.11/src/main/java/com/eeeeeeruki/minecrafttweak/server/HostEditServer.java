@@ -29,7 +29,7 @@ public final class HostEditServer {
     public static final int LEVEL = 3;
 
     private static boolean allowed(ServerPlayer p) {
-        return p.hasPermissions(LEVEL);
+        return net.minecraft.commands.Commands.LEVEL_ADMINS.check(p.permissions());
     }
 
     private static String nameOf(ServerPlayer p) {

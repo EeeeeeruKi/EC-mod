@@ -524,8 +524,8 @@
           "net.minecraft.util.Util."
         ],
         [
-          "\\.requires\\(s -> s\\.hasPermission\\(2\\)\\)",
-          ".requires(net.minecraft.commands.Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS))"
+          "\\.requires\\(s -> s\\.hasPermission\\(3\\)\\)",
+          ".requires(net.minecraft.commands.Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_ADMINS))"
         ],
         [
           "\\bplayer\\.getServer\\(\\)",
@@ -785,8 +785,8 @@
           ""
         ],
         [
-          "net\\.minecraft\\.commands\\.Commands\\.hasPermission\\(net\\.minecraft\\.commands\\.Commands\\.LEVEL_GAMEMASTERS\\)",
-          "net.minecraft.commands.Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))"
+          "net\\.minecraft\\.commands\\.Commands\\.hasPermission\\(net\\.minecraft\\.commands\\.Commands\\.LEVEL_ADMINS\\)",
+          "net.minecraft.commands.Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_ADMIN))"
         ]
       ]
     },
