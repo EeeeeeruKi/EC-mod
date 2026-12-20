@@ -7,6 +7,16 @@
       "versions": [
         {
           "version": "1.10.1",
+          "mc": "1.21.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.4-neoforge/claudeupdater-1.10.1-neoforge-1.21.4.jar",
+          "fileName": "claudeupdater-1.10.1-neoforge-1.21.4.jar",
+          "sha256": "78e1af659b48473afcdf6df3c926d066df704388d41d0cc0bdbbc10ed9c6f4fb",
+          "changelog": "/update all で、ダウンロードして入れ替え待ちのMODにさらに新しい版が出ていたとき、更新が出なかった不具合を直しました（新しい版と差し替えます）。/update で入れたばかりのMODを、もう一度入れようとしてエラーになることがあったのを直しました（「導入済み（次の起動から）」と表示します）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.10.1",
           "mc": "1.21.1",
           "loader": "fabric",
           "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.1-fabric/claudeupdater-1.10.1-fabric-1.21.1.jar",
@@ -102,6 +112,46 @@
           "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.19.4-forge/claudeupdater-1.10.1-forge-1.19.4.jar",
           "fileName": "claudeupdater-1.10.1-forge-1.19.4.jar",
           "sha256": "de3b885d3b31456c1e1f1d782830d96d1b0d40b4bc42948b5402c2facdc0fb72",
+          "changelog": "/update all で、ダウンロードして入れ替え待ちのMODにさらに新しい版が出ていたとき、更新が出なかった不具合を直しました（新しい版と差し替えます）。/update で入れたばかりのMODを、もう一度入れようとしてエラーになることがあったのを直しました（「導入済み（次の起動から）」と表示します）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.10.1",
+          "mc": "1.19.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.19.2-fabric/claudeupdater-1.10.1-fabric-1.19.2.jar",
+          "fileName": "claudeupdater-1.10.1-fabric-1.19.2.jar",
+          "sha256": "817c7e8897f8844c4945046e692f434a08fbe7917def7a75927d02bbe0d34f38",
+          "changelog": "/update all で、ダウンロードして入れ替え待ちのMODにさらに新しい版が出ていたとき、更新が出なかった不具合を直しました（新しい版と差し替えます）。/update で入れたばかりのMODを、もう一度入れようとしてエラーになることがあったのを直しました（「導入済み（次の起動から）」と表示します）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.10.1",
+          "mc": "1.19.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.19.2-forge/claudeupdater-1.10.1-forge-1.19.2.jar",
+          "fileName": "claudeupdater-1.10.1-forge-1.19.2.jar",
+          "sha256": "d0e397fd9dfa240978ab30d8e66f7ae68abcde351ad79ac9e0cb93f407ca6ed2",
+          "changelog": "/update all で、ダウンロードして入れ替え待ちのMODにさらに新しい版が出ていたとき、更新が出なかった不具合を直しました（新しい版と差し替えます）。/update で入れたばかりのMODを、もう一度入れようとしてエラーになることがあったのを直しました（「導入済み（次の起動から）」と表示します）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.10.1",
+          "mc": "1.18.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.18.2-fabric/claudeupdater-1.10.1-fabric-1.18.2.jar",
+          "fileName": "claudeupdater-1.10.1-fabric-1.18.2.jar",
+          "sha256": "700035b8199070633acac7eedbcfe1d0bcd1198289617792e63da8a301f51fe3",
+          "changelog": "/update all で、ダウンロードして入れ替え待ちのMODにさらに新しい版が出ていたとき、更新が出なかった不具合を直しました（新しい版と差し替えます）。/update で入れたばかりのMODを、もう一度入れようとしてエラーになることがあったのを直しました（「導入済み（次の起動から）」と表示します）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.10.1",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.18.2-forge/claudeupdater-1.10.1-forge-1.18.2.jar",
+          "fileName": "claudeupdater-1.10.1-forge-1.18.2.jar",
+          "sha256": "39da745db3e5fe9ffec035383c165a38e9dd6874c910c87bcde965db1308ffd3",
           "changelog": "/update all で、ダウンロードして入れ替え待ちのMODにさらに新しい版が出ていたとき、更新が出なかった不具合を直しました（新しい版と差し替えます）。/update で入れたばかりのMODを、もう一度入れようとしてエラーになることがあったのを直しました（「導入済み（次の起動から）」と表示します）。",
           "released": "2026-12-20"
         },
