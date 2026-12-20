@@ -4496,6 +4496,16 @@
       "summary": "Quark にない小さな改善をたくさん詰め込んでいくためのMODです（Quark があれば連携します。なくても動きます）。機能は最初はすべてオフで、ひとつずつオンにできます。このMOD・Quark・バニラ・Sodium の設定を、短い設定コードでまとめてやりとりできます。",
       "versions": [
         {
+          "version": "1.26.3",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-neoforge/minecrafttweak-neoforge-1.21.1-1.26.3.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.1-1.26.3.jar",
+          "sha256": "8ab9f8879f119b57d3f907d8e852e28da60e025c95d78c0c817d53d2311f397c",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
           "version": "1.26.2",
           "mc": "1.21.11",
           "loader": "neoforge",
