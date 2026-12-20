@@ -21,6 +21,7 @@ public final class TweakCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("minecrafttweak")
                 .requires(s -> s.hasPermission(3))
+                .then(com.eeeeeeruki.minecrafttweak.server.backup.BackupCommand.node())
                 .then(Commands.literal("list").executes(ctx -> {
                     CommandSourceStack source = ctx.getSource();
                     source.sendSuccess(new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.command.list_header")

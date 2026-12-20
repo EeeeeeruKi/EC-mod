@@ -30,6 +30,8 @@ def make_env(t):
     env['VOICE'] = env['NEO21'] and env['MC'] == 12101
     # SAVESCREEN: ワールドの保存画面（作業の表示・もう一度保存・強制終了）。まず NeoForge 1.21.1 だけで beta で試している
     env['SAVESCREEN'] = env['NEO21'] and env['MC'] == 12101
+    # FTBB: FTB Backups 2 のバックアップから戻す（ワールド・読み込めなかったチャンク）。FTB Backups 2 がある 1.18.2〜1.21.5
+    env['FTBB'] = (not env['LEGACY']) and 11802 <= env['MC'] <= 12105
     return env
 
 def ev(expr, env, where):

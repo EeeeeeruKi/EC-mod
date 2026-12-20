@@ -68,6 +68,11 @@
     "defaultRequire": 0
   },
   "mixins": [
+//#if FTBB
+    "backup.BackupServerMixin",
+    "backup.RegionFileAccess",
+    "backup.RegionFileStorageMixin",
+//#endif
 //#if CHATX
     "chatx.ChatxPlayerListMixin",
 //#endif

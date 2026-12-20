@@ -77,6 +77,8 @@ public final class Features {
         add(new com.eeeeeeruki.minecrafttweak.feature.client.VoiceReadingFeature());
         // 23
         add(new com.eeeeeeruki.minecrafttweak.feature.client.SaveScreenFeature());
+        // 24
+        add(new com.eeeeeeruki.minecrafttweak.feature.world.FtbBackupsFeature());
     }
 
     private Features() {

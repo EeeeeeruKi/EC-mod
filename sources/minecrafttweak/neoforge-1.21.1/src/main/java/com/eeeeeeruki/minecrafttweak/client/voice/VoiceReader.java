@@ -55,9 +55,6 @@ public final class VoiceReader {
     private record Item(String text, int speaker) {
     }
 
-    private record Rule(String from, String to) {
-    }
-
     /** 作ってもらった声（WAV）と、再生するときの音量の倍率。 */
     private record Audio(byte[] wav, float gain) {
     }
@@ -71,8 +68,6 @@ public final class VoiceReader {
     private static volatile Clip playing;
     private static long lastError;
 
-    private static List<Rule> dictionary = new ArrayList<>();
-    private static long dictionaryTime = -1;
 
     private VoiceReader() {
     }
@@ -217,45 +212,13 @@ public final class VoiceReader {
         if (get(f.skipCommands)) {
             s = COMMAND.matcher(s).replaceAll(java.util.regex.Matcher.quoteReplacement(I18n.get("minecrafttweak.voice.command")));
         }
-        for (Rule rule : dictionary()) {
-            s = s.replace(rule.from(), rule.to());
+        for (VoiceDictionary.Rule rule : VoiceDictionary.rules()) {
+            s = rule.apply(s);
         }
         String laugh = I18n.get("minecrafttweak.voice.laugh");
         s = LAUGH.matcher(s).replaceAll(java.util.regex.Matcher.quoteReplacement(laugh));
         s = LAUGH_END.matcher(s).replaceAll(java.util.regex.Matcher.quoteReplacement(laugh));
         return s.trim();
-    }
-
-    /** 読み替えの辞書（config/minecrafttweak/voice_dictionary.txt。「読み替え前=読み替え後」を1行ずつ）。 */
-    private static synchronized List<Rule> dictionary() {
-        Path file = Minecraft.getInstance().gameDirectory.toPath().resolve("config").resolve(MinecraftTweak.MODID)
-                .resolve("voice_dictionary.txt");
-        try {
-            if (!Files.exists(file)) {
-                Files.createDirectories(file.getParent());
-                Files.writeString(file, I18n.get("minecrafttweak.voice.dictionary_header").replace("\\n", "\n") + "\n",
-                        StandardCharsets.UTF_8);
-            }
-            long time = Files.getLastModifiedTime(file).toMillis();
-            if (time != dictionaryTime) {
-                dictionaryTime = time;
-                List<Rule> rules = new ArrayList<>();
-                for (String line : Files.readAllLines(file, StandardCharsets.UTF_8)) {
-                    if (line.isBlank() || line.startsWith("#")) {
-                        continue;
-                    }
-                    int eq = line.indexOf('=');
-                    if (eq > 0) {
-                        rules.add(new Rule(line.substring(0, eq), line.substring(eq + 1)));
-                    }
-                }
-                rules.sort((a, b) -> Integer.compare(b.from().length(), a.from().length()));
-                dictionary = rules;
-            }
-        } catch (Exception e) {
-            MinecraftTweak.LOGGER.debug("minEcraft twEEk: could not read the voice dictionary", e);
-        }
-        return dictionary;
     }
 
     // ---------------------------------------------------------------- 声を作って再生する（別スレッド）

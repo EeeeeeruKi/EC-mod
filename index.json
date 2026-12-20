@@ -4116,6 +4116,16 @@
       "summary": "Quark にない小さな改善をたくさん詰め込んでいくためのMODです（Quark があれば連携します。なくても動きます）。機能は最初はすべてオフで、ひとつずつオンにできます。このMOD・Quark・バニラ・Sodium の設定を、短い設定コードでまとめてやりとりできます。",
       "versions": [
         {
+          "version": "1.26.2",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-neoforge/minecrafttweak-neoforge-1.21.1-1.26.2.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.1-1.26.2.jar",
+          "sha256": "a1e92f51dddf67ca32ec25798f3c02849563cf8b9d0da1cfbd05a52b91746d09",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
           "version": "1.26.0",
           "mc": "1.16.5",
           "loader": "fabric",

@@ -35,6 +35,9 @@
     "defaultRequire": 0
   },
   "mixins": [
+    "backup.BackupServerMixin",
+    "backup.RegionFileAccess",
+    "backup.RegionFileStorageMixin",
     "chatx.ChatxPlayerListMixin",
     "mekanism.EnergyCubeContainerMixin",
     "compat.DeepAetherEotsGoalMixin",

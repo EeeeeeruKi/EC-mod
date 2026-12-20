@@ -197,6 +197,25 @@ public final class ReplyClient {
         setTarget((target != null && target.id() == entry.id()) ? null : entry);
     }
 
+    /** 返信の印が付いていないチャット（No Chat Reports などでシステムメッセージとして届いたもの）にも返信できるか。 */
+    public static boolean canReplyTo(String name, String text) {
+        if (!com.eeeeeeruki.minecrafttweak.feature.client.MentionFeature.option(com.eeeeeeruki.minecrafttweak.feature.client.MentionFeature.INSTANCE.reply)) return false;
+        return name != null && !name.isEmpty() && text != null && !text.isEmpty();
+    }
+
+    /** 名前と本文で返信する（同じメッセージに返信中なら解除）。 */
+    public static void replyTo(String name, String text) {
+        if (!canReplyTo(name, text)) return;
+        if (target != null && target.sender().equals(name) && target.text().equals(text)) {
+            setTarget(null);
+            return;
+        }
+        int id = nextId++;
+        Entry entry = new Entry(id, name, text);
+        MESSAGES.put(id, entry);
+        setTarget(entry);
+    }
+
     /** 「Aが入力中　Bが返信中　Geminiが考え中...」 */
     private static String typingLine(boolean watut) {
         Minecraft mc = Minecraft.getInstance();

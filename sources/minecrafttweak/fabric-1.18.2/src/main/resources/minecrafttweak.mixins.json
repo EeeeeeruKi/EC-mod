@@ -17,6 +17,9 @@
     "defaultRequire": 0
   },
   "mixins": [
+    "backup.BackupServerMixin",
+    "backup.RegionFileAccess",
+    "backup.RegionFileStorageMixin",
     "spawn.NaturalSpawnerMixin",
     "ServerChatMixin",
     "cooldown.ItemCooldownsMixin",

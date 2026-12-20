@@ -26,6 +26,9 @@
     "defaultRequire": 0
   },
   "mixins": [
+    "backup.BackupServerMixin",
+    "backup.RegionFileAccess",
+    "backup.RegionFileStorageMixin",
     "chatx.ChatxPlayerListMixin",
     "cooldown.ItemCooldownsMixin",
     "cooldown.PlayerAttackDelayMixin",

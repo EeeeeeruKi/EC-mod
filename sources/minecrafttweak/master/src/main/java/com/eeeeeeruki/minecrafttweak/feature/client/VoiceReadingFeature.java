@@ -74,7 +74,7 @@ public class VoiceReadingFeature extends Feature {
         self = boolOption(builder, "self", "Read your own messages.", true);
         system = boolOption(builder, "system", "Read system messages (join, leave, death, ...).", true);
         callAi = boolOption(builder, "call_ai", "Read replies from Call AI.", true);
-        readName = boolOption(builder, "read_name", "Read the sender's name first.", true);
+        readName = boolOption(builder, "read_username", "Read the sender's name first.", false);
         skipLinks = boolOption(builder, "skip_links", "Read links (the same ones Chat extras makes clickable) as \"link skipped\".", true);
         skipSeed = boolOption(builder, "skip_seed", "Read the seed value from /seed as \"skipped\".", true);
         skipCommands = boolOption(builder, "skip_commands", "Read commands (the same ones Chat extras highlights: / after a space, to the end of the line) as \"command skipped\".", true);

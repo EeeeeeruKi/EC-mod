@@ -410,6 +410,13 @@ public final class ChatExtras {
         if (com.eeeeeeruki.minecrafttweak.mention.client.ReplyClient.canReplyAt(style)) {
             m.items.add(new Item(Component.translatable("minecrafttweak.chat_extras.reply"), true,
                     () -> com.eeeeeeruki.minecrafttweak.mention.client.ReplyClient.replyAt(style)));
+        } else if (info != null && !info.deleted && info.sender != null
+                && com.eeeeeeruki.minecrafttweak.mention.client.ReplyClient.canReplyTo(info.name, info.body)) {
+            // No Chat Reports などで返信の印が付かなかったチャットは、覚えておいた名前と本文で返信する
+            String replyName = info.name;
+            String replyText = info.body;
+            m.items.add(new Item(Component.translatable("minecrafttweak.chat_extras.reply"), true,
+                    () -> com.eeeeeeruki.minecrafttweak.mention.client.ReplyClient.replyTo(replyName, replyText)));
         }
 //#endif
         boolean server = serverSupports();

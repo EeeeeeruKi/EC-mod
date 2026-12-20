@@ -65,6 +65,7 @@ public final class VoiceCommand {
     private static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("voicevox")
                 .then(Commands.literal("list").executes(ctx -> list()))
+                .then(Commands.literal("dict").executes(ctx -> dict()))
                 .then(Commands.literal("voice")
                         .then(Commands.argument("player", StringArgumentType.word())
                                 .suggests(VoiceCommand::suggestPlayers)
@@ -144,6 +145,13 @@ public final class VoiceCommand {
         overrides().remove(player.toLowerCase(Locale.ROOT));
         save();
         say(Component.translatable("minecrafttweak.voice.cmd.reset", player).withStyle(ChatFormatting.YELLOW));
+        return 1;
+    }
+
+    /** /voicevox dict: 辞書の画面を開く（チャットが閉じたあとに開く）。 */
+    private static int dict() {
+        net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+        mc.tell(() -> mc.setScreen(new VoiceDictScreen(null)));
         return 1;
     }
 
