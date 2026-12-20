@@ -45,9 +45,11 @@ public final class ServerCommand {
     /** /update all */
     public static void all(Out out) {
         run(out, () -> {
+            Map<String, String> waitingBefore = UpdaterCore.waitingFiles();
             List<UpdateCandidate> list = UpdaterCore.check(UpdaterCore.installed(), true);
             if (list.isEmpty()) {
-                out.send(P + "§aダウンロードする新しい版はありません（すべて最新か、ダウンロード済みです）。");
+                int w = Apply.read(UpdaterCore.env().pendingFile()).size();
+                out.send(P + "§aダウンロードする新しい版はありません。" + (w > 0 ? "§7（" + w + " 個のMODが、最新版をダウンロード済みで入れ替え待ちです。サーバーを止めると入れ替わります）" : "すべて最新です。"));
                 return;
             }
             out.send(P + "§f新しい版があるMODが " + list.size() + " 個あります。ダウンロードします…");
@@ -57,7 +59,8 @@ public final class ServerCommand {
                 if (UpdaterCore.fetch(c)) UpdaterCore.commit(c);
                 if (c.state == UpdateCandidate.State.DONE) {
                     done.add(c);
-                    out.send("§a  " + c.name + " " + c.installed.version() + " → " + c.release.version);
+                    out.send("§a  " + c.name + " " + c.installed.version() + " → " + c.release.version
+                            + (waitingBefore.containsKey(c.id) ? " §7（入れ替え待ちだった古い版と差し替えました）" : ""));
                 } else {
                     out.send("§c  " + c.name + " をダウンロードできませんでした: " + c.error);
                 }
@@ -87,11 +90,14 @@ public final class ServerCommand {
                     StringBuilder sb = new StringBuilder("§f  ").append(label(r));
                     if (i == 0) sb.append(" §b最新");
                     if (inst != null && same(r, inst)) sb.append(" §a導入済み");
+                    else if (inst == null && placed(r)) sb.append(" §a導入済み（次の起動から）");
                     else if (label(r).equals(waiting)) sb.append(" §e入れ替え待ち");
                     if (r.released != null) sb.append(" §8").append(r.released);
                     out.send(sb.toString());
                 }
-                if (inst == null) out.send("§7  （まだ入っていません）");
+                boolean anyPlaced = false;
+                for (ModIndex.Release r : list) anyPlaced |= placed(r);
+                if (inst == null && !anyPlaced) out.send("§7  （まだ入っていません）");
                 out.send("§7  /update " + id + " <版> で、その版をダウンロードします。");
                 return;
             }
@@ -109,6 +115,10 @@ public final class ServerCommand {
                 } else {
                     out.send(P + "§fその版はもう入っています（導入済み）。");
                 }
+                return;
+            }
+            if (inst == null && placed(chosen)) {
+                out.send(P + "§fその版はもう mods フォルダに入っています。次にサーバーを起動したときから使えます。");
                 return;
             }
             UpdateCandidate c = inst != null ? new UpdateCandidate(inst, name, chosen) : new UpdateCandidate(id, name, entry.summary, chosen);
@@ -161,7 +171,7 @@ public final class ServerCommand {
         String waiting = waitingVersion(id, list);
         for (int i = 0; i < list.size(); i++) {
             ModIndex.Release r = list.get(i);
-            String tip = inst != null && same(r, inst) ? "導入済み" : label(r).equals(waiting) ? "入れ替え待ち" : i == 0 ? "最新" : null;
+            String tip = (inst != null && same(r, inst)) || (inst == null && placed(r)) ? "導入済み" : label(r).equals(waiting) ? "入れ替え待ち" : i == 0 ? "最新" : null;
             out.add(new String[]{label(r), tip});
         }
         return out;
@@ -233,6 +243,12 @@ public final class ServerCommand {
         return out;
     }
 
+    /** Put straight into the mods folder by an install earlier (it loads on the next start). */
+    private static boolean placed(ModIndex.Release r) {
+        String name = UpdaterCore.fileNameOf(r);
+        return name != null && Files.isRegularFile(UpdaterCore.env().modsDir().resolve(name));
+    }
+
     private static String label(ModIndex.Release r) {
         return r.version;
     }
@@ -251,7 +267,7 @@ public final class ServerCommand {
         for (Apply.Op op : Apply.read(UpdaterCore.env().pendingFile())) {
             if (!op.id().equals(id)) continue;
             String file = op.staged().getFileName().toString();
-            for (ModIndex.Release r : list) if (file.equals(r.fileName)) return label(r);
+            for (ModIndex.Release r : list) if (file.equals(UpdaterCore.fileNameOf(r))) return label(r);
             return "?";
         }
         return null;
@@ -267,5 +283,6 @@ public final class ServerCommand {
         }
         Apply.write(pending, keep);
         UpdaterCore.downloaded.remove(id);
+        UpdaterCore.downloadedFile.remove(id);
     }
 }

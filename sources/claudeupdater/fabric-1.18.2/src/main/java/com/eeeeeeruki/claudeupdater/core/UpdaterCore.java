@@ -9,6 +9,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.security.MessageDigest;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
@@ -64,6 +65,30 @@ public final class UpdaterCore {
      * so the index still looks newer: without this they would be offered (and downloaded) again.
      */
     static final Set<String> downloaded = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /** The jar file name downloaded this session, by mod ID (to tell when an even newer version came out since). */
+    static final Map<String, String> downloadedFile = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** The file name of the version downloaded and waiting, by mod ID (this session or pending.txt). */
+    static Map<String, String> waitingFiles() {
+        Map<String, String> m = new HashMap<>(downloadedFile);
+        for (Apply.Op op : Apply.read(env.pendingFile())) m.put(op.id(), op.staged().getFileName().toString());
+        return m;
+    }
+
+    /** The jar file name a release is saved as, or null if it has none that is safe. */
+    static String fileNameOf(ModIndex.Release r) {
+        String name = r.fileName;
+        if (name == null || name.isEmpty()) {
+            try {
+                String path = URI.create(r.url).getPath();
+                name = path.substring(path.lastIndexOf('/') + 1);
+            } catch (Exception e) {
+                return null;
+            }
+        }
+        return name;
+    }
 
     /** Downloaded this session, or waiting in pending.txt for the game to exit. */
     private static Set<String> alreadyHandled() {
@@ -191,18 +216,23 @@ public final class UpdaterCore {
     /** Pure matching step, separate so it can be tested without the network. */
     public static List<UpdateCandidate> findUpdates(ModIndex index, List<InstalledMod> installed, boolean includeHidden) {
         Set<String> alreadyPending = alreadyHandled();
+        Map<String, String> waiting = waitingFiles();
 
         List<UpdateCandidate> out = new ArrayList<>();
         for (InstalledMod mod : installed) {
             ModIndex.ModEntry entry = index.mods.get(mod.id());
             if (entry == null || entry.versions == null) continue;
-            if (alreadyPending.contains(mod.id())) continue; // downloaded already, waiting for the game to exit
             ModIndex.Release best = null;
             for (ModIndex.Release r : entry.versions) {
                 if (!usable(r)) continue;
                 if (best == null || compareRelease(r, best) > 0) best = r;
             }
             if (best == null) continue;
+            if (alreadyPending.contains(mod.id())) {
+                // downloaded already and waiting for the game to exit: offered again only when a newer version came out since
+                String w = waiting.get(mod.id());
+                if (w == null || w.equals(fileNameOf(best))) continue;
+            }
             int cmp = Versions.compare(best.version, mod.version());
             if (cmp < 0 || (cmp == 0 && buildOf(best) <= installedBuild(mod.jar()))) continue;
             if (!includeHidden && config.hidden.contains(mod.id())) continue;
@@ -248,7 +278,8 @@ public final class UpdaterCore {
     public static void downloadAll(List<UpdateCandidate> list) {
         for (UpdateCandidate c : list) {
             if (!c.selected) continue;
-            if (c.state == UpdateCandidate.State.DONE || downloaded.contains(c.id)) {
+            if (c.state == UpdateCandidate.State.DONE
+                    || (downloaded.contains(c.id) && java.util.Objects.equals(downloadedFile.get(c.id), fileNameOf(c.release)))) {
                 c.state = UpdateCandidate.State.DONE; // got it already (from another screen): do not fetch again
                 continue;
             }
@@ -365,10 +396,17 @@ public final class UpdaterCore {
                 }
                 Files.move(staged, target);
             } else {
+                // a newer download replaces one still waiting: remove the older jar from the staging folder
+                for (Apply.Op old : Apply.read(env.pendingFile())) {
+                    if (old.id().equals(c.installed.id()) && !old.staged().toAbsolutePath().equals(staged.toAbsolutePath())) {
+                        Files.deleteIfExists(old.staged());
+                    }
+                }
                 Apply.put(env.pendingFile(), new Apply.Op(c.installed.id(),
                         c.installed.jar().toAbsolutePath(), staged.toAbsolutePath(), target.toAbsolutePath()));
             }
             downloaded.add(c.id);
+            downloadedFile.put(c.id, fileName);
             c.file = c.isNewInstall() ? target : staged;
             c.fetched = false;
             c.state = UpdateCandidate.State.DONE;
