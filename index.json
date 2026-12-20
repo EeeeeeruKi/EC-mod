@@ -356,6 +356,36 @@
           "released": "2026-12-20"
         },
         {
+          "version": "1.10.1",
+          "mc": "1.16.5",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.16.5-fabric/claudeupdater-1.10.1-fabric-1.16.5.jar",
+          "fileName": "claudeupdater-1.10.1-fabric-1.16.5.jar",
+          "sha256": "a04ac26aa1b63a5cda886894115e987859140093b37dd2726a2b08eb0577b7a9",
+          "changelog": "/update all で、ダウンロードして入れ替え待ちのMODにさらに新しい版が出ていたとき、更新が出なかった不具合を直しました（新しい版と差し替えます）。/update で入れたばかりのMODを、もう一度入れようとしてエラーになることがあったのを直しました（「導入済み（次の起動から）」と表示します）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.10.1",
+          "mc": "1.16.5",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.16.5-forge/claudeupdater-1.10.1-forge-1.16.5.jar",
+          "fileName": "claudeupdater-1.10.1-forge-1.16.5.jar",
+          "sha256": "2af52ccf59664ddb805a1a7bcd737caf48bd64f701104954dad3a9ccadea1b38",
+          "changelog": "/update all で、ダウンロードして入れ替え待ちのMODにさらに新しい版が出ていたとき、更新が出なかった不具合を直しました（新しい版と差し替えます）。/update で入れたばかりのMODを、もう一度入れようとしてエラーになることがあったのを直しました（「導入済み（次の起動から）」と表示します）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.10.1",
+          "mc": "1.12.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.12.2-forge/claudeupdater-1.10.1-forge-1.12.2.jar",
+          "fileName": "claudeupdater-1.10.1-forge-1.12.2.jar",
+          "sha256": "84d2bdf2b08de57f96c5fb41797ff2644668d08678fab921897255be0badcbb7",
+          "changelog": "/update all で、ダウンロードして入れ替え待ちのMODにさらに新しい版が出ていたとき、更新が出なかった不具合を直しました（新しい版と差し替えます）。/update で入れたばかりのMODを、もう一度入れようとしてエラーになることがあったのを直しました（「導入済み（次の起動から）」と表示します）。",
+          "released": "2026-12-20"
+        },
+        {
           "version": "1.10.0",
           "mc": "26.3",
           "loader": "fabric",
