@@ -4367,6 +4367,386 @@
       "versions": [
         {
           "version": "1.26.2",
+          "mc": "1.21.11",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-neoforge/minecrafttweak-neoforge-1.21.11-1.26.2.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.11-1.26.2.jar",
+          "sha256": "78bb94aa43480556d7a7bafde2a99f9fcf989983743a501b48ccdd1f3cc5bfa7",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "26.3",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-neoforge/minecrafttweak-neoforge-26.3-1.26.2.jar",
+          "fileName": "minecrafttweak-neoforge-26.3-1.26.2.jar",
+          "sha256": "5f651030246e58d6ed6b004e210dcfa05c8768f54d086e7b4115ca96c645c934",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "26.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-neoforge/minecrafttweak-neoforge-26.2-1.26.2.jar",
+          "fileName": "minecrafttweak-neoforge-26.2-1.26.2.jar",
+          "sha256": "a1d28819889bad67b24483ced9263082729332b0bbaa68ac445f9d14c2ae0084",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "26.1.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-neoforge/minecrafttweak-neoforge-26.1.2-1.26.2.jar",
+          "fileName": "minecrafttweak-neoforge-26.1.2-1.26.2.jar",
+          "sha256": "e67435a31cf4110161f3c5151897e7eff429a210b88b101d06c52af89d9f4a49",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "1.21.8",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-neoforge/minecrafttweak-neoforge-1.21.8-1.26.2.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.8-1.26.2.jar",
+          "sha256": "a32f97a18244e41245e3dd18e92aca6b8e4b56dfc8443a1a283b306e8ed5f078",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "1.21.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-neoforge/minecrafttweak-neoforge-1.21.4-1.26.2.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.4-1.26.2.jar",
+          "sha256": "f7a3dc6112b0dd5d239608f29e13a67e51bee7d6b51c3350b5d591181ca86368",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "1.20.6",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-neoforge/minecrafttweak-neoforge-1.20.6-1.26.2.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.6-1.26.2.jar",
+          "sha256": "5cf3695416c2df679df8f55d8d883de8ae72bb964cebcb5b8933378f0a26ac78",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "1.20.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-neoforge/minecrafttweak-neoforge-1.20.4-1.26.2.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.4-1.26.2.jar",
+          "sha256": "7bc619578fbb5f2150e95284e38a488f7dd755b1ec766cb75973b9e091c492b2",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "26.3",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-forge/minecrafttweak-forge-26.3-1.26.2.jar",
+          "fileName": "minecrafttweak-forge-26.3-1.26.2.jar",
+          "sha256": "c82fdc1639e3a2f67b32e09646c450a3e4dec7a4384b3155a74eb15a4811a228",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "26.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-forge/minecrafttweak-forge-26.2-1.26.2.jar",
+          "fileName": "minecrafttweak-forge-26.2-1.26.2.jar",
+          "sha256": "884856efbdc90958c1ca670a42751b31e1156bfd29cea33cb39ff0c22bba2bf1",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "26.1.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-forge/minecrafttweak-forge-26.1.2-1.26.2.jar",
+          "fileName": "minecrafttweak-forge-26.1.2-1.26.2.jar",
+          "sha256": "c73c29203fc97b5ca7cd24627296b4501a5c786692e61e9f55faa9821e0e7f24",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "1.21.8",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-forge/minecrafttweak-forge-1.21.8-1.26.2.jar",
+          "fileName": "minecrafttweak-forge-1.21.8-1.26.2.jar",
+          "sha256": "ea7d2a9ebddd6fa2f2195828ce0a25833096a1d8149f481bb25d4703adba3682",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "1.21.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-forge/minecrafttweak-forge-1.21.4-1.26.2.jar",
+          "fileName": "minecrafttweak-forge-1.21.4-1.26.2.jar",
+          "sha256": "eca84065510144906cf63dec759714ff575d37fa8cadfe03d9eabe339f5cf3e6",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "1.21.11",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-forge/minecrafttweak-forge-1.21.11-1.26.2.jar",
+          "fileName": "minecrafttweak-forge-1.21.11-1.26.2.jar",
+          "sha256": "a08c43b571300f00857c59dad75317fb9d96915d0b6aa9ed6e452a3f53bdbb94",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "1.21.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-forge/minecrafttweak-forge-1.21.1-1.26.2.jar",
+          "fileName": "minecrafttweak-forge-1.21.1-1.26.2.jar",
+          "sha256": "df416935c0bec4f945b476214e1dff73e8215aa3efd60558e8e60aecc0e96db4",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "1.20.6",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-forge/minecrafttweak-forge-1.20.6-1.26.2.jar",
+          "fileName": "minecrafttweak-forge-1.20.6-1.26.2.jar",
+          "sha256": "447c68ea40d0abd2b19c7641a00a46ebbdb4d5798f6038aa2f77a94cdb0f661f",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "1.20.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-forge/minecrafttweak-forge-1.20.4-1.26.2.jar",
+          "fileName": "minecrafttweak-forge-1.20.4-1.26.2.jar",
+          "sha256": "d570967d3d054da95f38a0bff7955e652397f6a198919c54e1b37a105d2a8ba9",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-forge/minecrafttweak-forge-1.20.1-1.26.2.jar",
+          "fileName": "minecrafttweak-forge-1.20.1-1.26.2.jar",
+          "sha256": "569af71f12a9bb5ae47840559ca3a40188b553a28d748d431ca4ac54cacc46af",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "1.19.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.4-forge/minecrafttweak-forge-1.19.4-1.26.2.jar",
+          "fileName": "minecrafttweak-forge-1.19.4-1.26.2.jar",
+          "sha256": "fbe77da0310a8ab42850e20ce93d2245a8ef5c5255ccc52d76eb37f27d01f6e4",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "1.19.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.2-forge/minecrafttweak-forge-1.19.2-1.26.2.jar",
+          "fileName": "minecrafttweak-forge-1.19.2-1.26.2.jar",
+          "sha256": "6038990eec31b32ff36bc2f720bbce994d0748df0cba7513c9c23ba02216b5ec",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-forge/minecrafttweak-forge-1.18.2-1.26.2.jar",
+          "fileName": "minecrafttweak-forge-1.18.2-1.26.2.jar",
+          "sha256": "468f90f018b5fa0951fc3e4ab7ed7b2ca3950e8206ee5a0575a829b2a89fe6f5",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "1.16.5",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.16.5-forge/minecrafttweak-forge-1.16.5-1.26.2.jar",
+          "fileName": "minecrafttweak-forge-1.16.5-1.26.2.jar",
+          "sha256": "b91783a88b5de8c156a7e6b54aa7f8204d325d2df316342d49a3656d7787749b",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "1.12.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.12.2-forge/minecrafttweak-forge-1.12.2-1.26.2.jar",
+          "fileName": "minecrafttweak-forge-1.12.2-1.26.2.jar",
+          "sha256": "955c3220eb91be1b499761bad260b51a7c50abf3c4c61df20eef703da8fe66da",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "26.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.4-fabric/minecrafttweak-fabric-26.4-1.26.2.jar",
+          "fileName": "minecrafttweak-fabric-26.4-1.26.2.jar",
+          "sha256": "a210d11e6450079c8a3ba440599b52d3c2dae13750da63fc73d243a5afa629f2",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "26.3",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-fabric/minecrafttweak-fabric-26.3-1.26.2.jar",
+          "fileName": "minecrafttweak-fabric-26.3-1.26.2.jar",
+          "sha256": "1edcbb7b910bb49c2cbe38e83e4741deeb52195d19a497184174e329f8ccff54",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "26.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-fabric/minecrafttweak-fabric-26.2-1.26.2.jar",
+          "fileName": "minecrafttweak-fabric-26.2-1.26.2.jar",
+          "sha256": "bf584c1bc018082386fb943b4601544f1fb4cb18116950104a943a9b6f96122a",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "26.1.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-fabric/minecrafttweak-fabric-26.1.2-1.26.2.jar",
+          "fileName": "minecrafttweak-fabric-26.1.2-1.26.2.jar",
+          "sha256": "2004dbea089c4d4553ff2c705d4be169bdb9d73465021bee9c94b937c5bb6748",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "1.21.8",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-fabric/minecrafttweak-fabric-1.21.8-1.26.2.jar",
+          "fileName": "minecrafttweak-fabric-1.21.8-1.26.2.jar",
+          "sha256": "7ce7f7a5a597e4b4262ae8b35f2ad3f441e6f5e3ad28a976f8ba7a0569621719",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "1.21.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-fabric/minecrafttweak-fabric-1.21.4-1.26.2.jar",
+          "fileName": "minecrafttweak-fabric-1.21.4-1.26.2.jar",
+          "sha256": "f1d8d9a12bcc5060f9e41ee5ddd607fabc79709585f4c986a47219072c7146a9",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "1.21.11",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-fabric/minecrafttweak-fabric-1.21.11-1.26.2.jar",
+          "fileName": "minecrafttweak-fabric-1.21.11-1.26.2.jar",
+          "sha256": "4e9521d18b7eff53b043b45cfa0ef75be3a747aacc61ba8e8eabd6cbfcc742d6",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "1.21.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-fabric/minecrafttweak-fabric-1.21.1-1.26.2.jar",
+          "fileName": "minecrafttweak-fabric-1.21.1-1.26.2.jar",
+          "sha256": "46234d17138c4404166c4e11ab95b312d8a51f966fc5b09c7abb4cc04f733d22",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "1.20.6",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-fabric/minecrafttweak-fabric-1.20.6-1.26.2.jar",
+          "fileName": "minecrafttweak-fabric-1.20.6-1.26.2.jar",
+          "sha256": "1203bdd89bf39527ba7a390486e5625c8e83469825756e6d356c6f1d7344da40",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "1.20.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-fabric/minecrafttweak-fabric-1.20.4-1.26.2.jar",
+          "fileName": "minecrafttweak-fabric-1.20.4-1.26.2.jar",
+          "sha256": "d06c1ea2da10d17b93e4f66707385fc1224f1e2b3a04e39cf0f2f4e50c69835f",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "1.20.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-fabric/minecrafttweak-fabric-1.20.1-1.26.2.jar",
+          "fileName": "minecrafttweak-fabric-1.20.1-1.26.2.jar",
+          "sha256": "78bf1e6820838ea468fb2b3d938eb22acf2165affd05ba1c95398ac763082f31",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "1.19.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.4-fabric/minecrafttweak-fabric-1.19.4-1.26.2.jar",
+          "fileName": "minecrafttweak-fabric-1.19.4-1.26.2.jar",
+          "sha256": "ec118e012c00ebd7c8c0524b5c755f1e75623faf2609f205cb9a1b0fe57e5345",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "1.19.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.2-fabric/minecrafttweak-fabric-1.19.2-1.26.2.jar",
+          "fileName": "minecrafttweak-fabric-1.19.2-1.26.2.jar",
+          "sha256": "9a4409cfe961f837c6598925a544f49758fa2263eff8ae52b97bd4fb7bbeb2f5",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "1.18.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-fabric/minecrafttweak-fabric-1.18.2-1.26.2.jar",
+          "fileName": "minecrafttweak-fabric-1.18.2-1.26.2.jar",
+          "sha256": "9bd867d85f810ebf7394be02de4664b2e1b75e4826016be09b854d8a46b0de09",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
+          "mc": "1.16.5",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.16.5-fabric/minecrafttweak-fabric-1.16.5-1.26.2.jar",
+          "fileName": "minecrafttweak-fabric-1.16.5-1.26.2.jar",
+          "sha256": "b8b36fee4d0f22933b9b5414488b59a43551c780947f9998ce2565a21d5b499b",
+          "changelog": "「FTB Backups 2 から戻す」を追加しました（/minecrafttweak backups のメニューで、選んだバックアップにワールドを戻せます。読み込めなかったチャンクはバックアップから読み込みます。1.18.2〜1.21.4）。チャットの読み上げで、初期設定ではユーザー名を読まないようにし、「ユーザー名も読む」の設定を追加しました。/voicevox dict で辞書の画面を開いて登録・編集・削除ができ、ずんだもんβと KuronekoServer の辞書を読み込めるようにしました（NeoForge 1.21.1）。No Chat Reports などのサーバーで、チャットを右クリックしても「返信」が出なかったのを直しました。新しい機能は最初はオフです。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.2",
           "mc": "1.21.1",
           "loader": "neoforge",
           "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-neoforge/minecrafttweak-neoforge-1.21.1-1.26.2.jar",

@@ -43,7 +43,7 @@ public final class BackupClient {
 
     private static void open(Minecraft mc, String worldFolder) {
         try {
-            mc.createWorldOpenFlows().loadLevel(new TitleScreen(), worldFolder);
+            mc.createWorldOpenFlows().openWorld(worldFolder, () -> mc.setScreen(new TitleScreen()));
         } catch (Exception e) {
             MinecraftTweak.LOGGER.error("minEcraft twEEk: could not open the restored world {}", worldFolder, e);
         }

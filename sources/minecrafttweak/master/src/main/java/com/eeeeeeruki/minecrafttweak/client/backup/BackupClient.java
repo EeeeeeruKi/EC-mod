@@ -44,8 +44,10 @@ public final class BackupClient {
 
     private static void open(Minecraft mc, String worldFolder) {
         try {
-//#if MC>=12100
+//#if MC>=12005
             mc.createWorldOpenFlows().openWorld(worldFolder, () -> mc.setScreen(new TitleScreen()));
+//#elif MC>=12003
+            mc.createWorldOpenFlows().checkForBackupAndLoad(worldFolder, () -> mc.setScreen(new TitleScreen()));
 //#elif MC>=11900
             mc.createWorldOpenFlows().loadLevel(new TitleScreen(), worldFolder);
 //#else
