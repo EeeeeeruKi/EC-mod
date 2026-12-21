@@ -4497,6 +4497,386 @@
       "versions": [
         {
           "version": "1.26.3",
+          "mc": "1.12.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.12.2-forge/minecrafttweak-forge-1.12.2-1.26.3.jar",
+          "fileName": "minecrafttweak-forge-1.12.2-1.26.3.jar",
+          "sha256": "bd3522771fc093a09bffa47be29055bb18b6ceda46261585660471e81fa003e3",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "26.3",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-neoforge/minecrafttweak-neoforge-26.3-1.26.3.jar",
+          "fileName": "minecrafttweak-neoforge-26.3-1.26.3.jar",
+          "sha256": "90614b1cf3c091b9d6135d00f599a6f004fa310534e39dc2e47877da329940c7",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "26.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-neoforge/minecrafttweak-neoforge-26.2-1.26.3.jar",
+          "fileName": "minecrafttweak-neoforge-26.2-1.26.3.jar",
+          "sha256": "681cb0ada6d02a40edaba1281cdccd14e24b48fbe74ccec5c16b538101f024b1",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "26.1.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-neoforge/minecrafttweak-neoforge-26.1.2-1.26.3.jar",
+          "fileName": "minecrafttweak-neoforge-26.1.2-1.26.3.jar",
+          "sha256": "c195e2a4f1646ca1c6917a1e6f50cb58a349396ee07394064a05fbb4328ec566",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "1.21.8",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-neoforge/minecrafttweak-neoforge-1.21.8-1.26.3.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.8-1.26.3.jar",
+          "sha256": "9690d3408c8d88dbe5508e911f11f8a8288401b00b0274a9ed29955c712d9de4",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "1.21.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-neoforge/minecrafttweak-neoforge-1.21.4-1.26.3.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.4-1.26.3.jar",
+          "sha256": "c12c9c83a27f8f98cb054d1d90232ec659d6e2c7f81f4916298366c97923be6f",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "1.21.11",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-neoforge/minecrafttweak-neoforge-1.21.11-1.26.3.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.11-1.26.3.jar",
+          "sha256": "49e923be0d2d37c7d4ac1a0a3747f9094b7ce3d72246d0a400910fd027d45f72",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "1.20.6",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-neoforge/minecrafttweak-neoforge-1.20.6-1.26.3.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.6-1.26.3.jar",
+          "sha256": "d157f12135071d6fc8b56c4eae714ea94811c19ab34ea331183c079976e71de5",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "1.20.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-neoforge/minecrafttweak-neoforge-1.20.4-1.26.3.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.4-1.26.3.jar",
+          "sha256": "bc372a2d97b31df78a82a6f8131577b35bf380485f54e3033e4b5d338d16c073",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "26.3",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-forge/minecrafttweak-forge-26.3-1.26.3.jar",
+          "fileName": "minecrafttweak-forge-26.3-1.26.3.jar",
+          "sha256": "edaf0103a23f696402cc1e531fdaac9e22b470a8c7ee8790b3879b15bed2d4d9",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "26.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-forge/minecrafttweak-forge-26.2-1.26.3.jar",
+          "fileName": "minecrafttweak-forge-26.2-1.26.3.jar",
+          "sha256": "facadfaa421b75ae5a09013133eedf3eac18589586a1a0b816313690e7e0ea05",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "26.1.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-forge/minecrafttweak-forge-26.1.2-1.26.3.jar",
+          "fileName": "minecrafttweak-forge-26.1.2-1.26.3.jar",
+          "sha256": "d8469fec5dabf43478af73ce4af068b2687667e988a94a003b925215287715dc",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "1.21.8",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-forge/minecrafttweak-forge-1.21.8-1.26.3.jar",
+          "fileName": "minecrafttweak-forge-1.21.8-1.26.3.jar",
+          "sha256": "4db01c93bb48c76354d2b3bc7df791c9e80ccfa20628fda76cba75d65e5bd565",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "1.21.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-forge/minecrafttweak-forge-1.21.4-1.26.3.jar",
+          "fileName": "minecrafttweak-forge-1.21.4-1.26.3.jar",
+          "sha256": "a684c1c39b82008197fe2d6f10c26db9a77b9d0efb54102deb50b586fde1d43a",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "1.21.11",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-forge/minecrafttweak-forge-1.21.11-1.26.3.jar",
+          "fileName": "minecrafttweak-forge-1.21.11-1.26.3.jar",
+          "sha256": "6ccffe8a575151eb3e1451f23f75894193d1f29336cd6e50c8505b14f701e716",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "1.21.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-forge/minecrafttweak-forge-1.21.1-1.26.3.jar",
+          "fileName": "minecrafttweak-forge-1.21.1-1.26.3.jar",
+          "sha256": "b1041170e09866d73366b95e2356d476cca50b40642e1a0b0efc0e482e64ee7d",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "1.20.6",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-forge/minecrafttweak-forge-1.20.6-1.26.3.jar",
+          "fileName": "minecrafttweak-forge-1.20.6-1.26.3.jar",
+          "sha256": "823ed6fbc2134df62c3c0cb2575b5ddfd1542fdf8f5bab8278396c2b0e0a117f",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "1.20.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-forge/minecrafttweak-forge-1.20.4-1.26.3.jar",
+          "fileName": "minecrafttweak-forge-1.20.4-1.26.3.jar",
+          "sha256": "6c3848057131b63e4083dfbb964a9dd0fa63f4f5d37ab2229438dad85dd93c26",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-forge/minecrafttweak-forge-1.20.1-1.26.3.jar",
+          "fileName": "minecrafttweak-forge-1.20.1-1.26.3.jar",
+          "sha256": "8fbd1dbeb8f9d6236c8523af771d7f0a341df481231327075987804a5a4eeb58",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "1.19.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.4-forge/minecrafttweak-forge-1.19.4-1.26.3.jar",
+          "fileName": "minecrafttweak-forge-1.19.4-1.26.3.jar",
+          "sha256": "dad7710e0bedcba3314dede7cf904fc27fc23cf9dd81670c1b00c775e54fe3a2",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "1.19.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.2-forge/minecrafttweak-forge-1.19.2-1.26.3.jar",
+          "fileName": "minecrafttweak-forge-1.19.2-1.26.3.jar",
+          "sha256": "eb50e0234248ee51df65d9fa84f01f96b8ea8c4a752e73e86ade966c140ac57c",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-forge/minecrafttweak-forge-1.18.2-1.26.3.jar",
+          "fileName": "minecrafttweak-forge-1.18.2-1.26.3.jar",
+          "sha256": "f0b4276a4d97b729ca8762fd14260a9671b8523976f1926122933ad640aeabd3",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "1.16.5",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.16.5-forge/minecrafttweak-forge-1.16.5-1.26.3.jar",
+          "fileName": "minecrafttweak-forge-1.16.5-1.26.3.jar",
+          "sha256": "b89d48954d68ec951ca6afb621d3d98eb6cfc5719a14c06a383acc4136d0eff0",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "26.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.4-fabric/minecrafttweak-fabric-26.4-1.26.3.jar",
+          "fileName": "minecrafttweak-fabric-26.4-1.26.3.jar",
+          "sha256": "c8aae54aeb5b227b75805a15a683cf59301543dffb5c5652973cb7316f0918f4",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "26.3",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-fabric/minecrafttweak-fabric-26.3-1.26.3.jar",
+          "fileName": "minecrafttweak-fabric-26.3-1.26.3.jar",
+          "sha256": "9b4366aa42d2a936dbb8ac4bbd59ac6779f7c11e210126a28d9ebffafb1e7c2f",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "26.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-fabric/minecrafttweak-fabric-26.2-1.26.3.jar",
+          "fileName": "minecrafttweak-fabric-26.2-1.26.3.jar",
+          "sha256": "a9c0267d0bef5eab899df51eb1aab253f3c72e08148031402f0a9f49a942a8a8",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "26.1.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-fabric/minecrafttweak-fabric-26.1.2-1.26.3.jar",
+          "fileName": "minecrafttweak-fabric-26.1.2-1.26.3.jar",
+          "sha256": "7a2d0e6e629d4aef9049b0c6f6474d0bdd57b1f30b61d0837e4e9ff0fd09a417",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "1.21.8",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-fabric/minecrafttweak-fabric-1.21.8-1.26.3.jar",
+          "fileName": "minecrafttweak-fabric-1.21.8-1.26.3.jar",
+          "sha256": "78db6ca1e16d67a9769d71188a8042a3370a8af35c79af6d68960ee7ec9fa1ba",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "1.21.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-fabric/minecrafttweak-fabric-1.21.4-1.26.3.jar",
+          "fileName": "minecrafttweak-fabric-1.21.4-1.26.3.jar",
+          "sha256": "00de579f5b44ddf876c6ee5d62d02ec2e4282c43a01bf56b600c1297ce3b2022",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "1.21.11",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-fabric/minecrafttweak-fabric-1.21.11-1.26.3.jar",
+          "fileName": "minecrafttweak-fabric-1.21.11-1.26.3.jar",
+          "sha256": "e5b5cb1e8bc6eb3bb5a3265d763c22fb3f4e99b78faa612f69d551397ee57148",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "1.21.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-fabric/minecrafttweak-fabric-1.21.1-1.26.3.jar",
+          "fileName": "minecrafttweak-fabric-1.21.1-1.26.3.jar",
+          "sha256": "ccebba608d4067a2d05f81e2dc361068188a5f1a3ea6e75b3dba4df349dbf7b3",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "1.20.6",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-fabric/minecrafttweak-fabric-1.20.6-1.26.3.jar",
+          "fileName": "minecrafttweak-fabric-1.20.6-1.26.3.jar",
+          "sha256": "fe84cc696aa64364a905fada8046bb37d9a202a1e7513c471f4f2ee172c0d9a9",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "1.20.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-fabric/minecrafttweak-fabric-1.20.4-1.26.3.jar",
+          "fileName": "minecrafttweak-fabric-1.20.4-1.26.3.jar",
+          "sha256": "ecdc60a2770e4aa27a421accbd7e1d5cf1d331b6a315fd3816905d1a5a34c799",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "1.20.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-fabric/minecrafttweak-fabric-1.20.1-1.26.3.jar",
+          "fileName": "minecrafttweak-fabric-1.20.1-1.26.3.jar",
+          "sha256": "2e7e1f3d5df92501178b713923da79bd1cb5c89ca73286cdf8407469419d3324",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "1.19.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.4-fabric/minecrafttweak-fabric-1.19.4-1.26.3.jar",
+          "fileName": "minecrafttweak-fabric-1.19.4-1.26.3.jar",
+          "sha256": "15bc8879f0608f467bef6e08ea303cd736ea675ddb3a6e99b65eab1ff7ff9415",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "1.19.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.2-fabric/minecrafttweak-fabric-1.19.2-1.26.3.jar",
+          "fileName": "minecrafttweak-fabric-1.19.2-1.26.3.jar",
+          "sha256": "99cd76c7c3cb3a5b066c6eebd3141943e9187172bdb003c5de872d5c18f6698d",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "1.18.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-fabric/minecrafttweak-fabric-1.18.2-1.26.3.jar",
+          "fileName": "minecrafttweak-fabric-1.18.2-1.26.3.jar",
+          "sha256": "3a2cd00445128b8e732d495f626da44f7001a1bf63e6522d3c60855ebcae6f8f",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
+          "mc": "1.16.5",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.16.5-fabric/minecrafttweak-fabric-1.16.5-1.26.3.jar",
+          "fileName": "minecrafttweak-fabric-1.16.5-1.26.3.jar",
+          "sha256": "d7894f95f5260c53e5126a628c51180881aec31957292e6641b9f7d528f85e57",
+          "changelog": "読み上げをサーバー側の設定に移しました（サーバーに入れると、読み上げの設定はサーバーに合わせます。OP レベル3以上は設定画面から変えられます）。辞書は標準がサーバー辞書になり、/voicevox dict でユーザー辞書に切り替えられます。サーバー辞書の編集と読み込みは OP レベル3以上だけです。声は、エンジンが動いている人かサーバーのうち一番速いところが作って、サーバーがみんなに配ります（担当が抜けたり遅くなったりすると、自動で替わります）。システムメッセージで届くチャットでも、「ユーザー名も読む」がオフならユーザー名を読まないように直しました（NeoForge 1.21.1）。",
+          "released": "2026-12-20"
+        },
+        {
+          "version": "1.26.3",
           "mc": "1.21.1",
           "loader": "neoforge",
           "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-neoforge/minecrafttweak-neoforge-1.21.1-1.26.3.jar",
