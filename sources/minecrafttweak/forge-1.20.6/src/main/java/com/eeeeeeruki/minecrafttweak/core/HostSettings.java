@@ -93,9 +93,10 @@ public final class HostSettings {
             o.addProperty("on", f.isEnabledLocally());
             JsonObject opts = new JsonObject();
             for (FeatureOption opt : f.options()) {
-                if (opt.type() != FeatureOption.Type.STRING) {
-                    opts.addProperty(opt.id(), opt.textValue());
+                if (opt.local() || opt.secret()) {
+                    continue; // 自分のPCだけの設定と、人に見せない設定は送らない
                 }
+                opts.addProperty(opt.id(), opt.type() == FeatureOption.Type.STRING ? opt.editText() : opt.textValue());
             }
             o.add("o", opts);
             root.add(f.id(), o);

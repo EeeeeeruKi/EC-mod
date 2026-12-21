@@ -116,6 +116,11 @@ public abstract class Feature {
         options.get(options.size() - 1).setSecret();
     }
 
+    /** 直前に作った設定を、サーバーに合わせない自分のPCだけの設定にする（ホストの設定に合わせている間も自分で変えられる）。 */
+    protected final void localOption() {
+        options.get(options.size() - 1).setLocal();
+    }
+
     protected final void onlyShowWhen(java.util.function.BooleanSupplier visible) {
         options.get(options.size() - 1).setVisible(visible);
     }

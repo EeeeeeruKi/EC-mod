@@ -16,6 +16,7 @@ public final class FeatureOption {
     private String[] filePatterns;
     private java.util.function.BooleanSupplier shownWhen;
     private boolean secret;
+    private boolean local;
 
     FeatureOption(Feature feature, String id, Type type, ModConfigSpec.ConfigValue<?> value, double min, double max) {
         this.feature = feature;
@@ -51,6 +52,15 @@ public final class FeatureOption {
 
     void setSecret() {
         this.secret = true;
+    }
+
+    /** サーバーに合わせない、自分のPCだけの設定か（エンジンの場所・音量など）。 */
+    public boolean local() {
+        return local;
+    }
+
+    void setLocal() {
+        this.local = true;
     }
 
     void setVisible(java.util.function.BooleanSupplier visible) {

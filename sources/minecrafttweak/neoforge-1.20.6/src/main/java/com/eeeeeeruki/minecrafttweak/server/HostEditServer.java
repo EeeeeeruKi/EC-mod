@@ -75,7 +75,7 @@ public final class HostEditServer {
             String optionId = in.get("o").getAsString();
             FeatureOption option = null;
             for (FeatureOption o : feature.options()) {
-                if (o.id().equals(optionId) && o.type() != FeatureOption.Type.STRING) {
+                if (o.id().equals(optionId) && !o.local() && !o.secret()) {
                     option = o;
                 }
             }
@@ -85,10 +85,10 @@ public final class HostEditServer {
                 return;
             }
             String raw = in.get("v").getAsString();
-            if (raw.length() > 64) {
+            if (raw.length() > (option.type() == FeatureOption.Type.STRING ? 256 : 64)) {
                 return;
             }
-            Component error = option.apply(raw);
+            Component error = option.type() == FeatureOption.Type.STRING ? option.applyEdit(raw) : option.apply(raw);
             if (error != null) {
                 player.sendSystemMessage(Component.translatable("minecrafttweak.host_edit.error", error).withStyle(ChatFormatting.RED));
                 resend(server, player);
@@ -96,7 +96,7 @@ public final class HostEditServer {
             }
             name = Component.translatable(option.nameKey());
             shown = option.displayValue();
-            what = feature.id() + "." + option.id() + " = " + option.textValue();
+            what = feature.id() + "." + option.id() + " = " + (option.type() == FeatureOption.Type.STRING ? option.editText() : option.textValue());
         } else if (in.has("on")) {
             boolean on = in.get("on").getAsBoolean();
             feature.setEnabled(on);

@@ -121,12 +121,13 @@ public class FeatureDetailScreen extends Screen {
                     .append(Component.translatable(option.nameKey()).withStyle(ChatFormatting.WHITE)),
                     left, rowY + 6));
             // ホスト（サーバー）が決めている間は、詳細設定もここでは変えられない（ホストの値を出す）
-            boolean optionEdit = host && HostEditClient.editable(option);
-            Tooltip tooltip = host && !optionEdit ? Tooltip.create(Component.translatable(feature.hostLockKey()))
+            boolean optHost = host && !option.local();
+            boolean optionEdit = optHost && HostEditClient.editable(option);
+            Tooltip tooltip = optHost && !optionEdit ? Tooltip.create(Component.translatable(feature.hostLockKey()))
                     : Tooltip.create(I18n.exists(option.descriptionKey())
                     ? Component.translatable(option.descriptionKey()).append("\n").append(rangeLine(option))
                     : rangeLine(option));
-            String hostValue = host ? com.eeeeeeruki.minecrafttweak.core.HostSettings.text(feature.id(), option.id()) : null;
+            String hostValue = optHost ? com.eeeeeeruki.minecrafttweak.core.HostSettings.text(feature.id(), option.id()) : null;
 
             if (option.type() == FeatureOption.Type.BOOLEAN) {
                 boolean shown = hostValue != null ? "t".equals(hostValue) : option.booleanValue();
@@ -138,7 +139,7 @@ public class FeatureDetailScreen extends Screen {
                     }
                     rebuildWidgets();
                 }).bounds(left + rowWidth - 80, rowY, 80, 20).tooltip(tooltip).build());
-                optionButton.active = !host || optionEdit;
+                optionButton.active = !optHost || optionEdit;
             } else {
                 boolean text = option.type() == FeatureOption.Type.STRING;
                 boolean browse = text && option.filePatterns() != null;
@@ -153,7 +154,7 @@ public class FeatureDetailScreen extends Screen {
                 addRenderableWidget(box);
                 if (optionEdit) {
                     hostBoxes.put(option, box);
-                } else if (host) {
+                } else if (optHost) {
                     box.setEditable(false);
                 } else {
                     boxes.put(option, box);

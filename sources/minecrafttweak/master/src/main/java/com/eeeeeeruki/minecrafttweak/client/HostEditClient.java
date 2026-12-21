@@ -40,7 +40,7 @@ public final class HostEditClient {
 
     /** この詳細設定を、ここでサーバーの設定として変えられるか（文字の設定はサーバーから届かないので変えない）。 */
     public static boolean editable(FeatureOption option) {
-        return option.type() != FeatureOption.Type.STRING && editable(option.feature())
+        return !option.local() && !option.secret() && editable(option.feature())
                 && HostSettings.text(option.feature().id(), option.id()) != null;
     }
 

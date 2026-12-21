@@ -80,9 +80,9 @@ public final class VoiceDictionary {
         return word.length() >= 3 && word.startsWith("/") && word.indexOf('/', 1) > 1;
     }
 
-    private static void rebuild() {
+    private static List<Rule> buildRules(Map<String, String> source) {
         List<Rule> list = new ArrayList<>();
-        for (Map.Entry<String, String> e : ENTRIES.entrySet()) {
+        for (Map.Entry<String, String> e : source.entrySet()) {
             String from = e.getKey();
             Pattern pattern = null;
             if (from.length() >= 3 && from.startsWith("/") && from.endsWith("/")) {
@@ -101,7 +101,51 @@ public final class VoiceDictionary {
             }
             return Integer.compare(b.from().length(), a.from().length());
         });
-        rules = list;
+        return list;
+    }
+
+    private static void rebuild() {
+        rules = buildRules(ENTRIES);
+    }
+
+    // ---------------------------------------------------------------- サーバーの辞書（サーバーから届く。標準はこちら）
+
+    private static volatile Map<String, String> serverEntries = new LinkedHashMap<>();
+    private static volatile List<Rule> serverRules = List.of();
+
+    public static void setServer(List<String[]> pairs) {
+        Map<String, String> map = new LinkedHashMap<>();
+        for (String[] p : pairs) {
+            map.put(p[0], p[1]);
+        }
+        serverEntries = map;
+        serverRules = buildRules(map);
+    }
+
+    public static void clearServer() {
+        serverEntries = new LinkedHashMap<>();
+        serverRules = List.of();
+    }
+
+    /** サーバーの辞書の一覧（画面に出す分）。 */
+    public static List<Map.Entry<String, String>> serverEntries() {
+        return new ArrayList<>(serverEntries.entrySet());
+    }
+
+    /** みんなに中継する声の読み替え（サーバーの辞書だけ。人によって変わらないように）。 */
+    public static List<Rule> sharedRules() {
+        return serverRules;
+    }
+
+    /** 自分だけで読むときの読み替え: サーバーの辞書のあとに、自分の辞書。 */
+    public static synchronized List<Rule> localRules() {
+        load();
+        if (serverRules.isEmpty()) {
+            return rules;
+        }
+        List<Rule> all = new ArrayList<>(serverRules);
+        all.addAll(rules);
+        return all;
     }
 
     public static synchronized List<Rule> rules() {
@@ -177,10 +221,26 @@ public final class VoiceDictionary {
      */
     public static synchronized ImportResult importJson(Path path) {
         load();
+        ParseResult r = parseJson(path);
+        if (r.error() != null) {
+            return new ImportResult(0, null, r.error());
+        }
+        ENTRIES.putAll(r.entries());
+        if (!save()) {
+            return new ImportResult(0, null, "minecrafttweak.voice.dict.save_failed");
+        }
+        return new ImportResult(r.entries().size(), r.format(), null);
+    }
+
+    /** JSON の辞書を読んだ結果（登録はしない）。 */
+    public record ParseResult(Map<String, String> entries, String format, String error) {
+    }
+
+    public static ParseResult parseJson(Path path) {
         JsonElement root;
         try {
             if (Files.size(path) > 4L * 1024 * 1024) {
-                return new ImportResult(0, null, "minecrafttweak.voice.dict.import_too_big");
+                return new ParseResult(Map.of(), null, "minecrafttweak.voice.dict.import_too_big");
             }
             String text = Files.readString(path, StandardCharsets.UTF_8);
             if (text.startsWith("\uFEFF")) {
@@ -188,10 +248,10 @@ public final class VoiceDictionary {
             }
             root = JsonParser.parseString(text);
         } catch (Exception e) {
-            return new ImportResult(0, null, "minecrafttweak.voice.dict.import_bad");
+            return new ParseResult(Map.of(), null, "minecrafttweak.voice.dict.import_bad");
         }
         if (!root.isJsonObject()) {
-            return new ImportResult(0, null, "minecrafttweak.voice.dict.import_unknown");
+            return new ParseResult(Map.of(), null, "minecrafttweak.voice.dict.import_unknown");
         }
         JsonObject obj = root.getAsJsonObject();
         Map<String, String> found = new LinkedHashMap<>();
@@ -217,23 +277,19 @@ public final class VoiceDictionary {
                 }
             }
         }
-        int count = 0;
+        Map<String, String> clean = new LinkedHashMap<>();
         for (Map.Entry<String, String> e : found.entrySet()) {
             String word = clean(e.getKey());
             String reading = clean(e.getValue());
             if (word.isEmpty() || word.length() > MAX_LENGTH || reading.length() > MAX_LENGTH) {
                 continue;
             }
-            ENTRIES.put(word, reading);
-            count++;
+            clean.put(word, reading);
         }
-        if (count == 0) {
-            return new ImportResult(0, null, "minecrafttweak.voice.dict.import_empty");
+        if (clean.isEmpty()) {
+            return new ParseResult(Map.of(), null, "minecrafttweak.voice.dict.import_empty");
         }
-        if (!save()) {
-            return new ImportResult(0, null, "minecrafttweak.voice.dict.save_failed");
-        }
-        return new ImportResult(count, format, null);
+        return new ParseResult(clean, format, null);
     }
 
     private static String string(JsonObject o, String a, String b) {

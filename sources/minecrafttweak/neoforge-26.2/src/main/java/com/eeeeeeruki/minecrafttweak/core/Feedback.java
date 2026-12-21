@@ -109,7 +109,7 @@ public final class Feedback {
     public static String environment() {
         String loader;
         loader = "NeoForge";
-        return "minEcraft twEEk 1.26.2 / " + loader + " 26.2";
+        return "minEcraft twEEk 1.26.3 / " + loader + " 26.2";
     }
 
     public static Path dir() {
