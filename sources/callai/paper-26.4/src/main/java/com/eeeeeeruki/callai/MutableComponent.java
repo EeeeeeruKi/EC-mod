@@ -21,6 +21,14 @@ public final class MutableComponent extends Component {
         return this;
     }
 
+    /** クリックすると入力欄に cmd が入るようにします */
+    public MutableComponent suggest(String cmd, String hover) {
+        adv = adv.color(net.kyori.adventure.text.format.NamedTextColor.AQUA)
+                .clickEvent(net.kyori.adventure.text.event.ClickEvent.suggestCommand(cmd))
+                .hoverEvent(net.kyori.adventure.text.event.HoverEvent.showText(net.kyori.adventure.text.Component.text(hover)));
+        return this;
+    }
+
     public MutableComponent append(String text) {
         adv = adv.append(net.kyori.adventure.text.Component.text(text));
         return this;

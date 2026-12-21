@@ -2326,6 +2326,46 @@
       "summary": "/tell @ai でささやくと、AI（Google の Gemini か、OpenAI・Ollama・LM Studio などの OpenAI互換API）がささやき返してくれるMOD。頼めばコマンドも実行してくれます。",
       "versions": [
         {
+          "version": "2.15.0",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.21.1-neoforge/callai-neoforge-1.21.1-2.15.0.jar",
+          "fileName": "callai-neoforge-1.21.1-2.15.0.jar",
+          "sha256": "485d3ec43ee77b8152bc99419b1ac7e4ed09611ebbbf1cc2e0a255a4d5f0d1f1",
+          "changelog": "コマンドを使いやすくしました。/ai（または /ai help）で、使えるコマンドの一覧が出て、クリックすると入力欄に入ります。/ai provider <種類> [モデル]・/ai sub provider <種類> [モデル] で、つなぐ先とモデルを一度に決められます。サブ・要約のモデルにも候補が出ます。前のキーのコマンド（/ai default_key・/ai claude key・/ai openai key・/ai search key・/ai sub key）は /ai key に一本化しました。",
+          "released": "2026-12-22"
+        },
+        {
+          "version": "2.15.0",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.20.1-forge/callai-2.15.0.jar",
+          "fileName": "callai-2.15.0.jar",
+          "sha256": "2b08f417a48c4761f1f0851121af17dc3dccd22c8a14e4fcbc8882c6d6e7710e",
+          "changelog": "コマンドを使いやすくしました。/ai（または /ai help）で、使えるコマンドの一覧が出て、クリックすると入力欄に入ります。/ai provider <種類> [モデル]・/ai sub provider <種類> [モデル] で、つなぐ先とモデルを一度に決められます。サブ・要約のモデルにも候補が出ます。前のキーのコマンド（/ai default_key・/ai claude key・/ai openai key・/ai search key・/ai sub key）は /ai key に一本化しました。",
+          "released": "2026-12-22"
+        },
+        {
+          "version": "2.15.0",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.18.2-forge/callai-2.15.0.jar",
+          "fileName": "callai-2.15.0.jar",
+          "sha256": "bc697eb7e5726810edcd30ee475efbcfe02ef10c71404a845164130d6bbc7eca",
+          "changelog": "コマンドを使いやすくしました。/ai（または /ai help）で、使えるコマンドの一覧が出て、クリックすると入力欄に入ります。/ai provider <種類> [モデル]・/ai sub provider <種類> [モデル] で、つなぐ先とモデルを一度に決められます。サブ・要約のモデルにも候補が出ます。前のキーのコマンド（/ai default_key・/ai claude key・/ai openai key・/ai search key・/ai sub key）は /ai key に一本化しました。",
+          "released": "2026-12-22"
+        },
+        {
+          "version": "2.15.0",
+          "mc": "26.4",
+          "loader": "paper",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/26.4-paper/callai-paper-26.4-2.15.0.jar",
+          "fileName": "callai-paper-26.4-2.15.0.jar",
+          "sha256": "9cd833d43719a5ad0dc2ae45cffda3c4c7e48644e3a023ee0d4c3c95bca01efa",
+          "changelog": "コマンドを使いやすくしました。/ai（または /ai help）で、使えるコマンドの一覧が出て、クリックすると入力欄に入ります。/ai provider <種類> [モデル]・/ai sub provider <種類> [モデル] で、つなぐ先とモデルを一度に決められます。サブ・要約のモデルにも候補が出ます。前のキーのコマンド（/ai default_key・/ai claude key・/ai openai key・/ai search key・/ai sub key）は /ai key に一本化しました。",
+          "released": "2026-12-22"
+        },
+        {
           "version": "2.12.1",
           "mc": "26.4",
           "loader": "paper",
@@ -3161,6 +3201,16 @@
       "name": "Call AI（旧 Gemini Tell）",
       "installable": false,
       "versions": [
+        {
+          "version": "2.15.0",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.20.1-forge/callai-2.15.0.jar",
+          "fileName": "callai-2.15.0.jar",
+          "sha256": "2b08f417a48c4761f1f0851121af17dc3dccd22c8a14e4fcbc8882c6d6e7710e",
+          "changelog": "Gemini Tell は Call AI に名前が変わりました。更新すると古い jar は消えます。設定ファイルが新しくなるので、もう一度 /gemini key set でAPIキーを設定してください。",
+          "released": "2026-12-22"
+        },
         {
           "version": "2.14.0",
           "mc": "1.20.1",

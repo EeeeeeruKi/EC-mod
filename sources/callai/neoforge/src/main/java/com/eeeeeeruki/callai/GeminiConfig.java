@@ -83,7 +83,7 @@ public final class GeminiConfig {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.push("gemini");
 
-        API_KEY = b.comment("Gemini APIのキーです。自分でキーを設定していない人が使うデフォルトのキーです。ゲーム内で /ai default_key set <キー> でも設定できます。")
+        API_KEY = b.comment("Gemini APIのキーです。自分でキーを設定していない人が使うデフォルトのキーです。ゲーム内で /ai key server gemini <キー> でも設定できます。")
                 .define("apiKey", "");
         MODEL = b.comment("使うモデル名です（例: gemini-flash-latest）。provider が gemini のときに使います。/ai model <名前> でも変えられます。")
                 .define("model", "gemini-flash-latest");
@@ -112,9 +112,9 @@ public final class GeminiConfig {
                 .define("openaiBaseUrl", "http://localhost:11434/v1");
         OPENAI_MODEL = b.comment("OpenAI互換APIで使うモデル名です（例: qwen3:4b 、gpt-4o-mini）。/ai model <名前> でも変えられます。")
                 .define("openaiModel", "");
-        OPENAI_API_KEY = b.comment("OpenAI互換APIのキーです。いらないサーバー（Ollama など）なら空のままで大丈夫です。プレイヤーが /ai key set で設定したGeminiのキーは、OpenAI互換のサーバーには送りません。/ai openai key <キー> でも設定できます。")
+        OPENAI_API_KEY = b.comment("OpenAI互換APIのキーです。いらないサーバー（Ollama など）なら空のままで大丈夫です。プレイヤーが /ai key set で設定したGeminiのキーは、OpenAI互換のサーバーには送りません。/ai key server openai <キー> でも設定できます。")
                 .define("openaiApiKey", "");
-        CLAUDE_API_KEY = b.comment("Claude（Anthropic）のAPIキーです。provider が claude の時に使います。プロンプトキャッシングで、同じ部分を何度も送る分が安くなります。/ai claude key <キー> でも設定できます（暗号化して保存されます）。")
+        CLAUDE_API_KEY = b.comment("Claude（Anthropic）のAPIキーです。provider が claude の時に使います。プロンプトキャッシングで、同じ部分を何度も送る分が安くなります。/ai key server claude <キー> でも設定できます（暗号化して保存されます）。")
                 .define("claudeApiKey", "");
         CLAUDE_MODEL = b.comment("Claude で使うモデル名です（例: claude-haiku-5-5 、claude-haiku-4-5 、claude-sonnet-5-5）。/ai model <名前> でも変えられます。")
                 .define("claudeModel", "claude-haiku-5-5");
@@ -162,7 +162,7 @@ public final class GeminiConfig {
                 .define("model", "");
         SUB_URL = b.comment("サブを openai にした時のURLです。空ならメインの OpenAI互換APIのURLを使います。/ai sub url <URL> でも変えられます。")
                 .define("openaiBaseUrl", "");
-        SUB_API_KEY = b.comment("サブのモデルのAPIキーです。空なら、openai はメインの OpenAI互換APIのキー、gemini は話しかけた人のキー（無ければデフォルトのキー）を使います。/ai sub key <キー> でも設定できます。")
+        SUB_API_KEY = b.comment("サブのモデルのAPIキーです。空なら、openai はメインの OpenAI互換APIのキー、gemini は話しかけた人のキー（無ければデフォルトのキー）を使います。/ai key server sub <キー> でも設定できます。")
                 .define("apiKey", "");
 
         b.pop();
@@ -170,7 +170,7 @@ public final class GeminiConfig {
 
         SEARCH_ENABLED = b.comment("AIがWebを検索して答えられるようにするかどうかです（Tavily のAPIキーが要ります）。/ai search <on|off> でも変えられます。")
                 .define("enabled", true);
-        TAVILY_API_KEY = b.comment("Tavily（https://www.tavily.com）のAPIキーです（tvly- から始まります）。空なら検索は使いません。/ai search key <キー> でも設定できます。")
+        TAVILY_API_KEY = b.comment("Tavily（https://www.tavily.com）のAPIキーです（tvly- から始まります）。空なら検索は使いません。/ai key server search <キー> でも設定できます。")
                 .define("tavilyApiKey", "");
         SEARCH_MAX_RESULTS = b.comment("1回の検索でAIに渡す結果の数です。/ai search results <数> でも変えられます。")
                 .defineInRange("maxResults", 5, 1, 10);

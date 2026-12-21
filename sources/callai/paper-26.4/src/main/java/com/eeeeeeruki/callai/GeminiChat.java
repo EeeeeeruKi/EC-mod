@@ -151,7 +151,7 @@ public final class GeminiChat {
         Backend main = Backend.main(null);
         Backend sub = Backend.sub(null);
         if (!main.usable() && sub == null) {
-            src.sendFailure(Component.literal("デフォルトのキーが設定されていないので、コンソールからはAIに話しかけられません（/ai default_key set <APIキー>）。"));
+            src.sendFailure(Component.literal("デフォルトのキーが設定されていないので、コンソールからはAIに話しかけられません（/ai key server gemini <APIキー>）。"));
             return;
         }
         CONSOLE_LAST.put(who, now);
@@ -266,7 +266,7 @@ public final class GeminiChat {
     private static Session begin(ServerPlayer player, boolean tell) {
         if (!Backend.main(player).usable() && Backend.sub(player) == null) {
             player.sendSystemMessage(Component.literal(
-                    "AIはまだ設定されていません。OPの方に /ai default_key set <APIキー> で設定してもらうか、/ai key set <APIキー> で自分のキーを設定するか、/ai key use <名前> で他の人のキーを借りてください。")
+                    "AIはまだ設定されていません。OPの方に /ai key server gemini <APIキー> で設定してもらうか、/ai key set <APIキー> で自分のキーを設定するか、/ai key use <名前> で他の人のキーを借りてください。")
                     .withStyle(ChatFormatting.RED));
             return null;
         }

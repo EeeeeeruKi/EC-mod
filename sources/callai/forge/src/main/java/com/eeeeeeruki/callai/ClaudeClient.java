@@ -63,7 +63,7 @@ public final class ClaudeClient {
                                                      int timeoutSeconds, boolean advisor, JsonObject compact) {
         if (apiKey == null || apiKey.isBlank()) {
             return CompletableFuture.failedFuture(new GeminiClient.GeminiException(
-                    "Claude のAPIキーが設定されていません（/ai claude key <キー>）"));
+                    "Claude のAPIキーが設定されていません（/ai key server claude <キー>、自分のキーなら /ai key set claude <キー>）"));
         }
         String adv = advisor ? advisorModel() : "";
         JsonObject req = convert(model, body);

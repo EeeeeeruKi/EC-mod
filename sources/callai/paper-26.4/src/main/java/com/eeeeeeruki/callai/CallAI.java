@@ -10,6 +10,7 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import org.slf4j.Logger;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -204,6 +205,9 @@ public class CallAI extends org.bukkit.plugin.java.JavaPlugin implements org.buk
     private static void buildCommands() {
         CommandDispatcher<CommandSourceStack> d = DISPATCHER;
         d.register(Commands.literal("ai")
+                // /ai だけ・/ai help：コマンドの一覧
+                .executes(ctx -> Help.show(ctx.getSource(), ""))
+                .then(Help.command())
                 // 誰でも: 自分の会話をリセット
                 .then(Commands.literal("reset")
                         .executes(ctx -> {
@@ -277,25 +281,6 @@ public class CallAI extends org.bukkit.plugin.java.JavaPlugin implements org.buk
                                                     "/" + name + " をAIが実行できるようにしました。"), true);
                                             return 1;
                                         }))))
-                // OP: デフォルトのキー（自分のキーが無い人が使う）
-                .then(Commands.literal("default_key")
-                        .requires(s -> s.hasPermission(2))
-                        .then(Commands.literal("set")
-                                .then(Commands.argument("apiKey", StringArgumentType.word())
-                                        .executes(ctx -> {
-                                            String key = StringArgumentType.getString(ctx, "apiKey").trim();
-                                            KeyStore.setDefaultKey(key);
-                                            ctx.getSource().sendSuccess(() -> Component.literal(
-                                                    "デフォルトのキーを設定しました（" + mask(key) + "）。自分でキーを設定していない人は、このキーでAIと話します。")
-                                                    .withStyle(ChatFormatting.GREEN), false);
-                                            return 1;
-                                        })))
-                        .then(Commands.literal("clear")
-                                .executes(ctx -> {
-                                    KeyStore.setDefaultKey("");
-                                    ctx.getSource().sendSuccess(() -> Component.literal("デフォルトのキーを削除しました。"), false);
-                                    return 1;
-                                })))
                 // 誰でも: APIキー（自分のキー・人に貸す・人のキーを借りる）。OP はサーバーのキーも
                 .then(Commands.literal("key")
                         .executes(CallAI::keyStatus)
@@ -535,7 +520,7 @@ public class CallAI extends org.bukkit.plugin.java.JavaPlugin implements org.buk
                             GeminiConfig.SEARCH_ENABLED.set(true);
                             GeminiConfig.SEARCH_ENABLED.save();
                             ctx.getSource().sendSuccess(() -> Component.literal(Secrets.dec(GeminiConfig.TAVILY_API_KEY.get()).isBlank()
-                                    ? "Web検索をオンにしました。/ai search key <キー> で Tavily のAPIキーも設定してください。"
+                                    ? "Web検索をオンにしました。/ai key server search <キー> で Tavily のAPIキーも設定してください。"
                                     : "Web検索をオンにしました。"), true);
                             return 1;
                         }))
@@ -545,21 +530,6 @@ public class CallAI extends org.bukkit.plugin.java.JavaPlugin implements org.buk
                             ctx.getSource().sendSuccess(() -> Component.literal("Web検索をオフにしました。"), true);
                             return 1;
                         }))
-                        .then(Commands.literal("key")
-                                .then(Commands.literal("clear").executes(ctx -> {
-                                    GeminiConfig.TAVILY_API_KEY.set("");
-                                    GeminiConfig.TAVILY_API_KEY.save();
-                                    ctx.getSource().sendSuccess(() -> Component.literal("Tavily のAPIキーを削除しました。"), true);
-                                    return 1;
-                                }))
-                                .then(Commands.argument("apiKey", StringArgumentType.word()).executes(ctx -> {
-                                    String key = StringArgumentType.getString(ctx, "apiKey").trim();
-                                    GeminiConfig.TAVILY_API_KEY.set(Secrets.enc(key));
-                                    GeminiConfig.TAVILY_API_KEY.save();
-                                    ctx.getSource().sendSuccess(() -> Component.literal("Tavily のAPIキーを設定しました（" + mask(key) + "）。")
-                                            .withStyle(ChatFormatting.GREEN), false);
-                                    return 1;
-                                })))
                         .then(Commands.literal("results")
                                 .then(Commands.argument("count", IntegerArgumentType.integer(1, 10)).executes(ctx -> {
                                     int v = IntegerArgumentType.getInteger(ctx, "count");
@@ -620,7 +590,13 @@ public class CallAI extends org.bukkit.plugin.java.JavaPlugin implements org.buk
                                 })))
                         .then(Commands.literal("model")
                                 .requires(s -> s.hasPermission(2))
-                                .then(Commands.argument("model", StringArgumentType.greedyString()).executes(ctx -> {
+                                .then(Commands.argument("model", StringArgumentType.greedyString())
+                                        .suggests((ctx, b) -> {
+                                            List<String> list = new ArrayList<>(modelsFor(ctx.getSource(), KeyStore.currentKind()));
+                                            list.add(0, "default");
+                                            return SharedSuggestionProvider.suggest(list, b);
+                                        })
+                                        .executes(ctx -> {
                                     String m = StringArgumentType.getString(ctx, "model").trim();
                                     boolean def = m.isEmpty() || m.equalsIgnoreCase("default");
                                     GeminiConfig.COMPACT_MODEL.set(def ? "" : m);
@@ -705,7 +681,9 @@ public class CallAI extends org.bukkit.plugin.java.JavaPlugin implements org.buk
                                 .then(subProvider("openai"))
                                 .then(subProvider("claude")))
                         .then(Commands.literal("model")
-                                .then(Commands.argument("name", StringArgumentType.greedyString()).executes(ctx -> {
+                                .then(Commands.argument("name", StringArgumentType.greedyString())
+                                        .suggests((ctx, b) -> SharedSuggestionProvider.suggest(modelsFor(ctx.getSource(), GeminiConfig.SUB_PROVIDER.get()), b))
+                                        .executes(ctx -> {
                                     String v = StringArgumentType.getString(ctx, "name").trim();
                                     GeminiConfig.SUB_MODEL.set(v);
                                     GeminiConfig.SUB_MODEL.save();
@@ -726,21 +704,7 @@ public class CallAI extends org.bukkit.plugin.java.JavaPlugin implements org.buk
                                     ctx.getSource().sendSuccess(() -> Component.literal("サブのURLを " + v + " にしました。"), true);
                                     return 1;
                                 })))
-                        .then(Commands.literal("key")
-                                .then(Commands.literal("clear").executes(ctx -> {
-                                    GeminiConfig.SUB_API_KEY.set("");
-                                    GeminiConfig.SUB_API_KEY.save();
-                                    ctx.getSource().sendSuccess(() -> Component.literal("サブのキーを消しました（メインと同じキーを使います）。"), true);
-                                    return 1;
-                                }))
-                                .then(Commands.argument("apiKey", StringArgumentType.word()).executes(ctx -> {
-                                    String v = StringArgumentType.getString(ctx, "apiKey").trim();
-                                    GeminiConfig.SUB_API_KEY.set(Secrets.enc(v));
-                                    GeminiConfig.SUB_API_KEY.save();
-                                    ctx.getSource().sendSuccess(() -> Component.literal("サブのキーを設定しました（" + mask(v) + "）。")
-                                            .withStyle(ChatFormatting.GREEN), false);
-                                    return 1;
-                                }))))
+)
                 // OP: かんたんモード
                 .then(Commands.literal("lite")
                         .requires(s -> s.hasPermission(2))
@@ -758,30 +722,12 @@ public class CallAI extends org.bukkit.plugin.java.JavaPlugin implements org.buk
                         .executes(ctx -> {
                             ctx.getSource().sendSuccess(() -> Component.literal("つなぐ先: "
                                     + (GeminiChat.useClaude() ? "claude" : GeminiChat.useOpenAI() ? "openai（" + GeminiConfig.OPENAI_BASE_URL.get() + "）" : "gemini")
-                                    + "（/ai provider <gemini|openai> で変えられます）"), false);
+                                    + "（/ai provider <gemini|openai|claude> [モデル] で変えられます）"), false);
                             return 1;
                         })
                         .then(provider("gemini"))
                         .then(provider("openai"))
                         .then(provider("claude")))
-                // OP: Claude の設定
-                .then(Commands.literal("claude")
-                        .requires(s -> s.hasPermission(2))
-                        .then(Commands.literal("key")
-                                .then(Commands.literal("clear").executes(ctx -> {
-                                    GeminiConfig.CLAUDE_API_KEY.set("");
-                                    GeminiConfig.CLAUDE_API_KEY.save();
-                                    ctx.getSource().sendSuccess(() -> Component.literal("Claude のAPIキーを削除しました。"), true);
-                                    return 1;
-                                }))
-                                .then(Commands.argument("apiKey", StringArgumentType.word()).executes(ctx -> {
-                                    String key = StringArgumentType.getString(ctx, "apiKey").trim();
-                                    GeminiConfig.CLAUDE_API_KEY.set(Secrets.enc(key));
-                                    GeminiConfig.CLAUDE_API_KEY.save();
-                                    ctx.getSource().sendSuccess(() -> Component.literal("Claude のAPIキーを設定しました（" + mask(key) + "）。")
-                                            .withStyle(ChatFormatting.GREEN), false);
-                                    return 1;
-                                }))))
                 // OP: OpenAI互換APIの設定
                 .then(Commands.literal("openai")
                         .requires(s -> s.hasPermission(2))
@@ -795,23 +741,7 @@ public class CallAI extends org.bukkit.plugin.java.JavaPlugin implements org.buk
                                                     "OpenAI互換APIのURLを " + url + " にしました。"), false);
                                             return 1;
                                         })))
-                        .then(Commands.literal("key")
-                                .then(Commands.literal("clear")
-                                        .executes(ctx -> {
-                                            GeminiConfig.OPENAI_API_KEY.set("");
-                                            GeminiConfig.OPENAI_API_KEY.save();
-                                            ctx.getSource().sendSuccess(() -> Component.literal("OpenAI互換APIのキーを削除しました。"), false);
-                                            return 1;
-                                        }))
-                                .then(Commands.argument("apiKey", StringArgumentType.word())
-                                        .executes(ctx -> {
-                                            String key = StringArgumentType.getString(ctx, "apiKey").trim();
-                                            GeminiConfig.OPENAI_API_KEY.set(Secrets.enc(key));
-                                            GeminiConfig.OPENAI_API_KEY.save();
-                                            ctx.getSource().sendSuccess(() -> Component.literal(
-                                                    "OpenAI互換APIのキーを設定しました（" + mask(key) + "）。").withStyle(ChatFormatting.GREEN), false);
-                                            return 1;
-                                        }))))
+)
         );
     }
 
@@ -880,14 +810,32 @@ public class CallAI extends org.bukkit.plugin.java.JavaPlugin implements org.buk
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> subProvider(String type) {
-        return Commands.literal(type).executes(ctx -> {
-            GeminiConfig.SUB_PROVIDER.set(type);
-            GeminiConfig.SUB_PROVIDER.save();
-            ctx.getSource().sendSuccess(() -> Component.literal(type.equals("none") ? "サブのモデルを使わないようにしました。"
-                    : "サブのモデルのつなぐ先を " + type + " にしました。" + (GeminiConfig.SUB_MODEL.get().isBlank()
-                    ? "/ai sub model <名前> でモデルも決めてください。" : "")), true);
-            return 1;
-        });
+        LiteralArgumentBuilder<CommandSourceStack> node = Commands.literal(type).executes(ctx -> setSubProvider(ctx.getSource(), type, null));
+        if (type.equals("none")) return node;
+        return node.then(Commands.argument("model", StringArgumentType.greedyString())
+                .suggests((ctx, b) -> SharedSuggestionProvider.suggest(modelsFor(ctx.getSource(), type), b))
+                .executes(ctx -> setSubProvider(ctx.getSource(), type, StringArgumentType.getString(ctx, "model"))));
+    }
+
+    private static int setSubProvider(CommandSourceStack src, String type, String model) {
+        GeminiConfig.SUB_PROVIDER.set(type);
+        GeminiConfig.SUB_PROVIDER.save();
+        if (model != null && !model.isBlank()) {
+            GeminiConfig.SUB_MODEL.set(ModelList.normalize(model.trim(), type.equals("openai")));
+            GeminiConfig.SUB_MODEL.save();
+        }
+        String msg;
+        if (type.equals("none")) {
+            msg = "サブのモデルを使わないようにしました。";
+        } else {
+            String m = GeminiConfig.SUB_MODEL.get().trim();
+            msg = "サブのモデルのつなぐ先を " + type + " にしました（モデル: " + (m.isEmpty() ? "未設定" : m) + "）。"
+                    + (m.isEmpty() ? "/ai sub model <名前> でモデルも決めてください。" : "")
+                    + (!GeminiConfig.SUB_URL.get().isBlank() ? "URL は " + GeminiConfig.SUB_URL.get() + " のままです（/ai sub url clear でメインと同じにできます）。" : "")
+                    + (Backend.sub(null) == null && !m.isEmpty() ? "キーが無いので、まだ使えません（/ai key server sub <キー> か /ai key server " + type + " <キー>）。" : "");
+        }
+        src.sendSuccess(() -> Component.literal(msg), true);
+        return 1;
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> searchFrequency(String v, String message) {
@@ -909,19 +857,46 @@ public class CallAI extends org.bukkit.plugin.java.JavaPlugin implements org.buk
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> provider(String type) {
-        return Commands.literal(type).executes(ctx -> {
-            GeminiConfig.PROVIDER.set(type);
-            GeminiConfig.PROVIDER.save();
-            String detail = type.equals("claude")
-                    ? "Claude（モデル: " + GeminiConfig.CLAUDE_MODEL.get() + "。プロンプトキャッシングを使います"
-                    + (Secrets.dec(GeminiConfig.CLAUDE_API_KEY.get()).isBlank() ? "。/ai claude key <キー> でキーを設定してください" : "") + "）"
-                    : type.equals("openai")
-                    ? "OpenAI互換API（" + GeminiConfig.OPENAI_BASE_URL.get() + "、モデル: "
-                    + (GeminiConfig.OPENAI_MODEL.get().isBlank() ? "未設定。/ai model <名前> で設定してください" : GeminiConfig.OPENAI_MODEL.get()) + "）"
-                    : "Gemini（モデル: " + GeminiConfig.MODEL.get() + "）";
-            ctx.getSource().sendSuccess(() -> Component.literal("つなぐ先を " + detail + " にしました。"), true);
-            return 1;
-        });
+        return Commands.literal(type)
+                .executes(ctx -> setProvider(ctx.getSource(), type, null))
+                .then(Commands.argument("model", StringArgumentType.greedyString())
+                        .suggests((ctx, b) -> SharedSuggestionProvider.suggest(modelsFor(ctx.getSource(), type), b))
+                        .executes(ctx -> setProvider(ctx.getSource(), type, StringArgumentType.getString(ctx, "model"))));
+    }
+
+    private static int setProvider(CommandSourceStack src, String type, String model) {
+        GeminiConfig.PROVIDER.set(type);
+        GeminiConfig.PROVIDER.save();
+        if (model != null && !model.isBlank()) {
+            String name = ModelList.normalize(model.trim(), type.equals("openai"));
+            if (type.equals("claude")) {
+                GeminiConfig.CLAUDE_MODEL.set(name);
+                GeminiConfig.CLAUDE_MODEL.save();
+            } else if (type.equals("openai")) {
+                GeminiConfig.OPENAI_MODEL.set(name);
+                GeminiConfig.OPENAI_MODEL.save();
+            } else {
+                GeminiConfig.MODEL.set(name);
+                GeminiConfig.MODEL.save();
+            }
+        }
+        String noKey = KeyStore.serverKey(type).isEmpty() ? "。キーは /ai key server " + type + " <キー>（自分のキーなら /ai key set " + type + " <キー>）で設定します" : "";
+        String detail = type.equals("claude")
+                ? "Claude（モデル: " + GeminiConfig.CLAUDE_MODEL.get() + "。プロンプトキャッシングを使います" + noKey + "）"
+                : type.equals("openai")
+                ? "OpenAI互換API（" + GeminiConfig.OPENAI_BASE_URL.get() + "、モデル: "
+                + (GeminiConfig.OPENAI_MODEL.get().isBlank() ? "未設定。/ai model <名前> で設定してください" : GeminiConfig.OPENAI_MODEL.get()) + "）"
+                : "Gemini（モデル: " + GeminiConfig.MODEL.get() + noKey + "）";
+        src.sendSuccess(() -> Component.literal("つなぐ先を " + detail + " にしました。"), true);
+        return 1;
+    }
+
+    /** モデルの候補（kind: gemini / openai / claude） */
+    static List<String> modelsFor(CommandSourceStack src, String kind) {
+        String k = kind == null ? "" : kind.trim().toLowerCase(java.util.Locale.ROOT);
+        if (k.equals("claude")) return new ArrayList<>(ModelList.CLAUDE_DEFAULTS);
+        if (k.equals(KeyStore.currentKind())) return ModelList.suggestions(src);
+        return new ArrayList<>();
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> thinkingLevel(String level) {
