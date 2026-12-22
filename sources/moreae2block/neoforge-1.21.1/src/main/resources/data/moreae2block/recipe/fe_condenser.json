@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "i": {
+      "tag": "c:ingots/iron"
+    },
+    "f": {
+      "tag": "c:gems/fluix"
+    },
+    "a": {
+      "item": "ae2:energy_acceptor"
+    },
+    "c": {
+      "item": "ae2:condenser"
+    },
+    "e": {
+      "item": "ae2:energy_cell"
+    }
+  },
+  "pattern": [
+    "ifi",
+    "ace",
+    "ifi"
+  ],
+  "result": {
+    "count": 1,
+    "id": "moreae2block:fe_condenser"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "itemGroup.moreae2block": "More AE2 Block",
+  "block.moreae2block.fe_condenser": "FEコンデンサー",
+  "block.moreae2block.rotation_converter": "回転コンバーター",
+  "gui.moreae2block.input": "ここに入れたアイテムは消えて、エネルギーに変わります。",
+  "gui.moreae2block.component": "AE2のストレージコンポーネントを入れてください。容量が決まります。",
+  "gui.moreae2block.energy": "%s / %s FE",
+  "gui.moreae2block.auto_output.on": "隣のブロックへの自動送電: オンです。",
+  "gui.moreae2block.auto_output.off": "隣のブロックへの自動送電: オフです。",
+  "gui.moreae2block.void_overflow.on": "満タンの時: あふれた分は消えます。",
+  "gui.moreae2block.void_overflow.off": "満タンの時: 受け取りを止めます。",
+  "gui.moreae2block.reverse.off": "回転の向き: 正方向です。",
+  "gui.moreae2block.reverse.on": "回転の向き: 逆方向です。",
+  "gui.moreae2block.rate": "搬入: 毎秒 %s 個",
+  "gui.moreae2block.stress": "応力: %s SU",
+  "gui.moreae2block.rpm": "回転数: %s RPM"
+}

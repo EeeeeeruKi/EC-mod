@@ -9967,6 +9967,22 @@
           "released": "2026-11-25"
         }
       ]
+    },
+    "moreae2block": {
+      "name": "More AE2 Block",
+      "summary": "Applied Energistics 2 に、マターコンデンサーと同じ使い心地のブロックを追加するMODです。いらないアイテムや液体を、FEやCreateの回転力に変えられます。",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/moreae2block/1.21.1-neoforge/moreae2block-neoforge-1.21.1-1.0.0.jar",
+          "fileName": "moreae2block-neoforge-1.21.1-1.0.0.jar",
+          "sha256": "b56b773437f186cc32941c33a2b05a743eb0b5f9283e2b498666424224370a74",
+          "changelog": "最初の版です。FEコンデンサーと回転コンバーターを追加しました。",
+          "released": "2026-12-23"
+        }
+      ]
     }
   }
 }

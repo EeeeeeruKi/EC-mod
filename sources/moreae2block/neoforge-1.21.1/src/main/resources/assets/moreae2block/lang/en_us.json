@@ -1,0 +1,17 @@
+{
+  "itemGroup.moreae2block": "More AE2 Block",
+  "block.moreae2block.fe_condenser": "FE Condenser",
+  "block.moreae2block.rotation_converter": "Rotation Converter",
+  "gui.moreae2block.input": "Items placed here are destroyed and turned into energy.",
+  "gui.moreae2block.component": "Insert an AE2 storage component. It sets the capacity.",
+  "gui.moreae2block.energy": "%s / %s FE",
+  "gui.moreae2block.auto_output.on": "Auto-output to neighbours: On",
+  "gui.moreae2block.auto_output.off": "Auto-output to neighbours: Off",
+  "gui.moreae2block.void_overflow.on": "When full: Destroy the overflow",
+  "gui.moreae2block.void_overflow.off": "When full: Stop accepting input",
+  "gui.moreae2block.reverse.off": "Direction: Normal",
+  "gui.moreae2block.reverse.on": "Direction: Reversed",
+  "gui.moreae2block.rate": "Input: %s /s",
+  "gui.moreae2block.stress": "Stress: %s SU",
+  "gui.moreae2block.rpm": "Speed: %s RPM"
+}

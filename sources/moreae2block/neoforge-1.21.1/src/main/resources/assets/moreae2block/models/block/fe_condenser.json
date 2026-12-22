@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "moreae2block:block/fe_condenser_side",
+    "top": "moreae2block:block/fe_condenser_top",
+    "bottom": "moreae2block:block/machine_bottom"
+  }
+}

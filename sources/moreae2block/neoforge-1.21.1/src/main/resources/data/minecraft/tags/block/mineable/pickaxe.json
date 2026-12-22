@@ -1,0 +1,9 @@
+{
+  "values": [
+    "moreae2block:fe_condenser",
+    {
+      "id": "moreae2block:rotation_converter",
+      "required": false
+    }
+  ]
+}

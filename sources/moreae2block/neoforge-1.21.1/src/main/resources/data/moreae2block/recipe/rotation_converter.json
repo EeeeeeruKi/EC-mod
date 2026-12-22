@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": {
+      "item": "create:andesite_alloy"
+    },
+    "f": {
+      "tag": "c:gems/fluix"
+    },
+    "g": {
+      "item": "create:cogwheel"
+    },
+    "c": {
+      "item": "ae2:condenser"
+    },
+    "s": {
+      "item": "create:shaft"
+    }
+  },
+  "pattern": [
+    "afa",
+    "gcs",
+    "afa"
+  ],
+  "result": {
+    "count": 1,
+    "id": "moreae2block:rotation_converter"
+  }
+}
