@@ -441,8 +441,9 @@ public final class ChatExtras {
             }
             send(o);
         }));
-        if (mc.player != null && hasLevel(4)) {
-            boolean ok = server && info != null && info.sender != null;
+        // だれのメッセージか分からない行（お知らせなど）では出さない（「? のメッセージ」になるため）
+        if (mc.player != null && hasLevel(4) && info != null && info.sender != null) {
+            boolean ok = server;
             m.items.add(new Item(Component.translatable("minecrafttweak.chat_extras.delete_all",
                     info != null && info.name != null ? info.name : "?"), ok, () -> {
                 JsonObject o = new JsonObject();

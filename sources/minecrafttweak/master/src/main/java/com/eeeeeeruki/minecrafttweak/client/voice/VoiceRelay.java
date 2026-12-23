@@ -114,7 +114,7 @@ public final class VoiceRelay {
         boolean was = wasWorker;
         role = state;
         wasWorker = state == 1;
-        if (was && state == 2) {
+        if (was && (state == 2 || state == 4)) {
             // 交代された。しばらくしてから、もう一度速さを測って知らせる（直っていれば、また担当になれる）
             Thread t = new Thread(() -> {
                 try {

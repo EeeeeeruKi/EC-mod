@@ -671,15 +671,23 @@ public final class DiceEffects {
 
     /** 止まったダイスの上に、出た目を大きく出す（どこから見ても読めるように、こちらを向ける）。 */
     private static void drawLabel(PoseStack poseStack, MultiBufferSource buffers, Font font, Camera camera, Die d, double x, double y, double z) {
+        // 箱と数字を同じ奥行きに描くと、数字が箱に隠れることがある。箱を先に描いて、数字は少し手前に描く
         String label = d.shape.valueText(d.kind, d.value);
+        drawLabelLayer(poseStack, buffers, font, camera, d, x, y, z, label, 0x08FFD84A, 0x60000000);
+        double near = 0.98;
+        drawLabelLayer(poseStack, buffers, font, camera, d, x * near, y * near, z * near, label, 0xFFFFD84A, 0);
+    }
+
+    private static void drawLabelLayer(PoseStack poseStack, MultiBufferSource buffers, Font font, Camera camera, Die d,
+                                       double x, double y, double z, String label, int color, int background) {
         poseStack.pushPose();
         poseStack.translate(x, y, z);
         poseStack.mulPose(camera.rotation());
         float s = 0.025f * Math.max(0.8f, d.size * 1.4f) * d.fade(0);
         poseStack.scale(s, -s, s);
         int w = font.width(label);
-        font.drawInBatch(label, -w / 2f, -9f, 0xFFFFD84A, false, poseStack.last().pose(), buffers,
-                false, 0x60000000, 0xF000F0);
+        font.drawInBatch(label, -w / 2f, -9f, color, false, poseStack.last().pose(), buffers,
+                false, background, 0xF000F0);
         poseStack.popPose();
     }
 

@@ -109,7 +109,7 @@ public final class Feedback {
     public static String environment() {
         String loader;
         loader = "Fabric";
-        return "minEcraft twEEk 1.26.3 / " + loader + " 1.21.8";
+        return "minEcraft twEEk 1.26.4 / " + loader + " 1.21.8";
     }
 
     public static Path dir() {

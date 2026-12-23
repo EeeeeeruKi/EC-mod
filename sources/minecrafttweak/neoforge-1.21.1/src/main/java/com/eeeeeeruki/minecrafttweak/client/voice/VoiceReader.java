@@ -232,6 +232,14 @@ public final class VoiceReader {
 
     // ---------------------------------------------------------------- 読む文を作る
 
+    /** twEEk からのお知らせ（再起動の予告など）を、自分の声で読む（中継はしない）。 */
+    public static void announce(String text) {
+        if (!VoiceReadingFeature.on() || text == null || text.isBlank()) {
+            return;
+        }
+        speak(null, text, si(VoiceReadingFeature.INSTANCE.speaker, "speaker"), false);
+    }
+
     private static void speak(String name, String text, int speaker, boolean shared) {
         // みんなに見えるチャットは、サーバーで担当が決まっていれば、担当だけが声にして中継する
         boolean relay = false;

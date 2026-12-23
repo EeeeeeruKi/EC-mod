@@ -24,6 +24,9 @@ public final class TweakCommand {
 //#if FTBB
                 .then(com.eeeeeeruki.minecrafttweak.server.backup.BackupCommand.node())
 //#endif
+//#if RESTART
+                .then(com.eeeeeeruki.minecrafttweak.server.restart.RestartCommand.node())
+//#endif
                 .then(Commands.literal("list").executes(ctx -> {
                     CommandSourceStack source = ctx.getSource();
                     source.sendSuccess(() -> Component.translatable("minecrafttweak.command.list_header")

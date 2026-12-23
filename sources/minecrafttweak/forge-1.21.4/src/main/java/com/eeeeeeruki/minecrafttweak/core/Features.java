@@ -79,6 +79,10 @@ public final class Features {
         add(new com.eeeeeeruki.minecrafttweak.feature.client.SaveScreenFeature());
         // 24
         add(new com.eeeeeeruki.minecrafttweak.feature.world.FtbBackupsFeature());
+        // 25
+        add(new com.eeeeeeruki.minecrafttweak.feature.client.CompactToastsFeature());
+        // 26
+        add(new com.eeeeeeruki.minecrafttweak.feature.world.RestartNoticeFeature());
     }
 
     private Features() {

@@ -141,28 +141,71 @@ public final class VoiceServer {
         return worker.equals(id) ? 1 : 2;
     }
 
+    /** 設定で、このプレイヤーが声を作る担当になってよいか（全員 / OP / ホワイトリスト）。 */
+    private static boolean mayWork(UUID id) {
+        VoiceReadingFeature f = VoiceReadingFeature.INSTANCE;
+        if (f == null || f.workerEveryone.get()) {
+            return true;
+        }
+        MinecraftServer server = serverRef;
+        ServerPlayer p = server == null ? null : server.getPlayerList().getPlayer(id);
+        if (p == null) {
+            return false;
+        }
+        if (f.workerOps.get() && server.getPlayerList().isOp(p.getGameProfile())) {
+            return true;
+        }
+        return f.workerWhitelist.get() && server.getPlayerList().getWhiteList().isWhiteListed(p.getGameProfile());
+    }
+
     /** いちばん速い人（かサーバー）を担当にする。いまの担当より2割以上速い人がいるときだけ交代する（行ったり来たりしないように）。 */
     private static void reelect(MinecraftServer server) {
         if (server != null) {
             serverRef = server;
         }
-        UUID best = null;
-        int bestScore = Integer.MAX_VALUE;
+        VoiceReadingFeature feature = VoiceReadingFeature.INSTANCE;
+        boolean lottery = feature != null && feature.workerLottery.get();
+        // 担当になれる候補（準備ができていて、設定で許された人。サーバーのエンジンも入る）
+        java.util.List<UUID> pool = new java.util.ArrayList<>();
+        java.util.Map<UUID, Integer> scores = new java.util.HashMap<>();
         if (SERVER_CAND.ready && VoiceEngine.enabled() && !LISTENERS.isEmpty()) {
-            best = SERVER;
-            bestScore = SERVER_CAND.score;
+            pool.add(SERVER);
+            scores.put(SERVER, SERVER_CAND.score);
         }
         for (Map.Entry<UUID, Cand> e : CANDS.entrySet()) {
             Cand c = e.getValue();
-            if (c.ready && LISTENERS.contains(e.getKey()) && c.score < bestScore) {
-                best = e.getKey();
-                bestScore = c.score;
+            if (c.ready && LISTENERS.contains(e.getKey()) && mayWork(e.getKey())) {
+                pool.add(e.getKey());
+                scores.put(e.getKey(), c.score);
+            }
+        }
+        UUID best = null;
+        int bestScore = Integer.MAX_VALUE;
+        for (UUID id : pool) {
+            if (scores.get(id) < bestScore) {
+                best = id;
+                bestScore = scores.get(id);
             }
         }
         Cand cur = worker == null ? null : worker.equals(SERVER) ? SERVER_CAND : CANDS.get(worker);
-        boolean curOk = cur != null && cur.ready && (worker.equals(SERVER) ? VoiceEngine.enabled() && !LISTENERS.isEmpty() : LISTENERS.contains(worker));
-        if (curOk && best != null && !best.equals(worker) && !(bestScore < cur.score * 0.8)) {
-            best = worker; // 差が小さいうちは、いまの担当のまま
+        boolean curOk = cur != null && cur.ready && pool.contains(worker);
+        if (curOk) {
+            if (lottery) {
+                best = worker; // 抽選のときは、いまの担当が使えるあいだは替えない
+            } else if (best != null && !best.equals(worker) && !(bestScore < cur.score * 0.8)) {
+                best = worker; // 差が小さいうちは、いまの担当のまま
+            }
+        } else if (lottery && !pool.isEmpty()) {
+            // 抽選: 遅くない人の中から選ぶ（みんな遅いときは全員から）
+            int slow = feature.slowMs.get();
+            java.util.List<UUID> fine = new java.util.ArrayList<>();
+            for (UUID id : pool) {
+                if (scores.get(id) <= slow) {
+                    fine.add(id);
+                }
+            }
+            java.util.List<UUID> from = fine.isEmpty() ? pool : fine;
+            best = from.get(java.util.concurrent.ThreadLocalRandom.current().nextInt(from.size()));
         }
         UUID oldWorker = worker;
         UUID oldReporter = reporter;

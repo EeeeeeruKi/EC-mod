@@ -41,6 +41,10 @@ public class VoiceReadingFeature extends Feature {
     public ModConfigSpec.IntValue speed;
     public ModConfigSpec.IntValue slowMs;
     public ModConfigSpec.BooleanValue serverEngine;
+    public ModConfigSpec.BooleanValue workerEveryone;
+    public ModConfigSpec.BooleanValue workerOps;
+    public ModConfigSpec.BooleanValue workerWhitelist;
+    public ModConfigSpec.BooleanValue workerLottery;
 
     public VoiceReadingFeature() {
         super("voice_reading", FeatureCategory.CLIENT,
@@ -96,6 +100,10 @@ public class VoiceReadingFeature extends Feature {
         serverEngine = boolOption(builder, "server_engine", "Server only: also use an engine (VOICEVOX etc.) running on the server PC (host / port above) as a candidate for generating voices.", false);
         localOption();
         slowMs = intOption(builder, "slow_ms", "On a server: when the player generating the voices takes longer than this (ms, measured on a 20-character test sentence), another player takes over.", 4000, 500, 60000);
+        workerEveryone = boolOption(builder, "worker_everyone", "Server: any player may generate the voices for everyone. If off, only the groups below (and the server's engine) may.", true);
+        workerOps = boolOption(builder, "worker_ops", "Server: operators may generate the voices for everyone (used when \"worker_everyone\" is off).", false);
+        workerWhitelist = boolOption(builder, "worker_whitelist", "Server: whitelisted players may generate the voices for everyone (used when \"worker_everyone\" is off).", false);
+        workerLottery = boolOption(builder, "worker_lottery", "Server: pick who generates the voices at random (among those who are not slow) instead of the fastest one. Whoever is picked keeps the job until they leave or get slow.", false);
     }
 
     /** 読み上げの設定はサーバーが決める（サーバーにこのMODがあれば、入った人はサーバーの設定に合わせる）。 */

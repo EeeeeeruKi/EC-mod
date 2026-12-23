@@ -19,7 +19,7 @@ public class SavingScreen extends Screen {
     private Button force;
 
     public SavingScreen(Screen original) {
-        super(original != null ? original.getTitle() : Component.translatable("menu.savingLevel"));
+        super(original != null && !(original instanceof net.minecraft.client.gui.screens.DisconnectedScreen) ? original.getTitle() : Component.translatable("menu.savingLevel"));
     }
 
     @Override

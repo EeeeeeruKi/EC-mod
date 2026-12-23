@@ -69,6 +69,8 @@ public final class SaveWatch {
     private static volatile long lastRetryEnd;
     private static volatile IntegratedServer server;
     private static Tap tap;
+    /** 差しかえる前の画面（切断の理由の画面など）。保存が終わったら、これに戻す。 */
+    private static Screen original;
 
     private static final Pattern CHUNKS = Pattern.compile("Saving chunks for level '(.*)'/(\\S+)");
     private static final Pattern CHUNKS_DONE = Pattern.compile("ThreadedAnvilChunkStorage(?: \\((.*)\\))?: All chunks are saved");
@@ -90,6 +92,7 @@ public final class SaveWatch {
         }
         active = true;
         addTap();
+        original = next;
         return new SavingScreen(next);
     }
 
@@ -105,6 +108,12 @@ public final class SaveWatch {
         abortAt = 0L;
         server = null;
         removeTap();
+        // 切断（エラーやキック）で抜けたときは、渡された画面がそのまま残る。保存画面のままだと出られなくなるので戻す
+        Screen back = original;
+        original = null;
+        if (back != null && Minecraft.getInstance().screen instanceof SavingScreen) {
+            Minecraft.getInstance().setScreen(back);
+        }
         if (aborted) {
             Minecraft mc = Minecraft.getInstance();
             if (stopped) {
@@ -255,6 +264,12 @@ public final class SaveWatch {
         @Override
         public void append(LogEvent event) {
             try {
+                boolean notable = event.getLevel().isMoreSpecificThan(org.apache.logging.log4j.Level.WARN);
+                String logger = event.getLoggerName();
+                if (!notable && (!event.getLevel().isMoreSpecificThan(org.apache.logging.log4j.Level.INFO)
+                        || (logger != null && logger.startsWith("net.neoforged.")))) {
+                    return; // 開発用のログ（コンフィグの読み書きなど）は出さない
+                }
                 onLog(event.getThreadName(), event.getMessage().getFormattedMessage(),
                         event.getLevel().isMoreSpecificThan(org.apache.logging.log4j.Level.WARN));
             } catch (RuntimeException ignored) {

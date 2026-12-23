@@ -32,6 +32,10 @@ def make_env(t):
     env['SAVESCREEN'] = env['NEO21'] and env['MC'] == 12101
     # FTBB: FTB Backups 2 のバックアップから戻す（ワールド・読み込めなかったチャンク）。FTB Backups 2 がある 1.18.2〜1.21.5
     env['FTBB'] = (not env['LEGACY']) and 11802 <= env['MC'] <= 12105
+    # TOAST: コンパクトなトースト（旧 Compact Toasts を統合）。まず NeoForge 1.21.1 だけで beta で試している
+    env['TOAST'] = env['NEO21'] and env['MC'] == 12101
+    # RESTART: 再起動の予告と自動の再接続。まず NeoForge 1.21.1 だけで beta で試している
+    env['RESTART'] = env['NEO21'] and env['MC'] == 12101
     return env
 
 def ev(expr, env, where):
