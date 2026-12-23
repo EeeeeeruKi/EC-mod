@@ -4597,6 +4597,386 @@
       "versions": [
         {
           "version": "1.26.4",
+          "mc": "26.3",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-neoforge/minecrafttweak-neoforge-26.3-1.26.4.jar",
+          "fileName": "minecrafttweak-neoforge-26.3-1.26.4.jar",
+          "sha256": "011143cafc4572c3ac1452de6e4b7f0b5746414dd7ee4ef1c3b9350591c3c31f",
+          "changelog": "詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "26.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-neoforge/minecrafttweak-neoforge-26.2-1.26.4.jar",
+          "fileName": "minecrafttweak-neoforge-26.2-1.26.4.jar",
+          "sha256": "eba7294e12ccb255e777ed55b4e8c16b51db17dd2b0936366f686f91d0004cdc",
+          "changelog": "詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "26.1.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-neoforge/minecrafttweak-neoforge-26.1.2-1.26.4.jar",
+          "fileName": "minecrafttweak-neoforge-26.1.2-1.26.4.jar",
+          "sha256": "adbf3a5a7967b19e47515f9aa2e7159d5c1f3661b4e140067a52736adc1fdf91",
+          "changelog": "詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "1.21.8",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-neoforge/minecrafttweak-neoforge-1.21.8-1.26.4.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.8-1.26.4.jar",
+          "sha256": "a034e1d357d3160fcdfba47213e15ab249e75fc1778935c25b68de5e1313fc0f",
+          "changelog": "ダイスの上に出る数字の一部が、後ろの箱に隠れて見えないことがある問題を直しました。お知らせなどの行を右クリックしたとき「? のメッセージをすべて削除」と出ないようにしました。詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "1.21.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-neoforge/minecrafttweak-neoforge-1.21.4-1.26.4.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.4-1.26.4.jar",
+          "sha256": "3ad81a5146d2c88e74043cf032a8551072ae605aeb5ca7b46ce2be0bc158cdaa",
+          "changelog": "ダイスの上に出る数字の一部が、後ろの箱に隠れて見えないことがある問題を直しました。お知らせなどの行を右クリックしたとき「? のメッセージをすべて削除」と出ないようにしました。詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "1.21.11",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-neoforge/minecrafttweak-neoforge-1.21.11-1.26.4.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.11-1.26.4.jar",
+          "sha256": "52fa05a129c23b90f66d4d9bae67838389cfb829203ba0724ceb0c71821bed87",
+          "changelog": "詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "1.20.6",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-neoforge/minecrafttweak-neoforge-1.20.6-1.26.4.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.6-1.26.4.jar",
+          "sha256": "dcc3d7f224fa4c8e6303538dec5afb4f299c50233246bce5248f1f7abb641c41",
+          "changelog": "ダイスの上に出る数字の一部が、後ろの箱に隠れて見えないことがある問題を直しました。お知らせなどの行を右クリックしたとき「? のメッセージをすべて削除」と出ないようにしました。詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "1.20.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-neoforge/minecrafttweak-neoforge-1.20.4-1.26.4.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.4-1.26.4.jar",
+          "sha256": "c2022148743257d1a91fe2e43fc22466802ffe215baab1a8d6509b3135701974",
+          "changelog": "ダイスの上に出る数字の一部が、後ろの箱に隠れて見えないことがある問題を直しました。お知らせなどの行を右クリックしたとき「? のメッセージをすべて削除」と出ないようにしました。詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "26.3",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-forge/minecrafttweak-forge-26.3-1.26.4.jar",
+          "fileName": "minecrafttweak-forge-26.3-1.26.4.jar",
+          "sha256": "80a78ef198b479787c9bfc1f469ac00b739d7fb4550783a7425dd7aa1ef9d169",
+          "changelog": "詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "26.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-forge/minecrafttweak-forge-26.2-1.26.4.jar",
+          "fileName": "minecrafttweak-forge-26.2-1.26.4.jar",
+          "sha256": "b8a523daa6409c54929fa06c60f215d77734900d284000e2b19781aba7ce900c",
+          "changelog": "詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "26.1.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-forge/minecrafttweak-forge-26.1.2-1.26.4.jar",
+          "fileName": "minecrafttweak-forge-26.1.2-1.26.4.jar",
+          "sha256": "2a3f1b4cf13d023f62cc530dae193f2bae6a3506b9f0c6bcee70a308e1474114",
+          "changelog": "詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "1.21.8",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-forge/minecrafttweak-forge-1.21.8-1.26.4.jar",
+          "fileName": "minecrafttweak-forge-1.21.8-1.26.4.jar",
+          "sha256": "74dcf9b8b15a7c8fe51a59c5a5e84b7481725d5c91a693ceaf78f072f1fcea3a",
+          "changelog": "ダイスの上に出る数字の一部が、後ろの箱に隠れて見えないことがある問題を直しました。お知らせなどの行を右クリックしたとき「? のメッセージをすべて削除」と出ないようにしました。詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "1.21.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-forge/minecrafttweak-forge-1.21.4-1.26.4.jar",
+          "fileName": "minecrafttweak-forge-1.21.4-1.26.4.jar",
+          "sha256": "63964d86eb4d805a36b6910591a76dc8b3fbe1216929ed1ba27db1893d0694dc",
+          "changelog": "ダイスの上に出る数字の一部が、後ろの箱に隠れて見えないことがある問題を直しました。お知らせなどの行を右クリックしたとき「? のメッセージをすべて削除」と出ないようにしました。詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "1.21.11",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-forge/minecrafttweak-forge-1.21.11-1.26.4.jar",
+          "fileName": "minecrafttweak-forge-1.21.11-1.26.4.jar",
+          "sha256": "5dfdcb9bff3e12ab18e15c20b421bbc0653ac548b93d717a1c0b7b1206707ad2",
+          "changelog": "詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "1.21.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-forge/minecrafttweak-forge-1.21.1-1.26.4.jar",
+          "fileName": "minecrafttweak-forge-1.21.1-1.26.4.jar",
+          "sha256": "db2e0e2a6dc7aa95bcaf1f0fb769435bb0aabab8108258dbcfbe43923bbd5894",
+          "changelog": "ダイスの上に出る数字の一部が、後ろの箱に隠れて見えないことがある問題を直しました。お知らせなどの行を右クリックしたとき「? のメッセージをすべて削除」と出ないようにしました。詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "1.20.6",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-forge/minecrafttweak-forge-1.20.6-1.26.4.jar",
+          "fileName": "minecrafttweak-forge-1.20.6-1.26.4.jar",
+          "sha256": "d7ceb29ce40c5c1ce02d32563711789862571d9e8879b73b872ebe7093a08197",
+          "changelog": "ダイスの上に出る数字の一部が、後ろの箱に隠れて見えないことがある問題を直しました。お知らせなどの行を右クリックしたとき「? のメッセージをすべて削除」と出ないようにしました。詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "1.20.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-forge/minecrafttweak-forge-1.20.4-1.26.4.jar",
+          "fileName": "minecrafttweak-forge-1.20.4-1.26.4.jar",
+          "sha256": "5de5a4ff94096c3722995316e12dc2b1a2627c6eb0a0b839f53d87655e73620a",
+          "changelog": "ダイスの上に出る数字の一部が、後ろの箱に隠れて見えないことがある問題を直しました。お知らせなどの行を右クリックしたとき「? のメッセージをすべて削除」と出ないようにしました。詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-forge/minecrafttweak-forge-1.20.1-1.26.4.jar",
+          "fileName": "minecrafttweak-forge-1.20.1-1.26.4.jar",
+          "sha256": "a15ad27961297d4f5c41b546b1d6f6a8d8406cc9435ffae38bf1fe1c6bf1d323",
+          "changelog": "ダイスの上に出る数字の一部が、後ろの箱に隠れて見えないことがある問題を直しました。お知らせなどの行を右クリックしたとき「? のメッセージをすべて削除」と出ないようにしました。詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "1.19.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.4-forge/minecrafttweak-forge-1.19.4-1.26.4.jar",
+          "fileName": "minecrafttweak-forge-1.19.4-1.26.4.jar",
+          "sha256": "da632ed1778fe1776e40e8ce43d2754f0c20a72360d2254cac15136774ac4da2",
+          "changelog": "ダイスの上に出る数字の一部が、後ろの箱に隠れて見えないことがある問題を直しました。お知らせなどの行を右クリックしたとき「? のメッセージをすべて削除」と出ないようにしました。詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "1.19.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.2-forge/minecrafttweak-forge-1.19.2-1.26.4.jar",
+          "fileName": "minecrafttweak-forge-1.19.2-1.26.4.jar",
+          "sha256": "be8c5b0376a4013b35a0eb3f184ebd0dcd133e3ed794ba86a787988039064faf",
+          "changelog": "ダイスの上に出る数字の一部が、後ろの箱に隠れて見えないことがある問題を直しました。お知らせなどの行を右クリックしたとき「? のメッセージをすべて削除」と出ないようにしました。詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-forge/minecrafttweak-forge-1.18.2-1.26.4.jar",
+          "fileName": "minecrafttweak-forge-1.18.2-1.26.4.jar",
+          "sha256": "bd1733903a64183bd1772164d5627406bd73bef145df4be8fe5088c64c738d4e",
+          "changelog": "ダイスの上に出る数字の一部が、後ろの箱に隠れて見えないことがある問題を直しました。詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "1.16.5",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.16.5-forge/minecrafttweak-forge-1.16.5-1.26.4.jar",
+          "fileName": "minecrafttweak-forge-1.16.5-1.26.4.jar",
+          "sha256": "81a3959da81f2b3593aa4fd55d99f5ad6344eff26ad8dfda99bbad9eb97dcf95",
+          "changelog": "詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "1.12.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.12.2-forge/minecrafttweak-forge-1.12.2-1.26.4.jar",
+          "fileName": "minecrafttweak-forge-1.12.2-1.26.4.jar",
+          "sha256": "670f8990f7e21157afbef8b3c63f4255b731994e305c6859d2ea9ce215370782",
+          "changelog": "詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "26.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.4-fabric/minecrafttweak-fabric-26.4-1.26.4.jar",
+          "fileName": "minecrafttweak-fabric-26.4-1.26.4.jar",
+          "sha256": "960fa8c4404f7aedaac319e5fa84106b5b84a9e34329cb372755386f431710e1",
+          "changelog": "お知らせなどの行を右クリックしたとき「? のメッセージをすべて削除」と出ないようにしました。詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "26.3",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-fabric/minecrafttweak-fabric-26.3-1.26.4.jar",
+          "fileName": "minecrafttweak-fabric-26.3-1.26.4.jar",
+          "sha256": "171a015f4af9d3e1dc0de3bfc5739e43a8d5acaab6a570d375d549cfd4c5dcbf",
+          "changelog": "詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "26.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-fabric/minecrafttweak-fabric-26.2-1.26.4.jar",
+          "fileName": "minecrafttweak-fabric-26.2-1.26.4.jar",
+          "sha256": "3affe7992d7583fb82178df5bf9573580c4d2fcdb1b066602644de39700d0b96",
+          "changelog": "詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "26.1.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-fabric/minecrafttweak-fabric-26.1.2-1.26.4.jar",
+          "fileName": "minecrafttweak-fabric-26.1.2-1.26.4.jar",
+          "sha256": "87f7c59340d8dde20d7207adef0dad56cf887226b04e939795aa0f3ce6f6b6c0",
+          "changelog": "詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "1.21.8",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-fabric/minecrafttweak-fabric-1.21.8-1.26.4.jar",
+          "fileName": "minecrafttweak-fabric-1.21.8-1.26.4.jar",
+          "sha256": "a1826d3e26d30883387e20e839a6cbaa82195d997875fd7b322141d921f02679",
+          "changelog": "ダイスの上に出る数字の一部が、後ろの箱に隠れて見えないことがある問題を直しました。お知らせなどの行を右クリックしたとき「? のメッセージをすべて削除」と出ないようにしました。詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "1.21.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-fabric/minecrafttweak-fabric-1.21.4-1.26.4.jar",
+          "fileName": "minecrafttweak-fabric-1.21.4-1.26.4.jar",
+          "sha256": "952024e91d9b88406e162a3cf536f45adc5accf78a53c37e472f739ad1dd09b7",
+          "changelog": "ダイスの上に出る数字の一部が、後ろの箱に隠れて見えないことがある問題を直しました。お知らせなどの行を右クリックしたとき「? のメッセージをすべて削除」と出ないようにしました。詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "1.21.11",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-fabric/minecrafttweak-fabric-1.21.11-1.26.4.jar",
+          "fileName": "minecrafttweak-fabric-1.21.11-1.26.4.jar",
+          "sha256": "eb92ec2d01d073be658d447cecb2662f81bb7c36100ab6302382d773a4acd571",
+          "changelog": "詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "1.21.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-fabric/minecrafttweak-fabric-1.21.1-1.26.4.jar",
+          "fileName": "minecrafttweak-fabric-1.21.1-1.26.4.jar",
+          "sha256": "29772a1fa1271acfe3eb777c0ee3a6361a67f13764e1852c3d07543cf228691b",
+          "changelog": "ダイスの上に出る数字の一部が、後ろの箱に隠れて見えないことがある問題を直しました。お知らせなどの行を右クリックしたとき「? のメッセージをすべて削除」と出ないようにしました。詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "1.20.6",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-fabric/minecrafttweak-fabric-1.20.6-1.26.4.jar",
+          "fileName": "minecrafttweak-fabric-1.20.6-1.26.4.jar",
+          "sha256": "84c0d87498391141a7d479eab801f25bd047683f5e66c0489ad7a0202f97e77e",
+          "changelog": "ダイスの上に出る数字の一部が、後ろの箱に隠れて見えないことがある問題を直しました。お知らせなどの行を右クリックしたとき「? のメッセージをすべて削除」と出ないようにしました。詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "1.20.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-fabric/minecrafttweak-fabric-1.20.4-1.26.4.jar",
+          "fileName": "minecrafttweak-fabric-1.20.4-1.26.4.jar",
+          "sha256": "1ac579ba1f396225c37d0efaa29bbb915e8c35c4823ee570fe4bd51785eca62a",
+          "changelog": "ダイスの上に出る数字の一部が、後ろの箱に隠れて見えないことがある問題を直しました。お知らせなどの行を右クリックしたとき「? のメッセージをすべて削除」と出ないようにしました。詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "1.20.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-fabric/minecrafttweak-fabric-1.20.1-1.26.4.jar",
+          "fileName": "minecrafttweak-fabric-1.20.1-1.26.4.jar",
+          "sha256": "e2473fa35cfc89fc51c4dca880ab01e75b5d1cbb0d2bdb13a69381c499bba2dc",
+          "changelog": "ダイスの上に出る数字の一部が、後ろの箱に隠れて見えないことがある問題を直しました。お知らせなどの行を右クリックしたとき「? のメッセージをすべて削除」と出ないようにしました。詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "1.19.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.4-fabric/minecrafttweak-fabric-1.19.4-1.26.4.jar",
+          "fileName": "minecrafttweak-fabric-1.19.4-1.26.4.jar",
+          "sha256": "01d9437743bbf6d6a8cfc0f3a16eed2a8fdcafb521764765189b157cb4d628a4",
+          "changelog": "ダイスの上に出る数字の一部が、後ろの箱に隠れて見えないことがある問題を直しました。お知らせなどの行を右クリックしたとき「? のメッセージをすべて削除」と出ないようにしました。詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "1.19.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.2-fabric/minecrafttweak-fabric-1.19.2-1.26.4.jar",
+          "fileName": "minecrafttweak-fabric-1.19.2-1.26.4.jar",
+          "sha256": "0016032b12422366f93adb96bcc2330620bffe5053b3a485e5c72959a23d2e41",
+          "changelog": "ダイスの上に出る数字の一部が、後ろの箱に隠れて見えないことがある問題を直しました。お知らせなどの行を右クリックしたとき「? のメッセージをすべて削除」と出ないようにしました。詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "1.18.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-fabric/minecrafttweak-fabric-1.18.2-1.26.4.jar",
+          "fileName": "minecrafttweak-fabric-1.18.2-1.26.4.jar",
+          "sha256": "b7f6e8a4f5a3ffaa149fe7896886dedcc65612de6ad0d11132fab70e1dd3fcd1",
+          "changelog": "詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
+          "mc": "1.16.5",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.16.5-fabric/minecrafttweak-fabric-1.16.5-1.26.4.jar",
+          "fileName": "minecrafttweak-fabric-1.16.5-1.26.4.jar",
+          "sha256": "672d41f09a248a362c1780646d16ffe90b994af64eda114dad9d9c53aa466510",
+          "changelog": "詳細設定の説明文が3行を超えて途中で切れていたので、短くして最後まで読めるようにしました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "1.26.4",
           "mc": "1.21.1",
           "loader": "neoforge",
           "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-neoforge/minecrafttweak-neoforge-1.21.1-1.26.4.jar",
