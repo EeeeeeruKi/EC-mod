@@ -56,7 +56,6 @@ public class HyperScenes {
         scene.configureBasePlate(0, 0, 5);
         scene.showBasePlate();
         scene.idle(5);
-        scene.world().showSection(util.select().layersFrom(1), Direction.DOWN);
         scene.idle(10);
         Vec3 center = util.vector().topOf(2, 0, 2);
         scene.overlay().showControls(center.add(0, 1.2, 0), Pointing.DOWN, 60).withItem(stack(item));
@@ -66,7 +65,7 @@ public class HyperScenes {
         scene.idle(80);
         scene.overlay().showText(70).text("Your items cannot be stolen either.").pointAt(center).placeNearTarget().colored(PonderPalette.GREEN).attachKeyFrame();
         scene.idle(80);
-        scene.overlay().showText(70).text("It also ignores the Novel Calibur's instant kill.").pointAt(center).placeNearTarget().colored(PonderPalette.RED).attachKeyFrame();
+        scene.overlay().showText(70).text("The Novel Calibur cannot kill you in one hit, but by default every hit takes away 1 health.").pointAt(center).placeNearTarget().colored(PonderPalette.RED).attachKeyFrame();
         scene.idle(80);
     }
 
@@ -77,14 +76,13 @@ public class HyperScenes {
         scene.configureBasePlate(0, 0, 5);
         scene.showBasePlate();
         scene.idle(5);
-        scene.world().showSection(util.select().layersFrom(1), Direction.DOWN);
         scene.idle(10);
         spawn(scene, util, EntityType.PIG, 1, 3);
         spawn(scene, util, EntityType.COW, 3, 1);
         ElementLink<EntityElement> sheep = spawn(scene, util, EntityType.SHEEP, 3, 3);
         scene.idle(15);
         Vec3 center = util.vector().topOf(2, 0, 2);
-        scene.overlay().showControls(center.add(0, 1.5, 0), Pointing.RIGHT, 60).leftClick().withItem(stack(item));
+        scene.overlay().showControls(center.add(0, 2.4, 0), Pointing.DOWN, 60).leftClick().withItem(stack(item));
         scene.overlay().showText(70).text("Left-click and every entity near your line of sight is defeated.").pointAt(center).placeNearTarget().attachKeyFrame();
         scene.idle(80);
         scene.world().modifyEntities(Mob.class, e -> e.discard());
@@ -96,7 +94,7 @@ public class HyperScenes {
         spawn(scene, util, EntityType.COW, 3, 1);
         spawn(scene, util, EntityType.SHEEP, 3, 3);
         scene.idle(15);
-        scene.overlay().showControls(center.add(0, 1.5, 0), Pointing.RIGHT, 60).leftClick().whileSneaking().withItem(stack(item));
+        scene.overlay().showControls(center.add(0, 2.4, 0), Pointing.DOWN, 60).leftClick().whileSneaking().withItem(stack(item));
         scene.overlay().showText(70).text("While sneaking, only the single entity you are looking at is defeated.").pointAt(util.vector().topOf(3, 0, 1)).placeNearTarget().colored(PonderPalette.BLUE).attachKeyFrame();
         scene.idle(80);
         scene.world().modifyEntities(Cow.class, e -> e.discard());
@@ -125,17 +123,17 @@ public class HyperScenes {
         scene.overlay().showControls(util.vector().blockSurface(end, Direction.UP), Pointing.DOWN, 40).rightClick().withItem(stack(item));
         scene.overlay().showText(60).text("...and then an end point.").pointAt(util.vector().blockSurface(end, Direction.UP)).placeNearTarget().attachKeyFrame();
         scene.idle(70);
-        Selection area = util.select().fromTo(0, 1, 0, 4, 3, 4);
+        Selection area = util.select().fromTo(start, end);
         scene.overlay().showOutlineWithText(area, 100).colored(PonderPalette.GREEN).text("The region between them becomes protected.").placeNearTarget().attachKeyFrame();
         scene.idle(110);
-        scene.overlay().showText(80).text("Inside, players can only touch things as if they were in Adventure mode.").independent(30).colored(PonderPalette.RED).attachKeyFrame();
+        scene.overlay().showText(80).text("Inside, nobody but the owner can break or place blocks.").independent(30).colored(PonderPalette.RED).attachKeyFrame();
         scene.idle(90);
-        scene.overlay().showText(80).text("By default only the owner can act inside. A paused region blocks even the owner.").independent(30).attachKeyFrame();
+        scene.overlay().showText(80).text("The config can also stop the owner, and stop players from using blocks inside.").independent(30).attachKeyFrame();
         scene.idle(90);
         scene.overlay().showControls(util.vector().centerOf(2, 1, 2), Pointing.DOWN, 40).leftClick().withItem(stack(item));
         scene.overlay().showText(70).text("Left-click the region to release the protection.").pointAt(util.vector().centerOf(2, 1, 2)).placeNearTarget().colored(PonderPalette.BLUE).attachKeyFrame();
         scene.idle(80);
-        scene.overlay().showText(70).text("It overrides the Pickdox.").independent(30);
+        scene.overlay().showText(70).text("By default, the Pickdox still mines through the protection. The config can prevent this.").independent(30);
         scene.idle(80);
     }
 
@@ -148,20 +146,19 @@ public class HyperScenes {
         scene.idle(5);
         scene.world().showSection(util.select().layersFrom(1), Direction.DOWN);
         scene.idle(10);
-        BlockPos target = new BlockPos(2, 1, 2);
+        BlockPos target = new BlockPos(2, 3, 2);
         scene.overlay().showControls(util.vector().blockSurface(target, Direction.UP), Pointing.DOWN, 50).leftClick().withItem(stack(item));
         scene.overlay().showText(70).text("Left-click a block to mine it instantly.").pointAt(util.vector().blockSurface(target, Direction.UP)).placeNearTarget().attachKeyFrame();
         scene.idle(60);
         scene.world().destroyBlock(target);
         scene.idle(30);
-        BlockPos a = new BlockPos(0, 1, 0);
-        BlockPos b = new BlockPos(4, 3, 4);
+        BlockPos a = new BlockPos(0, 3, 0);
         scene.overlay().showControls(util.vector().blockSurface(a, Direction.UP), Pointing.DOWN, 40).rightClick().withItem(stack(item));
         scene.overlay().showText(70).text("Right-click a start and an end point to create a combo chain.").pointAt(util.vector().blockSurface(a, Direction.UP)).placeNearTarget().attachKeyFrame();
         scene.idle(80);
         scene.overlay().showOutlineWithText(util.select().fromTo(0, 1, 0, 4, 3, 4), 90).colored(PonderPalette.GREEN).text("Mining a block inside the chain mines the whole chain at once.").placeNearTarget().attachKeyFrame();
         scene.idle(100);
-        scene.overlay().showControls(util.vector().blockSurface(new BlockPos(1, 1, 1), Direction.UP), Pointing.DOWN, 40).leftClick().withItem(stack(item));
+        scene.overlay().showControls(util.vector().blockSurface(new BlockPos(1, 3, 1), Direction.UP), Pointing.DOWN, 40).leftClick().withItem(stack(item));
         scene.idle(30);
         for (int y = 3; y >= 1; y--) {
             for (int x = 0; x < 5; x++) {
@@ -256,13 +253,12 @@ public class HyperScenes {
         scene.configureBasePlate(0, 0, 5);
         scene.showBasePlate();
         scene.idle(5);
-        scene.world().showSection(util.select().layersFrom(1), Direction.DOWN);
         scene.idle(10);
         ResourceLocation eggId = ResourceLocation.fromNamespaceAndPath("hyperdaimc", "fumetsu");
         ElementLink<EntityElement> boss = boss(scene, util, 2, 2, 2, eggId);
         Vec3 bossPos = util.vector().centerOf(2, 2, 2);
-        scene.overlay().showControls(bossPos.add(1.5, 0, 0), Pointing.LEFT, 70).leftClick().withItem(stack(ResourceLocation.fromNamespaceAndPath("hyperdaimc", "novel")));
-        scene.overlay().showText(80).text("The Fumetsu Wizard does not take the Novel Calibur's attacks, and ordinary attacks cannot kill it either.").pointAt(bossPos).placeNearTarget().colored(PonderPalette.RED).attachKeyFrame();
+        scene.overlay().showControls(bossPos.add(0, 0.7, 0), Pointing.DOWN, 70).leftClick().withItem(stack(ResourceLocation.fromNamespaceAndPath("hyperdaimc", "novel")));
+        scene.overlay().showText(80).text("The Novel Calibur can damage the Fumetsu Wizard, but it gets angry and strikes back. Ordinary attacks cannot kill it.").pointAt(bossPos).placeNearTarget().colored(PonderPalette.RED).attachKeyFrame();
         scene.idle(90);
         scene.overlay().showText(90).text("The basic way to defeat it is to reload it. When a player logs in, logs out, changes dimension, dies or respawns, the Wizard vanishes.").independent(30).colored(PonderPalette.GREEN).attachKeyFrame();
         scene.idle(100);
@@ -282,7 +278,6 @@ public class HyperScenes {
         scene.configureBasePlate(0, 0, 5);
         scene.showBasePlate();
         scene.idle(5);
-        scene.world().showSection(util.select().layersFrom(1), Direction.DOWN);
         scene.idle(10);
         ResourceLocation eggId = ResourceLocation.fromNamespaceAndPath("hyperdaimc", "fumetsu");
         boss(scene, util, 2, 2, 2, eggId);
@@ -300,7 +295,7 @@ public class HyperScenes {
         scene.effects().emitParticles(bossPos, scene.effects().simpleParticleEmitter(ParticleTypes.EXPLOSION, Vec3.ZERO), 3, 6);
         scene.overlay().showText(80).text("Every few seconds it keeps its distance from its target and fires three big skulls at once, which burst as a Fumetsu Storm.").pointAt(bossPos).placeNearTarget().colored(PonderPalette.BLUE).attachKeyFrame();
         scene.idle(90);
-        scene.overlay().showText(80).text("Very rarely it also uses a special annihilating attack.").independent(30);
+        scene.overlay().showText(80).text("About once every 12 attacks, it scatters 12 skulls in all directions at once.").independent(30);
         scene.idle(90);
     }
 
@@ -311,7 +306,6 @@ public class HyperScenes {
         scene.configureBasePlate(0, 0, 5);
         scene.showBasePlate();
         scene.idle(5);
-        scene.world().showSection(util.select().layersFrom(1), Direction.DOWN);
         scene.idle(10);
         ResourceLocation eggId = ResourceLocation.fromNamespaceAndPath("hyperdaimc", "fumetsu");
         boss(scene, util, 2, 2, 2, eggId);
@@ -322,7 +316,7 @@ public class HyperScenes {
         scene.idle(90);
         scene.overlay().showText(80).text("It also resists things that try to remove the entity, just like a Muteki player.").pointAt(bossPos).placeNearTarget().colored(PonderPalette.BLUE).attachKeyFrame();
         scene.idle(90);
-        scene.overlay().showText(80).text("Even the Novel Calibur does not work on it. Only reloading it makes it vanish.").independent(30).attachKeyFrame();
+        scene.overlay().showText(80).text("The Novel Calibur can damage it, but it strikes back. The basic way to make it vanish is to reload it.").independent(30).attachKeyFrame();
         scene.idle(90);
     }
 

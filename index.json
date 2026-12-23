@@ -4232,6 +4232,26 @@
       "summary": "Hyperlink / Hyperlink-E のハイパーアイテムとフメツウィザーの使い方を、Ponder の思案画面で見られるようにするMODです。アイテムを持ってWキー長押しで開きます。",
       "versions": [
         {
+          "version": "26.12.24",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/hyperponder/1.21.1-neoforge/HyperlinkPonder-1.21.1-neoforge-26.12.24.jar",
+          "fileName": "HyperlinkPonder-1.21.1-neoforge-26.12.24.jar",
+          "sha256": "a476f6aefcb835e9d3535d0bd93b16865d1cc3f94eaf1796da7b70335c621ee6",
+          "changelog": "説明文を実際の動きに合わせて直しました（ムテキスター、クロニクロック、フメツウィザーの倒し方・怒り・不死性）。思案画面の台が2つ重なって見える不具合と、ピックドクスの採掘が見えない不具合を直しました。左右のフメツドクロからも思案画面を開けるようになりました。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/hyperponder/1.20.1-forge/HyperlinkPonder-1.20.1-forge-26.12.24.jar",
+          "fileName": "HyperlinkPonder-1.20.1-forge-26.12.24.jar",
+          "sha256": "fb7aef989c50934b87e2e886642ff538cabd0950557d3f0ddd14cbd3712ed4ef",
+          "changelog": "説明文を実際の動きに合わせて直しました（ムテキスター、クロニクロック、フメツウィザーの倒し方・怒り・不死性）。思案画面の台が2つ重なって見える不具合と、ピックドクスの採掘が見えない不具合を直しました。左右のフメツドクロからも思案画面を開けるようになりました。",
+          "released": "2026-12-24"
+        },
+        {
           "version": "1.1.2",
           "mc": "1.21.1",
           "loader": "neoforge",
