@@ -9,8 +9,8 @@
   "gui.moreae2block.auto_output.off": "Auto-output to neighbours: Off",
   "gui.moreae2block.void_overflow.on": "When full: Destroy the overflow",
   "gui.moreae2block.void_overflow.off": "When full: Stop accepting input",
-  "gui.moreae2block.reverse.off": "Direction: Normal",
-  "gui.moreae2block.reverse.on": "Direction: Reversed",
+  "gui.moreae2block.reverse.off": "Direction: Normal (locked while connected to another generator)",
+  "gui.moreae2block.reverse.on": "Direction: Reversed (locked while connected to another generator)",
   "gui.moreae2block.rate": "Input: %s /s",
   "gui.moreae2block.stress": "Stress: %s SU",
   "gui.moreae2block.rpm": "Speed: %s RPM"

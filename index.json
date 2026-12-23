@@ -9973,6 +9973,16 @@
       "summary": "Applied Energistics 2 に、マターコンデンサーと同じ使い心地のブロックを追加するMODです。いらないアイテムや液体を、FEやCreateの回転力に変えられます。",
       "versions": [
         {
+          "version": "1.0.1",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/moreae2block/1.21.1-neoforge/moreae2block-neoforge-1.21.1-1.0.1.jar",
+          "fileName": "moreae2block-neoforge-1.21.1-1.0.1.jar",
+          "sha256": "7231d2354139deb14fa7e943f462fe603e4905009434c8cccbab06b2014f3598",
+          "changelog": "回転コンバーターを逆回転の動力につなぐと、物が届いた時にブロックが壊れて落ちる問題を直しました。相手の回転の向きに自動で合わせます。ほかの動力とつながっている間は、画面のボタンで向きを変えられないようにしました。",
+          "released": "2026-12-23"
+        },
+        {
           "version": "1.0.0",
           "mc": "1.21.1",
           "loader": "neoforge",

@@ -111,6 +111,7 @@ public class RotationConverterBlockEntity extends GeneratingKineticBlockEntity
                     Math.round(milliPerSecond() / (double) UNIT * MabConfig.SU_PER_ITEM.get()));
             if (next != suOutput) {
                 suOutput = next;
+                followDriver();
                 updateGeneratedRotation();
                 setChanged();
             }
@@ -141,7 +142,26 @@ public class RotationConverterBlockEntity extends GeneratingKineticBlockEntity
     }
 
     public void toggleReversed() {
-        setRotation(rpm, !reversed);
+        if (!hasOtherGenerator()) {
+            setRotation(rpm, !reversed);
+        }
+    }
+
+    /**
+     * Create では逆向きの動力どうしがつながると、ブロックが壊れて落ちる。
+     * 止まっている間に別の動力で回されていた時は、壊れないように相手の向きに合わせる。
+     */
+    private void followDriver() {
+        float own = getGeneratedSpeed();
+        if (own != 0 && hasSource() && own * getTheoreticalSpeed() < 0) {
+            reversed = !reversed;
+        }
+    }
+
+    /** 同じ回転のつながりの中に、ほかの動力があるか */
+    private boolean hasOtherGenerator() {
+        return hasSource() || hasNetwork()
+                && getOrCreateNetwork().sources.keySet().stream().anyMatch(other -> other != this);
     }
 
     private void setRotation(int newRpm, boolean newReversed) {
