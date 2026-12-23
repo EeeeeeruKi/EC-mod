@@ -27,8 +27,8 @@ public final class MabConfig {
                         "FE capacity per byte of the storage component. 8 matches the Matter Condenser.")
                 .defineInRange("fePerComponentByte", 8, 1, 1_000_000);
         MAX_OUTPUT_PER_SIDE = b
-                .comment("1面・1tickあたりに送り出せるFEの上限です。",
-                        "Maximum FE sent per side and tick.")
+                .comment("1回に送り出せるFEの上限です。自動の送電は、1面につき1tickに1回送ります。",
+                        "Maximum FE per transfer. Auto-output makes one transfer per side and tick.")
                 .defineInRange("maxOutputPerSide", Integer.MAX_VALUE, 1, Integer.MAX_VALUE);
         b.pop();
 

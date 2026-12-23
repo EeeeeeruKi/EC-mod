@@ -15,6 +15,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -164,9 +165,11 @@ public class FeCondenserBlockEntity extends BlockEntity implements MatterAccepto
                 IEnergyStorage target = neighbour(side);
                 if (target != null && target.canReceive()) {
                     int offer = Math.min(energy(), MabConfig.MAX_OUTPUT_PER_SIDE.get());
-                    int sent = target.receiveEnergy(offer, false);
+                    // 送り先が受け取り中にこちらから引き出しても増えないように、先に減らして余りを戻す
+                    milliEnergy -= offer * UNIT;
+                    int sent = Mth.clamp(target.receiveEnergy(offer, false), 0, offer);
+                    milliEnergy += (offer - sent) * UNIT;
                     if (sent > 0) {
-                        milliEnergy = Math.max(0, milliEnergy - sent * UNIT);
                         changed();
                     }
                 }

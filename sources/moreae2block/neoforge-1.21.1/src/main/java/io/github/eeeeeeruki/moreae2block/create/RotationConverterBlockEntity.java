@@ -111,9 +111,11 @@ public class RotationConverterBlockEntity extends GeneratingKineticBlockEntity
                     Math.round(milliPerSecond() / (double) UNIT * MabConfig.SU_PER_ITEM.get()));
             if (next != suOutput) {
                 suOutput = next;
-                followDriver();
                 updateGeneratedRotation();
                 setChanged();
+            } else {
+                // 動力側が逆転した時（ギアシフトなど）に、画面の向きの表示も合わせる
+                followDriver();
             }
         }
         // 一番古い分を捨てて、次のtickの置き場所にする
@@ -147,6 +149,15 @@ public class RotationConverterBlockEntity extends GeneratingKineticBlockEntity
         }
     }
 
+    @Override
+    public void updateGeneratedRotation() {
+        // 搬入が始まった時だけでなく、レンチで向きを変えてつなぎ直した時などもここを通る
+        if (level != null && !level.isClientSide) {
+            followDriver();
+        }
+        super.updateGeneratedRotation();
+    }
+
     /**
      * Create では逆向きの動力どうしがつながると、ブロックが壊れて落ちる。
      * 止まっている間に別の動力で回されていた時は、壊れないように相手の向きに合わせる。
@@ -155,6 +166,7 @@ public class RotationConverterBlockEntity extends GeneratingKineticBlockEntity
         float own = getGeneratedSpeed();
         if (own != 0 && hasSource() && own * getTheoreticalSpeed() < 0) {
             reversed = !reversed;
+            setChanged();
         }
     }
 
