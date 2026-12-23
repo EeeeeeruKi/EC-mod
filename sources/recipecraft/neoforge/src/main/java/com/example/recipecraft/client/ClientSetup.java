@@ -9,10 +9,7 @@ import net.minecraft.client.gui.components.events.ContainerEventHandler;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.item.Item;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -77,15 +74,7 @@ public final class ClientSetup {
             Slot slot = container.getSlotUnderMouse();
             RecipeEditorScreen editor;
             if (slot != null && slot.hasItem()) {
-                Item item = slot.getItem().getItem();
-                ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
-                if (RecipeEditorScreen.itemsWithRecipe().contains(item)) {
-                    // レシピのあるアイテム → そのアイテムのレシピだけを一覧に出して開く
-                    editor = RecipeEditorScreen.showingRecipesOf(item);
-                } else {
-                    // レシピのないアイテム → そのアイテムを完成品にした新規レシピで開く
-                    editor = new RecipeEditorScreen("", id);
-                }
+                editor = RecipeEditorScreen.forItem(slot.getItem().getItem());
             } else {
                 editor = new RecipeEditorScreen("");
             }

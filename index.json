@@ -2118,6 +2118,26 @@
       "summary": "ゲームの中でレシピをGUIで作り変えられるMOD。データパックやJSONを書かずに、作業台に材料を置く感覚でレシピを編集・追加・削除できます。",
       "versions": [
         {
+          "version": "0.2.4",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/recipecraft/1.21.1-neoforge/recipecraft-0.2.4.jar",
+          "fileName": "recipecraft-0.2.4.jar",
+          "sha256": "e36292301689480bce401c37a78bae01896572a8c77d8560cd51bd81e63f62cc",
+          "changelog": "レシピがとても多い環境で、メモリの少ない端末がメモリ不足で落ちたり、長く固まったりする問題を直しました。検索・保存・反映がとても軽くなっています。編集したあとにレシピブックが空になる不具合も直しました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "0.2.4",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/recipecraft/1.20.1-forge/recipecraft-0.2.4.jar",
+          "fileName": "recipecraft-0.2.4.jar",
+          "sha256": "a1721ccd655e1248256981f3697bbf33fef43a6783d4e6bf3c0efc3c7c55599b",
+          "changelog": "レシピがとても多い環境で、メモリの少ない端末がメモリ不足で落ちたり、長く固まったりする問題を直しました。検索・保存・反映がとても軽くなっています。編集したあとにレシピブックが空になる不具合も直しました。",
+          "released": "2026-12-23"
+        },
+        {
           "version": "0.2.3",
           "mc": "1.21.1",
           "loader": "neoforge",

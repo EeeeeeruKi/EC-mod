@@ -22,7 +22,6 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.Holder;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -34,14 +33,12 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.Recipe;
 import org.lwjgl.glfw.GLFW;
 
 import javax.annotation.Nullable;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -75,6 +72,9 @@ public class RecipeEditorScreen extends Screen {
     }
 
     private static final int MAX_BYTES = 30000;
+    private static final int SEARCH_DELAY = 4;
+    /** 左の一覧に出すレシピの数の上限（それより多いときは、検索で絞ってもらう）。 */
+    private static final int MAX_ROWS = 1000;
     private static final int COLOR_INFO = 0xA0A0A0;
     private static final int COLOR_OK = 0x55FF55;
     private static final int COLOR_WARN = 0xFFFF55;
@@ -109,6 +109,13 @@ public class RecipeEditorScreen extends Screen {
     private Item outputFilter;
     /** 画面を開いた直後にレシピを読み込む（idText のレシピ）。 */
     private boolean loadOnInit = false;
+    /** null でなければ、レシピの索引ができしだい、このアイテムのレシピを探す。 */
+    @Nullable
+    private Item pendingItem;
+    /** 検索欄に入力してから一覧を出し直すまでの残り（tick）。1文字ごとに探し直さないため。 */
+    private int searchDelay;
+    /** 最後に一覧へ出した索引の版。 */
+    private int seenVersion = -1;
     /** 閉じたときに戻る画面（インベントリやチェストから開いたとき）。 */
     @Nullable
     private Screen parent;
@@ -208,13 +215,18 @@ public class RecipeEditorScreen extends Screen {
         super(Component.translatable("screen.recipecraft.title"));
         this.searchText = initialSearch;
         if (newOutput != null) {
-            this.mode = EditMode.VISUAL;
-            this.tab = LeftTab.ITEMS;
-            this.visual.result = newOutput;
-            this.idText = generateId(newOutput);
-            this.autoId = true;
-            setStatus(tr("msg.recipecraft.new_recipe"), COLOR_INFO);
+            startNew(newOutput);
         }
+    }
+
+    /** このアイテムを完成品にした新規レシピの状態にする。 */
+    private void startNew(ResourceLocation output) {
+        this.mode = EditMode.VISUAL;
+        this.tab = LeftTab.ITEMS;
+        this.visual.result = output;
+        this.idText = generateId(output);
+        this.autoId = true;
+        setStatus(tr("msg.recipecraft.new_recipe"), COLOR_INFO);
     }
 
     /** 閉じたときに戻る画面を決める。 */
@@ -223,11 +235,46 @@ public class RecipeEditorScreen extends Screen {
         return this;
     }
 
-    /** このアイテムが完成品のレシピだけを一覧に出した状態で開く（1件ならそのまま読み込む）。 */
-    public static RecipeEditorScreen showingRecipesOf(Item item) {
+    /**
+     * このアイテムのレシピを探した状態で開く（1件ならそのまま読み込む）。レシピが無ければ、そのアイテムを完成品にした新規レシピで開く。
+     * レシピの索引がまだ無いときは、できあがるのを待ってから切り替える。
+     */
+    public static RecipeEditorScreen forItem(Item item) {
         RecipeEditorScreen screen = new RecipeEditorScreen("");
-        screen.applyOutputFilter(item);
+        RecipeIndex.request();
+        if (RecipeIndex.isReady()) {
+            screen.resolveItem(item);
+        } else {
+            screen.pendingItem = item;
+        }
         return screen;
+    }
+
+    private void resolveItem(Item item) {
+        if (RecipeIndex.count(item) > 0) {
+            applyOutputFilter(item);
+        } else if (visual.isEmpty() && idText.isEmpty()) {
+            startNew(BuiltInRegistries.ITEM.getKey(item));
+        }
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (!RecipeIndex.isReady()) {
+            RecipeIndex.request();
+        }
+        if (searchDelay > 0 && --searchDelay == 0) {
+            refreshLeft(true);
+        }
+        if (pendingItem != null && RecipeIndex.isReady()) {
+            Item item = pendingItem;
+            pendingItem = null;
+            resolveItem(item);
+            rebuildWidgets();
+        } else if (seenVersion != RecipeIndex.version()) {
+            refreshLeft(false); // 索引ができた・レシピが変わった
+        }
     }
 
     // ================================================================== 初期化
@@ -251,6 +298,7 @@ public class RecipeEditorScreen extends Screen {
         vx = rx + 4;
         vy = 62;
 
+        RecipeIndex.request();
         initLeft(m);
         initRight(m);
 
@@ -273,7 +321,7 @@ public class RecipeEditorScreen extends Screen {
                 outputFilter = null; // 入力したら絞り込みは解除
                 searchBox.setHint(tr("gui.recipecraft.search"));
             }
-            refreshLeft(true);
+            searchDelay = SEARCH_DELAY;
         });
         addRenderableWidget(searchBox);
 
@@ -628,12 +676,17 @@ public class RecipeEditorScreen extends Screen {
         this.statusColor = color;
     }
 
+    private static Component indexing() {
+        return Component.translatable("gui.recipecraft.indexing", RecipeIndex.percent());
+    }
+
     private void switchTab(LeftTab newTab) {
         tab = newTab;
         rebuildWidgets();
     }
 
     private void refreshLeft(boolean resetScroll) {
+        searchDelay = 0;
         if (recipeList != null) {
             recipeList.refresh(searchText, resetScroll);
         }
@@ -1004,22 +1057,26 @@ public class RecipeEditorScreen extends Screen {
 
     /** 一覧をこのアイテムのレシピだけに絞る。1件ならそのレシピを読み込む。 */
     private void applyOutputFilter(Item item) {
-        List<ResourceLocation> ids = recipesFor(item);
+        int count = RecipeIndex.count(item);
         outputFilter = item;
         searchText = "";
         tab = LeftTab.RECIPES;
         recipeScroll = 0;
         setStatus(Component.translatable("msg.recipecraft.showing_recipes_for",
-                item.getDescription(), ids.size()), COLOR_INFO);
-        if (ids.size() == 1) {
-            setIdProgrammatically(ids.get(0).toString());
+                item.getDescription(), count), COLOR_INFO);
+        if (count == 1) {
+            setIdProgrammatically(RecipeIndex.recipesFor(item, 1).get(0).id().toString());
             autoId = false;
             loadOnInit = true;
         }
     }
 
     private void showRecipesFor(Item item) {
-        if (recipesFor(item).isEmpty()) {
+        if (!RecipeIndex.isReady()) {
+            setStatus(indexing(), COLOR_INFO);
+            return;
+        }
+        if (RecipeIndex.count(item) == 0) {
             setStatus(Component.translatable("msg.recipecraft.no_recipes_for", item.getDescription()), COLOR_WARN);
             return;
         }
@@ -1131,6 +1188,10 @@ public class RecipeEditorScreen extends Screen {
     public void render(GuiGraphics g, int mx, int my, float partialTick) {
         this.renderBackground(g);
         super.render(g, mx, my, partialTick);
+
+        if (!RecipeIndex.isReady() && (recipeList != null || itemFilter != ItemFilter.ALL)) {
+            g.drawCenteredString(this.font, indexing(), 10 + leftW / 2, this.height / 2, 0xFFFFFF);
+        }
 
         int statusW = Math.max(60, rw - (com.example.recipecraft.client.sync.ClientRecipeSync.emiLoaded() ? 152 : 78));
         List<FormattedCharSequence> lines = this.font.split(status, statusW);
@@ -1381,59 +1442,10 @@ public class RecipeEditorScreen extends Screen {
         return candidate.toString();
     }
 
-    private static ItemStack resultOf(Recipe<?> recipe, RegistryAccess access) {
-        try {
-            return recipe.getResultItem(access);
-        } catch (Exception e) {
-            return ItemStack.EMPTY; // 完成品を持たない特殊レシピ
-        }
-    }
-
-    /** アイテムごとの「そのアイテムが完成品のレシピ」の数。 */
-    public static Map<Item, Integer> recipeCounts() {
-        Map<Item, Integer> map = new HashMap<>();
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null) {
-            return map;
-        }
-        RegistryAccess access = mc.level.registryAccess();
-        for (Recipe<?> recipe : mc.level.getRecipeManager().getRecipes()) {
-            ItemStack out = resultOf(recipe, access);
-            if (!out.isEmpty()) {
-                map.merge(out.getItem(), 1, Integer::sum);
-            }
-        }
-        return map;
-    }
-
-    /** いずれかのレシピの完成品になっているアイテム。 */
-    public static Set<Item> itemsWithRecipe() {
-        return recipeCounts().keySet();
-    }
-
-    /** このアイテムが完成品のレシピID（ID順）。 */
-    public static List<ResourceLocation> recipesFor(Item item) {
-        List<ResourceLocation> ids = new ArrayList<>();
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null) {
-            return ids;
-        }
-        RegistryAccess access = mc.level.registryAccess();
-        for (Recipe<?> recipe : mc.level.getRecipeManager().getRecipes()) {
-            ItemStack out = resultOf(recipe, access);
-            if (!out.isEmpty() && out.getItem() == item) {
-                ids.add(recipe.getId());
-            }
-        }
-        ids.sort(Comparator.comparing(ResourceLocation::toString));
-        return ids;
-    }
-
     // ================================================================== アイテム一覧
 
     private class ItemPicker extends AbstractWidget {
         private List<Item> items = List.of();
-        private Map<Item, Integer> counts = Map.of();
         private final int cols;
         private final int rows;
         int scrollRow;
@@ -1446,13 +1458,14 @@ public class RecipeEditorScreen extends Screen {
 
         void refresh() {
             String q = searchText.toLowerCase(Locale.ROOT).trim();
-            counts = recipeCounts();
+            seenVersion = RecipeIndex.version();
+            boolean waiting = itemFilter != ItemFilter.ALL && !RecipeIndex.isReady();
             List<Item> out = new ArrayList<>();
             for (Item item : BuiltInRegistries.ITEM) {
-                if (item == Items.AIR) {
+                if (item == Items.AIR || waiting) {
                     continue;
                 }
-                boolean has = counts.containsKey(item);
+                boolean has = RecipeIndex.count(item) > 0;
                 if ((itemFilter == ItemFilter.NO_RECIPE && has) || (itemFilter == ItemFilter.WITH_RECIPE && !has)) {
                     continue;
                 }
@@ -1474,7 +1487,7 @@ public class RecipeEditorScreen extends Screen {
         }
 
         int recipeCount(Item item) {
-            return counts.getOrDefault(item, 0);
+            return RecipeIndex.count(item);
         }
 
         @Nullable
@@ -1630,49 +1643,16 @@ public class RecipeEditorScreen extends Screen {
         void refresh(String query, boolean resetScroll) {
             double keep = this.getScrollAmount();
             this.clearEntries();
-            Minecraft mc = Minecraft.getInstance();
-            if (mc.level == null) {
-                return;
-            }
-            String q = query.toLowerCase(Locale.ROOT).trim();
-            RegistryAccess access = mc.level.registryAccess();
-
-            List<Entry> found = new ArrayList<>();
-            for (Recipe<?> recipe : mc.level.getRecipeManager().getRecipes()) {
-                ItemStack out = resultOf(recipe, access);
-                if (outputFilter != null) {
-                    // アイテムから絞り込み中: そのアイテムが完成品のレシピだけ
-                    if (out.isEmpty() || out.getItem() != outputFilter) {
-                        continue;
-                    }
-                    found.add(new Entry(recipe.getId(), out));
-                    continue;
-                }
-                String id = recipe.getId().toString();
-                if (!q.isEmpty()) {
-                    // レシピID・完成品のID・完成品の名前（日本語名など）のどれかに含まれていればヒット
-                    boolean match = id.contains(q);
-                    if (!match && !out.isEmpty()) {
-                        match = BuiltInRegistries.ITEM.getKey(out.getItem()).toString().contains(q)
-                                || out.getHoverName().getString().toLowerCase(Locale.ROOT).contains(q);
-                    }
-                    if (!match) {
-                        continue;
-                    }
-                }
-                found.add(new Entry(recipe.getId(), out));
-            }
-            // 完成品の名前順（同じ名前ならID順）
-            found.sort(Comparator.comparing((Entry e) -> e.name).thenComparing(e -> e.id.toString()));
-
-            int count = 0;
-            for (Entry entry : found) {
+            seenVersion = RecipeIndex.version();
+            // アイテムから絞り込み中は、そのアイテムが完成品のレシピだけ
+            List<RecipeIndex.Row> found = outputFilter != null
+                    ? RecipeIndex.recipesFor(outputFilter, MAX_ROWS) : RecipeIndex.search(query, MAX_ROWS);
+            ResourceLocation current = ResourceLocation.tryParse(idText.trim());
+            for (RecipeIndex.Row row : found) {
+                Entry entry = new Entry(row);
                 this.addEntry(entry);
-                if (entry.id.toString().equals(idText.trim())) {
+                if (row.id().equals(current)) {
                     this.setSelected(entry);
-                }
-                if (++count >= 1000) {
-                    break;
                 }
             }
             this.setScrollAmount(resetScroll ? 0 : keep);
@@ -1680,21 +1660,32 @@ public class RecipeEditorScreen extends Screen {
 
         private class Entry extends ObjectSelectionList.Entry<Entry> {
             final ResourceLocation id;
-            final ItemStack icon;
             /** 完成品の名前（完成品がないレシピはID）。 */
             final String name;
+            /** 完成品。画面に出るときに初めて調べる。 */
+            @Nullable
+            private ItemStack icon;
 
-            Entry(ResourceLocation id, ItemStack icon) {
-                this.id = id;
-                this.icon = icon;
-                this.name = icon.isEmpty() ? id.toString() : icon.getHoverName().getString();
+            Entry(RecipeIndex.Row row) {
+                this.id = row.id();
+                this.name = row.label();
+                this.icon = row.item() == null ? ItemStack.EMPTY : null;
+            }
+
+            private ItemStack icon() {
+                if (icon == null) {
+                    var level = Minecraft.getInstance().level;
+                    icon = level == null ? ItemStack.EMPTY
+                            : level.getRecipeManager().byKey(id).map(r -> RecipeIndex.resultOf(r)).orElse(ItemStack.EMPTY);
+                }
+                return icon;
             }
 
             @Override
             public void render(GuiGraphics graphics, int index, int top, int left, int width, int height,
                                int mouseX, int mouseY, boolean hovered, float partialTick) {
-                if (!icon.isEmpty()) {
-                    graphics.renderItem(icon, left, top + 1);
+                if (!icon().isEmpty()) {
+                    graphics.renderItem(icon(), left, top + 1);
                 }
                 // 上の行: 完成品の名前 / 下の行: レシピID（灰色）
                 var font = RecipeEditorScreen.this.font;

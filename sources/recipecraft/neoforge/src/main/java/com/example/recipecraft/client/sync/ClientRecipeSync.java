@@ -1,8 +1,11 @@
 package com.example.recipecraft.client.sync;
 
 import com.example.recipecraft.RecipeCraft;
+import com.example.recipecraft.client.RecipeIndex;
 import com.example.recipecraft.network.RecipeSyncPacket;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.ClientRecipeBook;
+import net.minecraft.client.gui.screens.recipebook.RecipeUpdateListener;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -14,10 +17,14 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RecipesUpdatedEvent;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -33,9 +40,12 @@ public final class ClientRecipeSync {
     public record Change(List<RecipeHolder<?>> old, List<RecipeHolder<?>> added, Set<ResourceLocation> ids) {
     }
 
-    private static final int MAX_QUEUE = 64;
-    private static final List<Change> JEI_QUEUE = new ArrayList<>();
-    private static final List<Change> EMI_QUEUE = new ArrayList<>();
+    /** 届いたけれど、まだ反映していない変更（ID → 新しいレシピ。削除は null）。1tick 分をまとめて1回で反映する。 */
+    private static final Map<ResourceLocation, RecipeHolder<?>> INCOMING = new LinkedHashMap<>();
+    /** EMI の準備ができるまで溜めておく変更（ID → 新しいレシピ。削除は null）。 */
+    private static final Map<ResourceLocation, RecipeHolder<?>> EMI_PENDING = new LinkedHashMap<>();
+    /** レシピブックは、次に使う画面を開くときに作り直す（全レシピ分を作るので重い）。 */
+    private static boolean bookDirty;
     private static final Set<String> NOTIFIED = new HashSet<>();
 
     private ClientRecipeSync() {
@@ -50,83 +60,103 @@ public final class ClientRecipeSync {
     }
 
     public static void handle(RecipeSyncPacket packet) {
-        Minecraft mc = Minecraft.getInstance();
-        ClientPacketListener connection = mc.getConnection();
-        if (connection == null) {
-            return;
+        for (ResourceLocation id : packet.ids()) {
+            INCOMING.put(id, null);
         }
-        RecipeManager manager = connection.getRecipeManager();
-        Set<ResourceLocation> ids = new HashSet<>(packet.ids());
-
-        List<RecipeHolder<?>> old = new ArrayList<>();
-        List<RecipeHolder<?>> kept = new ArrayList<>();
-        for (RecipeHolder<?> recipe : manager.getRecipes()) {
-            (ids.contains(recipe.id()) ? old : kept).add(recipe);
+        for (RecipeHolder<?> recipe : packet.added()) {
+            INCOMING.put(recipe.id(), recipe);
         }
-        kept.addAll(packet.added());
-        manager.replaceRecipes(kept);
-
-        if (mc.player != null && mc.level != null) {
-            mc.player.getRecipeBook().setupCollections(manager.getRecipes(), mc.level.registryAccess());
-        }
-
-        com.example.recipecraft.compat.ModRecipeCaches.invalidate();
-
-        Change change = new Change(old, List.copyOf(packet.added()), ids);
-        if (jeiLoaded() && JeiBridge.isReady()) {
-            // JEI がまだ始まっていないときは何もしない（始まるときに、入れ替え済みの一覧を読む。溜めておくと二重に出る）
-            enqueue(JEI_QUEUE, change);
-        }
-        if (emiLoaded()) {
-            enqueue(EMI_QUEUE, change);
-        }
-        // すでに準備ができていれば次のtickを待たずに反映
-        flush();
-    }
-
-    private static void enqueue(List<Change> queue, Change change) {
-        if (queue.size() >= MAX_QUEUE) {
-            queue.remove(0);
-        }
-        queue.add(change);
     }
 
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Post event) {
-        if (!JEI_QUEUE.isEmpty() || !EMI_QUEUE.isEmpty()) {
-            flush();
-        }
+        flush();
+    }
+
+    /** サーバーから全レシピが届き直した（参加・/reload）。それより前に届いた変更は、もう全部入っている。 */
+    @SubscribeEvent
+    public static void onRecipesUpdated(RecipesUpdatedEvent event) {
+        INCOMING.clear();
+        EMI_PENDING.clear();
+        bookDirty = false;
     }
 
     @SubscribeEvent
     public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
-        JEI_QUEUE.clear();
-        EMI_QUEUE.clear();
+        INCOMING.clear();
+        EMI_PENDING.clear();
+        bookDirty = false;
         NOTIFIED.clear();
     }
 
-    private static void flush() {
-        if (!JEI_QUEUE.isEmpty() && JeiBridge.isReady()) {
-            List<Change> work = new ArrayList<>(JEI_QUEUE);
-            JEI_QUEUE.clear();
-            for (Change change : work) {
-                try {
-                    JeiBridge.apply(change);
-                } catch (Throwable t) {
-                    RecipeCraft.LOGGER.error("JEI partial update failed", t);
-                    notifyFailed("JEI");
-                }
-            }
+    /** レシピブックのある画面（インベントリ・作業台・かまど）を開くとき。 */
+    @SubscribeEvent
+    public static void onScreenOpening(net.neoforged.neoforge.client.event.ScreenEvent.Opening event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (!bookDirty || !(event.getNewScreen() instanceof RecipeUpdateListener) || mc.player == null || mc.level == null) {
+            return;
         }
-        if (!EMI_QUEUE.isEmpty() && EmiBridge.isReady()) {
-            List<Change> work = new ArrayList<>(EMI_QUEUE);
-            EMI_QUEUE.clear();
+        bookDirty = false;
+        ClientRecipeBook book = mc.player.getRecipeBook();
+        book.setupCollections(mc.level.getRecipeManager().getRecipes(), mc.level.registryAccess());
+        // 作り直すと「覚えているレシピ」の印が消えるので、付け直す（付けないとレシピブックが空になる）
+        book.getCollections().forEach(collection -> collection.updateKnownRecipes(book));
+    }
+
+    private static void flush() {
+        if (!INCOMING.isEmpty()) {
+            Map<ResourceLocation, RecipeHolder<?>> work = new LinkedHashMap<>(INCOMING);
+            INCOMING.clear();
+            applyChanges(work);
+        }
+        if (!EMI_PENDING.isEmpty() && EmiBridge.isReady()) {
+            Map<ResourceLocation, RecipeHolder<?>> work = new LinkedHashMap<>(EMI_PENDING);
+            EMI_PENDING.clear();
             try {
                 EmiBridge.apply(work);
             } catch (Throwable t) {
                 RecipeCraft.LOGGER.error("EMI partial update failed", t);
                 notifyFailed("EMI");
             }
+        }
+    }
+
+    private static void applyChanges(Map<ResourceLocation, RecipeHolder<?>> changes) {
+        ClientPacketListener connection = Minecraft.getInstance().getConnection();
+        if (connection == null) {
+            return;
+        }
+        RecipeManager manager = connection.getRecipeManager();
+        List<RecipeHolder<?>> old = new ArrayList<>();
+        Collection<RecipeHolder<?>> current = manager.getRecipes();
+        List<RecipeHolder<?>> kept = new ArrayList<>(current.size() + changes.size());
+        for (RecipeHolder<?> recipe : current) {
+            (changes.containsKey(recipe.id()) ? old : kept).add(recipe);
+        }
+        List<RecipeHolder<?>> added = new ArrayList<>();
+        for (RecipeHolder<?> recipe : changes.values()) {
+            if (recipe != null) {
+                added.add(recipe);
+            }
+        }
+        kept.addAll(added);
+        manager.replaceRecipes(kept);
+
+        bookDirty = true;
+        RecipeIndex.update(changes.keySet());
+        com.example.recipecraft.compat.ModRecipeCaches.invalidate();
+
+        if (jeiLoaded() && JeiBridge.isReady()) {
+            // JEI がまだ始まっていないときは何もしない（始まるときに、入れ替え済みの一覧を読む。溜めておくと二重に出る）
+            try {
+                JeiBridge.apply(new Change(old, added, changes.keySet()));
+            } catch (Throwable t) {
+                RecipeCraft.LOGGER.error("JEI partial update failed", t);
+                notifyFailed("JEI");
+            }
+        }
+        if (emiLoaded()) {
+            EMI_PENDING.putAll(changes);
         }
     }
 

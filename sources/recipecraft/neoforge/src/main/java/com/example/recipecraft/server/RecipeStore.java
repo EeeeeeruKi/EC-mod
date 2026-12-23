@@ -16,6 +16,7 @@ import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
@@ -57,6 +58,8 @@ public final class RecipeStore {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
     /** 1つのパケットで送るレシピの数。多いとパケットの大きさの上限を超えるので分ける。 */
     private static final int SYNC_BATCH = 500;
+    /** 1つのパケットで送る材料アイテムの数の目安（大きなタグを使うレシピは、1件でもとても大きくなる）。 */
+    private static final int SYNC_WEIGHT = 20000;
 
     /** いま反映している編集内容。 */
     private static Data applied = new Data();
@@ -319,9 +322,17 @@ public final class RecipeStore {
             return true;
         });
 
+        // 内容が変わっていない編集は、前に作ったものをそのまま使う（1件の保存で、全部の編集を読み直さないように）
+        Map<ResourceLocation, RecipeHolder<?>> before = new HashMap<>(APPLIED);
         APPLIED.clear();
         for (Map.Entry<ResourceLocation, JsonObject> e : data.overrides.entrySet()) {
             ResourceLocation id = e.getKey();
+            RecipeHolder<?> same = before.get(id);
+            if (same != null && e.getValue().equals(applied.overrides.get(id))) {
+                result.put(id, same);
+                APPLIED.put(id, same);
+                continue;
+            }
             try {
                 RecipeHolder<?> recipe = parse(server, id, e.getValue())
                         .orElseThrow(() -> new IllegalStateException("recipe conditions are not met"));
@@ -335,7 +346,7 @@ public final class RecipeStore {
                 }
             }
         }
-        manager.replaceRecipes(new ArrayList<>(result.values()));
+        manager.replaceRecipes(result.values());
         applied = data.copy();
         RecipeCraft.LOGGER.info("Applied {} edited and {} removed recipes", APPLIED.size(), data.removed.size());
         com.example.recipecraft.compat.ModRecipeCaches.invalidate(); // Mekanism などが古いレシピを使い続けないように
@@ -348,14 +359,38 @@ public final class RecipeStore {
      */
     public static void sync(MinecraftServer server, Collection<ResourceLocation> ids) {
         RecipeManager manager = server.getRecipeManager();
-        List<ResourceLocation> all = new ArrayList<>(ids);
-        for (int from = 0; from < all.size(); from += SYNC_BATCH) {
-            List<ResourceLocation> batch = new ArrayList<>(all.subList(from, Math.min(all.size(), from + SYNC_BATCH)));
-            List<RecipeHolder<?>> added = new ArrayList<>();
-            for (ResourceLocation id : batch) {
-                manager.byKey(id).ifPresent(added::add);
+        List<ResourceLocation> batch = new ArrayList<>();
+        List<RecipeHolder<?>> added = new ArrayList<>();
+        int weight = 0;
+        for (ResourceLocation id : ids) {
+            RecipeHolder<?> recipe = manager.byKey(id).orElse(null);
+            int w = recipe == null ? 1 : weight(recipe.value());
+            if (!batch.isEmpty() && (batch.size() >= SYNC_BATCH || weight + w > SYNC_WEIGHT)) {
+                PacketDistributor.sendToAllPlayers(new RecipeSyncPacket(batch, added));
+                batch = new ArrayList<>();
+                added = new ArrayList<>();
+                weight = 0;
             }
+            batch.add(id);
+            if (recipe != null) {
+                added.add(recipe);
+            }
+            weight += w;
+        }
+        if (!batch.isEmpty()) {
             PacketDistributor.sendToAllPlayers(new RecipeSyncPacket(batch, added));
         }
+    }
+
+    private static int weight(Recipe<?> recipe) {
+        int n = 1;
+        try {
+            for (Ingredient ingredient : recipe.getIngredients()) {
+                n += ingredient.getItems().length;
+            }
+        } catch (RuntimeException e) {
+            n += 100;
+        }
+        return n;
     }
 }

@@ -86,6 +86,7 @@
   "msg.recipecraft.viewer_failed": "[RecipeCraft] %sのレシピ表示を部分的に更新できませんでした。表示が古い場合は、一度ワールドに入り直してください。",
   "msg.recipecraft.restored": "元のレシピに戻しました。",
   "commands.recipecraft.synced": "編集済みのレシピをすべて全員に送り直しました。",
+  "gui.recipecraft.indexing": "レシピの一覧を作っています… %s%%",
   "gui.recipecraft.apply_pending": "反映する(%s)",
   "msg.recipecraft.applied": "%s件のレシピを全員に反映しました。",
   "msg.recipecraft.nothing_pending": "反映待ちのレシピはありません。",

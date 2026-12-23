@@ -86,6 +86,7 @@
   "msg.recipecraft.viewer_failed": "[RecipeCraft] Could not partially update %s. If the display looks outdated, please rejoin the world.",
   "msg.recipecraft.restored": "Restored the original recipe.",
   "commands.recipecraft.synced": "Resent all edited recipes to everyone.",
+  "gui.recipecraft.indexing": "Building the recipe list… %s%%",
   "gui.recipecraft.apply_pending": "Apply (%s)",
   "msg.recipecraft.applied": "Applied %s recipe(s) to everyone.",
   "msg.recipecraft.nothing_pending": "No pending recipes.",
