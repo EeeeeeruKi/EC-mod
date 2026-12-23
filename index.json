@@ -2118,6 +2118,26 @@
       "summary": "ゲームの中でレシピをGUIで作り変えられるMOD。データパックやJSONを書かずに、作業台に材料を置く感覚でレシピを編集・追加・削除できます。",
       "versions": [
         {
+          "version": "0.2.3",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/recipecraft/1.21.1-neoforge/recipecraft-0.2.3.jar",
+          "fileName": "recipecraft-0.2.3.jar",
+          "sha256": "13f7197d53d01ee217e977e261b80011598def780c292789462d9a67e1a54585",
+          "changelog": "JEI と EMI に編集したレシピがすぐ表示されない不具合（NeoForge 版）、ワールドのファイルが壊れたときに編集が全部消える不具合、チェストなどからエディタを開いて閉じるとアイテムを動かせなくなる不具合、Immersive Engineering の粉砕機・製材機の新しいレシピを保存できない不具合などを直しました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "0.2.3",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/recipecraft/1.20.1-forge/recipecraft-0.2.3.jar",
+          "fileName": "recipecraft-0.2.3.jar",
+          "sha256": "55ee6181e28468931088a224b5a74c81e6054d3fbbab9700630d789db5248cbd",
+          "changelog": "JEI と EMI に編集したレシピがすぐ表示されない不具合（NeoForge 版）、ワールドのファイルが壊れたときに編集が全部消える不具合、チェストなどからエディタを開いて閉じるとアイテムを動かせなくなる不具合、Immersive Engineering の粉砕機・製材機の新しいレシピを保存できない不具合などを直しました。",
+          "released": "2026-12-23"
+        },
+        {
           "version": "0.2.2",
           "mc": "1.21.1",
           "loader": "neoforge",
