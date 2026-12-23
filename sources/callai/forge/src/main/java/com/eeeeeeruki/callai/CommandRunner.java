@@ -199,10 +199,13 @@ public final class CommandRunner {
                 .withSource(capture)
                 .withPermission(levelFor(player));
         try {
+            echoOf = player.getUUID();
             player.getServer().getCommands().performPrefixedCommand(source, command);
         } catch (Exception e) {
             capture.lines.add("エラー: " + e.getMessage());
             capture.failed = true;
+        } finally {
+            echoOf = null;
         }
 
         String output = capture.lines.isEmpty() ? "（メッセージは出ませんでした）" : String.join("\n", capture.lines);
@@ -211,6 +214,15 @@ public final class CommandRunner {
         result.addProperty("output", output);
         PENDING.put(result, new Pending(capture, capture.lines.size()));
         return result;
+    }
+
+    /** いまコマンドを実行しているプレイヤー（サーバーのスレッドだけで使う） */
+    private static java.util.UUID echoOf;
+
+    /** 結果はもう本人に見せているので、OP向けの同じ知らせ「［名前：…］」は本人には出さない（ほかのOPには出る） */
+    public static boolean isEcho(ServerPlayer player, Component message) {
+        return echoOf != null && echoOf.equals(player.getUUID())
+                && message.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents tc && tc.getKey().equals("chat.type.admin");
     }
 
     private record Pending(Capture capture, int seen) {}

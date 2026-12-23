@@ -2326,6 +2326,46 @@
       "summary": "/tell @ai でささやくと、AI（Google の Gemini か、OpenAI・Ollama・LM Studio などの OpenAI互換API）がささやき返してくれるMOD。頼めばコマンドも実行してくれます。",
       "versions": [
         {
+          "version": "2.15.1",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.21.1-neoforge/callai-neoforge-1.21.1-2.15.1.jar",
+          "fileName": "callai-neoforge-1.21.1-2.15.1.jar",
+          "sha256": "0cc9077ae4f22fa778db02514437bd9b8869a89c5c3bcbd3ed2c2286bd254e3f",
+          "changelog": "AIが、前に実行したコマンドを「実行していません」と言ってしまう不具合を直しました。自分のキーや借りたキーで Web検索が使えない不具合も直しました。新しく設定した自分のAPIキーは、/ai key share true にするまで人に貸さないようにしました（前からの設定はそのままです）。コマンドの結果が二重に出るのをなくし、キーが無い時の案内を今のつなぐ先に合わせました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "2.15.1",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.20.1-forge/callai-2.15.1.jar",
+          "fileName": "callai-2.15.1.jar",
+          "sha256": "c2a059cc0bc826677aecc4d79e556a621f14e166da3988d7bb02d8f8e1289a20",
+          "changelog": "AIが、前に実行したコマンドを「実行していません」と言ってしまう不具合を直しました。自分のキーや借りたキーで Web検索が使えない不具合も直しました。新しく設定した自分のAPIキーは、/ai key share true にするまで人に貸さないようにしました（前からの設定はそのままです）。コマンドの結果が二重に出るのをなくし、キーが無い時の案内を今のつなぐ先に合わせました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "2.15.1",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.18.2-forge/callai-2.15.1.jar",
+          "fileName": "callai-2.15.1.jar",
+          "sha256": "98f68c763a7b8d225bb0ca0f75cc70d0d299db25e0ecfe15ffbd6374868eb056",
+          "changelog": "AIが、前に実行したコマンドを「実行していません」と言ってしまう不具合を直しました。自分のキーや借りたキーで Web検索が使えない不具合も直しました。新しく設定した自分のAPIキーは、/ai key share true にするまで人に貸さないようにしました（前からの設定はそのままです）。コマンドの結果が二重に出るのをなくし、キーが無い時の案内を今のつなぐ先に合わせました。",
+          "released": "2026-12-23"
+        },
+        {
+          "version": "2.15.1",
+          "mc": "26.4",
+          "loader": "paper",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/26.4-paper/callai-paper-26.4-2.15.1.jar",
+          "fileName": "callai-paper-26.4-2.15.1.jar",
+          "sha256": "10a7f152630caaf1ad899ae76a8161bf298379ddcdf4142a0fefa30b268c7782",
+          "changelog": "AIが、前に実行したコマンドを「実行していません」と言ってしまう不具合を直しました。自分のキーや借りたキーで Web検索が使えない不具合も直しました。新しく設定した自分のAPIキーは、/ai key share true にするまで人に貸さないようにしました（前からの設定はそのままです）。コマンドの結果が二重に出るのをなくし、キーが無い時の案内を今のつなぐ先に合わせました。",
+          "released": "2026-12-23"
+        },
+        {
           "version": "2.15.0",
           "mc": "1.21.1",
           "loader": "neoforge",
@@ -3201,6 +3241,16 @@
       "name": "Call AI（旧 Gemini Tell）",
       "installable": false,
       "versions": [
+        {
+          "version": "2.15.1",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.20.1-forge/callai-2.15.1.jar",
+          "fileName": "callai-2.15.1.jar",
+          "sha256": "c2a059cc0bc826677aecc4d79e556a621f14e166da3988d7bb02d8f8e1289a20",
+          "changelog": "Gemini Tell は Call AI に名前が変わりました。更新すると古い jar は消えます。設定ファイルが新しくなるので、もう一度 /gemini key set でAPIキーを設定してください。",
+          "released": "2026-12-23"
+        },
         {
           "version": "2.15.0",
           "mc": "1.20.1",

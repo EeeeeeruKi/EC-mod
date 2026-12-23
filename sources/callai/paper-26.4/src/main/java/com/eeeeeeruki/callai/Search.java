@@ -100,7 +100,7 @@ public final class Search {
         String q = query == null ? "" : query.trim();
         if (q.length() > 300) q = q.substring(0, 300);
         if (q.isEmpty()) return CompletableFuture.completedFuture(result(false, "検索する言葉が空です。"));
-        if (!available()) return CompletableFuture.completedFuture(result(false, "このサーバーでは検索が使えません。"));
+        if (!available(apiKey)) return CompletableFuture.completedFuture(result(false, "このサーバーでは検索が使えません。"));
 
         JsonObject body = new JsonObject();
         body.addProperty("query", q);

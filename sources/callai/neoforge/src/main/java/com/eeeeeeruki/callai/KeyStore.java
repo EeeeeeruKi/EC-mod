@@ -34,7 +34,8 @@ public final class KeyStore {
         public String key = "";
         /** Gemini 以外のキー（claude / openai / search） */
         public Map<String, String> keys = new LinkedHashMap<>();
-        public boolean isPublic = true;
+        /** 人に貸すか。お金がかかることがあるので、自分で /ai key share true にするまでは貸さない */
+        public boolean isPublic = false;
         public String use = "";
     }
 

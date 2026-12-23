@@ -48,7 +48,7 @@ public final class ModelList {
 
     /** 候補の一覧（打った人のキーで取りに行く。足りなければデフォルトのキー） */
     static final List<String> CLAUDE_DEFAULTS = List.of(
-            "claude-haiku-5-5", "claude-haiku-4-5", "claude-sonnet-5-5", "claude-opus-5-5");
+            "claude-haiku-5-5", "claude-sonnet-5-6", "claude-opus-5-6", "claude-haiku-4-5", "claude-sonnet-5-5", "claude-opus-5-5");
 
     public static List<String> suggestions(CommandSourceStack src) {
         if (GeminiChat.useClaude()) return new ArrayList<>(CLAUDE_DEFAULTS);

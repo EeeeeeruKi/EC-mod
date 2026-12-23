@@ -132,7 +132,7 @@ final class Compact {
     }
 
     /** 前の要約と会話から、新しい要約を書いてもらいます */
-    static CompletableFuture<String> summarize(Backend backend, String previous, List<GeminiClient.Turn> turns) {
+    static CompletableFuture<String> summarize(Backend backend, String previous, List<GeminiClient.Turn> turns, String records) {
         StringBuilder sb = new StringBuilder();
         if (previous != null && !previous.isBlank()) {
             sb.append("【前の要約】\n").append(previous).append("\n\n");
@@ -141,6 +141,7 @@ final class Compact {
         for (GeminiClient.Turn t : turns) {
             sb.append(t.fromUser() ? "プレイヤー: " : "AI: ").append(t.text()).append("\n\n");
         }
+        if (!records.isEmpty()) sb.append("【AIが実際に実行したことの記録】\n").append(records).append("\n\n");
         sb.append("――――――\n").append(prompt());
         List<GeminiClient.Turn> one = List.of(new GeminiClient.Turn(true, sb.toString()));
         JsonObject body = GeminiClient.buildBody(system(), one, List.of(), "default", (JsonArray) null);
@@ -158,10 +159,14 @@ final class Compact {
     static CompletableFuture<String> run(GeminiChat.Session s, Backend main, int keepExchanges) {
         List<GeminiClient.Turn> snap;
         String previous;
+        String records;
+        int generation;
         synchronized (s) {
             if (s.compacting) return CompletableFuture.failedFuture(new GeminiClient.GeminiException("いま要約しているところです"));
             snap = new ArrayList<>(s.history);
             previous = s.summary;
+            records = String.join("\n", s.records);
+            generation = s.generation;
             if (snap.size() <= keepExchanges * 2) return CompletableFuture.completedFuture(null);
             s.compacting = true;
         }
@@ -169,13 +174,18 @@ final class Compact {
         List<GeminiClient.Turn> old = new ArrayList<>(snap.subList(0, cut));
         Backend b = backend(main);
         CallAI.LOGGER.info("[Call AI] 会話を要約しています（{}、{}件の発言）", b.model(), old.size());
-        return summarize(b, previous, old).whenComplete((summary, err) -> {
+        return summarize(b, previous, old, records).whenComplete((summary, err) -> {
             synchronized (s) {
                 s.compacting = false;
                 if (err != null) return;
                 // 要約している間に会話がリセットされていたら、何もしない
-                if (s.history.isEmpty() || s.history.peekFirst() != old.get(0)) return;
-                for (int i = 0; i < cut && !s.history.isEmpty(); i++) s.history.removeFirst();
+                if (s.generation != generation) return;
+                // 要約した発言だけを消す（要約している間に、上限で古い発言が先に消えていることもある）
+                while (!s.history.isEmpty()) {
+                    GeminiClient.Turn head = s.history.peekFirst();
+                    if (old.stream().noneMatch(o -> o == head)) break;
+                    s.history.removeFirst();
+                }
                 s.summary = summary;
             }
             CallAI.LOGGER.info("[Call AI] 会話を要約しました（{}字）", summary.length());

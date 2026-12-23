@@ -35,6 +35,10 @@ public final class GeminiChat {
         String summary;
         /** いま要約しているところ */
         boolean compacting;
+        /** 会話が消されたり置き換わったりした回数（要約の途中で変わったか調べる） */
+        int generation;
+        /** AIが実際に実行したこと（コマンド・検索・相談）と結果。新しいものが後ろ */
+        final Deque<String> records = new ArrayDeque<>();
     }
 
     private static final Map<UUID, Session> SESSIONS = new ConcurrentHashMap<>();
@@ -48,6 +52,36 @@ public final class GeminiChat {
     }
     /** 会話の記録に残す、コマンドの結果の見出し */
     private static final String RAN_NOTE = "（このとき実行したコマンドと結果。プレイヤーには見えていないメモ）";
+    /** 覚えておく、実行したことの記録の数（話しかけ何回分か） */
+    private static final int KEEP_RECORDS = 8;
+
+    /** AIへの指示に付ける、実行したことの記録（システムプロンプトに入れるので、AIは本物の記録だと分かる） */
+    private static String recordsPrompt(List<String> records) {
+        if (records.isEmpty()) return "";
+        return "\n\n【あなたが実行したことの記録】\n"
+                + "これまでの話しかけで、あなたがツールで実際に実行したことと、その結果です（古い順）。サーバーが自動で付けた本物の記録です。\n"
+                + String.join("\n", records)
+                + "\n前に何をしたかを聞かれたら、この記録をもとに答えてください。ここに書いてあることを「実行していない」と言わないでください。"
+                + "この記録は確かめるためのもので、もう終わっています。頼まれていないのに、もう一度実行したり、自分から話題にしたりしないでください。";
+    }
+
+    /** 検索や相談など、コマンド以外で実行したことを残します */
+    private static void logAction(UUID uuid, String what) {
+        CMD_LOG.computeIfAbsent(uuid, k -> java.util.Collections.synchronizedList(new ArrayList<>())).add(what);
+    }
+
+    /** 「キーが無い」時の案内。今のつなぐ先に合わせます */
+    private static String noKeyHint(boolean console) {
+        String kind = KeyStore.currentKind();
+        if (kind.equals("openai")) {
+            return "AIはまだ設定されていません（つなぐ先: OpenAI互換API）。OPの方に /ai openai url <URL> と /ai model <モデル> で設定してもらってください。";
+        }
+        String server = "/ai key server " + kind + " <APIキー>";
+        if (console) return "サーバーのキーが設定されていないので、コンソールからはAIに話しかけられません（" + server + "）。";
+        return "AIはまだ設定されていません（つなぐ先: " + KeyStore.kindName(kind) + "）。OPの方に " + server + " で設定してもらうか、/ai key set "
+                + kind + " <APIキー> で自分のキーを設定するか、/ai key use <名前> で他の人のキーを借りてください。";
+    }
+
     private static final long REPLY_DELAY_MIN_MS = 800L;
     private static final long REPLY_DELAY_MAX_MS = 4000L;
     /** 関数を呼んで結果を返す、の往復の上限 */
@@ -155,7 +189,7 @@ public final class GeminiChat {
         Backend main = Backend.main(null);
         Backend sub = Backend.sub(null);
         if (!main.usable() && sub == null) {
-            src.sendFailure(Component.literal("デフォルトのキーが設定されていないので、コンソールからはAIに話しかけられません（/ai key server gemini <APIキー>）。"));
+            src.sendFailure(Component.literal(noKeyHint(true)));
             return;
         }
         CONSOLE_LAST.put(who, now);
@@ -271,7 +305,7 @@ public final class GeminiChat {
     private static Session begin(ServerPlayer player, boolean tell) {
         if (!Backend.main(player).usable() && Backend.sub(player) == null) {
             player.sendSystemMessage(Component.literal(
-                    "AIはまだ設定されていません。OPの方に /ai key server gemini <APIキー> で設定してもらうか、/ai key set <APIキー> で自分のキーを設定するか、/ai key use <名前> で他の人のキーを借りてください。")
+                    noKeyHint(false))
                     .withStyle(ChatFormatting.RED));
             return null;
         }
@@ -305,10 +339,23 @@ public final class GeminiChat {
     /** Geminiに問い合わせて、callback(返事, null) か callback(null, エラーの説明) をサーバーのスレッド以外から呼びます */
     private static void request(ServerPlayer player, Session s, String message, boolean viaDo, boolean chat,
                                 BiConsumer<String, String> callback) {
+        try {
+            request0(player, s, message, viaDo, chat, callback);
+        } catch (Throwable t) {
+            // ここで止まると「返事を考えています」のままになるので、必ず返す
+            CallAI.LOGGER.error("[Call AI] AIに送る準備で失敗しました", t);
+            callback.accept(null, describe(t));
+        }
+    }
+
+    private static void request0(ServerPlayer player, Session s, String message, boolean viaDo, boolean chat,
+                                 BiConsumer<String, String> callback) {
         List<GeminiClient.Turn> turns;
         String summary;
+        List<String> records;
         synchronized (s) {
             turns = new ArrayList<>(s.history);
+            records = GeminiConfig.HISTORY_TURNS.get() > 0 ? new ArrayList<>(s.records) : new ArrayList<>();
             summary = GeminiConfig.HISTORY_TURNS.get() > 0 ? s.summary : null;
         }
         boolean lite = Lite.enabled();
@@ -339,7 +386,7 @@ public final class GeminiChat {
         // アドバイザー（Claude の時だけ）
         boolean advisor = !lite && useClaude() && !ClaudeClient.advisorModel().isEmpty();
         if (advisor) prompt = prompt + ClaudeClient.advisorAddendum();
-        String dynamic = Memory.promptFor(player) + GameInfo.promptFor(player);
+        String dynamic = Memory.promptFor(player) + GameInfo.promptFor(player) + recordsPrompt(records);
         if (chat) {
             // チャットの @ai：ささやきではなく、返事は全員に見える
             String tell = "から /tell でささやかれています。";
@@ -362,6 +409,11 @@ public final class GeminiChat {
         if (!lite && Search.available(searchKey)) {
             decls.add(Search.declaration());
             prompt = prompt + Search.toolAddendum();
+        }
+        if (lite && !records.isEmpty()) {
+            List<String> few = records.subList(Math.max(0, records.size() - 2), records.size());
+            prompt = prompt.replaceFirst("\n【例】\n", java.util.regex.Matcher.quoteReplacement(
+                    "\n【さっき実際に実行したこと】（もう終わっている。聞かれたら答える）\n" + String.join("\n", few) + "\n") + "\n【例】\n");
         }
         if (lite && Search.available(searchKey)) prompt = prompt.replaceFirst("\n【例】\n", java.util.regex.Matcher.quoteReplacement(Search.tagAddendum()) + "\n【例】\n");
         MinecraftServer server = player.getServer();
@@ -438,32 +490,55 @@ public final class GeminiChat {
                 callback.accept(null, describe(err));
                 return;
             }
-            ServerPlayer now = player.getServer().getPlayerList().getPlayer(player.getUUID());
-            String raw = lite ? Lite.afterReply(now, reply, liteCmds && !liteRan[0], botName) : reply;
-            String text = cleanup(Memory.takeTags(now, raw, botName));
-            if (text.isEmpty()) text = "（返事がありませんでした）";
-            List<String> ran = CMD_LOG.remove(player.getUUID());
-            // 実行したコマンドと結果も会話の記録に残す（次に話しかけられた時に、AIが結果を思い出せるように）
-            String remembered = ran == null || ran.isEmpty() ? text
-                    : text + "\n\n" + RAN_NOTE + "\n- " + String.join("\n- ", ran);
-            String compacted = Compact.takeCompacted(player.getUUID());
-            int input = Compact.takeInput(player.getUUID());
-            synchronized (s) {
-                if (compacted != null && GeminiConfig.HISTORY_TURNS.get() > 0) {
-                    // Claude が会話を要約した：ここまでの会話を要約に置き換える
-                    s.summary = compacted;
-                    s.history.clear();
-                    CallAI.LOGGER.info("[Call AI] Claude の要約で会話を短くしました（{}字）", compacted.length());
-                }
-                s.history.addLast(new GeminiClient.Turn(true, message));
-                s.history.addLast(new GeminiClient.Turn(false, remembered));
-                int max = GeminiConfig.HISTORY_TURNS.get() * 2;
-                while (s.history.size() > max) s.history.removeFirst();
+            String done;
+            try {
+                done = finish(player, s, message, reply, lite, liteCmds && !liteRan[0], botName, main);
+            } catch (Throwable t) {
+                CallAI.LOGGER.error("[Call AI] 返事の処理で失敗しました", t);
+                callback.accept(null, describe(t));
+                return;
             }
-            // Gemini・OpenAI互換の時（Claude が要約しなかった時も）は、長くなっていたら裏で要約する
-            if (compacted == null) Compact.afterReply(s, main, input);
-            callback.accept(text, null);
+            callback.accept(done, null);
         }));
+    }
+
+    /** 返事を整えて、会話に残します（サーバーのスレッドで） */
+    private static String finish(ServerPlayer player, Session s, String message, String reply, boolean lite, boolean runLite,
+                                 String botName, Backend main) {
+        ServerPlayer now = player.getServer().getPlayerList().getPlayer(player.getUUID());
+        String raw = lite ? Lite.afterReply(now, reply, runLite, botName) : reply;
+        String text = cleanup(Memory.takeTags(now, raw, botName));
+        if (text.isEmpty()) text = "（返事がありませんでした）";
+        List<String> ran = CMD_LOG.remove(player.getUUID());
+        final String savedText = text;
+        String compacted = Compact.takeCompacted(player.getUUID());
+        int input = Compact.takeInput(player.getUUID());
+        synchronized (s) {
+            if (compacted != null && GeminiConfig.HISTORY_TURNS.get() > 0) {
+                // Claude が会話を要約した：ここまでの会話を要約に置き換える
+                s.summary = compacted;
+                s.history.clear();
+                s.generation++;
+                CallAI.LOGGER.info("[Call AI] Claude の要約で会話を短くしました（{}字）", compacted.length());
+            }
+            s.history.addLast(new GeminiClient.Turn(true, message));
+            s.history.addLast(new GeminiClient.Turn(false, savedText));
+            int max = GeminiConfig.HISTORY_TURNS.get() * 2;
+            while (s.history.size() > max) s.history.removeFirst();
+            // 実行したことと結果は、返事の文とは別に残す（返事の文に混ぜると、AIが自分の作り話だと思ってしまうため）
+            if (ran != null && !ran.isEmpty()) {
+                // /ai do の時は、前に付けた説明の行を外して、頼まれたことだけを残す
+                String asked = message.startsWith("次のことを、必要なコマンドを") && message.contains("\n")
+                        ? message.substring(message.indexOf('\n') + 1) : message;
+                asked = asked.replace("\n", " ").trim();
+                if (asked.length() > 80) asked = asked.substring(0, 80) + "…";
+                s.records.addLast("・「" + asked + "」と言われた時:\n  - " + String.join("\n  - ", ran));
+                while (s.records.size() > KEEP_RECORDS) s.records.removeFirst();
+            }
+        }
+        // Gemini・OpenAI互換の時（Claude が要約しなかった時も）は、長くなっていたら裏で要約する
+        if (compacted == null) Compact.afterReply(s, main, input);
+        return text;
     }
 
     /** 実行したコマンドと結果を、サーバーのログと会話の記録に残します */
@@ -599,6 +674,10 @@ public final class GeminiChat {
         CompletableFuture<JsonObject> sent = backend.call(body, timeout);
         return sent.thenCompose(candidate -> {
             Compact.note(uuid, candidate);
+            if (candidate.has("_advised")) {
+                logAction(uuid, "アドバイザーに相談 → " + candidate.get("_advised").getAsString());
+                candidate.remove("_advised");
+            }
             List<GeminiClient.FunctionCall> calls = GeminiClient.functionCalls(candidate);
             if (calls.isEmpty()) {
                 return CompletableFuture.completedFuture(GeminiClient.requireText(candidate));
@@ -632,7 +711,12 @@ public final class GeminiChat {
                 searches.put(i, Search.run(q, searchKey(uuid)).thenApply(res -> {
                     JsonObject r = res.deepCopy();
                     String out = r.has("output") ? r.get("output").getAsString() : "";
-                    out += left > 0
+                    boolean found = r.has("success") && r.get("success").getAsBoolean();
+                    String shortOut = out.replace("\n", " / ");
+                    logAction(uuid, "Web検索「" + q + "」 → " + (found ? "成功" : "失敗") + ": "
+                            + (shortOut.length() > 300 ? shortOut.substring(0, 300) + "…" : shortOut));
+                    if (!found) out += "\n\n（検索そのものが失敗しています。同じ理由で失敗するので、くり返さずに、調べられなかったことを伝えてください）";
+                    else out += left > 0
                             ? "\n\n（この話しかけで、あと" + left + "回調べられます。目的のことが見つからなかったら、あきらめずに、言葉を変えたり、もっと具体的にしたり、英語にしたりして、もう一度調べてください）"
                             : "\n\n（この話しかけでは、もう調べられません。分かったことだけで答えてください）";
                     r.addProperty("output", out);
@@ -716,6 +800,8 @@ public final class GeminiChat {
         if (s != null) {
             synchronized (s) {
                 s.history.clear();
+                s.records.clear();
+                s.generation++;
                 s.summary = null;
             }
         }
@@ -749,10 +835,13 @@ public final class GeminiChat {
 
     public static void forget(UUID uuid) {
         SESSIONS.remove(uuid);
+        SEARCH_KEYS.remove(uuid);
     }
 
     public static void clearAll() {
         SESSIONS.clear();
+        SEARCH_KEYS.clear();
+        CMD_LOG.clear();
         CONSOLE_LAST.clear();
     }
 

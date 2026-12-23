@@ -31,7 +31,7 @@ public final class ClaudeClient {
     public static final String ADVISOR_BETA = "advisor-tool-2026-03-01";
     /** /ai advisor の候補 */
     public static final java.util.List<String> ADVISOR_SUGGESTIONS = java.util.List.of(
-            "off", "claude-opus-5-5", "claude-sonnet-5-5", "claude-opus-4-8", "claude-fable-5-1");
+            "off", "claude-opus-5-6", "claude-opus-5-5", "claude-sonnet-5-5", "claude-opus-4-8", "claude-fable-5-1");
 
     /** アドバイザーのモデル。使わないなら空文字 */
     public static String advisorModel() {
@@ -337,6 +337,7 @@ public final class ClaudeClient {
         StringBuilder text = new StringBuilder();
         boolean tools = false;
         String compacted = null;
+        String advised = null;
         for (JsonElement be : content) {
             if (!be.isJsonObject()) continue;
             JsonObject b = be.getAsJsonObject();
@@ -355,6 +356,10 @@ public final class ClaudeClient {
             } else if (type.equals("server_tool_use") || type.equals("advisor_tool_result")) {
                 // アドバイザーの記録も、そのまま送り返す
                 tools = true;
+                if (type.equals("advisor_tool_result")) {
+                    boolean failed = b.has("content") && b.get("content").isJsonObject() && b.getAsJsonObject("content").has("error_code");
+                    advised = failed ? "失敗" : "成功";
+                }
             } else if (type.equals("compaction")) {
                 // 会話の圧縮（純正の機能）：要約を拾う。この話しかけの続きでは、この記録を送り返す
                 tools = true;
@@ -381,6 +386,7 @@ public final class ClaudeClient {
         JsonObject candidate = new JsonObject();
         candidate.add("content", c);
         if (compacted != null && !compacted.isEmpty()) candidate.addProperty("_compacted", compacted);
+        if (advised != null) candidate.addProperty("_advised", advised);
         if (json.has("usage") && json.get("usage").isJsonObject()) {
             JsonObject u = json.getAsJsonObject("usage");
             candidate.addProperty("_inputTokens", num(u, "input_tokens") + num(u, "cache_read_input_tokens")
