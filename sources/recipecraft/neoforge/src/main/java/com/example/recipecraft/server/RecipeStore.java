@@ -360,7 +360,7 @@ public final class RecipeStore {
         return AutoIds.remap(server, data);
     }
 
-    /** RecipeCraft で変えた・作ったレシピとして、いま当たっているか。 */
+    /** RecipeCrafter で変えた・作ったレシピとして、いま当たっているか。 */
     public static boolean isEdited(ResourceLocation id) {
         return APPLIED.containsKey(id);
     }
@@ -498,7 +498,7 @@ public final class RecipeStore {
         }
     }
 
-    /** 「RecipeCraftによるレシピ」の印を送る数（1回分）。 */
+    /** 「RecipeCrafterによるレシピ」の印を送る数（1回分）。 */
     private static final int MARKS_BATCH = 2000;
 
     /** 参加したとき・/reload のとき: 変えたレシピのIDを全部送る。 */

@@ -3,7 +3,9 @@ package com.example.recipecraft.client;
 import com.example.recipecraft.RecipeCraft;
 import com.example.recipecraft.network.ActionPacket;
 import com.example.recipecraft.network.ResultPacket;
+import com.example.recipecraft.server.ServerActions;
 import com.example.recipecraft.util.BackupCodec;
+import com.example.recipecraft.util.KubeScript;
 import net.neoforged.neoforge.network.PacketDistributor;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -15,6 +17,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
@@ -160,7 +163,10 @@ public class BackupScreen extends Screen {
             addRenderableWidget(Button.builder(tr("gui.recipecraft.backup_create"), b -> {
                 send(ActionPacket.Action.BACKUP_CREATE, "create", "");
                 setStatus(tr("msg.recipecraft.sending"), COLOR_INFO);
-            }).tooltip(Tooltip.create(tr("gui.recipecraft.backup_create_hint"))).bounds(x + 24, by, w - 48, 20).build());
+            }).tooltip(Tooltip.create(tr("gui.recipecraft.backup_create_hint"))).bounds(x + 24, by, w / 2 - 26, 20).build());
+            addRenderableWidget(Button.builder(tr("gui.recipecraft.kubejs_export"), b -> exportKubeJs())
+                    .tooltip(Tooltip.create(tr("gui.recipecraft.kubejs_export_hint")))
+                    .bounds(x + w / 2 + 2, by, w - w / 2 - 26, 20).build());
         }
         addRenderableWidget(Button.builder(tr("gui.recipecraft.backup_import_code"), b -> importClipboard())
                 .tooltip(Tooltip.create(tr("gui.recipecraft.backup_import_code_hint")))
@@ -274,6 +280,13 @@ public class BackupScreen extends Screen {
         setStatus(tr("msg.recipecraft.sending"), COLOR_INFO);
     }
 
+    /** 今の編集内容を KubeJS のスクリプトにする。 */
+    private void exportKubeJs() {
+        exportBuffer = null;
+        send(ActionPacket.Action.BACKUP_EXPORT, ServerActions.CURRENT, "kubejs");
+        setStatus(tr("msg.recipecraft.sending"), COLOR_INFO);
+    }
+
     private void importFile(Path path) {
         try {
             importText(Files.readString(path, StandardCharsets.UTF_8));
@@ -318,7 +331,11 @@ public class BackupScreen extends Screen {
     private void receiveExport(ResultPacket packet) {
         if (!packet.ok()) {
             exportBuffer = null;
-            setStatus(tr(packet.messageKey()), COLOR_ERROR);
+            // 古い版のサーバーは「今の編集内容」を知らないので、番号のまちがいとして返してくる
+            boolean old = ServerActions.CURRENT.equals(packet.id().getPath())
+                    && "msg.recipecraft.backup_not_found".equals(packet.messageKey());
+            setStatus(old ? tr("msg.recipecraft.kubejs_old_server")
+                    : Component.translatable(packet.messageKey(), packet.detail()), COLOR_ERROR);
             return;
         }
         int index;
@@ -349,6 +366,23 @@ public class BackupScreen extends Screen {
             setStatus(Component.translatable("msg.recipecraft.backup_copied", code.length()), COLOR_OK);
             return;
         }
+        if ("kubejs".equals(packet.messageKey())) {
+            try {
+                KubeScript.Result script = KubeScript.write(BackupCodec.decodeJson(code), worldLabel(),
+                        java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")),
+                        I18n::get);
+                String name = writeNewFile("recipecrafter_export", ".js", script.text()).getFileName().toString();
+                setStatus(script.manual() == 0
+                        ? Component.translatable("msg.recipecraft.kubejs_exported", name, script.count())
+                        : Component.translatable("msg.recipecraft.kubejs_exported_manual", name, script.count(), script.manual()),
+                        COLOR_OK);
+            } catch (Exception e) {
+                RecipeCraft.LOGGER.error("Could not write the KubeJS script", e);
+                setStatus(Component.translatable("msg.recipecraft.backup_write_failed", String.valueOf(e.getMessage())),
+                        COLOR_ERROR);
+            }
+            return;
+        }
         try {
             Path file = writeExportFile(BackupCodec.decode(code));
             setStatus(Component.translatable("msg.recipecraft.backup_exported", file.getFileName().toString()), COLOR_OK);
@@ -364,14 +398,19 @@ public class BackupScreen extends Screen {
     }
 
     private static Path writeExportFile(BackupCodec.Snapshot snapshot) throws IOException {
+        String base = sanitize(worldLabel() + "_" + (snapshot.name().isBlank() ? "backup" : snapshot.name()));
+        return writeNewFile(base, ".json", BackupCodec.pretty(snapshot));
+    }
+
+    /** 同じ名前のファイルがあれば、番号を付けて別のファイルにする。 */
+    private static Path writeNewFile(String base, String ext, String text) throws IOException {
         Path dir = exportDir();
         Files.createDirectories(dir);
-        String base = sanitize(worldLabel() + "_" + (snapshot.name().isBlank() ? "backup" : snapshot.name()));
-        Path file = dir.resolve(base + ".json");
+        Path file = dir.resolve(base + ext);
         for (int n = 2; Files.exists(file); n++) {
-            file = dir.resolve(base + "_" + n + ".json");
+            file = dir.resolve(base + "_" + n + ext);
         }
-        Files.writeString(file, BackupCodec.pretty(snapshot), StandardCharsets.UTF_8);
+        Files.writeString(file, text, StandardCharsets.UTF_8);
         return file;
     }
 

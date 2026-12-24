@@ -14,7 +14,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 import java.util.List;
 
 /**
- * サーバー → クライアント。RecipeCraft で変えたレシピのID（JEI / EMI に「RecipeCraftによるレシピ」と出すため）。
+ * サーバー → クライアント。RecipeCrafter で変えたレシピのID（JEI / EMI に「RecipeCrafterによるレシピ」と出すため）。
  * 無くてもよい（optional）パケットなので、これを知らない古い版ともそのまま接続できる。
  */
 public record MarksPacket(boolean clear, List<ResourceLocation> on, List<ResourceLocation> off) implements CustomPacketPayload {

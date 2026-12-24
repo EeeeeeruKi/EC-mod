@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.function.Supplier;
 
 /**
- * サーバー → クライアント。RecipeCraft で変えたレシピのID（JEI / EMI に「RecipeCraftによるレシピ」と出すため）。
+ * サーバー → クライアント。RecipeCrafter で変えたレシピのID（JEI / EMI に「RecipeCrafterによるレシピ」と出すため）。
  * 別のチャンネルで送るので、これを知らない古い版ともそのまま接続できる（通信番号も変わらない）。
  */
 public record MarksPacket(boolean clear, List<ResourceLocation> on, List<ResourceLocation> off) {

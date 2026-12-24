@@ -1,11 +1,11 @@
-# RecipeCraft
+# RecipeCrafter
 
 Minecraft 1.21.1 / NeoForge 21.1 用（Forge 1.20.1 版の移植）。ゲーム内GUIでレシピを編集できるmod。
 
 ## ビルド
 
 ```
-.\gradlew build          # build/libs/recipecraft-<版>.jar ができる
+.\gradlew build          # build/libs/recipecrafter-<版>.jar ができる
 .\gradlew runClient      # 開発用クライアント
 .\gradlew runServer      # 開発用サーバー
 ```
@@ -53,7 +53,7 @@ Java 26 などが入っている場合は、`gradle.properties` に `org.gradle.
 - アイテム一覧はホイール・ドラッグ・右端のバーでスクロールできる
 - レシピ一覧に出るのは先頭の1000件まで（それより多いときは検索で絞る）。レシピがとても多いときは、開いてすぐは「レシピの一覧を作っています…」と出て、少しずつ用意する
 
-### 金床レシピ（RecipeCraft 独自）
+### 金床レシピ（RecipeCrafter 独自）
 
 バニラの金床にはレシピの仕組みがないので、`recipecraft:anvil` という独自のレシピ種類を追加している。
 
@@ -124,15 +124,24 @@ Java 26 などが入っている場合は、`gradle.properties` に `org.gradle.
 - 取り込むと、そのワールドの新しいバックアップになる。そのあと「読み込む」→「反映する」で反映
 - 持ち込み先に無いmodのレシピは、取り込み時に件数を知らせる（反映時には飛ばされる）
 
-## JEI / EMI の「RecipeCraftによるレシピ」
+### KubeJS のスクリプトに書き出す
+- 「KubeJSに書き出す」: 今の編集内容（「一旦保存」した分も含む）を、ゲームフォルダ/recipecraft/exports/recipecrafter_export.js に書き出す（KubeJS が入っていなくても書き出せる）
+- できたファイルを `kubejs/server_scripts` に入れて `/reload` すると、KubeJS だけで同じレシピになる。書き出しただけでは何も変わらない
+  - 前に書き出したファイルを入れていたら、先に消す（同じIDのレシピが2つになるため）
+  - 編集が残っている間は RecipeCrafter の編集が優先される。KubeJS に移し終わったら、RecipeCrafter のほうは「元に戻す」でよい
+  - 金床レシピ（`recipecraft:anvil`）は、スクリプトにしても RecipeCrafter が必要
+- ほかのスクリプトが `event.shapeless(...)` などで足したレシピは、別のスクリプトからは変えられない。ファイルの最後に、元のスクリプトの直し方をコメントで書く
+- サーバー側にも 26.12.24.1 以降が必要
 
-RecipeCraft で変えた・作ったレシピは、JEI / EMI の完成品にカーソルを合わせると「RecipeCraftによるレシピ」と表示される。
+## JEI / EMI の「RecipeCrafterによるレシピ」
+
+RecipeCrafter で変えた・作ったレシピは、JEI / EMI の完成品にカーソルを合わせると「RecipeCrafterによるレシピ」と表示される。
 サーバーとクライアントの両方が 26.12.24 以降のときに出る（片方が古くても、接続や編集はこれまでどおりできる）。
 
 ## KubeJS と一緒に使う
 
 - KubeJS のスクリプトで足した・変えたレシピも、いまゲーム内で使われている中身で開ける
   - KubeJS だけの機能（材料の耐久を減らす、完成品を変えるなど）を使っているレシピは JSON モードで開く。そのまま保存すれば機能も残る
-- スクリプトで `.id()` を付けていないレシピは、読み込むたびに ID の番号が入れ替わる。RecipeCraft は元のレシピの中身も覚えておき、同じ中身のレシピに編集を当て直す
+- スクリプトで `.id()` を付けていないレシピは、読み込むたびに ID の番号が入れ替わる。RecipeCrafter は元のレシピの中身も覚えておき、同じ中身のレシピに編集を当て直す
   - 元のレシピがスクリプトから無くなった編集は、消さずに `overrides.json` の `missing` に残しておき、同じ中身のレシピが戻ったらまた当てる
-- 同じレシピを両方で変えたときは、RecipeCraft の編集が優先される。KubeJS で消したレシピも、RecipeCraft で保存すると復活する
+- 同じレシピを両方で変えたときは、RecipeCrafter の編集が優先される。KubeJS で消したレシピも、RecipeCrafter で保存すると復活する

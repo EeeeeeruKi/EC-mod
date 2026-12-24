@@ -17,7 +17,7 @@ repositories {
 }
 
 base {
-    archivesName = mod_id
+    archivesName = "recipecrafter" // jar の名前だけ。MOD ID は recipecraft のまま
 }
 
 // Minecraft 1.21.1 は Java 21

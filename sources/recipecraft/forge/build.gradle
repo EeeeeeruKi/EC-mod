@@ -9,7 +9,7 @@ version = mod_version
 group = mod_group_id
 
 base {
-    archivesName = mod_id
+    archivesName = "recipecrafter" // jar の名前だけ。MOD ID は recipecraft のまま
 }
 
 // ビルドは Java 21 で行い、出力は Java 17 向けのバイトコード（Minecraft 1.20.1 の要求）にする

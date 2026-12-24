@@ -17,7 +17,7 @@ import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.level.Level;
 
 /**
- * 金床レシピ（RecipeCraft 独自）。
+ * 金床レシピ（RecipeCrafter 独自）。
  * <pre>
  * {
  *   "type": "recipecraft:anvil",

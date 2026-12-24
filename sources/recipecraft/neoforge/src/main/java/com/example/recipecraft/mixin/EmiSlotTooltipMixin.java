@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.List;
 
-/** EMI の完成品のツールチップに、RecipeCraft で変えた・作ったレシピなら「RecipeCraftによるレシピ」を足す。 */
+/** EMI の完成品のツールチップに、RecipeCrafter で変えた・作ったレシピなら「RecipeCrafterによるレシピ」を足す。 */
 @Pseudo
 @Mixin(targets = "dev.emi.emi.api.widget.SlotWidget", remap = false)
 public abstract class EmiSlotTooltipMixin {

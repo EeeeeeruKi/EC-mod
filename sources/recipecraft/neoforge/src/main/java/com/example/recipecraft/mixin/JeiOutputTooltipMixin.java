@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.List;
 
 /**
- * JEI の完成品のツールチップ（「○○によるレシピ」を出している所）に、RecipeCraft で変えたレシピなら1行足す。
+ * JEI の完成品のツールチップ（「○○によるレシピ」を出している所）に、RecipeCrafter で変えたレシピなら1行足す。
  * JEI は「レシピIDの名前空間」しか見ないので、minecraft:stick のような元のIDのまま変えたレシピには何も出ないため。
  * JEI の作りが変わって見つからなければ、何もしない（require = 0）。
  */

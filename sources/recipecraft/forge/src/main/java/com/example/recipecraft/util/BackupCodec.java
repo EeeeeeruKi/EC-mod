@@ -126,7 +126,11 @@ public final class BackupCodec {
 
     /** コード用（縮めて Base64 にしたもの）。 */
     public static String encode(Snapshot s) {
-        byte[] raw = COMPACT.toJson(toJson(s)).getBytes(StandardCharsets.UTF_8);
+        return encode(toJson(s));
+    }
+
+    public static String encode(JsonObject root) {
+        byte[] raw = COMPACT.toJson(root).getBytes(StandardCharsets.UTF_8);
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         try (GZIPOutputStream gzip = new GZIPOutputStream(bytes)) {
             gzip.write(raw);
@@ -138,12 +142,16 @@ public final class BackupCodec {
 
     /** コードでもJSON（ファイルの中身）でも読める。読めなければ RuntimeException。 */
     public static Snapshot decode(String text) {
+        return fromJson(decodeJson(text));
+    }
+
+    public static JsonObject decodeJson(String text) {
         String t = text == null ? "" : text.trim();
         if (t.startsWith("﻿")) {
             t = t.substring(1).trim();
         }
         if (t.startsWith("{")) {
-            return fromJson(JsonParser.parseString(t).getAsJsonObject());
+            return JsonParser.parseString(t).getAsJsonObject();
         }
         if (t.startsWith(PREFIX)) {
             t = t.substring(PREFIX.length());
@@ -160,7 +168,7 @@ public final class BackupCodec {
                     throw new IllegalArgumentException("Backup is too large");
                 }
             }
-            return fromJson(JsonParser.parseString(out.toString(StandardCharsets.UTF_8)).getAsJsonObject());
+            return JsonParser.parseString(out.toString(StandardCharsets.UTF_8)).getAsJsonObject();
         } catch (IOException e) {
             throw new IllegalArgumentException(e.getMessage(), e);
         }

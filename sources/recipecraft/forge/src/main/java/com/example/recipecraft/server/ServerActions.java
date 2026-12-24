@@ -15,6 +15,7 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraftforge.network.PacketDistributor;
 
 import com.example.recipecraft.util.BackupCodec;
+import com.example.recipecraft.util.KubeScript;
 import com.google.gson.JsonArray;
 
 import java.io.IOException;
@@ -160,13 +161,60 @@ public final class ServerActions {
 
     /** バックアップをコードにしてクライアントへ送る（大きいときは分けて送る）。json は "file" か "code"。 */
     private static void backupExport(ServerPlayer player, ActionPacket packet, MinecraftServer server) {
+        if (CURRENT.equals(packet.id().getPath())) {
+            exportCurrent(player, packet, server);
+            return;
+        }
         Optional<BackupCodec.Snapshot> snapshot = RecipeBackups.read(server, slotOf(packet.id()));
         if (snapshot.isEmpty()) {
             reply(player, packet, false, "msg.recipecraft.backup_not_found", "", "");
             return;
         }
         String mode = "code".equals(packet.json()) ? "code" : "file";
-        List<String> parts = BackupCodec.split(BackupCodec.encode(snapshot.get()), EXPORT_PART_CHARS);
+        sendExport(player, packet, mode, BackupCodec.encode(snapshot.get()));
+    }
+
+    /** BACKUP_EXPORT の id がこれなら、バックアップではなく今の編集内容。古い版のサーバーは「見つかりません」を返す。 */
+    public static final String CURRENT = "current";
+
+    /** 今の編集内容（反映待ちも含む）を、KubeJS のスクリプトを作るのに要る情報と一緒に送る。スクリプトにするのはクライアント。 */
+    private static void exportCurrent(ServerPlayer player, ActionPacket packet, MinecraftServer server) {
+        RecipeStore.Data data;
+        try {
+            data = currentState(server);
+        } catch (IOException e) {
+            RecipeCraft.LOGGER.error("Failed to read recipe edits", e);
+            reply(player, packet, false, "msg.recipecraft.invalid", String.valueOf(e.getMessage()), "");
+            return;
+        }
+        if (data.overrides.isEmpty() && data.removed.isEmpty()) {
+            reply(player, packet, false, "msg.recipecraft.kubejs_nothing", "", "");
+            return;
+        }
+        JsonObject root = BackupCodec.toJson(new BackupCodec.Snapshot("", System.currentTimeMillis(),
+                data.overrides, data.removed, Map.of()));
+        JsonObject scripted = new JsonObject();
+        JsonArray changed = new JsonArray();
+        for (ResourceLocation id : data.ids()) {
+            Recipe<?> original = RecipeStore.original(server, id);
+            if (original == null) {
+                continue; // 新規作成したレシピ
+            }
+            Optional<JsonObject> file = RecipeStore.readOriginal(server, id);
+            if (file.isEmpty()) {
+                JsonObject content = CurrentRecipe.content(server, id, original);
+                scripted.add(id.toString(), content == null ? new JsonObject() : content);
+            } else if (!CurrentRecipe.json(server, id, original).equals(file)) {
+                changed.add(id.toString());
+            }
+        }
+        root.add(KubeScript.SCRIPTED, scripted);
+        root.add(KubeScript.CHANGED, changed);
+        sendExport(player, packet, "kubejs", BackupCodec.encode(root));
+    }
+
+    private static void sendExport(ServerPlayer player, ActionPacket packet, String mode, String code) {
+        List<String> parts = BackupCodec.split(code, EXPORT_PART_CHARS);
         for (int i = 0; i < parts.size(); i++) {
             sendResult(player, new ResultPacket(ActionPacket.Action.BACKUP_EXPORT, packet.id(), true, mode,
                     i + "/" + parts.size(), parts.get(i)));

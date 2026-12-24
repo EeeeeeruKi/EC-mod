@@ -15,8 +15,8 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 /**
- * RecipeCraft で変えたレシピのIDの一覧（サーバーから届く）。
- * JEI / EMI の完成品のツールチップに「RecipeCraftによるレシピ」と出すために使う（{@code mixin} パッケージから呼ばれる）。
+ * RecipeCrafter で変えたレシピのIDの一覧（サーバーから届く）。
+ * JEI / EMI の完成品のツールチップに「RecipeCrafterによるレシピ」と出すために使う（{@code mixin} パッケージから呼ばれる）。
  */
 public final class RecipeMarks {
     private static final Set<ResourceLocation> EDITED = new HashSet<>();
@@ -53,7 +53,7 @@ public final class RecipeMarks {
 
     public static Component label() {
         return Component.translatable("gui.recipecraft.recipe_by",
-                Component.literal("RecipeCraft").withStyle(ChatFormatting.BLUE, ChatFormatting.ITALIC))
+                Component.literal("RecipeCrafter").withStyle(ChatFormatting.BLUE, ChatFormatting.ITALIC))
                 .withStyle(ChatFormatting.GRAY);
     }
 

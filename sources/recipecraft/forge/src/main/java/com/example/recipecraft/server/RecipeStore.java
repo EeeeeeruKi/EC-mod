@@ -271,9 +271,18 @@ public final class RecipeStore {
         });
     }
 
+    /** JSONからレシピを作る。形が不正なときや、条件に合わなくて中身が無いとき（forge:conditional など）は例外。 */
+    private static Recipe<?> parse(ResourceLocation id, JsonObject json) {
+        Recipe<?> recipe = RecipeManager.fromJson(id, json, ICondition.IContext.EMPTY);
+        if (recipe == null) {
+            throw new IllegalArgumentException("recipe conditions are not met");
+        }
+        return recipe;
+    }
+
     /** JSONを検証する。不正なら例外を投げる。 */
     public static void validate(ResourceLocation id, JsonObject json) {
-        RecipeManager.fromJson(id, json, ICondition.IContext.EMPTY);
+        parse(id, json);
     }
 
 
@@ -325,7 +334,7 @@ public final class RecipeStore {
         return AutoIds.remap(server, data);
     }
 
-    /** RecipeCraft で変えた・作ったレシピとして、いま当たっているか。 */
+    /** RecipeCrafter で変えた・作ったレシピとして、いま当たっているか。 */
     public static boolean isEdited(ResourceLocation id) {
         return APPLIED.containsKey(id);
     }
@@ -413,7 +422,7 @@ public final class RecipeStore {
                 continue;
             }
             try {
-                Recipe<?> recipe = RecipeManager.fromJson(id, e.getValue(), ICondition.IContext.EMPTY);
+                Recipe<?> recipe = parse(id, e.getValue());
                 result.put(id, recipe);
                 APPLIED.put(id, recipe);
             } catch (Exception ex) {
@@ -462,7 +471,7 @@ public final class RecipeStore {
         }
     }
 
-    /** 「RecipeCraftによるレシピ」の印を送る数（1回分）。 */
+    /** 「RecipeCrafterによるレシピ」の印を送る数（1回分）。 */
     private static final int MARKS_BATCH = 2000;
 
     /** 参加したとき・/reload のとき: 変えたレシピのIDを全部送る。 */

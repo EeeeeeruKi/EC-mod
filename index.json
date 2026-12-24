@@ -2114,9 +2114,29 @@
       ]
     },
     "recipecraft": {
-      "name": "RecipeCraft",
+      "name": "RecipeCrafter",
       "summary": "ゲームの中でレシピをGUIで作り変えられるMOD。データパックやJSONを書かずに、作業台に材料を置く感覚でレシピを編集・追加・削除できます。",
       "versions": [
+        {
+          "version": "26.12.24.1",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/recipecraft/1.21.1-neoforge/recipecrafter-26.12.24.1.jar",
+          "fileName": "recipecrafter-26.12.24.1.jar",
+          "sha256": "faaed3ae0cc68572eb16d86f80ea9252aba23ce787a641f23501e22ded01ebe8",
+          "changelog": "MODの名前が RecipeCrafter になりました。編集した内容を KubeJS のスクリプトに書き出せるようになりました（バックアップ画面の「KubeJSに書き出す」）。条件に合わない forge:conditional のレシピを保存すると落ちる不具合も直しました（Forge 版）。手動で入れ替えるときは、古い recipecraft-○○.jar を消してください。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24.1",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/recipecraft/1.20.1-forge/recipecrafter-26.12.24.1.jar",
+          "fileName": "recipecrafter-26.12.24.1.jar",
+          "sha256": "68c6ffd4aac1b683dce9d304a93a36c2122cb70957deddbadfe9d5c95fefeffd",
+          "changelog": "MODの名前が RecipeCrafter になりました。編集した内容を KubeJS のスクリプトに書き出せるようになりました（バックアップ画面の「KubeJSに書き出す」）。条件に合わない forge:conditional のレシピを保存すると落ちる不具合も直しました（Forge 版）。手動で入れ替えるときは、古い recipecraft-○○.jar を消してください。",
+          "released": "2026-12-24"
+        },
         {
           "version": "26.12.24",
           "mc": "1.21.1",
