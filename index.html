@@ -127,6 +127,16 @@ h2 {
 .opt[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
 .opt .sub { font-family: var(--font-mono); font-size: 11.5px; opacity: 0.8; }
 
+/* loader | Minecraft version picker */
+.picker { display: grid; grid-template-columns: minmax(9em, 0.8fr) minmax(0, 2fr); gap: 12px; align-items: start; }
+.picker .col { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: grid; gap: 6px; align-content: start; }
+.picker .col-title { font-size: 12.5px; color: var(--muted); margin: 0 2px 2px; }
+.picker .list { display: grid; gap: 6px; }
+.picker .list.mc { grid-template-columns: repeat(auto-fill, minmax(6.5em, 1fr)); }
+.picker .opt { justify-content: space-between; width: 100%; }
+.picker .empty { font-size: 13.5px; color: var(--muted); margin: 4px 2px; }
+@media (max-width: 480px) { .picker { grid-template-columns: 1fr; } }
+
 /* mod details */
 .details {
   background: var(--surface);
@@ -15079,7 +15089,7 @@ const CATALOG = [
   if (other >= 0) CATALOG.splice(other, 0, folder); else CATALOG.push(folder);
 })();
 
-const state = { folder: [], mod: null, mc: null, version: null }; // folder: path of open folders
+const state = { folder: [], mod: null, loader: null, mc: null, version: null }; // folder: path of open folders
 const crumbs = document.getElementById("crumbs");
 const stepTitle = document.getElementById("s1");
 const modList = document.getElementById("mod-list");
@@ -15103,6 +15113,13 @@ function mcOptions(mod) {
   const seen = new Map();
   for (const v of mod.versions) if (!seen.has(mcKey(v))) seen.set(mcKey(v), v);
   return [...seen.values()].sort((a, b) => cmpVersion(b.mc, a.mc));
+}
+
+const LOADER_ORDER = ["NeoForge", "Forge", "Fabric", "Paper", "Paper / Purpur"];
+function loaderOptions(mod) {
+  const set = [...new Set(mod.versions.map(v => v.loader))];
+  const rank = l => { const i = LOADER_ORDER.indexOf(l); return i < 0 ? 99 : i; };
+  return set.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
 }
 
 function modVersions(mod, key) {
@@ -15158,7 +15175,7 @@ function renderMods() {
 
 function openFolder(path) {
   state.folder = path;
-  state.mod = state.mc = state.version = null;
+  state.mod = state.loader = state.mc = state.version = null;
   const here = path[path.length - 1];
   try { history.replaceState(null, "", here ? "#" + here.id : location.pathname + location.search); } catch (e) { /* ignore */ }
   render();
@@ -15169,13 +15186,15 @@ function selectMod(mod, scroll) {
   state.mod = mod;
   state.mc = null;
   state.version = null;
+  const ls = loaderOptions(mod);
+  state.loader = ls.length === 1 ? ls[0] : null;
   try { history.replaceState(null, "", "#" + mod.id); } catch (e) { /* ignore */ }
   render();
   if (scroll) document.getElementById("s2")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function clearSelection() {
-  state.mod = state.mc = state.version = null;
+  state.mod = state.loader = state.mc = state.version = null;
   const here = state.folder[state.folder.length - 1];
   try { history.replaceState(null, "", here ? "#" + here.id : location.pathname + location.search); } catch (e) { /* ignore */ }
   render();
@@ -15192,41 +15211,58 @@ function render() {
   wrap.style.display = "grid";
   wrap.style.gap = "28px";
 
-  // mod details + Minecraft version
+  // short description first
   const s2 = document.createElement("section");
   s2.className = "step";
   s2.setAttribute("aria-labelledby", "s2");
-  const features = mod.features.map(([k, v]) => `<div class="feature"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join("");
-  const notes = mod.notes.map(n => `<li>${esc(n)}</li>`).join("");
   s2.innerHTML = `
     <div class="details">
       <button class="back" type="button">← ${esc(state.folder.length ? state.folder[state.folder.length - 1].name : "MOD")}一覧に戻る</button>
       <h2 style="font-size:24px">${esc(mod.name)}</h2>
       <p class="hint" style="font-size:14px">${esc(mod.summary)}</p>
-      <div style="display:grid;gap:8px">${features}</div>
-      <ul class="hint" style="margin:0;padding-left:1.2em;display:grid;gap:2px">${notes}</ul>
     </div>
-    <div class="step-head"><span class="step-no">STEP 2</span><h2 id="s2">Minecraft のバージョンを選ぶ</h2></div>
-    <div class="options" id="mc-options"></div>`;
+    <div class="step-head"><span class="step-no">STEP 2</span><h2 id="s2">ローダーと Minecraft のバージョンを選ぶ</h2></div>
+    <div class="picker">
+      <div class="col"><p class="col-title">ローダー</p><div class="list" id="loader-options"></div></div>
+      <div class="col"><p class="col-title">Minecraft のバージョン</p><div class="list mc" id="mc-options"></div></div>
+    </div>`;
   s2.querySelector(".back").addEventListener("click", clearSelection);
-  const mcBox = s2.querySelector("#mc-options");
-  for (const v of mcOptions(mod)) {
+  const loaderBox = s2.querySelector("#loader-options");
+  for (const l of loaderOptions(mod)) {
+    const n = mcOptions(mod).filter(v => v.loader === l).length;
     const b = document.createElement("button");
     b.type = "button";
     b.className = "opt";
-    b.setAttribute("aria-pressed", String(state.mc === mcKey(v)));
-    b.innerHTML = `${esc(v.mc)} <span class="sub">${esc(v.loader)}${v.loaderVersion ? " " + esc(v.loaderVersion) : ""}</span>`;
+    b.setAttribute("aria-pressed", String(state.loader === l));
+    b.innerHTML = `${esc(l)} <span class="sub">${n}</span>`;
     b.addEventListener("click", () => {
-      state.mc = mcKey(v);
-      state.version = null;
+      if (state.loader !== l) { state.loader = l; state.mc = null; state.version = null; }
       render();
-      document.getElementById("s3")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
-    mcBox.appendChild(b);
+    loaderBox.appendChild(b);
+  }
+  const mcBox = s2.querySelector("#mc-options");
+  if (!state.loader) {
+    mcBox.innerHTML = `<p class="empty">先にローダーを選んでください。</p>`;
+  } else {
+    for (const v of mcOptions(mod).filter(v => v.loader === state.loader)) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      b.setAttribute("aria-pressed", String(state.mc === mcKey(v)));
+      b.innerHTML = `${esc(v.mc)}${v.loaderVersion ? ` <span class="sub">${esc(v.loaderVersion)}</span>` : ""}`;
+      b.addEventListener("click", () => {
+        state.mc = mcKey(v);
+        state.version = null;
+        render();
+        document.getElementById("s3")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+      mcBox.appendChild(b);
+    }
   }
   wrap.appendChild(s2);
 
-  // mod version
+  // mod version list
   if (state.mc) {
     const versions = modVersions(mod, state.mc);
     const s3 = document.createElement("section");
@@ -15249,6 +15285,21 @@ function render() {
       vBox.appendChild(b);
     });
     wrap.appendChild(s3);
+  }
+
+  // the full description, below the version list
+  const features = mod.features.map(([k, v]) => `<div class="feature"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join("");
+  const notes = mod.notes.map(n => `<li>${esc(n)}</li>`).join("");
+  if (features || notes) {
+    const about = document.createElement("section");
+    about.className = "step";
+    about.innerHTML = `
+      <div class="details">
+        <h3>くわしい説明</h3>
+        ${features ? `<div style="display:grid;gap:8px">${features}</div>` : ""}
+        ${notes ? `<ul class="hint" style="margin:0;padding-left:1.2em;display:grid;gap:2px">${notes}</ul>` : ""}
+      </div>`;
+    wrap.appendChild(about);
   }
 
   // download
