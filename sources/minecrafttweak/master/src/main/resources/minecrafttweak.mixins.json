@@ -46,6 +46,14 @@
     "compat.CaramelChatDebugMixin",
     "compat.CaramelChatOpenMixin",
 //#endif
+//#if AFK
+    "afk.AfkHitboxMixin",
+    "afk.AfkLocalPlayerMixin",
+    "afk.AfkRenderMixin",
+    "afk.AfkRenderStateAccess",
+    "afk.AfkRenderTypeAccess",
+    "afk.AfkTextureAccess",
+//#endif
 //#if AE2_SEARCH
     "AeNameSearchMixin",
 //#endif
@@ -68,6 +76,16 @@
     "defaultRequire": 0
   },
   "mixins": [
+//#if AFK
+    "afk.AfkBaseSpawnerMixin",
+    "afk.AfkChunkMapMixin",
+    "afk.AfkDistanceManagerAccess",
+    "afk.AfkFlushMixin",
+    "afk.AfkMobMixin",
+    "afk.AfkMoveMixin",
+    "afk.AfkNaturalSpawnerMixin",
+    "afk.AfkServerPlayerMixin",
+//#endif
 //#if FTBB
     "backup.BackupServerMixin",
     "backup.RegionFileAccess",

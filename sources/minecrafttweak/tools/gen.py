@@ -210,8 +210,21 @@ def gen(t):
     return count
 
 
+def check_routes(t):
+    """サーバーに届いた特別な送り物が、処理に渡されているか（1.26.0〜1.26.4 で設定変更の受け取りが抜けていたため）。"""
+    base = os.path.join(ROOT, t['id'], 'src', 'main', 'java', 'com', 'eeeeeeruki', 'minecrafttweak', 'server')
+    path = os.path.join(base, 'ChatImageServer.java')
+    if not os.path.isfile(path):
+        return
+    text = open(path, encoding='utf-8').read()
+    for name in ('HostEditServer', 'FeedbackServer'):
+        if os.path.isfile(os.path.join(base, name + '.java')) and name + '.onUpload' not in text:
+            raise SystemExit(f"{t['id']}: ChatImageServer が {name} に渡していません")
+
+
 if __name__ == '__main__':
     want = set(sys.argv[1:])
     for t in CONF['targets']:
         if not want or t['id'] in want:
             print(t['id'], gen(t), 'files')
+            check_routes(t)

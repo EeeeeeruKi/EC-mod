@@ -36,6 +36,8 @@ def make_env(t):
     env['TOAST'] = env['NEO21'] and env['MC'] == 12101
     # RESTART: 再起動の予告と自動の再接続。まず NeoForge 1.21.1 だけで beta で試している
     env['RESTART'] = env['NEO21'] and env['MC'] == 12101
+    # AFK: AFKモード（待機 → 当たり判定なし）。まず NeoForge 1.21.1 だけで beta で試している
+    env['AFK'] = env['NEO21'] and env['MC'] == 12101
     return env
 
 def ev(expr, env, where):

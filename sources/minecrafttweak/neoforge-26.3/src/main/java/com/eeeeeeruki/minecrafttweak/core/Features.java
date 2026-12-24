@@ -83,6 +83,8 @@ public final class Features {
         add(new com.eeeeeeruki.minecrafttweak.feature.client.CompactToastsFeature());
         // 26
         add(new com.eeeeeeruki.minecrafttweak.feature.world.RestartNoticeFeature());
+        // 27
+        add(new com.eeeeeeruki.minecrafttweak.feature.world.AfkFeature());
     }
 
     private Features() {

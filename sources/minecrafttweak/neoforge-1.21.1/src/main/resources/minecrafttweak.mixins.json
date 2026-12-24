@@ -27,6 +27,12 @@
     "save.SaveStopMixin",
     "compat.CaramelChatDebugMixin",
     "compat.CaramelChatOpenMixin",
+    "afk.AfkHitboxMixin",
+    "afk.AfkLocalPlayerMixin",
+    "afk.AfkRenderMixin",
+    "afk.AfkRenderStateAccess",
+    "afk.AfkRenderTypeAccess",
+    "afk.AfkTextureAccess",
     "AeNameSearchMixin",
     "ChatComponentMixin",
     "ChatScreenMixin"
@@ -35,6 +41,14 @@
     "defaultRequire": 0
   },
   "mixins": [
+    "afk.AfkBaseSpawnerMixin",
+    "afk.AfkChunkMapMixin",
+    "afk.AfkDistanceManagerAccess",
+    "afk.AfkFlushMixin",
+    "afk.AfkMobMixin",
+    "afk.AfkMoveMixin",
+    "afk.AfkNaturalSpawnerMixin",
+    "afk.AfkServerPlayerMixin",
     "backup.BackupServerMixin",
     "backup.RegionFileAccess",
     "backup.RegionFileStorageMixin",

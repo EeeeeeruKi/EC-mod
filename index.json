@@ -4698,6 +4698,306 @@
         {
           "version": "26.12.24",
           "mc": "26.3",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-forge/minecrafttweak-forge-26.3-26.12.24.jar",
+          "fileName": "minecrafttweak-forge-26.3-26.12.24.jar",
+          "sha256": "915000578539a9f976147ea376887e9a79dc55982880452bd5eb1379b5aa9c00",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "26.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-forge/minecrafttweak-forge-26.2-26.12.24.jar",
+          "fileName": "minecrafttweak-forge-26.2-26.12.24.jar",
+          "sha256": "e28b12d7944e22efb3e0f76945b822a3f4062404c9edacd62ac75f358b1b7c2f",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "26.1.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-forge/minecrafttweak-forge-26.1.2-26.12.24.jar",
+          "fileName": "minecrafttweak-forge-26.1.2-26.12.24.jar",
+          "sha256": "3120584e067601ef9200bb58c0adaf1ce86424870b18f127a4b3c7625522c2b1",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.21.8",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-forge/minecrafttweak-forge-1.21.8-26.12.24.jar",
+          "fileName": "minecrafttweak-forge-1.21.8-26.12.24.jar",
+          "sha256": "dfa08d6146b8a280ed2334f6a857160da1c57ad6c0737cd38e88ea3786c9b4fe",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.21.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-forge/minecrafttweak-forge-1.21.4-26.12.24.jar",
+          "fileName": "minecrafttweak-forge-1.21.4-26.12.24.jar",
+          "sha256": "534a148e44c8a1d702eb29ead2e4ab2e31e48c88fd6c65922fb94d0ad2a33c2c",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.21.11",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-forge/minecrafttweak-forge-1.21.11-26.12.24.jar",
+          "fileName": "minecrafttweak-forge-1.21.11-26.12.24.jar",
+          "sha256": "56ee79fa28785c5376d51a135a6798d8002b94e3619e96c08e27599df925d08b",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.21.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-forge/minecrafttweak-forge-1.21.1-26.12.24.jar",
+          "fileName": "minecrafttweak-forge-1.21.1-26.12.24.jar",
+          "sha256": "35b281c92c3fca737a2a4ad1e90919547402ef993641d2430ceced71a87e4e23",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.20.6",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-forge/minecrafttweak-forge-1.20.6-26.12.24.jar",
+          "fileName": "minecrafttweak-forge-1.20.6-26.12.24.jar",
+          "sha256": "63f393be1ddffc11514dbd3ace4867ad1773cf57273dacd623260d82022b2833",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.20.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-forge/minecrafttweak-forge-1.20.4-26.12.24.jar",
+          "fileName": "minecrafttweak-forge-1.20.4-26.12.24.jar",
+          "sha256": "9a77227d69f3352fc6633d7ac71b1c8e3ff251e401a7863b00a772ddccdd059c",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-forge/minecrafttweak-forge-1.20.1-26.12.24.jar",
+          "fileName": "minecrafttweak-forge-1.20.1-26.12.24.jar",
+          "sha256": "ac0da3032a8f7ea97738103910e8ad364b0bdc9968a3b8d6d142c0a2f6a557ba",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.19.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.4-forge/minecrafttweak-forge-1.19.4-26.12.24.jar",
+          "fileName": "minecrafttweak-forge-1.19.4-26.12.24.jar",
+          "sha256": "d582958a3c37815e57bd3b5028b7e195c9294f66fb56c3bd7daa1a045fc176e2",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.19.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.2-forge/minecrafttweak-forge-1.19.2-26.12.24.jar",
+          "fileName": "minecrafttweak-forge-1.19.2-26.12.24.jar",
+          "sha256": "889e78c7170ed9e5e092e7d46966dc4dc80fe6c9283fc81c6698e1c63330551e",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-forge/minecrafttweak-forge-1.18.2-26.12.24.jar",
+          "fileName": "minecrafttweak-forge-1.18.2-26.12.24.jar",
+          "sha256": "4efb32029e9bb825195cb3515654c8bdd6c57f5dbf2afc5e57354dc7e836d9f4",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.16.5",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.16.5-forge/minecrafttweak-forge-1.16.5-26.12.24.jar",
+          "fileName": "minecrafttweak-forge-1.16.5-26.12.24.jar",
+          "sha256": "fd027b7a9bae76a2bb697ba4bf1d5d187290586c9600bb389a51c6019adb3bd4",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.12.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.12.2-forge/minecrafttweak-forge-1.12.2-26.12.24.jar",
+          "fileName": "minecrafttweak-forge-1.12.2-26.12.24.jar",
+          "sha256": "69716e7c3072c247899c67ec68f1f88ebdcde431b3c752cb28f511a747a788bc",
+          "changelog": "ほかの版と版番号をそろえました（1.12.2 では、設定画面からサーバーの設定を変える機能と意見箱の画面がないため、使い方は変わりません）。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "26.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.4-fabric/minecrafttweak-fabric-26.4-26.12.24.jar",
+          "fileName": "minecrafttweak-fabric-26.4-26.12.24.jar",
+          "sha256": "f7b848b1ffbaaf10761c2db8b35394cfd9c65a1119a554e4b63441d28069042c",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "26.3",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-fabric/minecrafttweak-fabric-26.3-26.12.24.jar",
+          "fileName": "minecrafttweak-fabric-26.3-26.12.24.jar",
+          "sha256": "40d0aa66fbbdd2b702f1e3d73b6f5f9b89fa80efcee1752296003f9b57a0fb6c",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "26.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-fabric/minecrafttweak-fabric-26.2-26.12.24.jar",
+          "fileName": "minecrafttweak-fabric-26.2-26.12.24.jar",
+          "sha256": "08b2b19c6b6b3a6b961e9dff08485f483cbf549a23dc99dbabf3b40bcd80e1fa",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "26.1.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-fabric/minecrafttweak-fabric-26.1.2-26.12.24.jar",
+          "fileName": "minecrafttweak-fabric-26.1.2-26.12.24.jar",
+          "sha256": "2781fed47242977e735131237921b3d6c848dd32a87c145ec19491f6c479e7f7",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.21.8",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-fabric/minecrafttweak-fabric-1.21.8-26.12.24.jar",
+          "fileName": "minecrafttweak-fabric-1.21.8-26.12.24.jar",
+          "sha256": "f72e9f1ba29c00af125a9fb4c424eb3b167eca4e9c756f404f1606faab677813",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.21.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-fabric/minecrafttweak-fabric-1.21.4-26.12.24.jar",
+          "fileName": "minecrafttweak-fabric-1.21.4-26.12.24.jar",
+          "sha256": "4ae7057d328e14674c9f9f3c99a0c2ce5462b694ab7682c2339310db43c7a312",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.21.11",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-fabric/minecrafttweak-fabric-1.21.11-26.12.24.jar",
+          "fileName": "minecrafttweak-fabric-1.21.11-26.12.24.jar",
+          "sha256": "81d51e9565227adcc285c2e8d39f64fcc4febb0814a2089c25f7ecd63eb4f26e",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.21.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-fabric/minecrafttweak-fabric-1.21.1-26.12.24.jar",
+          "fileName": "minecrafttweak-fabric-1.21.1-26.12.24.jar",
+          "sha256": "0e8bdd9c589f30b04e10c0e1b5002c02c179edd29a61c1171dc0acdf35191cc1",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.20.6",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-fabric/minecrafttweak-fabric-1.20.6-26.12.24.jar",
+          "fileName": "minecrafttweak-fabric-1.20.6-26.12.24.jar",
+          "sha256": "00c4e3d0a7040cc85ed6324837fc389bbe48de6d4a576dab4f91270870e9cff7",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.20.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-fabric/minecrafttweak-fabric-1.20.4-26.12.24.jar",
+          "fileName": "minecrafttweak-fabric-1.20.4-26.12.24.jar",
+          "sha256": "faf90389800b27ea6e776cb4453a817e77ad5481e5248971bcb5eb8b5a22ff3e",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.20.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-fabric/minecrafttweak-fabric-1.20.1-26.12.24.jar",
+          "fileName": "minecrafttweak-fabric-1.20.1-26.12.24.jar",
+          "sha256": "3b2714ca6ded97aab23a836ccddd0e80bbe800b9905a5eb477c9dec0742a0020",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.19.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.4-fabric/minecrafttweak-fabric-1.19.4-26.12.24.jar",
+          "fileName": "minecrafttweak-fabric-1.19.4-26.12.24.jar",
+          "sha256": "475d52e0e74deeaebd3e52aa04854faa12168a79dc7ba925556c2abe4e545036",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.19.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.2-fabric/minecrafttweak-fabric-1.19.2-26.12.24.jar",
+          "fileName": "minecrafttweak-fabric-1.19.2-26.12.24.jar",
+          "sha256": "e9b8d3cd34bd7d175233fdc695af82c456575fa9144b3c6568c53fdefab5e674",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.18.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-fabric/minecrafttweak-fabric-1.18.2-26.12.24.jar",
+          "fileName": "minecrafttweak-fabric-1.18.2-26.12.24.jar",
+          "sha256": "5d3ff0465969253b83409f2409947d4d5ec0d8855f3db860dfb74fb2abbb4d13",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.16.5",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.16.5-fabric/minecrafttweak-fabric-1.16.5-26.12.24.jar",
+          "fileName": "minecrafttweak-fabric-1.16.5-26.12.24.jar",
+          "sha256": "600c1b1d8c69c785262c962c10a04d44ecb74e78fe8851d9c1ccb0ee9aab5980",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "26.3",
           "loader": "neoforge",
           "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-neoforge/minecrafttweak-neoforge-26.3-26.12.24.jar",
           "fileName": "minecrafttweak-neoforge-26.3-26.12.24.jar",

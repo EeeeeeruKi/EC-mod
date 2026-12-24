@@ -2,9 +2,11 @@ package com.eeeeeeruki.minecrafttweak.client;
 
 import com.eeeeeeruki.minecrafttweak.core.Feedback;
 import net.minecraft.ChatFormatting;
+import net.minecraft.Util;
 import com.eeeeeeruki.minecrafttweak.compat.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import com.eeeeeeruki.minecrafttweak.compat.Tooltip;
+import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -24,6 +26,7 @@ public class FeedbackListScreen extends Screen {
     private static Feedback.Box box = Feedback.Box.SENT;
     private List<Feedback.Entry> entries = new ArrayList<>();
     private Feedback.Entry open;
+    private Component logMessage = net.minecraft.network.chat.TextComponent.EMPTY.copy();
     private List<FormattedCharSequence> lines = new ArrayList<>();
     private int page, pageCount = 1;
 
@@ -52,8 +55,31 @@ public class FeedbackListScreen extends Screen {
             for (String para : open.body.split("\n")) {
                 lines.addAll(font.split(new net.minecraft.network.chat.TextComponent(para), w));
             }
+            if (open.log != null) {
+                // ログを見る・自分が置いたログを mclo.gs から消す
+                String url = open.log;
+                boolean mine = open.canDeleteLog();
+                int bw = mine ? 98 : 200;
+                addRenderableWidget(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.feedback.log.open"), b -> {
+                            if (minecraft != null) {
+                                minecraft.setScreen(new ConfirmLinkScreen(ok -> {
+                                    if (ok) {
+                                        Util.getPlatform().openUri(url);
+                                    }
+                                    minecraft.setScreen(this);
+                                }, url, false));
+                            }
+                        }).bounds(width / 2 - 100, height - 54, bw, 20)
+                        .tooltip(Tooltip.create(new net.minecraft.network.chat.TextComponent(url))).build());
+                if (mine) {
+                    addRenderableWidget(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.feedback.log.delete"), b -> deleteLog(b, open))
+                            .bounds(width / 2 + 2, height - 54, 98, 20)
+                            .tooltip(Tooltip.create(new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.feedback.log.delete.tooltip"))).build());
+                }
+            }
             addRenderableWidget(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(CommonComponents.GUI_BACK, b -> {
                 open = null;
+                logMessage = net.minecraft.network.chat.TextComponent.EMPTY.copy();
                 this.init(this.minecraft, this.width, this.height);
             }).bounds(width / 2 - 100, height - 30, 200, 20).build());
             return;
@@ -110,6 +136,22 @@ public class FeedbackListScreen extends Screen {
                 .bounds(width / 2 - 100, height - 30, 200, 20).build());
     }
 
+    private void deleteLog(Button button, Feedback.Entry entry) {
+        button.active = false;
+        net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+        Feedback.deleteLog(entry, ok -> mc.execute(() -> {
+            logMessage = new net.minecraft.network.chat.TranslatableComponent(ok ? "minecrafttweak.feedback.log.deleted" : "minecrafttweak.feedback.log.delete_failed")
+                    .withStyle(ok ? ChatFormatting.GREEN : ChatFormatting.YELLOW);
+            if (open == entry && ok) {
+                // ログのない形で出しなおす
+                open = new Feedback.Entry(entry.time, entry.kind, entry.subject, entry.body, entry.env, entry.from, null);
+            }
+            if (mc.screen == this) {
+                this.init(this.minecraft, this.width, this.height);
+            }
+        }));
+    }
+
     @Override
     public void render(com.mojang.blaze3d.vertex.PoseStack poseStack, int mouseX, int mouseY, float partialTick) {
         GuiGraphics graphics = new GuiGraphics(poseStack);
@@ -121,12 +163,13 @@ public class FeedbackListScreen extends Screen {
         if (open != null) {
             int y = 30;
             for (FormattedCharSequence line : lines) {
-                if (y > height - 44) {
+                if (y > height - (open.log != null ? 78 : 54)) {
                     break;
                 }
                 graphics.drawString(font, line, left, y, 0xFFFFFF);
                 y += 10;
             }
+            graphics.drawCenteredString(font, logMessage, width / 2, height - (open.log != null ? 66 : 42), 0xFFFFFF);
             return;
         }
         if (entries.isEmpty()) {
