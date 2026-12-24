@@ -2,6 +2,7 @@ package com.example.recipecraft.client.sync;
 
 import com.example.recipecraft.RecipeCraft;
 import com.example.recipecraft.client.RecipeIndex;
+import com.example.recipecraft.client.RecipeMarks;
 import com.example.recipecraft.network.RecipeSyncPacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.ClientRecipeBook;
@@ -87,6 +88,7 @@ public final class ClientRecipeSync {
         EMI_PENDING.clear();
         bookDirty = false;
         NOTIFIED.clear();
+        RecipeMarks.clear();
     }
 
     /** レシピブックのある画面（インベントリ・作業台・かまど）を開くとき。 */

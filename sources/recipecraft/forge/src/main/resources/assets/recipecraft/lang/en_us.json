@@ -87,6 +87,8 @@
   "msg.recipecraft.restored": "Restored the original recipe.",
   "commands.recipecraft.synced": "Resent all edited recipes to everyone.",
   "gui.recipecraft.indexing": "Building the recipe list… %s%%",
+  "gui.recipecraft.recipe_by": "Recipe By: %s",
+  "msg.recipecraft.loaded_gone": "This recipe is not in the game right now (removed by KubeJS or similar). Saving it brings it back.",
   "gui.recipecraft.apply_pending": "Apply (%s)",
   "msg.recipecraft.applied": "Applied %s recipe(s) to everyone.",
   "msg.recipecraft.nothing_pending": "No pending recipes.",

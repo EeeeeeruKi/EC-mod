@@ -1,0 +1,14 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.example.recipecraft.mixin",
+  "plugin": "com.example.recipecraft.mixin.ViewerMixinPlugin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "EmiSlotTooltipMixin",
+    "JeiOutputTooltipMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

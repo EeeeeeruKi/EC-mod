@@ -28,6 +28,13 @@ public final class NetworkHandler {
             NetworkRegistry.acceptMissingOr("1"),
             NetworkRegistry.acceptMissingOr("1"));
 
+    /** 「RecipeCraftによるレシピ」の表示用（{@link MarksPacket}）。相手に無くても接続できる。 */
+    public static final SimpleChannel MARKS = NetworkRegistry.newSimpleChannel(
+            new ResourceLocation(RecipeCraft.MODID, "marks"),
+            () -> "1",
+            NetworkRegistry.acceptMissingOr("1"),
+            NetworkRegistry.acceptMissingOr("1"));
+
     private NetworkHandler() {
     }
 
@@ -41,5 +48,6 @@ public final class NetworkHandler {
                 EditorStatePacket::encode, EditorStatePacket::decode, EditorStatePacket::handle);
         CHANNEL.registerMessage(id++, RecipeSyncPacket.class,
                 RecipeSyncPacket::encode, RecipeSyncPacket::decode, RecipeSyncPacket::handle);
+        MARKS.registerMessage(0, MarksPacket.class, MarksPacket::encode, MarksPacket::decode, MarksPacket::handle);
     }
 }

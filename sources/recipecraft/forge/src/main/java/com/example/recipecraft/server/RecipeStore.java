@@ -2,6 +2,7 @@ package com.example.recipecraft.server;
 
 import com.example.recipecraft.RecipeCraft;
 import com.example.recipecraft.network.NetworkHandler;
+import com.example.recipecraft.network.MarksPacket;
 import com.example.recipecraft.network.RecipeSyncPacket;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -11,12 +12,14 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraftforge.common.crafting.conditions.ICondition;
 import net.minecraftforge.network.PacketDistributor;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -30,6 +33,7 @@ import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -68,12 +72,23 @@ public final class RecipeStore {
     public static final class Data {
         public final Map<ResourceLocation, JsonObject> overrides = new LinkedHashMap<>();
         public final Set<ResourceLocation> removed = new LinkedHashSet<>();
+        /** KubeJS の自動IDのレシピを編集したときの、元のレシピの指紋（{@link AutoIds}）。 */
+        public final Map<ResourceLocation, String> origins = new LinkedHashMap<>();
+        /** 元のレシピが今は見つからないので、反映していない編集（{@link AutoIds}）。 */
+        public final List<AutoIds.Missing> missing = new ArrayList<>();
 
         public Data copy() {
             Data d = new Data();
             d.overrides.putAll(overrides);
             d.removed.addAll(removed);
+            d.origins.putAll(origins);
+            d.missing.addAll(missing);
             return d;
+        }
+
+        boolean sameAs(Data other) {
+            return overrides.equals(other.overrides) && removed.equals(other.removed)
+                    && origins.equals(other.origins) && missing.equals(other.missing);
         }
 
         public Set<ResourceLocation> ids() {
@@ -171,10 +186,29 @@ public final class RecipeStore {
                 }
             }
         }
+        if (root.has("origins")) {
+            for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("origins").entrySet()) {
+                ResourceLocation id = ResourceLocation.tryParse(e.getKey());
+                if (id != null) {
+                    data.origins.put(id, e.getValue().getAsString());
+                }
+            }
+        }
+        if (root.has("missing")) {
+            for (JsonElement el : root.getAsJsonArray("missing")) {
+                JsonObject o = el.getAsJsonObject();
+                ResourceLocation id = ResourceLocation.tryParse(o.get("id").getAsString());
+                if (id != null) {
+                    data.missing.add(new AutoIds.Missing(id, o.get("origin").getAsString(),
+                            o.has("recipe") ? o.getAsJsonObject("recipe") : null));
+                }
+            }
+        }
         return data;
     }
 
     public static void save(MinecraftServer server, Data data) throws IOException {
+        AutoIds.pin(server, data);
         Path f = file(server);
         Files.createDirectories(f.getParent());
         if (Files.exists(f)) {
@@ -191,6 +225,24 @@ public final class RecipeStore {
         JsonArray removed = new JsonArray();
         data.removed.forEach(id -> removed.add(id.toString()));
         root.add("removed", removed);
+        if (!data.origins.isEmpty()) {
+            JsonObject origins = new JsonObject();
+            data.origins.forEach((id, print) -> origins.addProperty(id.toString(), print));
+            root.add("origins", origins);
+        }
+        if (!data.missing.isEmpty()) {
+            JsonArray missing = new JsonArray();
+            for (AutoIds.Missing m : data.missing) {
+                JsonObject o = new JsonObject();
+                o.addProperty("id", m.id().toString());
+                o.addProperty("origin", m.origin());
+                if (m.json() != null) {
+                    o.add("recipe", m.json());
+                }
+                missing.add(o);
+            }
+            root.add("missing", missing);
+        }
 
         Path tmp = f.resolveSibling("overrides.json.tmp");
         // 書いた内容をディスクまで届けてから入れ替える（直後に落ちても空のファイルにならないように）
@@ -244,9 +296,64 @@ public final class RecipeStore {
         return true;
     }
 
+    /** 編集していない状態のレシピ（ほかのmodやKubeJSが変えたものは、変えたあと）。無ければ null。 */
+    @Nullable
+    public static Recipe<?> original(MinecraftServer server, ResourceLocation id) {
+        RecipeManager manager = server.getRecipeManager();
+        Recipe<?> now = manager.byKey(id).orElse(null);
+        if (lastManager.get() != manager) {
+            return now; // まだ編集を当てていない
+        }
+        Recipe<?> original = ORIGINALS.get(id);
+        return original != null ? original : now == APPLIED.get(id) ? null : now;
+    }
+
+    /** 編集していない状態のレシピすべて。 */
+    static List<Recipe<?>> originals(MinecraftServer server) {
+        boolean fresh = lastManager.get() != server.getRecipeManager();
+        List<Recipe<?>> list = new ArrayList<>(fresh ? List.of() : ORIGINALS.values());
+        for (Recipe<?> recipe : server.getRecipeManager().getRecipes()) {
+            if (fresh || APPLIED.get(recipe.getId()) != recipe) {
+                list.add(recipe);
+            }
+        }
+        return list;
+    }
+
+    /** 読み込んだバックアップの編集を、いまのレシピのIDに合わせる。 */
+    static Data fitToCurrent(MinecraftServer server, Data data) {
+        return AutoIds.remap(server, data);
+    }
+
+    /** RecipeCraft で変えた・作ったレシピとして、いま当たっているか。 */
+    public static boolean isEdited(ResourceLocation id) {
+        return APPLIED.containsKey(id);
+    }
+
+    public static Set<ResourceLocation> editedIds() {
+        return Collections.unmodifiableSet(APPLIED.keySet());
+    }
+
+    /**
+     * レシピが読み込み直されていたら（起動・/reload）、KubeJS の自動IDのズレに合わせて編集のIDを付け替える。
+     * ファイルの内容（反映待ちも含む）といま反映している内容の両方を直す。編集を当てる前に呼ぶこと。
+     */
+    private static Data rebase(MinecraftServer server, Data data) throws IOException {
+        if (lastManager.get() == server.getRecipeManager()) {
+            return data;
+        }
+        applied = AutoIds.remap(server, applied);
+        Data moved = AutoIds.remap(server, data);
+        // 前の版で編集したものには指紋が無いので、ここで付ける
+        if (AutoIds.pin(server, moved) | moved != data) {
+            write(file(server), moved);
+        }
+        return moved;
+    }
+
     /** ファイルの内容を反映する（反映待ちもすべて反映される）。変わったレシピを返す。クライアントへは送らない。 */
     public static Set<ResourceLocation> applyFile(MinecraftServer server) throws IOException {
-        Data data = load(server);
+        Data data = rebase(server, load(server));
         Set<ResourceLocation> changed = diff(applied, data);
         apply(server, data);
         return changed;
@@ -254,6 +361,13 @@ public final class RecipeStore {
 
     /** いま反映している内容を当て直す（/reload のあとや、ほかのmodに消されたとき）。反映待ちは反映待ちのまま。 */
     public static void reapply(MinecraftServer server) {
+        if (lastManager.get() != server.getRecipeManager()) {
+            try {
+                rebase(server, load(server));
+            } catch (IOException | RuntimeException e) {
+                RecipeCraft.LOGGER.error("Could not update the saved recipe edits after a reload", e);
+            }
+        }
         apply(server, applied);
     }
 
@@ -331,6 +445,7 @@ public final class RecipeStore {
             int w = recipe == null ? 1 : weight(recipe);
             if (!batch.isEmpty() && (batch.size() >= SYNC_BATCH || weight + w > SYNC_WEIGHT)) {
                 NetworkHandler.CHANNEL.send(PacketDistributor.ALL.noArg(), new RecipeSyncPacket(batch, added));
+                syncMarks(server, batch);
                 batch = new ArrayList<>();
                 added = new ArrayList<>();
                 weight = 0;
@@ -343,6 +458,31 @@ public final class RecipeStore {
         }
         if (!batch.isEmpty()) {
             NetworkHandler.CHANNEL.send(PacketDistributor.ALL.noArg(), new RecipeSyncPacket(batch, added));
+            syncMarks(server, batch);
+        }
+    }
+
+    /** 「RecipeCraftによるレシピ」の印を送る数（1回分）。 */
+    private static final int MARKS_BATCH = 2000;
+
+    /** 参加したとき・/reload のとき: 変えたレシピのIDを全部送る。 */
+    public static void sendMarks(ServerPlayer player) {
+        List<ResourceLocation> all = new ArrayList<>(APPLIED.keySet());
+        for (int i = 0; i == 0 || i < all.size(); i += MARKS_BATCH) {
+            MarksPacket.send(player, new MarksPacket(i == 0,
+                    new ArrayList<>(all.subList(i, Math.min(all.size(), i + MARKS_BATCH))), List.of()));
+        }
+    }
+
+    /** 変わったレシピの分だけ、印を全員に送る。 */
+    private static void syncMarks(MinecraftServer server, List<ResourceLocation> ids) {
+        List<ResourceLocation> on = new ArrayList<>();
+        List<ResourceLocation> off = new ArrayList<>();
+        for (ResourceLocation id : ids) {
+            (APPLIED.containsKey(id) ? on : off).add(id);
+        }
+        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            MarksPacket.send(player, new MarksPacket(false, on, off));
         }
     }
 

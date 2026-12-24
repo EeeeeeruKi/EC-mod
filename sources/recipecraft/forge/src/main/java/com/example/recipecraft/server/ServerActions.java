@@ -2,6 +2,7 @@ package com.example.recipecraft.server;
 
 import com.example.recipecraft.RecipeCraft;
 import com.example.recipecraft.network.ActionPacket;
+import com.example.recipecraft.network.MarksPacket;
 import com.example.recipecraft.network.NetworkHandler;
 import com.example.recipecraft.network.ResultPacket;
 import com.google.gson.JsonElement;
@@ -10,6 +11,7 @@ import com.google.gson.JsonParser;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraftforge.network.PacketDistributor;
 
 import com.example.recipecraft.util.BackupCodec;
@@ -90,13 +92,15 @@ public final class ServerActions {
     private static void backupCreate(ServerPlayer player, ActionPacket packet, MinecraftServer server) {
         try {
             RecipeStore.Data data = currentState(server);
+            AutoIds.pin(server, data);
             if (data.overrides.isEmpty() && data.removed.isEmpty()) {
                 reply(player, packet, false, "msg.recipecraft.backup_nothing", "", "");
                 return;
             }
             String name = packet.json().isBlank() ? now() : packet.json().trim();
             BackupCodec.Snapshot snapshot = new BackupCodec.Snapshot(name, System.currentTimeMillis(),
-                    new LinkedHashMap<>(data.overrides), new LinkedHashSet<>(data.removed));
+                    new LinkedHashMap<>(data.overrides), new LinkedHashSet<>(data.removed),
+                    new LinkedHashMap<>(data.origins));
             int slot = RecipeBackups.create(server, snapshot);
             RecipeCraft.LOGGER.info("{} created recipe backup #{} ({} recipes)",
                     player.getGameProfile().getName(), slot, snapshot.size());
@@ -122,6 +126,8 @@ public final class ServerActions {
         data.overrides.putAll(snapshot.get().overrides());
         data.removed.addAll(snapshot.get().removed());
         data.removed.removeAll(data.overrides.keySet());
+        data.origins.putAll(snapshot.get().origins());
+        data = RecipeStore.fitToCurrent(server, data); // KubeJS の自動IDは、バックアップしたときと変わっていることがある
         try {
             RecipeStore.save(server, data);
         } catch (IOException e) {
@@ -312,13 +318,18 @@ public final class ServerActions {
             reply(player, packet, true, "msg.recipecraft.loaded_override", "", RecipeStore.pretty(edited));
             return;
         }
-        Optional<JsonObject> original = RecipeStore.readOriginal(server, id);
-        if (original.isPresent()) {
-            String key = data.removed.contains(id) ? "msg.recipecraft.loaded_removed" : "msg.recipecraft.loaded";
-            reply(player, packet, true, key, "", RecipeStore.pretty(original.get()));
-        } else {
+        // KubeJS などが変えた・足したレシピも、いまゲーム内で使われている中身で開く
+        Recipe<?> recipe = RecipeStore.original(server, id);
+        Optional<JsonObject> json = recipe != null
+                ? CurrentRecipe.json(server, id, recipe) : RecipeStore.readOriginal(server, id);
+        if (json.isEmpty()) {
             reply(player, packet, false, "msg.recipecraft.not_found", "", "");
+            return;
         }
+        String key = data.removed.contains(id) ? "msg.recipecraft.loaded_removed"
+                // 古い版のクライアントはこの文章を持っていない
+                : recipe == null && MarksPacket.supported(player) ? "msg.recipecraft.loaded_gone" : "msg.recipecraft.loaded";
+        reply(player, packet, true, key, "", RecipeStore.pretty(json.get()));
     }
 
     /** 反映待ちの編集（「一旦保存」・読み込んだバックアップ・溜めた編集）を反映し、変わったレシピだけを全員に送る。 */

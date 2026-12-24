@@ -24,6 +24,7 @@ minecraft {
             workingDirectory project.file('run')
             property 'forge.logging.markers', 'REGISTRIES'
             property 'forge.logging.console.level', 'debug'
+            args '--mixin.config', 'recipecraft.mixins.json'
 
             mods {
                 "${mod_id}" {
@@ -49,6 +50,11 @@ repositories {
     // JEI のAPI（差分更新で使う）
     maven { url = 'https://maven.blamejared.com' }
     maven { url = 'https://maven.terraformersmc.com/' }
+    // KubeJS（任意連携。コンパイルにだけ使う）
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
 }
 
 dependencies {
@@ -59,6 +65,11 @@ dependencies {
     compileOnly(fg.deobf("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"))
     compileOnly(fg.deobf("mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}"))
     // runtimeOnly(fg.deobf("mezz.jei:jei-${minecraft_version}-forge:${jei_version}"))
+
+    // KubeJS も「あれば使う」任意連携（compat/kubejs のプラグインだけが使う）。
+    compileOnly(fg.deobf("maven.modrinth:kubejs:${kubejs_version}"))
+    compileOnly(fg.deobf("maven.modrinth:rhino:${rhino_version}"))
+    compileOnly(fg.deobf("maven.modrinth:architectury-api:${architectury_version}"))
 }
 
 tasks.named('processResources', ProcessResources).configure {
@@ -85,6 +96,7 @@ tasks.named('processResources', ProcessResources).configure {
 tasks.named('jar', Jar).configure {
     manifest {
         attributes([
+                'MixinConfigs'            : 'recipecraft.mixins.json',
                 'Specification-Title'     : mod_id,
                 'Specification-Vendor'    : mod_authors,
                 'Specification-Version'   : '1',

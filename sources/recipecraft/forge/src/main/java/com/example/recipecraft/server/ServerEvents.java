@@ -101,8 +101,10 @@ public final class ServerEvents {
         MinecraftServer server = event.getPlayerList().getServer();
         if (event.getPlayer() == null) {
             RecipeStore.reapply(server);
+            event.getPlayerList().getPlayers().forEach(RecipeStore::sendMarks);
         } else {
             reapplyIfLost(server, "player join");
+            RecipeStore.sendMarks(event.getPlayer());
         }
     }
 

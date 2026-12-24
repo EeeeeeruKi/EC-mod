@@ -16,5 +16,7 @@ public final class NetworkHandler {
         registrar.playToClient(ResultPacket.TYPE, ResultPacket.STREAM_CODEC, ResultPacket::handle);
         registrar.playToServer(EditorStatePacket.TYPE, EditorStatePacket.STREAM_CODEC, EditorStatePacket::handle);
         registrar.playToClient(RecipeSyncPacket.TYPE, RecipeSyncPacket.STREAM_CODEC, RecipeSyncPacket::handle);
+        // 無くても接続できるパケット（古い版との互換のため、必ず optional にする）
+        event.registrar(PROTOCOL).optional().playToClient(MarksPacket.TYPE, MarksPacket.STREAM_CODEC, MarksPacket::handle);
     }
 }

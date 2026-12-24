@@ -87,6 +87,8 @@
   "msg.recipecraft.restored": "元のレシピに戻しました。",
   "commands.recipecraft.synced": "編集済みのレシピをすべて全員に送り直しました。",
   "gui.recipecraft.indexing": "レシピの一覧を作っています… %s%%",
+  "gui.recipecraft.recipe_by": "%sによるレシピ",
+  "msg.recipecraft.loaded_gone": "今はゲーム内に無いレシピです（KubeJSなどで消されています）。保存すると復活します。",
   "gui.recipecraft.apply_pending": "反映する(%s)",
   "msg.recipecraft.applied": "%s件のレシピを全員に反映しました。",
   "msg.recipecraft.nothing_pending": "反映待ちのレシピはありません。",

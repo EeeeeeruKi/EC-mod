@@ -44,7 +44,8 @@ public final class BackupCodec {
     }
 
     public record Snapshot(String name, long created, Map<ResourceLocation, JsonObject> overrides,
-                           Set<ResourceLocation> removed) {
+                           Set<ResourceLocation> removed,
+                           /* KubeJS の自動IDのレシピの指紋。古い版では無視される */ Map<ResourceLocation, String> origins) {
         /** 変更したレシピの数（削除も含む）。 */
         public int size() {
             return overrides.size() + removed.size();
@@ -55,7 +56,7 @@ public final class BackupCodec {
         }
 
         public Snapshot withName(String newName, long newCreated) {
-            return new Snapshot(newName, newCreated, overrides, removed);
+            return new Snapshot(newName, newCreated, overrides, removed, origins);
         }
     }
 
@@ -70,6 +71,11 @@ public final class BackupCodec {
         JsonArray removed = new JsonArray();
         s.removed().forEach(id -> removed.add(id.toString()));
         root.add("removed", removed);
+        if (!s.origins().isEmpty()) {
+            JsonObject origins = new JsonObject();
+            s.origins().forEach((id, print) -> origins.addProperty(id.toString(), print));
+            root.add("origins", origins);
+        }
         return root;
     }
 
@@ -101,7 +107,16 @@ public final class BackupCodec {
                 }
             }
         }
-        return new Snapshot(name, created, overrides, removed);
+        Map<ResourceLocation, String> origins = new LinkedHashMap<>();
+        if (root.has("origins") && root.get("origins").isJsonObject()) {
+            for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("origins").entrySet()) {
+                ResourceLocation id = ResourceLocation.tryParse(e.getKey());
+                if (id != null && e.getValue().isJsonPrimitive()) {
+                    origins.put(id, e.getValue().getAsString());
+                }
+            }
+        }
+        return new Snapshot(name, created, overrides, removed, origins);
     }
 
     /** ファイル用（読みやすいJSON）。 */

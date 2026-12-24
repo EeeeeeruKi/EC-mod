@@ -2118,6 +2118,26 @@
       "summary": "ゲームの中でレシピをGUIで作り変えられるMOD。データパックやJSONを書かずに、作業台に材料を置く感覚でレシピを編集・追加・削除できます。",
       "versions": [
         {
+          "version": "26.12.24",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/recipecraft/1.21.1-neoforge/recipecraft-26.12.24.jar",
+          "fileName": "recipecraft-26.12.24.jar",
+          "sha256": "4485b717eda931bc62e7738e185c9dd319a0a78ff1f7ee49ec06e8e2dfdf8455",
+          "changelog": "KubeJS と一緒に使いやすくしました。KubeJS で足した・変えたレシピを、いまの中身のまま開けます。KubeJS が付ける ID の番号が入れ替わっても、編集が元に戻ったり別のレシピに当たったりしなくなりました。編集したレシピは、JEI・EMI に「RecipeCraftによるレシピ」と表示されます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/recipecraft/1.20.1-forge/recipecraft-26.12.24.jar",
+          "fileName": "recipecraft-26.12.24.jar",
+          "sha256": "3e2a00720434aaafe57e34bf35f45a16f52ec910e010d8b1337d5cd05e22314c",
+          "changelog": "KubeJS と一緒に使いやすくしました。KubeJS で足した・変えたレシピを、いまの中身のまま開けます。KubeJS が付ける ID の番号が入れ替わっても、編集が元に戻ったり別のレシピに当たったりしなくなりました。編集したレシピは、JEI・EMI に「RecipeCraftによるレシピ」と表示されます。",
+          "released": "2026-12-24"
+        },
+        {
           "version": "0.2.4",
           "mc": "1.21.1",
           "loader": "neoforge",
