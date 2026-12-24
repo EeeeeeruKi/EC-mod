@@ -127,14 +127,17 @@ h2 {
 .opt[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
 .opt .sub { font-family: var(--font-mono); font-size: 11.5px; opacity: 0.8; }
 
-/* loader | Minecraft version picker */
-.picker { display: grid; grid-template-columns: minmax(9em, 0.8fr) minmax(0, 2fr); gap: 12px; align-items: start; }
-.picker .col { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: grid; gap: 6px; align-content: start; }
-.picker .col-title { font-size: 12.5px; color: var(--muted); margin: 0 2px 2px; }
-.picker .list { display: grid; gap: 6px; }
-.picker .list.mc { grid-template-columns: repeat(auto-fill, minmax(6.5em, 1fr)); }
-.picker .opt { justify-content: space-between; width: 100%; }
-.picker .empty { font-size: 13.5px; color: var(--muted); margin: 4px 2px; }
+/* loader | Minecraft version picker (pull-down menus) */
+.picker { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; max-width: 560px; }
+.picker label { display: grid; gap: 4px; font-size: 12.5px; color: var(--muted); }
+.picker select {
+  font: inherit; font-size: 15px; color: var(--fg);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+  padding: 9px 12px; cursor: pointer; width: 100%;
+}
+.picker select:hover { border-color: var(--accent); }
+.picker select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.picker select:disabled { opacity: 0.55; cursor: default; }
 @media (max-width: 480px) { .picker { grid-template-columns: 1fr; } }
 
 /* mod details */
@@ -15223,42 +15226,37 @@ function render() {
     </div>
     <div class="step-head"><span class="step-no">STEP 2</span><h2 id="s2">ローダーと Minecraft のバージョンを選ぶ</h2></div>
     <div class="picker">
-      <div class="col"><p class="col-title">ローダー</p><div class="list" id="loader-options"></div></div>
-      <div class="col"><p class="col-title">Minecraft のバージョン</p><div class="list mc" id="mc-options"></div></div>
+      <label>ローダー<select id="loader-select"></select></label>
+      <label>Minecraft のバージョン<select id="mc-select"></select></label>
     </div>`;
   s2.querySelector(".back").addEventListener("click", clearSelection);
-  const loaderBox = s2.querySelector("#loader-options");
-  for (const l of loaderOptions(mod)) {
+  const opt = (value, text, selected, disabled) => Object.assign(document.createElement("option"), { value, textContent: text, selected: !!selected, disabled: !!disabled });
+  const loaderSel = s2.querySelector("#loader-select");
+  const loaders = loaderOptions(mod);
+  if (!state.loader) loaderSel.appendChild(opt("", "選んでください", true, true));
+  for (const l of loaders) {
     const n = mcOptions(mod).filter(v => v.loader === l).length;
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "opt";
-    b.setAttribute("aria-pressed", String(state.loader === l));
-    b.innerHTML = `${esc(l)} <span class="sub">${n}</span>`;
-    b.addEventListener("click", () => {
-      if (state.loader !== l) { state.loader = l; state.mc = null; state.version = null; }
-      render();
-    });
-    loaderBox.appendChild(b);
+    loaderSel.appendChild(opt(l, `${l}（${n}）`, state.loader === l));
   }
-  const mcBox = s2.querySelector("#mc-options");
+  loaderSel.addEventListener("change", () => {
+    state.loader = loaderSel.value; state.mc = null; state.version = null;
+    render();
+    document.getElementById("mc-select")?.focus();
+  });
+  const mcSel = s2.querySelector("#mc-select");
   if (!state.loader) {
-    mcBox.innerHTML = `<p class="empty">先にローダーを選んでください。</p>`;
+    mcSel.appendChild(opt("", "先にローダーを選んでください", true, true));
+    mcSel.disabled = true;
   } else {
+    if (!state.mc) mcSel.appendChild(opt("", "選んでください", true, true));
     for (const v of mcOptions(mod).filter(v => v.loader === state.loader)) {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "opt";
-      b.setAttribute("aria-pressed", String(state.mc === mcKey(v)));
-      b.innerHTML = `${esc(v.mc)}${v.loaderVersion ? ` <span class="sub">${esc(v.loaderVersion)}</span>` : ""}`;
-      b.addEventListener("click", () => {
-        state.mc = mcKey(v);
-        state.version = null;
-        render();
-        document.getElementById("s3")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      });
-      mcBox.appendChild(b);
+      mcSel.appendChild(opt(mcKey(v), v.mc + (v.loaderVersion ? `（${state.loader} ${v.loaderVersion}）` : ""), state.mc === mcKey(v)));
     }
+    mcSel.addEventListener("change", () => {
+      state.mc = mcSel.value; state.version = null;
+      render();
+      document.getElementById("s3")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
   }
   wrap.appendChild(s2);
 
