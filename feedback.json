@@ -5,5 +5,20 @@
   "body": "entry.1680373723",
   "env": "entry.381102059",
   "bug_label": "バグ報告",
-  "idea_label": "意見"
+  "idea_label": "意見",
+  "site": {
+    "form": "https://docs.google.com/forms/d/e/1FAIpQLSd4DtenGTIkiiolbNA9CA4Y7g_477p3jVHYmM6Pe-k5-4kXUg/viewform",
+    "type": "entry.557375350",
+    "bug_label": "twEEkのバグの報告",
+    "bug_subject": "entry.1096042118",
+    "bug_body": "entry.1625439385",
+    "bug_pages": "0,1",
+    "idea_label": "twEEkに追加してほしい機能",
+    "idea_body": "entry.1062657169",
+    "idea_pages": "0,2",
+    "other_label": "twEEk以外のEruKiのmodについて",
+    "other_body": "entry.1730257809",
+    "other_pages": "0,3",
+    "direct": false
+  }
 }

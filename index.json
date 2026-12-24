@@ -4696,6 +4696,96 @@
       "summary": "Quark にない小さな改善をたくさん詰め込んでいくためのMODです（Quark があれば連携します。なくても動きます）。機能は最初はすべてオフで、ひとつずつオンにできます。このMOD・Quark・バニラ・Sodium の設定を、短い設定コードでまとめてやりとりできます。",
       "versions": [
         {
+          "version": "26.12.24",
+          "mc": "26.3",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-neoforge/minecrafttweak-neoforge-26.3-26.12.24.jar",
+          "fileName": "minecrafttweak-neoforge-26.3-26.12.24.jar",
+          "sha256": "883fb6df3dbcd1fc5f49f454cce955742eb7922e63b68c7e4f8d159a98811965",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "26.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-neoforge/minecrafttweak-neoforge-26.2-26.12.24.jar",
+          "fileName": "minecrafttweak-neoforge-26.2-26.12.24.jar",
+          "sha256": "83ccc3b55598d3bdddeb173f7244aee1aa2f8b282806d4e2fe06d4631eefe837",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "26.1.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-neoforge/minecrafttweak-neoforge-26.1.2-26.12.24.jar",
+          "fileName": "minecrafttweak-neoforge-26.1.2-26.12.24.jar",
+          "sha256": "8d25c6d3dea5bb3c4880724898cd1994769af1f5f40cc92d143edc3f07169c82",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.21.8",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-neoforge/minecrafttweak-neoforge-1.21.8-26.12.24.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.8-26.12.24.jar",
+          "sha256": "f5beba461f54165bc70b88be54595422da27a04d1ba8bfd2104168a8e55be351",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.21.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-neoforge/minecrafttweak-neoforge-1.21.4-26.12.24.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.4-26.12.24.jar",
+          "sha256": "461f01e2943be8986a185ebc35b574c1860bff3ced0df7af69d58aa5069f6d0e",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.21.11",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-neoforge/minecrafttweak-neoforge-1.21.11-26.12.24.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.11-26.12.24.jar",
+          "sha256": "ee5fd100c01b52d1afe21ab43ac6232ba00197dc58843469204be6401144cb80",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-neoforge/minecrafttweak-neoforge-1.21.1-26.12.24.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.1-26.12.24.jar",
+          "sha256": "258dc175f238a17e4c011f7003429ec07e96440f85102872e728e3fb200f938d",
+          "changelog": "新機能「AFKモード」を追加しました（初期設定はオフ）。/afk かキーで、動けない待機状態になり、5分たつと当たり判定がなくなって、敵に気づかれず攻撃も受けません（トゲの鎧のダメージだけは入ります）。サーバーとクライアントの両方に、この版が必要です。OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.20.6",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-neoforge/minecrafttweak-neoforge-1.20.6-26.12.24.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.6-26.12.24.jar",
+          "sha256": "93ea3c53a50a3593d6c3a57c577e69257433f1393b160493a99e45d490b84c5a",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
+          "version": "26.12.24",
+          "mc": "1.20.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-neoforge/minecrafttweak-neoforge-1.20.4-26.12.24.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.4-26.12.24.jar",
+          "sha256": "8ba86d45b200a9f2fd102b9446fcda449db12d7e2ad57129cdee1f0253c3562f",
+          "changelog": "OP（レベル3以上）が設定画面からサーバーの設定を変えても、1分以内に元に戻ってしまう問題を直しました（1.26.0 から。サーバーの更新が必要です）。意見箱で、入っている作者のMODから選んで報告できるようにしました。選んだときだけ、個人の情報を消したログを mclo.gs に置いて付けられます。ブラウザーの報告フォームも開けます。",
+          "released": "2026-12-24"
+        },
+        {
           "version": "1.26.4",
           "mc": "26.3",
           "loader": "neoforge",
