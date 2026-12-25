@@ -33,6 +33,9 @@ public final class RestartScheduler {
     private static String lastAuto = "";
     private static int ticks;
     private static boolean stopping;
+    /** 再起動の何秒前に save-all をするか */
+    private static final int SAVE_AT = 5;
+    private static boolean saved;
 
     private RestartScheduler() {
     }
@@ -43,6 +46,7 @@ public final class RestartScheduler {
             target = -1;
             WARNED.clear();
             stopping = false;
+            saved = false;
         });
     }
 
@@ -133,6 +137,7 @@ public final class RestartScheduler {
     public static void start(MinecraftServer server, long at, boolean command) {
         target = at;
         byCommand = command;
+        saved = false;
         WARNED.clear();
         int remaining = remaining(System.currentTimeMillis());
         for (int w : warnings()) {
@@ -181,6 +186,12 @@ public final class RestartScheduler {
         }
         if (due != null) {
             announce(server, due);
+        }
+        // 予告を出してから保存する（保存で一瞬止まっても、予告が遅れないように）
+        if (remaining <= SAVE_AT && !saved) {
+            saved = true;
+            MinecraftTweak.LOGGER.info("[twEEk] Running save-all before the restart");
+            server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "save-all");
         }
     }
 

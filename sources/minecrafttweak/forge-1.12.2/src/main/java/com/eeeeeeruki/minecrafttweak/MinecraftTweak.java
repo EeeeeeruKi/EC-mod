@@ -23,7 +23,7 @@ import java.util.Map;
  * minEcraft twEEk（1.12.2 版）。
  * 1.12.2 には mixin がないので、新しい版で mixin がやっていることは、Forge のイベントとリフレクションで代わりにやる（legacy/）。
  */
-@Mod(modid = MinecraftTweak.MODID, name = "minEcraft twEEk", version = "26.12.24",
+@Mod(modid = MinecraftTweak.MODID, name = "minEcraft twEEk", version = "26.12.26",
         acceptedMinecraftVersions = "[1.12.2]",
         guiFactory = "com.eeeeeeruki.minecrafttweak.client.TweakGuiFactory")
 public class MinecraftTweak {

@@ -14,7 +14,9 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.client.gui.screens.PauseScreen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.player.Input;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
@@ -55,6 +57,12 @@ public final class AfkClient {
     private static int heldTicks;
     private static boolean stopSent;
     private static boolean suppressing;
+    /** 最後に操作してからの tick（自動でAFKモードにするため）。 */
+    private static int idleTicks;
+    private static double lastMouseX;
+    private static double lastMouseY;
+    private static float lastYaw;
+    private static float lastPitch;
 
     private AfkClient() {
     }
@@ -86,7 +94,15 @@ public final class AfkClient {
             PLAYERS.clear();
             resetHeld();
             suppressing = false;
+            idleTicks = 0;
         });
+        // 操作したら、自動でAFKモードにするまでの時間を数え直す（画面を開いているときの操作も数える）
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, true, (InputEvent.Key e) -> idleTicks = 0);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, true, (InputEvent.MouseButton.Pre e) -> idleTicks = 0);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, true, (InputEvent.MouseScrollingEvent e) -> idleTicks = 0);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, true, (ScreenEvent.KeyPressed.Pre e) -> idleTicks = 0);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, true, (ScreenEvent.CharacterTyped.Pre e) -> idleTicks = 0);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, true, (ScreenEvent.MouseScrolled.Pre e) -> idleTicks = 0);
     }
 
     // ---------------------------------------------------------------- 状態
@@ -116,8 +132,8 @@ public final class AfkClient {
         }
         if (before == null) {
             resetHeld();
-            if (mc.screen != null && !(mc.screen instanceof PauseScreen)) {
-                mc.setScreen(null);
+            if (mc.screen instanceof AbstractContainerScreen<?>) {
+                mc.player.closeContainer();
             }
         }
         if (e.away && (before == null || !before.away) && AfkFeature.get(AfkFeature.INSTANCE.notice, true)) {
@@ -190,8 +206,10 @@ public final class AfkClient {
                 suppressing = false;
                 KeyMapping.setAll(); // 押したままのキーを、すぐ効くように戻す
             }
+            autoStart(mc);
             return;
         }
+        idleTicks = 0;
         suppressing = true;
         if (mc.screen != null) {
             resetHeld();
@@ -207,10 +225,50 @@ public final class AfkClient {
         }
         if (HELD.isEmpty()) {
             heldTicks = 0;
-        } else if (++heldTicks >= AfkFeature.get(AfkFeature.INSTANCE.holdSeconds, 2) * 20 && !stopSent) {
+        } else if (++heldTicks >= AfkFeature.holdSeconds() * 20 && !stopSent) {
             stopSent = true;
             send(false);
         }
+    }
+
+    /** 操作がないまま決めた時間がたったら、自動でAFKモード（待機状態）を始める。 */
+    private static void autoStart(Minecraft mc) {
+        LocalPlayer p = mc.player;
+        double mx = mc.mouseHandler.xpos();
+        double my = mc.mouseHandler.ypos();
+        boolean moved = mx != lastMouseX || my != lastMouseY
+                // 乗り物に乗っているときは、乗り物が向きを変えるので見ない
+                || !p.isPassenger() && (p.getYRot() != lastYaw || p.getXRot() != lastPitch)
+                || p.input.leftImpulse != 0 || p.input.forwardImpulse != 0 || p.input.jumping
+                || keyHeld(mc.options);
+        lastMouseX = mx;
+        lastMouseY = my;
+        lastYaw = p.getYRot();
+        lastPitch = p.getXRot();
+        int minutes = AfkFeature.on() ? AfkFeature.autoMinutes() : 0;
+        if (moved || minutes <= 0) {
+            idleTicks = 0;
+            return;
+        }
+        if (mc.isPaused() || ++idleTicks < minutes * 1200) {
+            return;
+        }
+        if (!p.isAlive() || p.isSpectator() || p.isSleeping() || p.isFallFlying()
+                || mc.getConnection() == null || !mc.getConnection().hasChannel(AfkNetwork.Request.TYPE)) {
+            return;
+        }
+        idleTicks = 0; // 始められなかったときは、また同じ時間がたってから
+        send(true);
+    }
+
+    /** 押しっぱなしのキーがあるか（放置で掘る・釣るなどは、操作しているあつかい）。切りかえ式のしゃがむ・走るは数えない。 */
+    private static boolean keyHeld(Options o) {
+        for (KeyMapping key : o.keyMappings) {
+            if (key.isDown() && !(key == o.keyShift && o.toggleCrouch().get()) && !(key == o.keySprint && o.toggleSprint().get())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** AFKモードのあいだも使えるキー（チャット・タブ・視点の切りかえなど）。 */
@@ -268,9 +326,9 @@ public final class AfkClient {
                 : Component.translatable("minecrafttweak.afk.hud_wait", clock(Math.max(0, (e.total - e.elapsed + 19) / 20)));
         g.drawCenteredString(mc.font, title, x, y, e.away ? 0xFFFFD84A : 0xFFFFFFFF);
         g.drawCenteredString(mc.font, Component.translatable("minecrafttweak.afk.hud_hint",
-                AfkFeature.get(AfkFeature.INSTANCE.holdSeconds, 2)), x, y + 12, 0xFFAAAAAA);
+                AfkFeature.holdSeconds()), x, y + 12, 0xFFAAAAAA);
         if (heldTicks > 4) { // 長押しの進み具合
-            int w = Math.min(100, heldTicks * 100 / Math.max(1, AfkFeature.get(AfkFeature.INSTANCE.holdSeconds, 2) * 20));
+            int w = Math.min(100, heldTicks * 100 / Math.max(1, AfkFeature.holdSeconds() * 20));
             g.fill(x - 50, y + 25, x + 50, y + 27, 0x80000000);
             g.fill(x - 50, y + 25, x - 50 + w, y + 27, 0xFFFFD84A);
         }

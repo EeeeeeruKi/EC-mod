@@ -62,6 +62,9 @@ public class CodeListScreen extends LScreen {
         note = Component.empty();
         if (tab == 0) {
             for (Feature feature : Features.all()) {
+                if (feature.hiddenFeature()) {
+                    continue;
+                }
                 if (!feature.available()) {
                     continue; // この版で使えない機能は出さない
                 }

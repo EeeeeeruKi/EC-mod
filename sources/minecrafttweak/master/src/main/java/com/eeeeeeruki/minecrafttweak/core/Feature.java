@@ -70,8 +70,26 @@ public abstract class Feature {
         return nameKey() + ".desc";
     }
 
-    /** テキスト設定で使う番号（1から）。 */
-    public final int number() {
+    /**
+     * 表示しない機能。設定の画面や一覧には出さず、コンフィグ（config/minecrafttweak.toml）にだけ出す。
+     * 番号はふつうの機能とは別に数えて、頭に「#」を付ける（#1, #2…）。
+     */
+    public boolean hiddenFeature() {
+        return false;
+    }
+
+    /** あとから表示しないようにした機能は、もとの番号の場所を空けておく。 */
+    public boolean keepsNumber() {
+        return false;
+    }
+
+    /** コンフィグの中のオン/オフの名前。 */
+    protected String enabledKey() {
+        return "enabled";
+    }
+
+    /** テキスト設定で使う番号（1から。表示しない機能は #1 から）。 */
+    public final String number() {
         return Features.numberOf(this);
     }
 
@@ -80,7 +98,7 @@ public abstract class Feature {
     }
 
     final void buildConfig(ModConfigSpec.Builder builder) {
-        enabled = builder.comment(comment).define("enabled", enabledByDefault);
+        enabled = builder.comment(comment).define(enabledKey(), enabledByDefault);
         addOptions(builder);
     }
 

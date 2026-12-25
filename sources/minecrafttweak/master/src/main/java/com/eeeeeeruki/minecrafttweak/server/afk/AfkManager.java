@@ -154,7 +154,7 @@ public final class AfkManager {
         e.player = player;
         e.total = Math.max(1, AfkFeature.get(AfkFeature.INSTANCE.waitSeconds, 300) * 20);
         ENTRIES.put(player.getUUID(), e);
-        player.closeContainer();
+        closeMenu(player);
         player.stopUsingItem();
         broadcast(player.server, state(e));
         return true;
@@ -176,6 +176,13 @@ public final class AfkManager {
         broadcast(player.server, new AfkNetwork.State(player.getUUID(), AfkNetwork.OFF, e.elapsed, e.total, 100));
     }
 
+    /** チェストなどを開いているときだけ閉じる（いつも閉じると、書きかけの本やチャットまで消えてしまう）。 */
+    private static void closeMenu(ServerPlayer player) {
+        if (player.containerMenu != player.inventoryMenu) {
+            player.closeContainer();
+        }
+    }
+
     private static void becomeAway(Entry e) {
         ServerPlayer player = e.player;
         e.away = true;
@@ -184,7 +191,7 @@ public final class AfkManager {
         }
         player.stopRiding();
         player.ejectPassengers();
-        player.closeContainer();
+        closeMenu(player);
         ((AfkPlayer) player).minecrafttweak$setAway(true);
         for (Mob mob : player.serverLevel().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(64), m -> m.getTarget() == player)) {
             mob.setTarget(null);

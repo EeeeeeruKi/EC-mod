@@ -29,6 +29,8 @@ import java.util.List;
  */
 public final class Features {
     private static final List<Feature> ALL = new ArrayList<>();
+    /** 表示しない機能を #1, #2… の順に。 */
+    private static final List<Feature> HIDDEN = new ArrayList<>();
 
     static {
         // 1
@@ -85,6 +87,20 @@ public final class Features {
         add(new com.eeeeeeruki.minecrafttweak.feature.world.RestartNoticeFeature());
         // 27
         add(new com.eeeeeeruki.minecrafttweak.feature.world.AfkFeature());
+        // 28
+        add(new com.eeeeeeruki.minecrafttweak.feature.world.OpLevelFeature());
+        // 29
+        add(new com.eeeeeeruki.minecrafttweak.feature.client.ServerListRefreshFeature());
+        // 30
+        add(new com.eeeeeeruki.minecrafttweak.feature.world.EasySettingsFeature());
+
+        // ここから下は表示しない機能（コンフィグだけ）。番号は #1 から別に数える。
+        // #1
+        addHidden(new com.eeeeeeruki.minecrafttweak.feature.client.ChristmasExtendFeature());
+        // #2（もとは 11。上の add の場所はそのままにして、ほかの番号がずれないようにする）
+        HIDDEN.add(byId("deep_aether_eots_fix"));
+        // #3
+        addHidden(new com.eeeeeeruki.minecrafttweak.feature.client.ChristmasChestsFeature());
     }
 
     private Features() {
@@ -103,15 +119,49 @@ public final class Features {
         return Collections.unmodifiableList(ALL);
     }
 
-    public static int numberOf(Feature feature) {
-        return ALL.indexOf(feature) + 1;
+    private static void addHidden(Feature feature) {
+        add(feature);
+        HIDDEN.add(feature);
+    }
+
+    private static Feature byId(String id) {
+        for (Feature f : ALL) {
+            if (f.id().equals(id)) {
+                return f;
+            }
+        }
+        throw new IllegalStateException("Unknown feature id: " + id);
+    }
+
+    public static String numberOf(Feature feature) {
+        int hidden = HIDDEN.indexOf(feature);
+        if (hidden >= 0) {
+            return HIDDEN_MARK + (hidden + 1);
+        }
+        return String.valueOf(numbered(false).indexOf(feature) + 1);
+    }
+
+    /** 表示しない機能の番号の頭に付ける記号。 */
+    public static final String HIDDEN_MARK = "#";
+
+    /**
+     * 番号の順の一覧。hidden なら #1, #2… の順。
+     * そうでなければ番号（1, 2…）の順で、あとから表示しないようにした機能も、番号がずれないように入っている。
+     */
+    public static List<Feature> numbered(boolean hidden) {
+        if (hidden) {
+            return Collections.unmodifiableList(HIDDEN);
+        }
+        List<Feature> list = new ArrayList<>(ALL);
+        list.removeIf(f -> HIDDEN.contains(f) && !f.keepsNumber());
+        return list;
     }
 
     /** 設定画面に出す機能（この版で使えない機能は出さない。番号と設定コードはそのまま） */
     public static List<Feature> visibleInCategory(FeatureCategory category) {
         List<Feature> list = new ArrayList<>();
         for (Feature f : inCategory(category)) {
-            if (f.available()) {
+            if (f.available() && !f.hiddenFeature()) {
                 list.add(f);
             }
         }
@@ -122,7 +172,7 @@ public final class Features {
     public static List<Feature> visibleOnSide(FeatureSide side) {
         List<Feature> list = new ArrayList<>();
         for (Feature f : all()) {
-            if (f.side() == side && f.available()) {
+            if (f.side() == side && f.available() && !f.hiddenFeature()) {
                 list.add(f);
             }
         }

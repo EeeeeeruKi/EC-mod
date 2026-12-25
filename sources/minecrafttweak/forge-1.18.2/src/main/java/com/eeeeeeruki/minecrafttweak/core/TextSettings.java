@@ -69,6 +69,9 @@ public final class TextSettings {
         StringBuilder sb = new StringBuilder();
         if (group == Group.MOD) {
             for (Feature feature : Features.all()) {
+                if (feature.hiddenFeature()) {
+                    continue; // 表示しない機能は設定コードに出さない
+                }
                 if (!diffOnly || feature.isEnabledLocally()) {
                     append(sb, String.valueOf(feature.number()), feature.isEnabledLocally() ? "t" : "f");
                 }
@@ -208,7 +211,11 @@ public final class TextSettings {
             if (dash <= 0) {
                 continue;
             }
-            Matcher m = KEY.matcher(entry.substring(0, dash).toLowerCase(Locale.ROOT));
+            String name = entry.substring(0, dash).toLowerCase(Locale.ROOT);
+            if (name.startsWith(Features.HIDDEN_MARK)) {
+                name = name.substring(Features.HIDDEN_MARK.length());
+            }
+            Matcher m = KEY.matcher(name);
             if (!m.matches()) {
                 continue;
             }
@@ -229,6 +236,9 @@ public final class TextSettings {
         }
         if (mod && TweakConfig.SPEC.isLoaded()) {
             for (Feature feature : Features.all()) {
+                if (feature.hiddenFeature()) {
+                    continue; // 表示しない機能は、コードを入れても変えない
+                }
                 feature.setEnabled(false);
                 for (FeatureOption option : feature.options()) {
                     if (!option.secret()) {
@@ -266,8 +276,9 @@ public final class TextSettings {
     private static Component applyOne(String key, String raw, List<Component> messages,
                                       boolean allowClient, Set<CodeProvider> touched) {
         key = key.toLowerCase(Locale.ROOT);
-        Matcher m = KEY.matcher(key);
-        if (!m.matches()) {
+        boolean hidden = key.startsWith(Features.HIDDEN_MARK); // 表示しない機能（#1 など）
+        Matcher m = KEY.matcher(hidden ? key.substring(Features.HIDDEN_MARK.length()) : key);
+        if (!m.matches() || (hidden && !m.group(1).isEmpty())) {
             return new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.text.error.key", key);
         }
         String prefix = m.group(1);
@@ -291,7 +302,7 @@ public final class TextSettings {
             return new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.text.error.key", key);
         }
 
-        List<Feature> all = Features.all();
+        List<Feature> all = Features.numbered(hidden);
         if (featureNo < 1 || featureNo > all.size()) {
             return new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.text.error.no_feature", key);
         }
@@ -307,6 +318,9 @@ public final class TextSettings {
                 return new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.text.error.not_loaded");
             }
             feature.setEnabled(b);
+            if (feature.hiddenFeature()) {
+                return null; // 表示しない機能は、名前を出さない
+            }
             messages.add(new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.text.set", key, name, onOff(b)));
             return null;
         }
@@ -368,7 +382,10 @@ public final class TextSettings {
     /** 番号つきの一覧（チャットの /minecrafttweak list 用）。 */
     public static List<Component> listLines() {
         List<Component> lines = new ArrayList<>();
-        for (Feature feature : Features.all()) {
+        for (Feature feature : Features.numbered(false)) {
+            if (feature.hiddenFeature()) {
+                continue;
+            }
             lines.add(new net.minecraft.network.chat.TextComponent(feature.number() + ". ").withStyle(ChatFormatting.YELLOW)
                     .append(new net.minecraft.network.chat.TranslatableComponent(feature.nameKey()).withStyle(ChatFormatting.WHITE))
                     .append(new net.minecraft.network.chat.TextComponent(" : ").withStyle(ChatFormatting.GRAY))

@@ -46,6 +46,9 @@
     "compat.CaramelChatDebugMixin",
     "compat.CaramelChatOpenMixin",
 //#endif
+//#if LISTREFRESH
+    "serverlist.ServerEntryMixin",
+//#endif
 //#if AFK
     "afk.AfkHitboxMixin",
     "afk.AfkLocalPlayerMixin",
@@ -53,6 +56,13 @@
     "afk.AfkRenderStateAccess",
     "afk.AfkRenderTypeAccess",
     "afk.AfkTextureAccess",
+//#endif
+//#if XMAS
+    "xmas.XmasChestMixin",
+    "xmas.XmasSplashMixin",
+    "xmas.XmasMekanismMixin",
+    "xmas.XmasQuarkChestMixin",
+    "xmas.XmasStorageChestMixin",
 //#endif
 //#if AE2_SEARCH
     "AeNameSearchMixin",
@@ -76,6 +86,15 @@
     "defaultRequire": 0
   },
   "mixins": [
+//#if XMAS
+    "xmas.XmasForestryMixin",
+//#endif
+//#if EASYSET
+    "easy.EasyPlayersAccess",
+    "easy.EasyServerAccess",
+    "easy.EasySettingsAccess",
+    "easy.EasySpawnAccess",
+//#endif
 //#if AFK
     "afk.AfkBaseSpawnerMixin",
     "afk.AfkChunkMapMixin",

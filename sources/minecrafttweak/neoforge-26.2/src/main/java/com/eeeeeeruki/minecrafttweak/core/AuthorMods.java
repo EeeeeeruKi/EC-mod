@@ -51,7 +51,7 @@ public final class AuthorMods {
         list.sort((a, b) -> a.id.equals("minecrafttweak") ? (b.id.equals("minecrafttweak") ? 0 : -1)
                 : b.id.equals("minecrafttweak") ? 1 : a.name.compareToIgnoreCase(b.name));
         if (list.isEmpty() || !list.get(0).id.equals("minecrafttweak")) {
-            list.add(0, new Mod("minecrafttweak", "minEcraft twEEk", "26.12.24"));
+            list.add(0, new Mod("minecrafttweak", "minEcraft twEEk", "26.12.26"));
         }
         return list;
     }

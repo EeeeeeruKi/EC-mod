@@ -20,6 +20,7 @@ public class AfkFeature extends Feature {
     public ModConfigSpec.BooleanValue farms;
     public ModConfigSpec.IntValue holdSeconds;
     public ModConfigSpec.BooleanValue notice;
+    public ModConfigSpec.IntValue autoMinutes;
 
     public AfkFeature() {
         super("afk", FeatureCategory.WORLD,
@@ -48,6 +49,8 @@ public class AfkFeature extends Feature {
         localOption();
         notice = boolOption(builder, "notice", "Show a chat message and a toast when you become AFK.", true);
         localOption();
+        // 番号（設定コード）がずれないように、いちばん後ろに足す
+        autoMinutes = intOption(builder, "auto_minutes", "Go AFK (standby) automatically after this many minutes without any input. 0 = never.", 0, 0, 180);
     }
 
     @Override
@@ -63,6 +66,16 @@ public class AfkFeature extends Feature {
 
     public static boolean on() {
         return INSTANCE != null && INSTANCE.available() && INSTANCE.isEnabled();
+    }
+
+    /** 自動でAFKモードにするまでの分（0 = しない）。ほかの人のサーバーでは、サーバーの設定に合わせる。 */
+    public static int autoMinutes() {
+        return (int) com.eeeeeeruki.minecrafttweak.core.HostSettings.number("afk", "auto_minutes", get(INSTANCE.autoMinutes, 0));
+    }
+
+    /** 復帰する長押しの秒数。ほかの人のサーバーでは、サーバーの設定に合わせる。 */
+    public static int holdSeconds() {
+        return (int) com.eeeeeeruki.minecrafttweak.core.HostSettings.number("afk", "hold_seconds", get(INSTANCE.holdSeconds, 2));
     }
 
     /** 設定の値（読めないときは def）。 */

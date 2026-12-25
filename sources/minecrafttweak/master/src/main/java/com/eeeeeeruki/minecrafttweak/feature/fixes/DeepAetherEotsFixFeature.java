@@ -17,6 +17,17 @@ public class DeepAetherEotsFixFeature extends Feature {
         INSTANCE = this;
     }
 
+    /** 表示しない機能 #2。 */
+    @Override
+    public boolean hiddenFeature() {
+        return true;
+    }
+
+    @Override
+    public boolean keepsNumber() {
+        return true;
+    }
+
     /** サーバーで動く機能なので、ほかの人のサーバーではホストの設定に合わせる。 */
     @Override
     public boolean hostControlled() {

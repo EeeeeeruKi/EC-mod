@@ -38,6 +38,13 @@ def make_env(t):
     env['RESTART'] = env['NEO21'] and env['MC'] == 12101
     # AFK: AFKモード（待機 → 当たり判定なし）。まず NeoForge 1.21.1 だけで beta で試している
     env['AFK'] = env['NEO21'] and env['MC'] == 12101
+    # OPLEVEL: /op のレベル指定  LISTREFRESH: サーバーの一覧の自動更新（どちらも、まず NeoForge 1.21.1 だけ）
+    env['OPLEVEL'] = env['NEO21'] and env['MC'] == 12101
+    # EASYSET: /gamerule で server.properties の設定を変える
+    env['EASYSET'] = env['NEO21'] and env['MC'] == 12101
+    env['LISTREFRESH'] = env['NEO21'] and env['MC'] == 12101
+    # XMAS: クリスマスのイースターエッグを 12/31 まで（表示しない機能 #1。まず NeoForge 1.21.1 だけ）
+    env['XMAS'] = env['NEO21'] and env['MC'] == 12101
     return env
 
 def ev(expr, env, where):
