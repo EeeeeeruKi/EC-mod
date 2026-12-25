@@ -4717,6 +4717,56 @@
       "versions": [
         {
           "version": "26.12.26",
+          "mc": "26.3",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-forge/minecrafttweak-forge-26.3-26.12.26.jar",
+          "fileName": "minecrafttweak-forge-26.3-26.12.26.jar",
+          "sha256": "9d69ac96498d83e7f6843e59acd5feb61f22cdf8aa1c9d369641a73a68d82839",
+          "changelog": "NeoForge 1.21.1 版と版番号をそろえました。この版で新しく使えるようになった機能はありません。",
+          "released": "2026-12-26"
+        },
+        {
+          "version": "26.12.26",
+          "mc": "26.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-forge/minecrafttweak-forge-26.2-26.12.26.jar",
+          "fileName": "minecrafttweak-forge-26.2-26.12.26.jar",
+          "sha256": "65f0ae1084e3ad836964c59bbca3090d1644d847207e3a260644b9397fde93c6",
+          "changelog": "NeoForge 1.21.1 版と版番号をそろえました。この版で新しく使えるようになった機能はありません。",
+          "released": "2026-12-26"
+        },
+        {
+          "version": "26.12.26",
+          "mc": "26.1.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-neoforge/minecrafttweak-neoforge-26.1.2-26.12.26.jar",
+          "fileName": "minecrafttweak-neoforge-26.1.2-26.12.26.jar",
+          "sha256": "7a86214eadb5e6c44af6272a4a3b1cf59dc73e19843beb8cc37ea25d7b5a13a1",
+          "changelog": "NeoForge 1.21.1 版と版番号をそろえました。この版で新しく使えるようになった機能はありません。",
+          "released": "2026-12-26"
+        },
+        {
+          "version": "26.12.26",
+          "mc": "1.21.11",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-forge/minecrafttweak-forge-1.21.11-26.12.26.jar",
+          "fileName": "minecrafttweak-forge-1.21.11-26.12.26.jar",
+          "sha256": "ed8733e1c23215e32649e21cf7ecd5b9b4c194b1c9a8112fd09db3869998f59a",
+          "changelog": "NeoForge 1.21.1 版と版番号をそろえました。この版で新しく使えるようになった機能はありません。",
+          "released": "2026-12-26"
+        },
+        {
+          "version": "26.12.26",
+          "mc": "1.21.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-forge/minecrafttweak-forge-1.21.4-26.12.26.jar",
+          "fileName": "minecrafttweak-forge-1.21.4-26.12.26.jar",
+          "sha256": "9b192155a550f6de377108dd39dd84980de0196dfe7295962e25eb360bc6595f",
+          "changelog": "NeoForge 1.21.1 版と版番号をそろえました。この版で新しく使えるようになった機能はありません。",
+          "released": "2026-12-26"
+        },
+        {
+          "version": "26.12.26",
           "mc": "1.12.2",
           "loader": "forge",
           "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.12.2-forge/minecrafttweak-forge-1.12.2-26.12.26.jar",
