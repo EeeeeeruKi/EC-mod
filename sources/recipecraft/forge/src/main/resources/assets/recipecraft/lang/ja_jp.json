@@ -213,5 +213,7 @@
   "gui.recipecraft.byproduct_add": "＋ 副産物を追加",
   "gui.recipecraft.byproduct_remove": "この副産物を消します",
   "gui.recipecraft.byproduct_hint": "左クリック: 持っているアイテムを置く / ホイール: 個数 / 右クリック: 消す",
+  "msg.recipecraft.too_many_byproducts": "この種類の副産物は%s個までです。余分な副産物を消してください",
+  "msg.recipecraft.chance_zero": "確率は0%%より大きくしてください",
   "msg.recipecraft.need_byproduct": "アイテムが置かれていない副産物があります"
 }

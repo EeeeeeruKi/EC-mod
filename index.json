@@ -2118,6 +2118,26 @@
       "summary": "ゲームの中でレシピをGUIで作り変えられるMOD。データパックやJSONを書かずに、作業台に材料を置く感覚でレシピを編集・追加・削除できます。",
       "versions": [
         {
+          "version": "26.12.25",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/recipecraft/1.21.1-neoforge/recipecrafter-26.12.25.jar",
+          "fileName": "recipecrafter-26.12.25.jar",
+          "sha256": "5564aa0ad264fcb250669c6fc14a580ed349e57d4e3ead7ad6f5615887f7df4d",
+          "changelog": "作れるレシピを全種類検証して、見つかった不具合を直しました。Create（6.0.7 以降）のミキサーと圧縮、Thermal の機械が、レシピを変えても /reload するまで古いレシピを使い続ける不具合を直しました。Create の副産物の数の上限に対応し、混合・圧縮の処理時間が消えないようにしました。JEI では、Create・Mekanism などの機械のレシピもすぐに表示が変わります。",
+          "released": "2026-12-25"
+        },
+        {
+          "version": "26.12.25",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/recipecraft/1.20.1-forge/recipecrafter-26.12.25.jar",
+          "fileName": "recipecrafter-26.12.25.jar",
+          "sha256": "4a1b9a5984ff7e614589ebda3c3a93a5ba9d1e5c3280db7ff050c4b935309fe5",
+          "changelog": "作れるレシピを全種類検証して、見つかった不具合を直しました。Create（6.0.7 以降）のミキサーと圧縮、Thermal の機械が、レシピを変えても /reload するまで古いレシピを使い続ける不具合を直しました。Create の副産物の数の上限に対応し、混合・圧縮の処理時間が消えないようにしました。JEI では、Create・Mekanism などの機械のレシピもすぐに表示が変わります。",
+          "released": "2026-12-25"
+        },
+        {
           "version": "26.12.24.1",
           "mc": "1.21.1",
           "loader": "neoforge",

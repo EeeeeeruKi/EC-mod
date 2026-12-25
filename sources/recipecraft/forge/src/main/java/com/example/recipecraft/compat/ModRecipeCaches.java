@@ -10,7 +10,7 @@ import java.util.Set;
 /**
  * ほかのmodが自分で持っているレシピのキャッシュを捨てる。
  * <p>
- * Mekanism・Create・IE は、レシピの一覧を自分でも覚えていて、データパックの再読み込みのときにだけ作り直す。
+ * Mekanism・Create・IE・Thermal は、レシピの一覧を自分でも覚えていて、データパックの再読み込みのときにだけ作り直す。
  * RecipeCrafter はデータパックを再読み込みせずにレシピを入れ替えるので、そのままだと機械が古いレシピを使い続ける
  * （＝改変したレシピが「戻った」ように見える）。入れ替えたあとにこれを呼ぶ。
  * どれもリフレクションで、そのmodが無い・作りが変わったときは何もしない。
@@ -32,6 +32,26 @@ public final class ModRecipeCaches {
             Field f = Class.forName("com.simibubi.create.foundation.recipe.RecipeFinder").getDeclaredField("CACHED_SEARCHES");
             f.setAccessible(true);
             ((com.google.common.cache.Cache<?, ?>) f.get(null)).invalidateAll();
+        });
+        // Create 6.0.7 以降: RecipeTrieFinder.CACHED_TRIES（ミキサーと、鉢の上のプレスが使う）。前の版には無い
+        run("create", () -> {
+            Field f;
+            try {
+                f = Class.forName("com.simibubi.create.foundation.recipe.trie.RecipeTrieFinder").getDeclaredField("CACHED_TRIES");
+            } catch (ClassNotFoundException e) {
+                return;
+            }
+            f.setAccessible(true);
+            ((com.google.common.cache.Cache<?, ?>) f.get(null)).invalidateAll();
+        });
+        // Thermal: ThermalRecipeManagers がレシピの一覧を機械ごとに持っている。作り直すのは、その一覧を使う側だけ
+        run("thermal", () -> {
+            net.minecraft.server.MinecraftServer server = net.minecraftforge.server.ServerLifecycleHooks.getCurrentServer();
+            if (server != null && !server.isSameThread()) {
+                return; // シングルプレイのクライアント側。サーバー側がもう作り直している
+            }
+            Class<?> c = Class.forName("cofh.thermal.lib.util.ThermalRecipeManagers");
+            c.getMethod(server != null ? "refreshServer" : "refreshClient").invoke(c.getMethod("instance").invoke(null));
         });
         // Immersive Engineering: CachedRecipeList.reloadCount を進める（次に使うときに作り直される）
         run("immersiveengineering", () -> {

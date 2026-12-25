@@ -222,6 +222,30 @@ public class VisualRecipe {
             return style == Style.CREATE;
         }
 
+        /**
+         * 副産物の数の上限。1.21 の Create は、完成品が種類ごとの上限を超えるレシピを読み込まない
+         * （1.20.1 は警告を出すだけで、そのまま使える）。
+         */
+        public int byproductLimit() {
+            return switch (this) {
+                case CREATE_SANDPAPER -> 0; // 紙やすりは1つ目の完成品しか出ない
+                case CREATE_PRESSING -> MODERN ? 1 : Integer.MAX_VALUE;
+                case CREATE_CRUSHING -> MODERN ? 6 : Integer.MAX_VALUE;
+                case CREATE_SPLASHING, CREATE_HAUNTING -> MODERN ? 11 : Integer.MAX_VALUE;
+                default -> !editsByproducts() ? 0 : MODERN ? 3 : Integer.MAX_VALUE;
+            };
+        }
+
+        /** 作業台モードで足せる副産物の数。 */
+        public int maxByproducts() {
+            return Math.min(MAX_BYPRODUCTS, byproductLimit());
+        }
+
+        /** 完成品の個数の上限。1.20.1 の AE2 のチャージャーは、個数を書いても1個しか出ない。 */
+        public int maxResult() {
+            return this == AE2_CHARGER && !MODERN ? 1 : 64;
+        }
+
         /** 必要な熱を指定できる（Create の混合・圧縮）。 */
         public boolean hasHeat() {
             return this == CREATE_MIXING || this == CREATE_COMPACTING;
@@ -288,10 +312,12 @@ public class VisualRecipe {
     /** 保存に必要なものが足りない。 */
     public static class InvalidRecipeException extends Exception {
         public final String messageKey;
+        public final Object[] args;
 
-        InvalidRecipeException(String messageKey) {
+        InvalidRecipeException(String messageKey, Object... args) {
             super(messageKey);
             this.messageKey = messageKey;
+            this.args = args;
         }
     }
 
@@ -338,6 +364,8 @@ public class VisualRecipe {
     public JsonArray extraResults = new JsonArray();
     /** AE2 刻印機: "inscribe"（上下の型は残る）か "press"（すべて消費）。 */
     public String inscriberMode = "inscribe";
+    /** Create の混合・圧縮: 処理時間。作業台モードでは編集せず、そのまま残す（0 なら書かない）。 */
+    private int keptTime = 0;
     private JsonObject base = new JsonObject();
     private Kind originalKind;
 
@@ -402,6 +430,7 @@ public class VisualRecipe {
             singleResult = false;
             heat = "none";
         }
+        count = Math.min(count, newKind.maxResult());
         // 時間などの数値: 同じ意味の数値（かまど系どうし、同じキーどうし）で、初期値から変えていたら引き継ぐ
         String oldKey = kind.family == Family.COOKING ? "cookingtime" : kind.paramKey();
         String newKey = newKind.family == Family.COOKING ? "cookingtime" : newKind.paramKey();
@@ -525,11 +554,15 @@ public class VisualRecipe {
                 if (key != null) {
                     cookTime = json.has(key) ? json.get(key).getAsInt()
                             : json.has("processingTime") ? json.get("processingTime").getAsInt() : 0; // 無ければ Create の既定値
+                } else {
+                    keptTime = json.has(CREATE_TIME_KEY) ? json.get(CREATE_TIME_KEY).getAsInt()
+                            : json.has("processingTime") ? json.get("processingTime").getAsInt() : 0;
                 }
             }
             case AE2 -> {
                 grid[0] = parseIngr(json.get("ingredient"));
                 parseResult(json.get("result"));
+                count = Math.min(count, kind.maxResult());
             }
             case FARMERS_DELIGHT -> {
                 JsonArray ingredients = json.has("ingredients") ? json.getAsJsonArray("ingredients") : new JsonArray();
@@ -706,6 +739,11 @@ public class VisualRecipe {
         }
     }
 
+    /** 副産物の欄を出すか（副産物を足せない種類では、残っている分を消すためにだけ出す）。 */
+    public boolean showsByproducts() {
+        return byproductsEditable() && (kind.maxByproducts() > 0 || !byproducts.isEmpty());
+    }
+
     /** 副産物を編集する形か（液体などで編集できないときは false）。 */
     public boolean byproductsEditable() {
         return kind.editsByproducts() && extraResults.size() == 0;
@@ -844,6 +882,12 @@ public class VisualRecipe {
         json.addProperty("type", kind.type);
         for (Map.Entry<String, JsonElement> e : base.entrySet()) {
             json.add(e.getKey(), e.getValue().deepCopy());
+        }
+        if (originalKind != null && originalKind != kind && kind.style == Style.IMMERSIVE) {
+            // 粉砕機と製材機では副産物の書き方が違うので、そのままは持っていけない
+            for (String k : new String[]{"secondaries", "secondaryOutputs", "strippingSecondaries", "stripped"}) {
+                json.remove(k);
+            }
         }
         if (originalKind != null && originalKind.family != kind.family) {
             json.remove("category"); // 種類によってカテゴリの値が違う
@@ -1045,6 +1089,9 @@ public class VisualRecipe {
                     }
                     results.add(o);
                 }
+                if (strict) {
+                    checkCreateResults(results);
+                }
                 json.add("results", results);
                 if (kind.hasHeat() && !"none".equals(heat)) {
                     json.addProperty(CREATE_HEAT_KEY, heat);
@@ -1052,6 +1099,8 @@ public class VisualRecipe {
                 String key = kind.paramKey();
                 if (key != null && cookTime > 0) {
                     json.addProperty(key, cookTime);
+                } else if (kind.hasHeat() && keptTime > 0) {
+                    json.addProperty(CREATE_TIME_KEY, keptTime);
                 }
             }
             case AE2 -> {
@@ -1134,6 +1183,23 @@ public class VisualRecipe {
         }
     }
 
+    /** Create が読み込まない完成品（多すぎる・確率0%）を、保存の前に知らせる。 */
+    private void checkCreateResults(JsonArray results) throws InvalidRecipeException {
+        int limit = kind.byproductLimit();
+        if (results.size() - 1 > limit) {
+            throw new InvalidRecipeException("msg.recipecraft.too_many_byproducts", limit);
+        }
+        if (!MODERN) {
+            return; // 1.20.1 は確率0%でも読み込める
+        }
+        for (JsonElement e : results) {
+            if (e.isJsonObject() && e.getAsJsonObject().has("chance")
+                    && e.getAsJsonObject().get("chance").getAsFloat() <= 0f) {
+                throw new InvalidRecipeException("msg.recipecraft.chance_zero");
+            }
+        }
+    }
+
     private void writeMekInput(JsonObject json, String key, int slot) {
         if (grid[slot] == null) {
             return;
@@ -1177,6 +1243,9 @@ public class VisualRecipe {
 
     /** 作業台モードでは編集しない設定（道具・副産物・触媒など）があるか。 */
     public boolean hasKeptSettings() {
+        if (kind.hasHeat() && keptTime > 0) {
+            return true;
+        }
         for (String k : new String[]{"tool", "secondaries", "secondaryOutputs", "strippingSecondaries", "stripped",
                 "catalyst", "secondaryOutput", "secondary_output", "keepHeldItem", "keep_held_item"}) {
             if (base.has(k)) {

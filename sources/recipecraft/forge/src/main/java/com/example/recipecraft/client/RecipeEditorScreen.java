@@ -381,10 +381,9 @@ public class RecipeEditorScreen extends Screen {
                         visual.setKind(k);
                         rebuildWidgets();
                     }));
-            addRenderableWidget(Button.builder(Component.literal("?"), b -> {
-                    })
-                    .tooltip(Tooltip.create(tr("gui.recipecraft.help")))
-                    .bounds(rx + rw - 20, 58, 20, 20).build());
+            if (!isNarrow()) {
+                addHelpButton(rx + rw - 20, 58);
+            }
             initVisualWidgets();
         } else {
             jsonBox = new MultiLineEditBox(this.font, rx, 58, rw, this.height - 84 - 58,
@@ -421,6 +420,9 @@ public class RecipeEditorScreen extends Screen {
         addRenderableWidget(Button.builder(tr("gui.recipecraft.new"), b -> newRecipe()).bounds(q3, y2, bw4, 20).build());
         addRenderableWidget(Button.builder(tr("gui.recipecraft.close"), b -> onClose()).bounds(q4, y2, bw4, 20).build());
         // バックアップ画面を開く（右上）
+        if (mode == EditMode.VISUAL && isNarrow()) {
+            addHelpButton(rx, y1 - 24);
+        }
         Button backup = addRenderableWidget(Button.builder(tr("gui.recipecraft.backup"),
                 b -> this.minecraft.setScreen(new BackupScreen(this))).bounds(x3 + bw - 70, y1 - 24, 70, 20).build());
         if (!BackupScreen.isAvailable()) {
@@ -512,9 +514,9 @@ public class RecipeEditorScreen extends Screen {
                 int i = VisualRecipe.HEAT_LEVELS.indexOf(visual.heat);
                 visual.heat = VisualRecipe.HEAT_LEVELS.get((i + 1) % VisualRecipe.HEAT_LEVELS.size());
                 rebuildWidgets();
-            }).bounds(vx + 120, vy + 10 + 32 * row++, 100, 20).build());
+            }).bounds(vx + 120, vy + 10 + 32 * row++, Math.min(100, settingsWidth()), 20).build());
         }
-        if (visual.byproductsEditable()) {
+        if (visual.showsByproducts()) {
             // Create: 副産物（アイテム・個数・確率）
             int lastPage = (byproductCells() - 1) / byproductsPerPage();
             byproductPage = Mth.clamp(byproductPage, 0, lastPage);
@@ -548,7 +550,7 @@ public class RecipeEditorScreen extends Screen {
                     rebuildWidgets();
                 }).tooltip(Tooltip.create(tr("gui.recipecraft.byproduct_remove"))).bounds(x + colW - 22, y + 1, 16, 16).build());
             }
-            if (visual.byproducts.size() < VisualRecipe.MAX_BYPRODUCTS && byproductVisible(visual.byproducts.size())) {
+            if (visual.byproducts.size() < visual.kind.maxByproducts() && byproductVisible(visual.byproducts.size())) {
                 addRenderableWidget(Button.builder(tr("gui.recipecraft.byproduct_add"), b -> {
                     visual.byproducts.add(new VisualRecipe.Byproduct());
                     byproductPage = (byproductCells() - 1) / byproductsPerPage();
@@ -561,7 +563,7 @@ public class RecipeEditorScreen extends Screen {
             addRenderableWidget(Button.builder(tr("gui.recipecraft.inscriber_mode." + visual.inscriberMode), b -> {
                 visual.inscriberMode = "press".equals(visual.inscriberMode) ? "inscribe" : "press";
                 rebuildWidgets();
-            }).tooltip(Tooltip.create(tr("gui.recipecraft.inscriber_mode_hint"))).bounds(vx + 120, vy + 10, 150, 20).build());
+            }).tooltip(Tooltip.create(tr("gui.recipecraft.inscriber_mode_hint"))).bounds(vx + 120, vy + 18, Math.min(150, settingsWidth()), 20).build());
         }
 
         if (visual.kind.family == VisualRecipe.Family.COOKING) {
@@ -592,6 +594,21 @@ public class RecipeEditorScreen extends Screen {
         }
     }
 
+    /** 画面が狭くて、右上の「？」が設定の欄と重なるか。 */
+    private boolean isNarrow() {
+        return settingsWidth() < 90;
+    }
+
+    /** 設定の欄（完成品の右）に使える幅。 */
+    private int settingsWidth() {
+        return rx + rw - (vx + 120);
+    }
+
+    private void addHelpButton(int x, int y) {
+        addRenderableWidget(Button.builder(Component.literal("?"), b -> {
+        }).tooltip(Tooltip.create(tr("gui.recipecraft.help"))).bounds(x, y, 20, 20).build());
+    }
+
     /** 確率（%）の入力欄。0〜100 を 0〜1 にして渡す。 */
     private EditBox percentBox(int x, int y, int w, float value, java.util.function.Consumer<Float> setter) {
         EditBox box = new EditBox(this.font, x, y, w, 16, tr("gui.recipecraft.chance"));
@@ -619,7 +636,7 @@ public class RecipeEditorScreen extends Screen {
     /** 並べる数（副産物＋追加ボタン）。 */
     private int byproductCells() {
         int n = visual.byproducts.size();
-        return n < VisualRecipe.MAX_BYPRODUCTS ? n + 1 : n;
+        return n < visual.kind.maxByproducts() ? n + 1 : n;
     }
 
     /** ふつうの間隔では右にはみ出すか（はみ出すなら、間隔と幅をつめる）。 */
@@ -756,7 +773,7 @@ public class RecipeEditorScreen extends Screen {
             try {
                 json = VisualRecipe.pretty(visual.toJson(true));
             } catch (VisualRecipe.InvalidRecipeException e) {
-                setStatus(tr(e.messageKey), COLOR_ERROR);
+                setStatus(Component.translatable(e.messageKey, e.args), COLOR_ERROR);
                 return;
             }
             jsonText = json;
@@ -906,7 +923,7 @@ public class RecipeEditorScreen extends Screen {
         if (visual.kind.hasOutput()) {
             list.add(new SlotRect(-1, outputX(), vy + 14, BIG_SLOT));
         }
-        if (visual.byproductsEditable()) {
+        if (visual.showsByproducts()) {
             for (int i = 0; i < visual.byproducts.size(); i++) {
                 if (byproductVisible(i)) {
                     list.add(new SlotRect(BYPRODUCT_BASE - i, byproductX(i), byproductY(i), SLOT));
@@ -1002,7 +1019,7 @@ public class RecipeEditorScreen extends Screen {
         }
         visual.result = id;
         visual.resultTag = false;
-        visual.count = Mth.clamp(visual.count, 1, MAX_COUNT);
+        visual.count = Mth.clamp(visual.count, 1, visual.kind.maxResult());
         if (autoId || idText.isBlank()) {
             setIdProgrammatically(generateId(id));
             autoId = true;
@@ -1011,7 +1028,7 @@ public class RecipeEditorScreen extends Screen {
 
     private void changeCount(int delta) {
         if (visual.result != null) {
-            visual.count = Mth.clamp(visual.count + delta, 1, MAX_COUNT);
+            visual.count = Mth.clamp(visual.count + delta, 1, visual.kind.maxResult());
         }
     }
 
@@ -1325,7 +1342,7 @@ public class RecipeEditorScreen extends Screen {
         if (visual.kind.family == VisualRecipe.Family.MECH_CRAFTING) {
             noteY = vy + 9 * mechSlot() + 4;
         }
-        if (visual.byproductsEditable()) {
+        if (visual.showsByproducts()) {
             g.drawString(this.font, tr("gui.recipecraft.byproducts"), vx, byproductTop() - 10, 0xE0E0E0, false);
             for (int i = 0; i < visual.byproducts.size(); i++) {
                 if (byproductVisible(i)) {
@@ -1344,7 +1361,7 @@ public class RecipeEditorScreen extends Screen {
             g.drawString(this.font, tr("gui.recipecraft.kept_settings"), vx, noteY, 0xA0A0A0, false);
         }
         if (visual.kind == VisualRecipe.Kind.SMITHING_TRIM) {
-            g.drawString(this.font, tr("gui.recipecraft.trim_note"), vx, vy + 44, 0xA0A0A0, false);
+            g.drawString(this.font, tr("gui.recipecraft.trim_note"), vx, vy + 44, 0xE0E0E0, true);
         }
     }
 

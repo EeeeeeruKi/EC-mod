@@ -62,7 +62,7 @@ final class JeiBridge {
         for (RecipeHolder<?> original : recipes) {
             RecipeHolder<?> shown = SHOWN.remove(original.id());
             RecipeHolder<?> recipe = shown != null ? shown : original;
-            RecipeType type = typeOf(recipe.value());
+            RecipeType type = typeOf(manager, recipe.value());
             if (type != null) {
                 HIDDEN.add(original.id());
                 manager.hideRecipes(type, List.of(recipe));
@@ -76,7 +76,7 @@ final class JeiBridge {
         List<RecipeType> types = new ArrayList<>();
         List<List<RecipeHolder<?>>> groups = new ArrayList<>();
         for (RecipeHolder<?> recipe : recipes) {
-            RecipeType type = typeOf(recipe.value());
+            RecipeType type = typeOf(manager, recipe.value());
             if (type == null) {
                 continue;
             }
@@ -102,16 +102,54 @@ final class JeiBridge {
         return shown;
     }
 
-    /** JEI のカテゴリがあるバニラのレシピ種類だけ対応。それ以外（金床レシピなど）は無視する。 */
+    /** このレシピを表示する JEI のカテゴリ。無いもの（金床レシピなど）は null。 */
     @SuppressWarnings("rawtypes")
-    private static RecipeType typeOf(Recipe<?> recipe) {
-        if (recipe instanceof CraftingRecipe) return RecipeTypes.CRAFTING;
+    private static RecipeType typeOf(IRecipeManager manager, Recipe<?> recipe) {
+        if (recipe instanceof CraftingRecipe && recipe.getType() == net.minecraft.world.item.crafting.RecipeType.CRAFTING) return RecipeTypes.CRAFTING;
         if (recipe instanceof SmeltingRecipe) return RecipeTypes.SMELTING;
         if (recipe instanceof BlastingRecipe) return RecipeTypes.BLASTING;
         if (recipe instanceof SmokingRecipe) return RecipeTypes.SMOKING;
         if (recipe instanceof CampfireCookingRecipe) return RecipeTypes.CAMPFIRE_COOKING;
         if (recipe instanceof StonecutterRecipe) return RecipeTypes.STONECUTTING;
         if (recipe instanceof SmithingRecipe) return RecipeTypes.SMITHING;
-        return null;
+        if (moddedFor != runtime) {
+            moddedFor = runtime;
+            MODDED.clear();
+        }
+        return MODDED.computeIfAbsent(recipe.getType(), t -> java.util.Optional.ofNullable(findModded(manager, recipe))).orElse(null);
+    }
+
+    /** ほかのmodのレシピ種類 → JEI のカテゴリ。調べた結果を覚えておく（JEI が作り直されたら忘れる）。 */
+    private static final java.util.Map<net.minecraft.world.item.crafting.RecipeType<?>, java.util.Optional<RecipeType<?>>> MODDED =
+            new java.util.HashMap<>();
+    private static IJeiRuntime moddedFor;
+
+    /**
+     * ほかのmodのレシピのカテゴリを探す。カテゴリのIDがレシピの種類のIDと同じならそれ
+     * （create:mixing など）。違うときは、同じmodで、同じ種類のレシピが入っているカテゴリ（create:splashing → create:fan_washing など）。
+     */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static RecipeType<?> findModded(IRecipeManager manager, Recipe<?> recipe) {
+        net.minecraft.resources.ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.RECIPE_TYPE.getKey(recipe.getType());
+        if (id == null) {
+            return null;
+        }
+        RecipeType<?> found = null;
+        for (var category : manager.createRecipeCategoryLookup().includeHidden().get().toList()) {
+            RecipeType jei = category.getRecipeType();
+            if (!jei.getRecipeClass().isAssignableFrom(RecipeHolder.class)) {
+                continue;
+            }
+            if (jei.getUid().equals(id)) {
+                return jei;
+            }
+            if (found == null && jei.getUid().getNamespace().equals(id.getNamespace())) {
+                Object first = manager.createRecipeLookup(jei).includeHidden().get().findFirst().orElse(null);
+                if (first instanceof RecipeHolder<?> h && h.value().getType() == recipe.getType()) {
+                    found = jei;
+                }
+            }
+        }
+        return found;
     }
 }
