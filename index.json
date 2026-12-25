@@ -4716,6 +4716,26 @@
       "summary": "Quark にない小さな改善をたくさん詰め込んでいくためのMODです（Quark があれば連携します。なくても動きます）。機能は最初はすべてオフで、ひとつずつオンにできます。このMOD・Quark・バニラ・Sodium の設定を、短い設定コードでまとめてやりとりできます。",
       "versions": [
         {
+          "version": "26.12.26",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-forge/minecrafttweak-forge-1.20.1-26.12.26.jar",
+          "fileName": "minecrafttweak-forge-1.20.1-26.12.26.jar",
+          "sha256": "696b2c5a06a40a1c2e79b4158c85e6afe41a6e46cd41d47c870991c10e52a109",
+          "changelog": "NeoForge 1.21.1 版と版番号をそろえました。この版で新しく使えるようになった機能はありません。",
+          "released": "2026-12-26"
+        },
+        {
+          "version": "26.12.26",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-neoforge/minecrafttweak-neoforge-1.21.1-26.12.26.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.1-26.12.26.jar",
+          "sha256": "e014263b3b5ea6135e9788625fa666a680db1737ffe4a9e3864aded22024cfdf",
+          "changelog": "/op で、渡すOPのレベルを選べるようにしました（自分と同じレベルまで）。サーバーの一覧を自動で更新する機能と、PvP・飛行の許可などのサーバー設定を /gamerule で変えられる「簡単サーバー設定変更」を追加しました。AFKモードに、操作がないと自動で始まる時間の設定を追加しました。twEEk で再起動するときは、5秒前にワールドを保存します。追加した機能は、初期設定ではオフです。Deep Aether のクラッシュ対策は、設定画面で非表示にしました。",
+          "released": "2026-12-26"
+        },
+        {
           "version": "26.12.24",
           "mc": "26.3",
           "loader": "forge",
