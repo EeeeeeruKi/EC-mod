@@ -204,7 +204,7 @@ public final class GeminiChat {
                 + "マークダウン（**や#や箇条書き）は使わず、普通の文章で書いてください。相手と同じ言語で返事してください。";
         system = TweakChatBridge.apply(system);
         List<String> shared = Memory.server(server);
-        if (!shared.isEmpty()) system = system + "\n\n【あなたの記憶】\n- " + String.join("\n- ", shared);
+        if (!shared.isEmpty()) system = system + "\n\n【あなたの記憶】" + Memory.RULES + "\n- " + String.join("\n- ", shared);
         JsonObject body = GeminiClient.buildBody(system, List.of(new GeminiClient.Turn(true, message)), (byte[]) null,
                 GeminiConfig.THINKING_LEVEL.get(), null);
         int timeout = GeminiConfig.TIMEOUT_SECONDS.get();
@@ -331,7 +331,7 @@ public final class GeminiChat {
             }
         }
         JsonObject body = GeminiClient.buildBody(prompt, turns, List.of(), GeminiConfig.THINKING_LEVEL.get(), decls.isEmpty() ? null : decls);
-        Backend.addDynamicSystem(body, lite ? "" : Memory.promptForServer(server) + GameInfo.promptForServer(server) + recordsPrompt(records));
+        Backend.addDynamicSystem(body, lite ? "" : GameInfo.promptForServer(server) + recordsPrompt(records) + Memory.promptForServer(server));
         if (lite) Lite.mark(body);
         if (advisor) body.addProperty("_advisor", true);
         if (Compact.enabled()) body.add("_compact", Compact.claudeEdit());
@@ -559,7 +559,7 @@ public final class GeminiChat {
         // アドバイザー（Claude の時だけ）
         boolean advisor = !lite && useClaude() && !ClaudeClient.advisorModel().isEmpty();
         if (advisor) prompt = prompt + ClaudeClient.advisorAddendum();
-        String dynamic = Memory.promptFor(player) + GameInfo.promptFor(player) + recordsPrompt(records);
+        String dynamic = GameInfo.promptFor(player) + recordsPrompt(records) + Memory.promptFor(player);
         if (chat) {
             // チャットの @ai：ささやきではなく、返事は全員に見える
             String tell = "から /tell でささやかれています。";

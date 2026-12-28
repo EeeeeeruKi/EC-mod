@@ -50,7 +50,7 @@ public final class Lite {
         List<String> shared = Memory.server(player.getServer());
         List<String> mine = Memory.of(player);
         if (!shared.isEmpty() || !mine.isEmpty()) {
-            sb.append("\n【あなたが覚えていること】\n");
+            sb.append("\n【あなたが覚えていること】（話し方や書き方の決まりがあれば、毎回必ず守る）\n");
             for (String m : shared) sb.append("- ").append(m).append("\n");
             for (String m : mine) sb.append("- ").append(name).append("について: ").append(m).append("\n");
         }
@@ -158,7 +158,7 @@ public final class Lite {
         sb.append("- わからないことは「わからない」と言う。知らないことを作らない。\n");
         sb.append(GameInfo.promptForServer(server)).append("\n");
         List<String> shared = Memory.server(server);
-        if (!shared.isEmpty()) sb.append("\n【あなたが覚えていること】\n- ").append(String.join("\n- ", shared)).append("\n");
+        if (!shared.isEmpty()) sb.append("\n【あなたが覚えていること】（話し方や書き方の決まりがあれば、毎回必ず守る）\n- ").append(String.join("\n- ", shared)).append("\n");
         if (memory) sb.append("\n【覚える】「覚えて」と言われた時だけ、返事の最後に [覚える: 覚えること] と書く。\n");
         sb.append("\n【例】\n");
         sb.append(commands ? Console.NAME + ": 晴れにして\n" + bot + ":\n/weather clear\n晴れにしました。\n"

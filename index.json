@@ -2846,6 +2846,56 @@
       "summary": "/tell @ai でささやくと、AI（Google の Gemini か、OpenAI・Ollama・LM Studio などの OpenAI互換API）がささやき返してくれるMOD。頼めばコマンドも実行してくれます。",
       "versions": [
         {
+          "version": "26.12.29.3",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.21.1-neoforge/callai-neoforge-1.21.1-26.12.29.3.jar",
+          "fileName": "callai-neoforge-1.21.1-26.12.29.3.jar",
+          "sha256": "3752c7016cfcda4b803ffa0654f03434fc19a2302c0cfdedd5f08681e742ff62",
+          "changelog": "メインのAIが、記憶に入れた話し方や構文などの決まりを守らないことがある問題を直しました。決まりは聞かれなくても毎回守り、名前や座標などの事実は、今までどおり必要な時だけ使います。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29.3",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.20.1-forge/callai-26.12.29.3.jar",
+          "fileName": "callai-26.12.29.3.jar",
+          "sha256": "bce49199b138dbb2e38f20d90cf2b9b8cee99ded269563e34c7dcbb1d2889521",
+          "changelog": "メインのAIが、記憶に入れた話し方や構文などの決まりを守らないことがある問題を直しました。決まりは聞かれなくても毎回守り、名前や座標などの事実は、今までどおり必要な時だけ使います。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29.3",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.18.2-forge/callai-26.12.29.3.jar",
+          "fileName": "callai-26.12.29.3.jar",
+          "sha256": "a09c2ef9f75dfb18ec98485d5089fe7f5de1062b7b65686eba865c4fff61ce83",
+          "changelog": "メインのAIが、記憶に入れた話し方や構文などの決まりを守らないことがある問題を直しました。決まりは聞かれなくても毎回守り、名前や座標などの事実は、今までどおり必要な時だけ使います。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29.3",
+          "mc": "26.4",
+          "loader": "paper",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/26.4-paper/callai-paper-26.4-26.12.29.3.jar",
+          "fileName": "callai-paper-26.4-26.12.29.3.jar",
+          "sha256": "3be0ec55581b4841f7bfe8cd1cfcda5e8a6d1effc709b501b16c4961070f53f1",
+          "changelog": "メインのAIが、記憶に入れた話し方や構文などの決まりを守らないことがある問題を直しました。決まりは聞かれなくても毎回守り、名前や座標などの事実は、今までどおり必要な時だけ使います。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29.3",
+          "mc": "26.4.1",
+          "loader": "paper",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/26.4.1-paper/callai-paper-26.4.1-26.12.29.3.jar",
+          "fileName": "callai-paper-26.4.1-26.12.29.3.jar",
+          "sha256": "3be0ec55581b4841f7bfe8cd1cfcda5e8a6d1effc709b501b16c4961070f53f1",
+          "changelog": "メインのAIが、記憶に入れた話し方や構文などの決まりを守らないことがある問題を直しました。決まりは聞かれなくても毎回守り、名前や座標などの事実は、今までどおり必要な時だけ使います。",
+          "released": "2026-12-29"
+        },
+        {
           "version": "26.12.29.2",
           "mc": "1.21.1",
           "loader": "neoforge",
@@ -3851,6 +3901,16 @@
       "name": "Call AI（旧 Gemini Tell）",
       "installable": false,
       "versions": [
+        {
+          "version": "26.12.29.3",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.20.1-forge/callai-26.12.29.3.jar",
+          "fileName": "callai-26.12.29.3.jar",
+          "sha256": "bce49199b138dbb2e38f20d90cf2b9b8cee99ded269563e34c7dcbb1d2889521",
+          "changelog": "Gemini Tell は Call AI に名前が変わりました。更新すると古い jar は消えます。設定ファイルが新しくなるので、もう一度 /gemini key set でAPIキーを設定してください。",
+          "released": "2026-12-29"
+        },
         {
           "version": "26.12.29.2",
           "mc": "1.20.1",

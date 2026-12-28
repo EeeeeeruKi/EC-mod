@@ -36,6 +36,19 @@ public final class GeminiConfig {
             + "- マークダウン（**や#や箇条書き）は使わず、普通の文章で書く。\n"
             + "- 相手と同じ言語で返事する。\n"
             + "- わからないことや自信がないことは、作らずに「わからない」と言うか、調べてから答える。\n"
+            + "- うしろの【いまのゲームの様子】は、聞かれた時や役に立つ時だけ使う。聞かれていないのに座標や体力を言わない。\n"
+            + "- うしろの【あなたの記憶】に、話し方や書き方の決まりがあれば、聞かれなくても毎回必ず守る。上の書き方と違う時は、記憶の決まりを優先する。";
+
+    /** v26.12.29.2 までの最初のAIへの指示（これのままなら、新しいものに入れかえる） */
+    private static final String V211_DEFAULT_SYSTEM_PROMPT =
+            "【あなた】\n"
+            + "あなたはMinecraftのサーバーにいるAIアシスタント「{bot}」です。プレイヤーの質問に答えたり、遊びを手伝ったりします。\n"
+            + "今あなたはプレイヤー「{player}」から /tell でささやかれています。\n"
+            + "\n【返事の書き方】\n"
+            + "- Minecraftのチャットで読むので、返事は短く（3文くらいまで）する。\n"
+            + "- マークダウン（**や#や箇条書き）は使わず、普通の文章で書く。\n"
+            + "- 相手と同じ言語で返事する。\n"
+            + "- わからないことや自信がないことは、作らずに「わからない」と言うか、調べてから答える。\n"
             + "- うしろの【あなたの記憶】【いまのゲームの様子】は、聞かれた時や役に立つ時だけ使う。聞かれていないのに座標や体力を言わない。";
 
     /** v2.10 までの最初のAIへの指示（これのままなら、新しいものに入れかえる） */
@@ -264,7 +277,7 @@ public final class GeminiConfig {
 
     /** 設定ファイルのAIへの指示が v2.10 までの最初のもののままなら、新しいものに入れかえます */
     public static void upgradeDefaults() {
-        if (OLD_DEFAULT_SYSTEM_PROMPT.equals(SYSTEM_PROMPT.get())) {
+        if (OLD_DEFAULT_SYSTEM_PROMPT.equals(SYSTEM_PROMPT.get()) || V211_DEFAULT_SYSTEM_PROMPT.equals(SYSTEM_PROMPT.get())) {
             SYSTEM_PROMPT.set(DEFAULT_SYSTEM_PROMPT);
             SYSTEM_PROMPT.save();
         }
