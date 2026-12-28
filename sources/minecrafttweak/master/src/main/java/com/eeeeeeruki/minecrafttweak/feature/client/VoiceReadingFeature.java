@@ -98,7 +98,6 @@ public class VoiceReadingFeature extends Feature {
         localOption();
         speed = intOption(builder, "speed", "Speed (%).", 120, 50, 200);
         serverEngine = boolOption(builder, "server_engine", "Server only: also use an engine (VOICEVOX etc.) running on the server PC (host / port above) as a candidate for generating voices.", false);
-        localOption();
         slowMs = intOption(builder, "slow_ms", "On a server: when the player generating the voices takes longer than this (ms, measured on a 20-character test sentence), another player takes over.", 4000, 500, 60000);
         workerEveryone = boolOption(builder, "worker_everyone", "Server: any player may generate the voices for everyone. If off, only the groups below (and the server's engine) may.", true);
         workerOps = boolOption(builder, "worker_ops", "Server: operators may generate the voices for everyone (used when \"worker_everyone\" is off).", false);

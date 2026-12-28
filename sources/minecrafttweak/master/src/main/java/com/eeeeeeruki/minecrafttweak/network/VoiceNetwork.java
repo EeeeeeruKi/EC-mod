@@ -90,6 +90,23 @@ public final class VoiceNetwork {
         }
     }
 
+    /** 自分だけが読む文をサーバーのエンジンで声にしてもらう（プレイヤー → サーバー。サーバーのエンジンが使える時だけ）。 */
+    public record OwnLine(String jobId, String text, int speaker) implements CustomPacketPayload {
+        public static final Type<OwnLine> TYPE = new Type<>(id("voice_own_line"));
+        public static final StreamCodec<FriendlyByteBuf, OwnLine> CODEC = StreamCodec.of(
+                (buf, p) -> {
+                    buf.writeUtf(p.jobId, 40);
+                    buf.writeUtf(p.text, 1200);
+                    buf.writeVarInt(p.speaker);
+                },
+                buf -> new OwnLine(buf.readUtf(40), buf.readUtf(1200), buf.readVarInt()));
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     /** op 0: 1つ登録（「語=読み」）、1: 1つ消す（語）、2: まとめて登録（「語=読み」を改行で）。 */
     public record DictEdit(int op, String text) implements CustomPacketPayload {
         public static final Type<DictEdit> TYPE = new Type<>(id("voice_dict_edit"));
@@ -183,6 +200,11 @@ public final class VoiceNetwork {
         registrar.playToServer(Line.TYPE, Line.CODEC, (p, ctx) -> {
             if (ctx.player() instanceof ServerPlayer player) {
                 VoiceServer.onLine(player, p.jobId(), p.text(), p.speaker());
+            }
+        });
+        registrar.playToServer(OwnLine.TYPE, OwnLine.CODEC, (p, ctx) -> {
+            if (ctx.player() instanceof ServerPlayer player) {
+                VoiceServer.onOwnLine(player, p.jobId(), p.text(), p.speaker());
             }
         });
         registrar.playToServer(DictEdit.TYPE, DictEdit.CODEC, (p, ctx) -> {

@@ -13,6 +13,9 @@ displayTest="IGNORE_ALL_VERSION"
 description='''
 Quark にない小さな改善をたくさん詰め込むためのMODです（Quark があれば連携します。なくても動きます）。
 機能は最初はすべてオフです。MOD一覧の「設定」、または設定コード（例: 1-t,1a-0）のインポートで変更できます。
+//#if TEXTRA
+日本語がないmodを TexTra で翻訳する機能があります（非商用限定・最初はオフ）。Powered by NICT
+//#endif
 '''
 
 [[dependencies.${mod_id}]]

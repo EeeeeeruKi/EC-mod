@@ -66,6 +66,11 @@ public final class VoiceServer {
         return t;
     });
     private static final AtomicInteger PENDING = new AtomicInteger();
+    /** クライアントに知らせたサーバーのエンジンの状態（0: 使わない、1: つながらない、2: 使える）。 */
+    private static int sentEngine = -1;
+    private static boolean engineDownLogged;
+    private static long lastSynthWarn;
+    private static boolean watching;
 
     private static final Map<String, String> DICT = new LinkedHashMap<>();
     private static boolean dictLoaded;
@@ -85,18 +90,31 @@ public final class VoiceServer {
     // ---------------------------------------------------------------- 入る・抜ける
 
     public static void onLogin(ServerPlayer player) {
-        if (!active() || !player.connection.hasChannel(VoiceNetwork.Dict.TYPE)) {
+        synchronized (LOCK) {
+            serverRef = player.getServer();
+            watch();
+            if (active()) {
+                join(player);
+            }
+        }
+    }
+
+    /**
+     * 読み上げを配る相手に加える（LOCK の中で呼ぶ）。入った時に読み上げがオフでも、
+     * あとからオンになった時に watch() がここを呼ぶので、入り直さなくても声が届く。
+     */
+    private static void join(ServerPlayer player) {
+        if (LISTENERS.contains(player.getUUID()) || !player.connection.hasChannel(VoiceNetwork.Dict.TYPE)) {
             return;
         }
-        synchronized (LOCK) {
-            loadDict();
-            LISTENERS.add(player.getUUID());
-            serverRef = player.getServer();
-            VoiceNetwork.toPlayer(player, new VoiceNetwork.Dict(dictJson(player)));
-            VoiceNetwork.toPlayer(player, new VoiceNetwork.Role(stateFor(player.getUUID())));
-            benchServer(false);
-            reelect(player.getServer());
-        }
+        loadDict();
+        LISTENERS.add(player.getUUID());
+        MinecraftTweak.LOGGER.info("[twEEk] voice reading: relaying to {} ({} player(s))",
+                player.getGameProfile().getName(), LISTENERS.size());
+        VoiceNetwork.toPlayer(player, new VoiceNetwork.Dict(dictJson(player)));
+        VoiceNetwork.toPlayer(player, new VoiceNetwork.Role(stateFor(player.getUUID())));
+        benchServer(false);
+        reelect(player.getServer());
     }
 
     public static void onLogout(ServerPlayer player) {
@@ -233,6 +251,69 @@ public final class VoiceServer {
 
     // ---------------------------------------------------------------- サーバーのエンジン
 
+    private static int engineState() {
+        return !VoiceEngine.enabled() ? 0 : SERVER_CAND.ready ? 2 : 1;
+    }
+
+    /** エンジンの状態が変わったら、みんなに知らせ直す（LOCK の中で呼ぶ）。 */
+    private static void pushEngine(MinecraftServer server) {
+        int state = engineState();
+        if (state == sentEngine) {
+            return;
+        }
+        sentEngine = state;
+        for (UUID id : LISTENERS) {
+            ServerPlayer p = server.getPlayerList().getPlayer(id);
+            if (p != null) {
+                VoiceNetwork.toPlayer(p, new VoiceNetwork.Dict(dictJson(p)));
+            }
+        }
+    }
+
+    /**
+     * 5秒ごとに、配る相手とサーバーのエンジンを見直す。あとから VOICEVOX を起動した時や、
+     * 遊んでいる途中で「サーバーのエンジン」をオンにした時も、入り直さずに使えるようにする。
+     */
+    private static void watch() {
+        if (watching) {
+            return;
+        }
+        watching = true;
+        LATER.scheduleWithFixedDelay(() -> {
+            MinecraftServer server = serverRef;
+            if (server == null || !server.isRunning()) {
+                return;
+            }
+            server.execute(() -> {
+                synchronized (LOCK) {
+                    if (!active()) {
+                        return;
+                    }
+                    for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+                        join(p);
+                    }
+                    if (LISTENERS.isEmpty()) {
+                        return;
+                    }
+                    if (VoiceEngine.enabled() && !SERVER_CAND.ready
+                            && System.currentTimeMillis() - lastServerBench >= 30_000) {
+                        benchServer(true);
+                    }
+                    reelect(server);
+                    pushEngine(server);
+                }
+            });
+        }, 5, 5, TimeUnit.SECONDS);
+    }
+
+    private static void warnSynth(Throwable e) {
+        long now = System.currentTimeMillis();
+        if (now - lastSynthWarn >= 60_000) {
+            lastSynthWarn = now;
+            MinecraftTweak.LOGGER.warn("[twEEk] voice reading: the server could not generate or send a voice", e);
+        }
+    }
+
     /** サーバーのエンジンで試し文を作って、速さを測る（別のスレッドで。force でなければ5分に1回まで）。 */
     private static void benchServer(boolean force) {
         if (!VoiceEngine.enabled()) {
@@ -250,8 +331,17 @@ public final class VoiceServer {
                 long t0 = System.nanoTime();
                 VoiceEngine.synthesize(TEST_TEXT, VoiceReadingFeature.INSTANCE.speaker.get());
                 ms = (System.nanoTime() - t0) / 1_000_000L;
-            } catch (Exception e) {
+                if (engineDownLogged) {
+                    engineDownLogged = false;
+                    MinecraftTweak.LOGGER.info("[twEEk] voice reading: the server engine is available now");
+                }
+            } catch (Throwable e) {
                 ok = false;
+                if (!engineDownLogged) {
+                    engineDownLogged = true;
+                    MinecraftTweak.LOGGER.warn("[twEEk] voice reading: cannot use the server engine at {}:{} ({})",
+                            VoiceReadingFeature.INSTANCE.host.get(), VoiceReadingFeature.INSTANCE.port.get(), e.toString());
+                }
             }
             boolean ready = ok;
             int score = (int) Math.max(1, ms);
@@ -263,6 +353,7 @@ public final class VoiceServer {
                         SERVER_CAND.failures = 0;
                         SERVER_CAND.score = ready ? score : Integer.MAX_VALUE;
                         reelect(server);
+                        pushEngine(server);
                     }
                 });
             }
@@ -280,6 +371,28 @@ public final class VoiceServer {
                 return;
             }
         }
+        generate(server, jobId, text, speaker, null);
+    }
+
+    /**
+     * 自分だけが読む文（自分向けのシステムメッセージや Call AI の返事など）を、サーバーのエンジンで声にして
+     * その人だけに返す。自分のPCに VOICEVOX がなくても読めるようにする。
+     */
+    public static void onOwnLine(ServerPlayer player, String jobId, String text, int speaker) {
+        if (!active() || text == null || text.isBlank() || text.length() > 600 || speaker < 0) {
+            return;
+        }
+        MinecraftServer server = player.getServer();
+        synchronized (LOCK) {
+            if (server == null || !LISTENERS.contains(player.getUUID()) || engineState() != 2) {
+                return;
+            }
+        }
+        generate(server, jobId, text, speaker, player.getUUID());
+    }
+
+    /** サーバーのエンジンで声を作って送る。only が null ならみんなに、そうでなければその人だけに。 */
+    private static void generate(MinecraftServer server, String jobId, String text, int speaker, UUID only) {
         if (PENDING.incrementAndGet() > 8) {
             PENDING.decrementAndGet();
             return; // たまりすぎたら飛ばす
@@ -292,13 +405,14 @@ public final class VoiceServer {
                 VoiceAudio.Packed packed = VoiceAudio.pack(wav);
                 java.util.List<byte[]> chunks = VoiceAudio.split(packed.data());
                 if (chunks == null) {
+                    warnSynth(new IllegalStateException("voice data is too large: " + packed.data().length + " bytes"));
                     return;
                 }
                 int norm = (int) Math.max(1, Math.min(600_000, ms * 20 / Math.max(5, text.length())));
                 server.execute(() -> {
                     synchronized (LOCK) {
                         for (UUID id : LISTENERS) {
-                            ServerPlayer p = server.getPlayerList().getPlayer(id);
+                            ServerPlayer p = only == null || only.equals(id) ? server.getPlayerList().getPlayer(id) : null;
                             if (p == null) {
                                 continue;
                             }
@@ -307,6 +421,9 @@ public final class VoiceServer {
                             }
                         }
                         SERVER_CAND.failures = 0;
+                        if (only != null) {
+                            return;
+                        }
                         SERVER_CAND.score = SERVER_CAND.score == Integer.MAX_VALUE ? norm : (SERVER_CAND.score + norm) / 2;
                         int slow = VoiceReadingFeature.INSTANCE.slowMs.get();
                         reelect(server);
@@ -315,14 +432,15 @@ public final class VoiceServer {
                         }
                     }
                 });
-            } catch (Exception e) {
+            } catch (Throwable e) {
+                warnSynth(e);
                 server.execute(() -> {
                     synchronized (LOCK) {
                         if (++SERVER_CAND.failures >= 2) {
                             SERVER_CAND.ready = false;
                             SERVER_CAND.score = Integer.MAX_VALUE;
                             reelect(server);
-                            LATER.schedule(() -> benchServer(true), 60, TimeUnit.SECONDS);
+                            pushEngine(server);
                         }
                     }
                 });
@@ -426,6 +544,7 @@ public final class VoiceServer {
     private static String dictJson(ServerPlayer player) {
         JsonObject o = new JsonObject();
         o.addProperty("edit", isOp(player));
+        o.addProperty("engine", engineState());
         JsonArray arr = new JsonArray();
         int chars = 0;
         for (Map.Entry<String, String> e : DICT.entrySet()) {

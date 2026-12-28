@@ -69,6 +69,7 @@ public final class VoiceReader {
     private static Thread worker;
     private static volatile Clip playing;
     private static long lastError;
+    private static volatile long joinedAt;
 
 
     private VoiceReader() {
@@ -79,6 +80,7 @@ public final class VoiceReader {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, VoiceReader::onPlayerChat);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, VoiceReader::onSystemChat);
         NeoForge.EVENT_BUS.addListener(VoiceReader::onLogout);
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingIn e) -> joinedAt = System.currentTimeMillis());
         VoiceCommand.init();
     }
 
@@ -265,6 +267,10 @@ public final class VoiceReader {
         if (relay && VoiceRelay.role() == 3) {
             // サーバーが担当: 文だけサーバーに送る（声はサーバーが作ってみんなに中継する。自分にも届く）
             VoiceRelay.sendLine(VoiceRelay.newJobId(), body, speaker);
+            return;
+        }
+        if (!relay && !usesWebApi() && VoiceRelay.serverSpeaksForMe()) {
+            VoiceRelay.sendOwnLine(body, speaker);
             return;
         }
         enqueue(new Item(body, speaker, null, relay, relay ? VoiceRelay.newJobId() : null));
@@ -558,16 +564,31 @@ public final class VoiceReader {
 
     /** 声を作れなかったとき、チャットに知らせる（1分に1回まで）。 */
     private static void reportError(Exception e) {
-        MinecraftTweak.LOGGER.debug("minEcraft twEEk: voice reading failed", e);
         long now = System.currentTimeMillis();
+        // サーバーに入った直後は、サーバーが読み上げを中継するかどうかがまだ届いていないので、知らせない
+        if (HostSettings.onRemoteServer() && now - joinedAt < 15_000) {
+            return;
+        }
         if (now - lastError < 60_000) {
             return;
         }
         lastError = now;
+        MinecraftTweak.LOGGER.warn("minEcraft twEEk: voice reading failed", e);
         VoiceReadingFeature f = VoiceReadingFeature.INSTANCE;
         String where = !get(f.webApi) ? get(f.host).trim() + ":" + get(f.port)
                 : !get(f.apiKey).trim().isEmpty() && get(f.fastApi) ? "deprecatedapis.tts.quest" : "api.tts.quest";
         String reason = e.getMessage() == null ? "" : e.getMessage();
+        if (!get(f.webApi) && VoiceRelay.dependsOnServer()) {
+            // サーバー側で作る設定なので、自分のPCのソフトを起動するようには言わない
+            Minecraft mc1 = Minecraft.getInstance();
+            mc1.execute(() -> {
+                if (mc1.gui != null) {
+                    mc1.gui.getChat().addMessage(Component.translatable("minecrafttweak.voice.server_down")
+                            .withStyle(ChatFormatting.GRAY));
+                }
+            });
+            return;
+        }
         if (reason.contains("notEnoughPoints") || reason.contains("invalidApiKey")) {
             Minecraft mc0 = Minecraft.getInstance();
             String key = reason.contains("notEnoughPoints") ? "minecrafttweak.voice.error_points" : "minecrafttweak.voice.error_key";

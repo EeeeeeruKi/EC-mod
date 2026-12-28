@@ -47,6 +47,10 @@ public final class VoiceRelay {
     private static volatile boolean wasWorker;
     private static volatile boolean benching;
     private static volatile long lastBench;
+    /** サーバーのエンジン（0: 使わない、1: つながらない、2: 使える）。 */
+    private static volatile int serverEngine;
+    /** 自分のPCのエンジンで声を作れると確かめられたか。 */
+    private static volatile boolean localReady;
 
     private static final class Assembly {
         final byte[][] parts;
@@ -72,6 +76,16 @@ public final class VoiceRelay {
         return active ? role : 0;
     }
 
+    /** サーバーが読み上げソフトを使う設定で、自分のPCのソフトは使えない。 */
+    static boolean dependsOnServer() {
+        return active && serverEngine > 0 && !localReady;
+    }
+
+    /** 自分だけが読む文も、サーバーに声を作ってもらうか。 */
+    static boolean serverSpeaksForMe() {
+        return active && serverEngine == 2 && (role >= 3 || !localReady);
+    }
+
     public static boolean canEditDict() {
         return active && canEditDict;
     }
@@ -81,6 +95,8 @@ public final class VoiceRelay {
         role = 0;
         canEditDict = false;
         wasWorker = false;
+        serverEngine = 0;
+        localReady = false;
         INCOMING.clear();
         VoiceDictionary.clearServer();
     }
@@ -91,6 +107,7 @@ public final class VoiceRelay {
         try {
             JsonObject o = JsonParser.parseString(json).getAsJsonObject();
             canEditDict = o.has("edit") && o.get("edit").getAsBoolean();
+            serverEngine = o.has("engine") ? o.get("engine").getAsInt() : 0;
             List<String[]> pairs = new ArrayList<>();
             if (o.has("dict")) {
                 for (JsonElement e : o.getAsJsonArray("dict")) {
@@ -156,7 +173,7 @@ public final class VoiceRelay {
             byte[] wav = a.rate > 0 ? wav(raw, a.rate) : raw;
             VoiceReader.enqueueRelayed(wav);
         } catch (Exception e) {
-            MinecraftTweak.LOGGER.debug("minEcraft twEEk: could not read relayed voice", e);
+            MinecraftTweak.LOGGER.warn("minEcraft twEEk: could not read relayed voice", e);
         }
     }
 
@@ -177,8 +194,10 @@ public final class VoiceRelay {
                     return;
                 }
                 long ms = VoiceReader.benchmark(TEST_TEXT);
+                localReady = true;
                 sendStatus(true, (int) Math.max(1, ms));
             } catch (Exception e) {
+                localReady = false;
                 sendStatus(false, 0);
             } finally {
                 benching = false;
@@ -237,6 +256,17 @@ public final class VoiceRelay {
         mc.execute(() -> {
             if (mc.getConnection() != null) {
                 VoiceNetwork.toServer(new VoiceNetwork.Line(jobId, text, speaker));
+            }
+        });
+    }
+
+    /** 自分だけが読む文をサーバーに送る（声はサーバーが作って、自分にだけ届く）。 */
+    static void sendOwnLine(String text, int speaker) {
+        String jobId = newJobId();
+        Minecraft mc = Minecraft.getInstance();
+        mc.execute(() -> {
+            if (mc.getConnection() != null && active) {
+                VoiceNetwork.toServer(new VoiceNetwork.OwnLine(jobId, text, speaker));
             }
         });
     }

@@ -93,6 +93,8 @@ public final class Features {
         add(new com.eeeeeeruki.minecrafttweak.feature.client.ServerListRefreshFeature());
         // 30
         add(new com.eeeeeeruki.minecrafttweak.feature.world.EasySettingsFeature());
+        // 31
+        add(new com.eeeeeeruki.minecrafttweak.feature.client.TextraTranslateFeature());
 
         // ここから下は表示しない機能（コンフィグだけ）。番号は #1 から別に数える。
         // #1

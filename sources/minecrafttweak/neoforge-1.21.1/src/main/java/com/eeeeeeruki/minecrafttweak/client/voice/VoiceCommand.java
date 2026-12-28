@@ -66,6 +66,9 @@ public final class VoiceCommand {
         dispatcher.register(Commands.literal("voicevox")
                 .then(Commands.literal("list").executes(ctx -> list()))
                 .then(Commands.literal("dict").executes(ctx -> dict()))
+                .then(Commands.literal("volume").executes(ctx -> volume(-1))
+                        .then(Commands.argument("percent", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 200))
+                                .executes(ctx -> volume(com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "percent")))))
                 .then(Commands.literal("voice")
                         .then(Commands.argument("player", StringArgumentType.word())
                                 .suggests(VoiceCommand::suggestPlayers)
@@ -114,6 +117,23 @@ public final class VoiceCommand {
     }
 
     // ---------------------------------------------------------------- 実行
+
+    /** 読み上げの音量（自分のPCだけ）。percent が負なら、いまの音量を表示する。 */
+    private static int volume(int percent) {
+        com.eeeeeeruki.minecrafttweak.feature.client.VoiceReadingFeature f =
+                com.eeeeeeruki.minecrafttweak.feature.client.VoiceReadingFeature.INSTANCE;
+        if (percent < 0) {
+            say(Component.translatable("minecrafttweak.voice.cmd.volume_now", f.volume.get()));
+            return 1;
+        }
+        for (com.eeeeeeruki.minecrafttweak.core.FeatureOption option : f.options()) {
+            if (option.id().equals("volume")) {
+                Component error = option.apply(Integer.toString(percent));
+                say(error != null ? error : Component.translatable("minecrafttweak.voice.cmd.volume", percent));
+            }
+        }
+        return 1;
+    }
 
     private static int set(CommandContext<CommandSourceStack> ctx) {
         String player = StringArgumentType.getString(ctx, "player");

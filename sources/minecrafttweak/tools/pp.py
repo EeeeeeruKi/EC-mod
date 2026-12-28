@@ -44,6 +44,8 @@ def make_env(t):
     env['EASYSET'] = env['NEO21'] and env['MC'] == 12101
     env['LISTREFRESH'] = env['NEO21'] and env['MC'] == 12101
     # XMAS: クリスマスのイースターエッグを 12/31 まで（表示しない機能 #1。まず NeoForge 1.21.1 だけ）
+    # TEXTRA: 日本語がないmodを TexTra で翻訳（まず NeoForge 1.21.1 だけ）
+    env['TEXTRA'] = env['NEO21'] and env['MC'] == 12101
     env['XMAS'] = env['NEO21'] and env['MC'] == 12101
     return env
 
