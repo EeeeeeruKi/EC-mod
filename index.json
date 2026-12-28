@@ -4786,6 +4786,26 @@
       "summary": "Quark にない小さな改善をたくさん詰め込んでいくためのMODです（Quark があれば連携します。なくても動きます）。機能は最初はすべてオフで、ひとつずつオンにできます。このMOD・Quark・バニラ・Sodium の設定を、短い設定コードでまとめてやりとりできます。",
       "versions": [
         {
+          "version": "26.12.28.2",
+          "mc": "26.4.1",
+          "loader": "paper",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.4.1-paper/minecrafttweak-paper-26.4.1-26.12.28.2.jar",
+          "fileName": "minecrafttweak-paper-26.4.1-26.12.28.2.jar",
+          "sha256": "078100591cdf700e74cba8bdcdda8c2da49739683efd3cbcf5422d0e7c144cc5",
+          "changelog": "minEcraft twEEk の Paper 版（サーバー用プラグイン）を出しました。plugins フォルダに入れて使います。機能は最初はすべてオフで、plugins/minEcraft-twEEk/config.yml でオンにして、/tweak reload で読みなおせます。",
+          "released": "2026-12-28"
+        },
+        {
+          "version": "26.12.28.2",
+          "mc": "26.4.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.4.1-fabric/minecrafttweak-fabric-26.4.1-26.12.28.2.jar",
+          "fileName": "minecrafttweak-fabric-26.4.1-26.12.28.2.jar",
+          "sha256": "54beab3bf79149a0282a2cf4b7ace9818ee365ab4f0ef8b877c68ec28dab8fd0",
+          "changelog": "Fabric 26.4.1 に対応しました。使える機能は 26.4 版と同じです。",
+          "released": "2026-12-28"
+        },
+        {
           "version": "26.12.28",
           "mc": "26.3",
           "loader": "neoforge",

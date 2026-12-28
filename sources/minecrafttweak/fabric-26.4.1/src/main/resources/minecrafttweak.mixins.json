@@ -1,0 +1,39 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.eeeeeeruki.minecrafttweak.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "compat.CaramelX11ControllerMixin",
+    "compat.CaramelX11DoneMixin",
+    "compat.CaramelKeyGuardMixin",
+    "compat.CaramelWrapperMixin",
+    "chatx.ChatxComponentAccess",
+    "chatx.ChatxComponentMixin",
+    "chatx.ChatxListenerMixin",
+    "chatx.ChatxScreenAccess",
+    "chatx.ChatxScreenMixin",
+    "SoundEngineMixin",
+    "TooltipMixin",
+    "ChatComponentMixin",
+    "chat.ChatDrawAccessMixin",
+    "chat.ChatDrawFocusedMixin",
+    "chat.ChatClickAccessMixin",
+    "ChatScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  },
+  "mixins": [
+    "chatx.ChatxPlayerListMixin",
+    "spawn.NaturalSpawnerMixin",
+    "cooldown.ItemCooldownsMixin",
+    "cooldown.PlayerAttackDelayMixin",
+    "cooldown.MeleeAttackGoalMixin",
+    "cooldown.RangedAttackGoalAccessor",
+    "cooldown.RangedAttackGoalMixin",
+    "cooldown.RangedBowAttackGoalMixin",
+    "spawn.SpawnStateMixin",
+    "spawn.MobCountsMixin"
+  ]
+}

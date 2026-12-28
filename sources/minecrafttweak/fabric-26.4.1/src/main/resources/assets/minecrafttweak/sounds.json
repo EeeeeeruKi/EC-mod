@@ -1,0 +1,10 @@
+{
+  "dice.roll1": {
+    "subtitle": "minecrafttweak.subtitle.dice_roll",
+    "sounds": [{"name": "minecrafttweak:dice/roll1", "attenuation_distance": 24}]
+  },
+  "dice.roll2": {
+    "subtitle": "minecrafttweak.subtitle.dice_roll",
+    "sounds": [{"name": "minecrafttweak:dice/roll2", "attenuation_distance": 24}]
+  }
+}

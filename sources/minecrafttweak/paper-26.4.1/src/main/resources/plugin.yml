@@ -1,0 +1,14 @@
+name: minEcraft-twEEk
+version: '${version}'
+main: com.eeeeeeruki.minecrafttweak.paper.TweakPlugin
+api-version: '26.4'
+author: EeeeeeruKi
+description: minEcraft twEEk のうち、サーバーだけで動く機能（Paper 版）
+commands:
+  tweak:
+    description: minEcraft twEEk の設定を読みなおします
+    usage: /tweak reload
+    permission: minecrafttweak.admin
+permissions:
+  minecrafttweak.admin:
+    default: op
