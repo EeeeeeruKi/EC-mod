@@ -2846,6 +2846,46 @@
       "summary": "/tell @ai でささやくと、AI（Google の Gemini か、OpenAI・Ollama・LM Studio などの OpenAI互換API）がささやき返してくれるMOD。頼めばコマンドも実行してくれます。",
       "versions": [
         {
+          "version": "26.12.29",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.21.1-neoforge/callai-neoforge-1.21.1-26.12.29.jar",
+          "fileName": "callai-neoforge-1.21.1-26.12.29.jar",
+          "sha256": "4bfe343d5263fcba7fae2588484ad5a1a7d172fe71ac33aa272b2de937255ae1",
+          "changelog": "サーバーのコンソールから、プレイヤーと同じようにAIと話せるようにしました（tell @ai・say @ai・ai do）。会話を覚えて、コマンド・検索・記憶も使えます。コンソールはいちばん上の管理者として扱い、AIのコマンドは最初は制限なしです（コンソールの /ai console limits on で制限できます）。コンソールに出す文は日本語と英語の両方があり、文字化けする時は /ai console language en で英語にできます。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.20.1-forge/callai-26.12.29.jar",
+          "fileName": "callai-26.12.29.jar",
+          "sha256": "7b01886667c1f75cbd65dea342e6e49416c0d2868777dab013e66862f880e02b",
+          "changelog": "サーバーのコンソールから、プレイヤーと同じようにAIと話せるようにしました（tell @ai・say @ai・ai do）。会話を覚えて、コマンド・検索・記憶も使えます。コンソールはいちばん上の管理者として扱い、AIのコマンドは最初は制限なしです（コンソールの /ai console limits on で制限できます）。コンソールに出す文は日本語と英語の両方があり、文字化けする時は /ai console language en で英語にできます。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.18.2-forge/callai-26.12.29.jar",
+          "fileName": "callai-26.12.29.jar",
+          "sha256": "497d4e781d4a679e78a2927ab6a62f03822afa8ab9412a8aefee5733241559e5",
+          "changelog": "サーバーのコンソールから、プレイヤーと同じようにAIと話せるようにしました（tell @ai・say @ai・ai do）。会話を覚えて、コマンド・検索・記憶も使えます。コンソールはいちばん上の管理者として扱い、AIのコマンドは最初は制限なしです（コンソールの /ai console limits on で制限できます）。コンソールに出す文は日本語と英語の両方があり、文字化けする時は /ai console language en で英語にできます。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "26.4",
+          "loader": "paper",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/26.4-paper/callai-paper-26.4-26.12.29.jar",
+          "fileName": "callai-paper-26.4-26.12.29.jar",
+          "sha256": "3ef17ddf79cfc245aa6b1e1b24ecad24ec28af08f4fa5f31a502830a2549e72d",
+          "changelog": "サーバーのコンソールから、プレイヤーと同じようにAIと話せるようにしました（tell @ai・say @ai・ai do）。会話を覚えて、コマンド・検索・記憶も使えます。コンソールはいちばん上の管理者として扱い、AIのコマンドは最初は制限なしです（コンソールの /ai console limits on で制限できます）。コンソールに出す文は日本語と英語の両方があり、文字化けする時は /ai console language en で英語にできます。",
+          "released": "2026-12-29"
+        },
+        {
           "version": "2.15.1",
           "mc": "1.21.1",
           "loader": "neoforge",
@@ -3761,6 +3801,16 @@
       "name": "Call AI（旧 Gemini Tell）",
       "installable": false,
       "versions": [
+        {
+          "version": "26.12.29",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.20.1-forge/callai-26.12.29.jar",
+          "fileName": "callai-26.12.29.jar",
+          "sha256": "7b01886667c1f75cbd65dea342e6e49416c0d2868777dab013e66862f880e02b",
+          "changelog": "Gemini Tell は Call AI に名前が変わりました。更新すると古い jar は消えます。設定ファイルが新しくなるので、もう一度 /gemini key set でAPIキーを設定してください。",
+          "released": "2026-12-29"
+        },
         {
           "version": "2.15.1",
           "mc": "1.20.1",

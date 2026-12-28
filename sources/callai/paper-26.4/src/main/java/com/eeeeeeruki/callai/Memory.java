@@ -117,6 +117,38 @@ public final class Memory {
         return sb.toString();
     }
 
+    /** コンソール（管理者）と話す時の、覚えていることの一覧 */
+    public static String promptForServer(MinecraftServer server) {
+        List<String> shared = server(server);
+        StringBuilder sb = new StringBuilder("\n\n【あなたの記憶】");
+        if (shared.isEmpty()) return sb.append("\nまだ何も覚えていません。").toString();
+        sb.append("\nあなたは次のことを覚えています。質問に答えるときに使ってください。");
+        for (String m : shared) sb.append("\n- （サーバー）").append(m);
+        return sb.toString();
+    }
+
+    /** コンソールの時の remember ツール（サーバーのこととして覚える） */
+    public static JsonObject runServer(MinecraftServer server, JsonObject args, String botName) {
+        JsonObject r = new JsonObject();
+        String saved = add(server, null, args.has("text") ? args.get("text").getAsString() : "");
+        r.addProperty("success", !saved.isEmpty());
+        r.addProperty("output", saved.isEmpty() ? "覚えることが空です。" : "サーバーのこととして覚えました。");
+        if (!saved.isEmpty()) Console.say(server, "[" + botName + "] " + Console.t("覚えました: ", "Remembered: ") + saved);
+        return r;
+    }
+
+    /** コンソールの時の [覚える: …] */
+    public static String takeTagsServer(MinecraftServer server, String reply, String botName) {
+        java.util.regex.Matcher m = TAG.matcher(reply);
+        while (GeminiConfig.MEMORY_AUTO.get() && m.find()) {
+            String body = m.group(2) == null ? "" : m.group(2).trim();
+            if (NOTHING.matcher(body).matches()) continue;
+            String saved = add(server, null, body);
+            if (!saved.isEmpty()) Console.say(server, "[" + botName + "] " + Console.t("覚えました: ", "Remembered: ") + saved);
+        }
+        return TAG.matcher(reply).replaceAll("").trim();
+    }
+
     /** ツールが使えるときの説明 */
     public static String toolAddendum() {
         return "\n\n【覚える】プレイヤーに「覚えて」と頼まれた時や、名前・好きなもの・拠点の座標・約束など、あとで役に立ちそうなことを教えてもらった時は、"

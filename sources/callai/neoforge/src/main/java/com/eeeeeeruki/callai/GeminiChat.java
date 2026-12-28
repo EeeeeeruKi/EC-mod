@@ -86,6 +86,8 @@ public final class GeminiChat {
     private static final long REPLY_DELAY_MAX_MS = 4000L;
     /** 関数を呼んで結果を返す、の往復の上限 */
     private static final int MAX_TOOL_ROUNDS = 8;
+    /** コンソールの時の上限（制限なしでも、AIが止まらなくなるのを防ぐため） */
+    private static final int MAX_TOOL_ROUNDS_CONSOLE = 30;
 
     private GeminiChat() {}
 
@@ -219,8 +221,170 @@ public final class GeminiChat {
                 }));
     }
 
+    /**
+     * サーバーのコンソール（と RCON）から話しかけられた時。プレイヤーと同じように、会話を覚えて、コマンドや検索も使います。
+     * publicly が true（say @ai）なら、返事はチャットで全員に、false（tell @ai・/ai do）ならコンソールにだけ出します。
+     */
+    public static void talkServer(net.minecraft.commands.CommandSourceStack src, String text, boolean viaDo, boolean publicly) {
+        MinecraftServer server = src.getServer();
+        if (viaDo && !CommandRunner.allowed(true)) {
+            src.sendFailure(Component.literal(Console.t("このサーバーでは、AIがコマンドを実行できないように設定されています（/ai commands mode）。", "AI commands are turned off on this server (/ai commands mode).")));
+            return;
+        }
+        Backend main = Backend.main(null);
+        Backend sub = Backend.sub(null);
+        if (!main.usable() && sub == null) {
+            src.sendFailure(Component.literal(Console.t(noKeyHint(true), "The server has no API key yet. Set one with /ai key server " + KeyStore.currentKind() + " <key>")));
+            return;
+        }
+        Session s = SESSIONS.computeIfAbsent(Console.SERVER, k -> new Session());
+        synchronized (s) {
+            if (s.busy) {
+                src.sendFailure(Component.literal(Console.t("AIが前のメッセージに返事を考えています。少し待ってください。", "The AI is still answering the last message. Please wait.")));
+                return;
+            }
+            long now = System.currentTimeMillis();
+            if (now - s.lastTellMs < GeminiConfig.COOLDOWN_CONSOLE.get() * 1000L) {
+                src.sendFailure(Component.literal(Console.t("クールダウン中です。", "On cooldown.")));
+                return;
+            }
+            s.busy = true;
+            s.lastTellMs = now;
+        }
+        String bot = GeminiConfig.BOT_NAME.get();
+        if (publicly) server.getPlayerList().broadcastSystemMessage(Component.literal("[" + Console.NAME + "] @ai " + text), false);
+        String message = viaDo ? "次のことを、必要なコマンドを実行してやってください。終わったら何をしたかを短く教えてください。\n" + text : text;
+        BiConsumer<String, String> callback = (reply, err) -> server.execute(() -> {
+            synchronized (s) {
+                s.busy = false;
+            }
+            if (err != null) Console.say(server, "[" + bot + "] " + Console.t("AIから返事をもらえませんでした: ", "No answer from the AI: ") + err);
+            else if (publicly) server.getPlayerList().broadcastSystemMessage(Component.literal("<" + bot + "> " + reply), false);
+            else Console.say(server, "[" + bot + " -> " + Console.NAME + "] " + reply);
+        });
+        try {
+            requestServer(server, s, message, viaDo, publicly, main, sub, callback);
+        } catch (Throwable t) {
+            CallAI.LOGGER.error("[Call AI] AIに送る準備で失敗しました", t);
+            callback.accept(null, describe(t));
+        }
+    }
+
+    private static void requestServer(MinecraftServer server, Session s, String message, boolean viaDo, boolean publicly,
+                                      Backend main, Backend sub, BiConsumer<String, String> callback) {
+        UUID uuid = Console.SERVER;
+        List<GeminiClient.Turn> turns;
+        List<String> records;
+        String summary;
+        boolean keep = GeminiConfig.HISTORY_TURNS.get() > 0;
+        synchronized (s) {
+            turns = new ArrayList<>(s.history);
+            records = keep ? new ArrayList<>(s.records) : new ArrayList<>();
+            summary = keep ? s.summary : null;
+        }
+        boolean lite = Lite.enabled();
+        CMD_LOG.remove(uuid);
+        Compact.begin(uuid);
+        while (lite && turns.size() > Lite.HISTORY_TURNS * 2) turns.remove(0);
+        turns.addAll(0, Compact.summaryTurns(summary));
+        turns.add(new GeminiClient.Turn(true, message));
+
+        boolean cmds = CommandRunner.allowed(viaDo);
+        boolean liteCmds = lite && viaDo && cmds;
+        boolean[] liteRan = {false};
+        boolean memoryTool = !useOpenAI();
+        boolean auto = GeminiConfig.MEMORY_AUTO.get();
+        String key = KeyStore.serverKey("search");
+        SEARCH_KEYS.put(uuid, key);
+        boolean advisor = !lite && useClaude() && !ClaudeClient.advisorModel().isEmpty();
+        String bot = GeminiConfig.BOT_NAME.get();
+
+        String prompt;
+        JsonArray decls = new JsonArray();
+        if (lite) {
+            prompt = Lite.promptServer(server, liteCmds, auto);
+            String extra = "";
+            if (!records.isEmpty()) {
+                extra += "\n【さっき実際に実行したこと】（もう終わっている。聞かれたら答える）\n"
+                        + String.join("\n", records.subList(Math.max(0, records.size() - 2), records.size())) + "\n";
+            }
+            if (Search.available(key)) extra += Search.tagAddendum();
+            prompt = prompt.replaceFirst("\n【例】\n", java.util.regex.Matcher.quoteReplacement(extra + "\n【例】\n"));
+        } else {
+            prompt = GeminiConfig.SYSTEM_PROMPT.get()
+                    .replace("プレイヤー「{player}」から /tell でささやかれています。", "サーバーの管理者「{player}」から話しかけられています。")
+                    .replace("{player}", Console.NAME).replace("{bot}", bot);
+        if (publicly) prompt = TweakChatBridge.apply(prompt);
+            prompt += Console.prompt(publicly);
+            if (cmds) prompt += CommandRunner.promptAddendumServer() + GameInfo.commandListServer(server);
+            if (auto) prompt += memoryTool ? Memory.toolAddendum() : Memory.tagAddendum();
+            if (advisor) prompt += ClaudeClient.advisorAddendum();
+            if (memoryTool && auto) decls.add(Memory.declaration());
+            if (cmds) decls.addAll(CommandRunner.declarations());
+            if (Search.available(key)) {
+                decls.add(Search.declaration());
+                prompt += Search.toolAddendum();
+            }
+        }
+        JsonObject body = GeminiClient.buildBody(prompt, turns, List.of(), GeminiConfig.THINKING_LEVEL.get(), decls.isEmpty() ? null : decls);
+        Backend.addDynamicSystem(body, lite ? "" : Memory.promptForServer(server) + GameInfo.promptForServer(server) + recordsPrompt(records));
+        if (lite) Lite.mark(body);
+        if (advisor) body.addProperty("_advisor", true);
+        if (Compact.enabled()) body.add("_compact", Compact.claudeEdit());
+
+        JsonObject backup = body.deepCopy();
+        int[] counts = {0, 0};
+        CompletableFuture<String> answer = main.usable() ? answer(main, body, server, uuid, bot, cmds, lite, liteCmds, counts, liteRan)
+                : CompletableFuture.failedFuture(new GeminiClient.GeminiException("メインのAIが設定されていません"));
+        answer.exceptionallyCompose(err -> {
+            if (sub == null || counts[0] > 0) return CompletableFuture.failedFuture(err);
+            CallAI.LOGGER.warn("Main AI failed ({}), using sub model {}", describe(err), sub.model());
+            notifySub(server, uuid, sub.model());
+            return answer(sub, backup, server, uuid, bot, cmds, lite, liteCmds, new int[]{0, 0}, liteRan);
+        }).whenComplete((reply, err) -> server.execute(() -> {
+            if (err != null) {
+                callback.accept(null, describe(err));
+                return;
+            }
+            String done;
+            try {
+                done = finish(server, uuid, s, message, reply, lite, false, bot, main);
+            } catch (Throwable t) {
+                CallAI.LOGGER.error("[Call AI] 返事の処理で失敗しました", t);
+                callback.accept(null, describe(t));
+                return;
+            }
+            callback.accept(done, null);
+        }));
+    }
+
+    private static CompletableFuture<String> answer(Backend b, JsonObject body, MinecraftServer server, UUID uuid, String bot, boolean cmds,
+                                                    boolean lite, boolean liteCmds, int[] counts, boolean[] liteRan) {
+        CompletableFuture<String> r = converse(b, body, server, uuid, bot, cmds && !lite, counts, 0);
+        if (lite) r = r.thenCompose(x -> liteSearch(b, body, x, server, uuid, bot));
+        if (liteCmds) r = r.thenCompose(x -> liteRun(b, body, x, server, uuid, bot, counts, liteRan));
+        return r;
+    }
+
+    /** コンソールの /ai compact */
+    public static void compactServer(MinecraftServer server) {
+        Session s = SESSIONS.get(Console.SERVER);
+        String none = Console.t("要約できる会話がありません。", "There is no conversation to summarize.");
+        if (s == null || GeminiConfig.HISTORY_TURNS.get() <= 0) {
+            notice(server, Console.SERVER, none);
+            return;
+        }
+        Compact.run(s, Backend.main(null), 0).whenComplete((summary, err) -> notice(server, Console.SERVER,
+                err != null ? Console.t("要約できませんでした: ", "Could not summarize: ") + describe(err)
+                        : summary == null ? none : Console.t("会話を要約しました。", "The conversation was summarized.")));
+    }
+
     /** 「調べています」をそのプレイヤーに出します */
     private static void notifySearch(MinecraftServer server, UUID uuid, String query) {
+        if (Console.SERVER.equals(uuid)) {
+            server.execute(() -> Console.say(server, "[" + GeminiConfig.BOT_NAME.get() + "] " + Console.t("調べています: ", "Searching: ") + query));
+            return;
+        }
         server.execute(() -> {
             ServerPlayer p = server.getPlayerList().getPlayer(uuid);
             if (p != null) {
@@ -232,6 +396,10 @@ public final class GeminiChat {
 
     /** 「サブのモデルで返事します」をそのプレイヤーに出します */
     private static void notifySub(MinecraftServer server, UUID uuid, String model) {
+        if (Console.SERVER.equals(uuid)) {
+            server.execute(() -> Console.say(server, "[" + GeminiConfig.BOT_NAME.get() + "] " + Console.t("メインのAIが動かなかったので、サブのAIで返事します: ", "Main AI failed, using the sub model: ") + model));
+            return;
+        }
         server.execute(() -> {
             ServerPlayer p = server.getPlayerList().getPlayer(uuid);
             if (p != null) {
@@ -492,7 +660,7 @@ public final class GeminiChat {
             }
             String done;
             try {
-                done = finish(player, s, message, reply, lite, liteCmds && !liteRan[0], botName, main);
+                done = finish(player.getServer(), player.getUUID(), s, message, reply, lite, liteCmds && !liteRan[0], botName, main);
             } catch (Throwable t) {
                 CallAI.LOGGER.error("[Call AI] 返事の処理で失敗しました", t);
                 callback.accept(null, describe(t));
@@ -503,16 +671,16 @@ public final class GeminiChat {
     }
 
     /** 返事を整えて、会話に残します（サーバーのスレッドで） */
-    private static String finish(ServerPlayer player, Session s, String message, String reply, boolean lite, boolean runLite,
+    private static String finish(MinecraftServer server, UUID uuid, Session s, String message, String reply, boolean lite, boolean runLite,
                                  String botName, Backend main) {
-        ServerPlayer now = player.getServer().getPlayerList().getPlayer(player.getUUID());
+        ServerPlayer now = server.getPlayerList().getPlayer(uuid);
         String raw = lite ? Lite.afterReply(now, reply, runLite, botName) : reply;
-        String text = cleanup(Memory.takeTags(now, raw, botName));
+        String text = cleanup(Console.SERVER.equals(uuid) ? Memory.takeTagsServer(server, raw, botName) : Memory.takeTags(now, raw, botName));
         if (text.isEmpty()) text = "（返事がありませんでした）";
-        List<String> ran = CMD_LOG.remove(player.getUUID());
+        List<String> ran = CMD_LOG.remove(uuid);
         final String savedText = text;
-        String compacted = Compact.takeCompacted(player.getUUID());
-        int input = Compact.takeInput(player.getUUID());
+        String compacted = Compact.takeCompacted(uuid);
+        int input = Compact.takeInput(uuid);
         synchronized (s) {
             if (compacted != null && GeminiConfig.HISTORY_TURNS.get() > 0) {
                 // Claude が会話を要約した：ここまでの会話を要約に置き換える
@@ -564,19 +732,20 @@ public final class GeminiChat {
         record Ran(String text, List<String> commands, List<JsonObject> results) {}
         return CompletableFuture.supplyAsync(() -> {
             ServerPlayer p = server.getPlayerList().getPlayer(uuid);
-            if (p == null) return (Ran) null;
+            boolean console = Console.SERVER.equals(uuid);
+            if (p == null && !console) return (Ran) null;
             Lite.Parsed parsed = Lite.parse(p, reply, botName);
             if (parsed.commands().isEmpty()) return (Ran) null;
             ran[0] = true;
             ChatTap.start(uuid);
-            int max = GeminiConfig.MAX_COMMANDS.get();
+            int max = CommandRunner.maxCommands(console);
             List<String> cmds = new ArrayList<>();
             List<JsonObject> results = new ArrayList<>();
             for (int i = 0; i < parsed.commands().size() && i < max; i++) {
                 String c = parsed.commands().get(i);
                 cmds.add(c);
                 counts[0]++;
-                results.add(CommandRunner.run(p, c, botName));
+                results.add(console ? CommandRunner.runConsole(server, c, botName) : CommandRunner.run(p, c, botName));
             }
             return new Ran(parsed.text(), cmds, results);
         }, server).thenCompose(r -> {
@@ -682,7 +851,8 @@ public final class GeminiChat {
             if (calls.isEmpty()) {
                 return CompletableFuture.completedFuture(GeminiClient.requireText(candidate));
             }
-            if (round >= MAX_TOOL_ROUNDS) {
+            final boolean console = Console.SERVER.equals(uuid);
+            if (round >= (console && Console.unlimited() ? MAX_TOOL_ROUNDS_CONSOLE : MAX_TOOL_ROUNDS)) {
                 String t = GeminiClient.text(candidate);
                 return CompletableFuture.completedFuture(t.isEmpty() ? "（コマンドを実行できる回数の上限に達したので、ここで止めました）" : t);
             }
@@ -727,7 +897,7 @@ public final class GeminiChat {
             return CompletableFuture.allOf(searches.values().toArray(new CompletableFuture[0])).thenCompose(done -> CompletableFuture.supplyAsync(() -> {
                 ServerPlayer p = server.getPlayerList().getPlayer(uuid);
                 if (cmds && p != null) ChatTap.start(uuid);
-                int max = GeminiConfig.MAX_COMMANDS.get();
+                int max = CommandRunner.maxCommands(console);
                 List<JsonObject> results = new ArrayList<>();
                 for (int ci = 0; ci < calls.size(); ci++) {
                     GeminiClient.FunctionCall call = calls.get(ci);
@@ -735,7 +905,9 @@ public final class GeminiChat {
                     if (searches.containsKey(ci)) {
                         r = searches.get(ci).join();
                     } else if (Memory.TOOL_NAME.equals(call.name())) {
-                        if (p != null) {
+                        if (console) {
+                            r = Memory.runServer(server, call.args(), botName);
+                        } else if (p != null) {
                             r = Memory.run(p, call.args(), botName);
                         } else {
                             r = new JsonObject();
@@ -746,7 +918,7 @@ public final class GeminiChat {
                         r = new JsonObject();
                         r.addProperty("success", false);
                         r.addProperty("output", "そのような関数はありません。");
-                    } else if (p == null) {
+                    } else if (p == null && !console) {
                         r = new JsonObject();
                         r.addProperty("success", false);
                         r.addProperty("output", "プレイヤーがサーバーにいないので実行できませんでした。");
@@ -764,7 +936,7 @@ public final class GeminiChat {
                                     + "これ以上コマンドは使わずに、何をしたかをプレイヤーに短く伝えてください。");
                         } else {
                             commandsRun[0]++;
-                            r = CommandRunner.run(p, cmd, botName);
+                            r = console ? CommandRunner.runConsole(server, cmd, botName) : CommandRunner.run(p, cmd, botName);
                         }
                     }
                     results.add(r);
@@ -826,6 +998,10 @@ public final class GeminiChat {
 
     private static void notice(MinecraftServer server, UUID uuid, String msg) {
         server.execute(() -> {
+            if (Console.SERVER.equals(uuid)) {
+                Console.say(server, "[" + GeminiConfig.BOT_NAME.get() + "] " + msg);
+                return;
+            }
             ServerPlayer p = server.getPlayerList().getPlayer(uuid);
             if (p != null) {
                 p.sendSystemMessage(Component.literal(msg).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));

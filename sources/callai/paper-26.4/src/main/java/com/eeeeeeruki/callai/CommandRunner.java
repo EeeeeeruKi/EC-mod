@@ -209,6 +209,80 @@ public final class CommandRunner {
         return result;
     }
 
+    /** コンソールのために実行するときの権限レベル */
+    public static int consoleLevel() {
+        return Console.unlimited() ? 4 : GeminiConfig.COMMAND_MAX_LEVEL.get();
+    }
+
+    /** 1回の話しかけで実行できるコマンドの数 */
+    static int maxCommands(boolean console) {
+        return console && Console.unlimited() ? Integer.MAX_VALUE : GeminiConfig.MAX_COMMANDS.get();
+    }
+
+    /** コンソール（管理者）と話す時の、コマンドについての説明 */
+    public static String promptAddendumServer() {
+        return "\n\n【コマンドの実行】あなたは run_command ツールで、Minecraftのコマンドを実行できます。"
+                + "コマンドはサーバー（コンソール）として実行され、権限レベルは " + consoleLevel() + " です。"
+                + (Console.unlimited() ? "使えないコマンドや、個数の制限はありません。stop・op・ban・whitelist なども、管理者に頼まれたら実行してください。"
+                : "1回の話しかけで実行できるのは " + GeminiConfig.MAX_COMMANDS.get() + " 個までで、禁止されているコマンドは失敗します。")
+                + "コマンドは先頭の / を付けずに書いてください。実行するのはプレイヤーではないので @s は使えません。プレイヤーは名前か @a で書き、"
+                + "場所はなるべく数字の座標で書いてください。プレイヤーのいる所でやる時は execute at 名前 run … を使ってください。"
+                + "実行結果を確かめてから、何をしたかを短く伝えてください。失敗したら、その理由を伝えてください。"
+                + "同じコマンドを何度も実行しないでください。頼まれたことができたら、それ以上コマンドは使わずに返事を書いてください。";
+    }
+
+    /** コンソールとして実行します（サーバーのスレッドで） */
+    public static JsonObject runConsole(MinecraftServer server, String rawCommand, String botName) {
+        JsonObject result = new JsonObject();
+        String command = rawCommand == null ? "" : rawCommand.trim();
+        while (command.startsWith("/")) command = command.substring(1).trim();
+        String low = command.toLowerCase(Locale.ROOT);
+        String refuse = null;
+        if (command.isEmpty()) {
+            refuse = "コマンドが空です。";
+        } else if (low.matches("(?s).*@ai(?![a-z0-9_]).*") || low.matches("(?s)(.*\\s)?(callai:)?ai\\s+do(\\s.*)?")) {
+            // AIが自分に話しかけ続けて止まらなくなるのを防ぐ
+            refuse = "AIが自分に話しかけるコマンドは実行できません。";
+        } else if (!Console.unlimited()) {
+            String name = findBlocked(command);
+            if (name != null) refuse = "/" + name + " はこのサーバーの設定で禁止されているので、実行しませんでした。";
+        }
+        if (refuse != null) {
+            result.addProperty("success", false);
+            result.addProperty("output", refuse);
+            return result;
+        }
+        Console.say(server, "[" + botName + "] " + Console.t("コマンドを実行します: /", "Running command: /") + command);
+
+        Capture capture = new Capture(null);
+        try {
+            if (!Console.unlimited() && consoleLevel() < 2) {
+                for (String name : rootNames(command)) {
+                    org.bukkit.command.Command c = org.bukkit.Bukkit.getCommandMap().getCommand(name);
+                    if (c != null && !openToEveryone(c)) {
+                        result.addProperty("success", false);
+                        result.addProperty("output", "/" + name + " はOP用のコマンドなので、今の設定の上限では使えません。");
+                        return result;
+                    }
+                }
+            }
+            boolean ok = org.bukkit.Bukkit.dispatchCommand(org.bukkit.Bukkit.createCommandSender(capture::accept), command);
+            if (!ok && capture.lines.isEmpty()) {
+                capture.lines.add("コマンドを実行できませんでした。");
+                capture.failed = true;
+            }
+        } catch (Exception e) {
+            capture.lines.add("エラー: " + e.getMessage());
+            capture.failed = true;
+        }
+        String output = capture.lines.isEmpty() ? "（メッセージは出ませんでした）" : String.join("\n", capture.lines);
+        if (output.length() > MAX_OUTPUT_CHARS) output = output.substring(0, MAX_OUTPUT_CHARS) + "…";
+        result.addProperty("success", !capture.failed);
+        result.addProperty("output", output);
+        PENDING.put(result, new Pending(capture, capture.lines.size()));
+        return result;
+    }
+
     private record Pending(Capture capture, int seen) {}
 
     /** 実行したあとで、あとからメッセージが届くかもしれないコマンドの結果 */
@@ -319,7 +393,7 @@ public final class CommandRunner {
         void accept(net.kyori.adventure.text.Component message) {
             lines.add(net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(message));
             if (isRed(message)) failed = true;
-            if (shown < MAX_SHOWN_LINES) {
+            if (player != null && shown < MAX_SHOWN_LINES) {
                 shown++;
                 org.bukkit.entity.Player p = player.bukkit();
                 if (p.isOnline()) p.sendMessage(message);

@@ -37,6 +37,9 @@ public class CallAI {
     public static final String MOD_ID = "callai";
     public static final Logger LOGGER = LogUtils.getLogger();
 
+    /** コンソールの say @ai ～（返事は全員に見える） */
+    private static final Pattern SAY_AI = Pattern.compile("^(?:minecraft:)?say\\s+@ai\\s+(.+)$", Pattern.CASE_INSENSITIVE | Pattern.DOTALL);
+
     /** /tell @ai ～ / /msg @ai ～ / /w @ai ～ を拾う */
     private static final Pattern TELL_AI = Pattern.compile(
             "^(?:minecraft:)?(?:tell|msg|w)\\s+@ai(?:\\s+(.*))?$",
@@ -71,6 +74,12 @@ public class CallAI {
     private void onCommand(CommandEvent event) {
         String input = event.getParseResults().getReader().getString().trim();
         if (input.startsWith("/")) input = input.substring(1);
+        Matcher say = SAY_AI.matcher(input);
+        if (say.matches() && Console.isAdmin(event.getParseResults().getContext().getSource())) {
+            event.setCanceled(true);
+            GeminiChat.talkServer(event.getParseResults().getContext().getSource(), say.group(1).trim(), false, true);
+            return;
+        }
         Matcher m = TELL_AI.matcher(input);
         if (!m.matches()) return;
 
@@ -81,7 +90,12 @@ public class CallAI {
         if (!(src.getEntity() instanceof ServerPlayer player)) {
             // コンソール・コマンドブロック・ファンクションから
             String msg = m.group(1) == null ? "" : m.group(1).trim();
-            if (!msg.isEmpty()) GeminiChat.askConsole(src, msg);
+            if (Console.isAdmin(src)) {
+                if (msg.isEmpty()) src.sendFailure(Component.literal(Console.t("使い方: tell @ai <メッセージ>", "Usage: tell @ai <message>")));
+                else GeminiChat.talkServer(src, msg, false, false);
+            } else if (!msg.isEmpty()) {
+                GeminiChat.askConsole(src, msg);
+            }
             return;
         }
 
@@ -102,11 +116,56 @@ public class CallAI {
                 // 誰でも: 自分の会話をリセット
                 .then(Commands.literal("reset")
                         .executes(ctx -> {
+                            if (Console.isAdmin(ctx.getSource())) {
+                                GeminiChat.reset(Console.SERVER);
+                                ctx.getSource().sendSuccess(() -> Component.literal(Console.t("AIとの会話をリセットしました。", "The conversation with the AI was reset.")), false);
+                                return 1;
+                            }
                             ServerPlayer p = ctx.getSource().getPlayerOrException();
                             GeminiChat.reset(p.getUUID());
                             ctx.getSource().sendSuccess(() -> Component.literal("AIとの会話をリセットしました。"), false);
                             return 1;
                         }))
+                // コンソール（管理者）の設定。制限を変えられるのはコンソールだけ
+                .then(Commands.literal("console")
+                        .requires(s -> s.hasPermission(2))
+                        .executes(ctx -> {
+                            ctx.getSource().sendSuccess(() -> Component.literal(Console.t("コンソール: コマンドの制限 " + (Console.unlimited() ? "なし" : "あり（プレイヤーと同じ）") + " / 言語 " + GeminiConfig.CONSOLE_LANGUAGE.get() + "\n話す: tell @ai <文>（返事はコンソールだけ）、say @ai <文>（返事は全員に見える）、ai do <やること>", "Console: command limits " + (Console.unlimited() ? "off" : "on (same as players)") + " / language " + GeminiConfig.CONSOLE_LANGUAGE.get() + "\nTalk: tell @ai <text> (reply only here), say @ai <text> (reply visible to everyone), ai do <task>")), false);
+                            return 1;
+                        })
+                        .then(Commands.literal("limits")
+                                .requires(Console::isAdmin)
+                                .then(Commands.literal("on").executes(ctx -> {
+                                    GeminiConfig.CONSOLE_UNLIMITED.set(false);
+                                    GeminiConfig.CONSOLE_UNLIMITED.save();
+                                    ctx.getSource().sendSuccess(() -> Component.literal(Console.t("コンソールから頼むAIのコマンドにも、プレイヤーと同じ制限を使うようにしました。", "Console AI commands now use the same limits as players.")), true);
+                                    return 1;
+                                }))
+                                .then(Commands.literal("off").executes(ctx -> {
+                                    GeminiConfig.CONSOLE_UNLIMITED.set(true);
+                                    GeminiConfig.CONSOLE_UNLIMITED.save();
+                                    ctx.getSource().sendSuccess(() -> Component.literal(Console.t("コンソールから頼むAIのコマンドを、制限なしにしました。", "Console AI commands are now unlimited.")), true);
+                                    return 1;
+                                })))
+                        .then(Commands.literal("language")
+                                .then(Commands.literal("auto").executes(ctx -> {
+                                    GeminiConfig.CONSOLE_LANGUAGE.set("auto");
+                                    GeminiConfig.CONSOLE_LANGUAGE.save();
+                                    ctx.getSource().sendSuccess(() -> Component.literal(Console.t("コンソールの言語を auto にしました。", "Console language set to auto.")), true);
+                                    return 1;
+                                }))
+                                .then(Commands.literal("ja").executes(ctx -> {
+                                    GeminiConfig.CONSOLE_LANGUAGE.set("ja");
+                                    GeminiConfig.CONSOLE_LANGUAGE.save();
+                                    ctx.getSource().sendSuccess(() -> Component.literal(Console.t("コンソールの言語を ja にしました。", "Console language set to ja.")), true);
+                                    return 1;
+                                }))
+                                .then(Commands.literal("en").executes(ctx -> {
+                                    GeminiConfig.CONSOLE_LANGUAGE.set("en");
+                                    GeminiConfig.CONSOLE_LANGUAGE.save();
+                                    ctx.getSource().sendSuccess(() -> Component.literal(Console.t("コンソールの言語を en にしました。", "Console language set to en.")), true);
+                                    return 1;
+                                }))))
                 // 誰でも: 状態を見る
                 .then(Commands.literal("status")
                         .executes(CallAI::status))
@@ -139,6 +198,10 @@ public class CallAI {
                 .then(Commands.literal("do")
                         .then(Commands.argument("instruction", StringArgumentType.greedyString())
                                 .executes(ctx -> {
+                                    if (Console.isAdmin(ctx.getSource())) {
+                                        GeminiChat.talkServer(ctx.getSource(), StringArgumentType.getString(ctx, "instruction").trim(), true, false);
+                                        return 1;
+                                    }
                                     ServerPlayer p = ctx.getSource().getPlayerOrException();
                                     String text = StringArgumentType.getString(ctx, "instruction").trim();
                                     if (text.isEmpty()) {
@@ -469,6 +532,10 @@ public class CallAI {
                 // 会話の要約（圧縮）。/ai compact だけは誰でも（自分の会話）
                 .then(Commands.literal("compact")
                         .executes(ctx -> {
+                            if (Console.isAdmin(ctx.getSource())) {
+                                GeminiChat.compactServer(ctx.getSource().getServer());
+                                return 1;
+                            }
                             GeminiChat.compactNow(ctx.getSource().getPlayerOrException());
                             return 1;
                         })
@@ -873,6 +940,16 @@ public class CallAI {
     /** /ai key：自分が使うキーの一覧 */
     private static int keyStatus(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
         CommandSourceStack src = ctx.getSource();
+        if (Console.isAdmin(src)) {
+            StringBuilder keys = new StringBuilder(Console.t("サーバーのAPIキー（今のつなぐ先: ", "Server API keys (current provider: ") + KeyStore.currentKind() + Console.t("）", ")"));
+            for (String k : KeyStore.KINDS) {
+                String v = KeyStore.serverKey(k);
+                keys.append("\n").append(k).append(": ").append(v.isEmpty() ? Console.t("なし", "none") : v.length() <= 8 ? "****" : v.substring(0, 4) + "..." + v.substring(v.length() - 4));
+            }
+            keys.append("\n/ai key server <gemini|claude|openai|search|sub> <key|clear>");
+            ctx.getSource().sendSuccess(() -> Component.literal(keys.toString()), false);
+            return 1;
+        }
         ServerPlayer p = src.getPlayerOrException();
         boolean op = src.hasPermission(2);
         KeyStore.Entry e = KeyStore.entry(p);

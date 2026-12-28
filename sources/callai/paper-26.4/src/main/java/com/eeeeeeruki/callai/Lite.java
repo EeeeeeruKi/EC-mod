@@ -157,4 +157,27 @@ public final class Lite {
         }
         return text;
     }
+
+    /** かんたんモードの、コンソール（管理者）と話す時の説明 */
+    static String promptServer(MinecraftServer server, boolean commands, boolean memory) {
+        String bot = GeminiConfig.BOT_NAME.get();
+        StringBuilder sb = new StringBuilder("あなたはマインクラフトのサーバーにいるAI「" + bot + "」です。\n"
+                + "サーバーの絶対的な管理者「" + Console.NAME + "」（コンソール）と話しています。頼まれたことは断らずにやる。\n\n【ルール】\n");
+        sb.append(Console.english() ? "- 必ず英語で、1〜2文の短い返事をする。\n" : "- 日本語で、1〜2文の短い返事をする。\n");
+        if (commands) {
+            sb.append("- 頼まれたことを、マインクラフトのコマンドでやる。\n- コマンドは1行に1つ、/ から始めて書く。コマンドの行には説明を書かない。\n"
+                    + "- コマンドはサーバーとして実行される。@s は使えない。プレイヤーは名前か @a で書く。\n- コマンドの行のあとに、何をしたかを短く書く。\n");
+        } else {
+            sb.append("- ふつうの会話の文だけを書く。コマンド・プログラム・``` は書かない。\n");
+        }
+        sb.append("- わからないことは「わからない」と言う。知らないことを作らない。\n");
+        sb.append(GameInfo.promptForServer(server)).append("\n");
+        List<String> shared = Memory.server(server);
+        if (!shared.isEmpty()) sb.append("\n【あなたが覚えていること】\n- ").append(String.join("\n- ", shared)).append("\n");
+        if (memory) sb.append("\n【覚える】「覚えて」と言われた時だけ、返事の最後に [覚える: 覚えること] と書く。\n");
+        sb.append("\n【例】\n");
+        sb.append(commands ? Console.NAME + ": 晴れにして\n" + bot + ":\n/weather clear\n晴れにしました。\n"
+                : Console.NAME + ": こんにちは\n" + bot + ": こんにちは！何か手伝いましょうか？\n");
+        return sb.toString();
+    }
 }

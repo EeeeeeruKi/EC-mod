@@ -134,4 +134,31 @@ public final class GameInfo {
         }
         return names.isEmpty() ? "（使えるコマンドがありません）" : String.join(" ", names);
     }
+
+    /** コンソール（管理者）と話す時の、サーバーの様子 */
+    public static String promptForServer(MinecraftServer server) {
+        org.bukkit.World w = Bukkit.getWorlds().get(0);
+        long day = w.getFullTime() / 24000L + 1;
+        long t = Math.floorMod(w.getTime(), 24000L);
+        String weather = w.isThundering() ? "雷雨" : w.hasStorm() ? "雨" : "晴れ";
+        long minutes = ((t + 6000L) % 24000L) * 1440L / 24000L;
+        List<String> players = new ArrayList<>();
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            players.add(p.getName() + "（" + dimension(p) + " " + p.getLocation().getBlockX() + " " + p.getLocation().getBlockY() + " " + p.getLocation().getBlockZ()
+                    + "、" + p.getGameMode().name().toLowerCase(Locale.ROOT) + "、体力 " + fmt((float) p.getHealth()) + (p.isOp() ? "、OP" : "") + "）");
+        }
+        return "\n\n【いまのサーバーの様子】（質問に答えるときに使ってください）"
+                + "\n時間（オーバーワールド）: " + day + "日目 " + String.format(Locale.ROOT, "%02d:%02d", minutes / 60, minutes % 60) + "、天気 " + weather
+                + "\nオンラインのプレイヤー（" + players.size() + "人）: " + (players.isEmpty() ? "なし" : String.join("、", players));
+    }
+
+    /** コンソールとしてAIが実行できるコマンドの名前 */
+    public static String commandListServer(MinecraftServer server) {
+        Set<String> blocked = Console.unlimited() ? Set.of() : CommandRunner.blocked();
+        Set<String> names = new TreeSet<>();
+        for (String n : Bukkit.getCommandMap().getKnownCommands().keySet()) {
+            if (!n.contains(":") && !blocked.contains(n)) names.add(n);
+        }
+        return "\n\n【使えるコマンドの一覧】\n" + String.join(", ", names);
+    }
 }

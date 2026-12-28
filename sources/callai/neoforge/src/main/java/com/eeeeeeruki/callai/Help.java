@@ -69,7 +69,10 @@ final class Help {
                     l("/ai commands mode <all|do|off>", "AIがコマンドを使える時を決めます"),
                     l("/ai commands level <0-4>", "AIが使えるコマンドの権限の上限を決めます"),
                     l("/ai commands block <コマンド>", "AIに使わせないコマンドを足します"),
-                    l("/ai commands unblock <コマンド>", "使わせないコマンドから外します"))),
+                    l("/ai commands unblock <コマンド>", "使わせないコマンドから外します"),
+                    l("/ai console", "サーバーのコンソールから話す時の設定を見ます（コンソールは制限なしの管理者です）"),
+                    l("/ai console limits <on|off>", "コンソールのAIのコマンドを制限するかを決めます（コンソールからだけ）"),
+                    l("/ai console language <auto|ja|en>", "コンソールに出す言語を決めます（文字化けする時は en）"))),
             new Topic("react", "反応・回数の制限", true, List.of(
                     l("/ai react advancement <off|praise|tease|mixed>", "進捗を達成した時の反応を決めます"),
                     l("/ai react death <off|tease|comfort|mixed>", "死んだ時の反応を決めます"),

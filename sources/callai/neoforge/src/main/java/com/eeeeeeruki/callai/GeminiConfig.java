@@ -78,6 +78,8 @@ public final class GeminiConfig {
     public static final ModConfigSpec.IntValue COMMAND_MAX_LEVEL;
     public static final ModConfigSpec.IntValue MAX_COMMANDS;
     public static final ModConfigSpec.ConfigValue<String> BLOCKED_COMMANDS;
+    public static final ModConfigSpec.BooleanValue CONSOLE_UNLIMITED;
+    public static final ModConfigSpec.ConfigValue<String> CONSOLE_LANGUAGE;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -219,6 +221,17 @@ public final class GeminiConfig {
                 .defineInRange("maxCommandsPerMessage", 8, 1, 50);
         BLOCKED_COMMANDS = b.comment("AIに実行させないコマンドの名前です（カンマ区切り）。execute ... run の中に書かれていても止めます。/ai commands block <名前> と unblock <名前> でも変えられます。")
                 .define("blockedCommands", CommandRunner.DEFAULT_BLOCKED);
+
+        b.pop();
+        b.push("console");
+
+        CONSOLE_UNLIMITED = b.comment("サーバーのコンソール（と RCON）から話しかけた時に、AIのコマンドを制限しないかどうかです。"
+                + "true = 制限なし（権限レベル4。禁止リスト・権限の上限・1回の個数の上限を使いません）、false = プレイヤーと同じ制限を使います。"
+                + "commands の mode が off の時は、どちらでも実行しません。コンソールの /ai console limits <on|off> でも変えられます。")
+                .define("unlimitedCommands", true);
+        CONSOLE_LANGUAGE = b.comment("コンソールに出す文の言語です。auto = 日本語を表示できれば日本語・できなければ英語、ja = 日本語、en = 英語。"
+                + "コンソールで文字化けする時は en にしてください。/ai console language <auto|ja|en> でも変えられます。")
+                .define("language", "auto");
 
         b.pop();
         SPEC = b.build();
