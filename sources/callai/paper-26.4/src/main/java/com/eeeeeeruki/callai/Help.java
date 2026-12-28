@@ -23,6 +23,7 @@ final class Help {
                     l("/ai do <やってほしいこと>", "AIにコマンドを使ってやってもらいます"),
                     l("/ai reset", "AIとの会話をリセットします"),
                     l("/ai compact", "長くなった会話を、今すぐ要約して短くします"),
+                    l("/ai confirm <yes|no>", "危なそうなコマンドを、実行するか・やめるかを答えます"),
                     l("/ai status", "今のつなぐ先・使うキー・モデルを見ます"))),
             new Topic("key", "APIキー", false, List.of(
                     l("/ai key", "どの種類に、どのキーを使うかを見ます"),
@@ -63,6 +64,8 @@ final class Help {
                     l("/ai commands level <0-4>", "AIが使えるコマンドの権限の上限を決めます"),
                     l("/ai commands block <コマンド>", "AIに使わせないコマンドを足します"),
                     l("/ai commands unblock <コマンド>", "使わせないコマンドから外します"),
+                    l("/ai confirm mode <sub|advisor|off>", "危なそうなコマンドかを、どのAIに確かめてもらうかを決めます"),
+                    l("/ai confirm timeout <秒>", "認証を待つ秒数を決めます"),
                     l("/ai console", "サーバーのコンソールから話す時の設定を見ます（コンソールは制限なしの管理者です）"),
                     l("/ai console limits <on|off>", "コンソールのAIのコマンドを制限するかを決めます（コンソールからだけ）"),
                     l("/ai console language <auto|ja|en>", "コンソールに出す言語を決めます（文字化けする時は en）"))),

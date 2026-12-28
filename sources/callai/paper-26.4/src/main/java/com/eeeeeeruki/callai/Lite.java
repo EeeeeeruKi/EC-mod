@@ -84,7 +84,7 @@ public final class Lite {
 
     /**
      * 返事を整えます（サーバーのスレッドで呼んでください）。
-     * /ai do なら / から始まる行をコマンドとして実行し、それ以外では消します。
+     * / から始まる行（コマンド）は消します。ここでは実行しません。
      */
     /** 返事を、ふつうの文とコマンド（/ から始まる行）に分けたもの */
     public record Parsed(String text, List<String> commands) {}
@@ -116,7 +116,6 @@ public final class Lite {
     public static String afterReply(ServerPlayer player, String reply, boolean commands, String bot) {
         String name = player == null ? "" : player.getGameProfile().getName();
         List<String> keep = new ArrayList<>();
-        List<String> cmds = new ArrayList<>();
         for (String line : reply.replace("\r", "").split("\n")) {
             String l = line.trim();
             if (l.startsWith("```")) continue;
@@ -129,7 +128,6 @@ public final class Lite {
             // AIがプレイヤーのセリフまで書き始めたら、そこで終わり
             if (!name.isEmpty() && (l.startsWith(name + ":") || l.startsWith(name + "："))) break;
             if (l.startsWith("/")) {
-                if (commands) cmds.add(l);
                 continue;
             }
             if (l.isEmpty() && keep.isEmpty()) continue;
@@ -137,22 +135,8 @@ public final class Lite {
         }
         String text = String.join("\n", keep).trim();
 
-        // 同じコマンドが何行もあったら1回だけにする
-        cmds = new ArrayList<>(new java.util.LinkedHashSet<>(cmds));
-        if (commands && player != null && !cmds.isEmpty()) {
-            int max = GeminiConfig.MAX_COMMANDS.get();
-            int ok = 0;
-            List<String> failed = new ArrayList<>();
-            for (int i = 0; i < cmds.size() && i < max; i++) {
-                JsonObject r = CommandRunner.run(player, cmds.get(i), bot);
-                if (r.has("success") && r.get("success").getAsBoolean()) ok++;
-                else failed.add(cmds.get(i));
-            }
-            if (text.isEmpty()) text = ok > 0 ? "やっておきました。" : "";
-            if (!failed.isEmpty()) {
-                text = (text + "（うまくいかなかったコマンド: " + String.join(" ", failed) + "）").trim();
-            }
-        } else if (commands && cmds.isEmpty() && text.isEmpty()) {
+        // コマンドの実行は GeminiChat.liteRun（確認のあと）だけで行う
+        if (commands && text.isEmpty()) {
             text = "どのコマンドを使えばいいか分かりませんでした。";
         }
         return text;

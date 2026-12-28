@@ -57,6 +57,10 @@ public class CallAI {
         NeoForge.EVENT_BUS.addListener(this::onLogout);
         NeoForge.EVENT_BUS.addListener(this::onLogin);
         NeoForge.EVENT_BUS.addListener(this::onServerStopping);
+        // 認証を待っている時の、チャットの「@ai はい」「@ai いいえ」（チャットには出さない）
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, (net.neoforged.neoforge.event.ServerChatEvent e) -> {
+            if (Confirm.chat(e.getPlayer().getUUID(), e.getRawText(), false)) e.setCanceled(true);
+        });
         // チャットに貼られた画像のリンクを覚える（@ai の処理より先に）
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGH, (net.neoforged.neoforge.event.ServerChatEvent e) -> ChatImageLog.onChat(e.getPlayer(), e.getRawText()));
         // minEcraft twEEk のチャットの画像と連携
@@ -126,6 +130,42 @@ public class CallAI {
                             ctx.getSource().sendSuccess(() -> Component.literal("AIとの会話をリセットしました。"), false);
                             return 1;
                         }))
+                // 誰でも: 危なそうなコマンドの認証。設定を変えるのはOP
+                .then(Commands.literal("confirm")
+                        .executes(ctx -> {
+                            boolean con = Console.isAdmin(ctx.getSource());
+                            String ja = "危なそうなコマンドの確認: " + Confirm.mode() + "（認証を待つ時間 " + GeminiConfig.CONFIRM_TIMEOUT.get() + "秒）\n"
+                                    + "sub = 名前とMinecraftということしか知らないAIに聞く / advisor = アドバイザーに聞く / off = 確認しない";
+                            String en = "Check for dangerous commands: " + Confirm.mode() + " (waits " + GeminiConfig.CONFIRM_TIMEOUT.get() + "s)"
+                                    + (Console.unlimited() ? "\nThe console is unlimited, so its commands are not checked." : "");
+                            String msg = con ? Console.t(ja + (Console.unlimited() ? "\n今はコンソールが制限なしなので、コンソールのコマンドは確認しません。" : ""), en) : ja;
+                            ctx.getSource().sendSuccess(() -> Component.literal(msg), false);
+                            return 1;
+                        })
+                        .then(Commands.literal("yes")
+                                .executes(ctx -> confirm(ctx, true, 0))
+                                .then(Commands.argument("id", IntegerArgumentType.integer(1))
+                                        .executes(ctx -> confirm(ctx, true, IntegerArgumentType.getInteger(ctx, "id")))))
+                        .then(Commands.literal("no")
+                                .executes(ctx -> confirm(ctx, false, 0))
+                                .then(Commands.argument("id", IntegerArgumentType.integer(1))
+                                        .executes(ctx -> confirm(ctx, false, IntegerArgumentType.getInteger(ctx, "id")))))
+                        .then(Commands.literal("mode")
+                                .requires(s -> s.hasPermission(2))
+                                .then(Commands.literal("sub").executes(ctx -> confirmMode(ctx, "sub")))
+                                .then(Commands.literal("advisor").executes(ctx -> confirmMode(ctx, "advisor")))
+                                .then(Commands.literal("off").executes(ctx -> confirmMode(ctx, "off"))))
+                        .then(Commands.literal("timeout")
+                                .requires(s -> s.hasPermission(2))
+                                .then(Commands.argument("seconds", IntegerArgumentType.integer(10, 600))
+                                        .executes(ctx -> {
+                                            int sec = IntegerArgumentType.getInteger(ctx, "seconds");
+                                            GeminiConfig.CONFIRM_TIMEOUT.set(sec);
+                                            GeminiConfig.CONFIRM_TIMEOUT.save();
+                                            String msg = Console.isAdmin(ctx.getSource()) ? Console.t("認証を待つ時間を " + sec + "秒にしました。", "Confirmation timeout set to " + sec + "s.") : "認証を待つ時間を " + sec + "秒にしました。";
+                                            ctx.getSource().sendSuccess(() -> Component.literal(msg), true);
+                                            return 1;
+                                        }))))
                 // コンソール（管理者）の設定。制限を変えられるのはコンソールだけ
                 .then(Commands.literal("console")
                         .requires(s -> s.hasPermission(2))
@@ -754,6 +794,34 @@ public class CallAI {
         ReadSettings.unload();
         Reactions.unload();
         Memory.unload();
+    }
+
+    /** /ai confirm yes・no */
+    private static int confirm(CommandContext<CommandSourceStack> ctx, boolean yes, int id) throws CommandSyntaxException {
+        boolean con = Console.isAdmin(ctx.getSource());
+        java.util.UUID who = con ? Console.SERVER : ctx.getSource().getPlayerOrException().getUUID();
+        if (!Confirm.answer(who, yes, id)) {
+            ctx.getSource().sendFailure(Component.literal(con ? Console.t("認証を待っているコマンドはありません。", "Nothing is waiting for confirmation.") : "認証を待っているコマンドはありません（もう答えたか、時間切れです）。"));
+            return 0;
+        }
+        String ja = yes ? "認証しました。コマンドを実行します。" : "コマンドの実行をやめました。";
+        String msg = con ? Console.t(ja, yes ? "Confirmed. Running the command." : "Cancelled.") : ja;
+        ctx.getSource().sendSuccess(() -> Component.literal(msg), false);
+        return 1;
+    }
+
+    private static int confirmMode(CommandContext<CommandSourceStack> ctx, String mode) {
+        GeminiConfig.CONFIRM_MODE.set(mode);
+        GeminiConfig.CONFIRM_MODE.save();
+        String ja = switch (mode) {
+            case "off" -> "危なそうなコマンドの確認をオフにしました。AIのコマンドは、認証なしで実行されます。";
+            case "advisor" -> "危なそうなコマンドかを、アドバイザー（Claude）に確かめてもらうようにしました。"
+                    + (ClaudeClient.advisorModel().isEmpty() ? "今はアドバイザーがオフなので、/ai advisor <モデル> で決めるまでは sub と同じです。" : "");
+            default -> "危なそうなコマンドかを、名前とMinecraftということしか知らないAIに確かめてもらうようにしました。";
+        };
+        String msg = Console.isAdmin(ctx.getSource()) ? Console.t(ja, "Dangerous command check: " + mode) : ja;
+        ctx.getSource().sendSuccess(() -> Component.literal(msg), true);
+        return 1;
     }
 
     private static int status(CommandContext<CommandSourceStack> ctx) {

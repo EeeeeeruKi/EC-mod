@@ -29,6 +29,13 @@ public final class MutableComponent extends Component {
         return this;
     }
 
+    /** クリックすると cmd を実行するようにします */
+    public MutableComponent run(String cmd, String hover) {
+        adv = adv.clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand(cmd))
+                .hoverEvent(net.kyori.adventure.text.event.HoverEvent.showText(net.kyori.adventure.text.Component.text(hover)));
+        return this;
+    }
+
     public MutableComponent append(String text) {
         adv = adv.append(net.kyori.adventure.text.Component.text(text));
         return this;

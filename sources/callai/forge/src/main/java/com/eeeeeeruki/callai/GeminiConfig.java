@@ -80,6 +80,8 @@ public final class GeminiConfig {
     public static final ForgeConfigSpec.ConfigValue<String> BLOCKED_COMMANDS;
     public static final ForgeConfigSpec.BooleanValue CONSOLE_UNLIMITED;
     public static final ForgeConfigSpec.ConfigValue<String> CONSOLE_LANGUAGE;
+    public static final ForgeConfigSpec.ConfigValue<String> CONFIRM_MODE;
+    public static final ForgeConfigSpec.IntValue CONFIRM_TIMEOUT;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -232,6 +234,16 @@ public final class GeminiConfig {
         CONSOLE_LANGUAGE = b.comment("コンソールに出す文の言語です。auto = 日本語を表示できれば日本語・できなければ英語、ja = 日本語、en = 英語。"
                 + "コンソールで文字化けする時は en にしてください。/ai console language <auto|ja|en> でも変えられます。")
                 .define("language", "auto");
+
+        b.pop();
+        b.push("confirm");
+
+        CONFIRM_MODE = b.comment("AIがコマンドを実行する前に、別のAIに「ほかの人に危なそうか」を聞くかどうかです。危なそうなら、話しかけた本人が認証するまで実行しません。"
+                + "sub = サブのモデル（無ければメインのモデル）に、名前とMinecraftということだけを伝えて聞く、advisor = Claude のアドバイザーのモデルに、頼まれたことも伝えて聞く（使えない時は sub と同じ）、off = 確認しない。"
+                + "制限なしのコンソールは確認しません。/ai confirm mode <sub|advisor|off> でも変えられます。")
+                .define("mode", "sub");
+        CONFIRM_TIMEOUT = b.comment("認証を待つ秒数です。過ぎたら実行しません。/ai confirm timeout <秒> でも変えられます。")
+                .defineInRange("timeoutSeconds", 60, 10, 600);
 
         b.pop();
         SPEC = b.build();

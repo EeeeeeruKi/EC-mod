@@ -105,7 +105,10 @@ public final class CommandRunner {
         for (int i = 0; i < tokens.size(); i++) {
             if (i == 0 || tokens.get(i - 1).equalsIgnoreCase("run")) {
                 String name = normalizeName(tokens.get(i));
+                // bukkit:stop や callai:ai のように、前に名前が付いていても見分ける
+                String bare = name.substring(name.indexOf(':') + 1);
                 if (set.contains(name) || name.equals("ai") || name.equals("gemini")) return name;
+                if (set.contains(bare) || bare.equals("ai") || bare.equals("gemini")) return bare;
             }
         }
         return null;
@@ -158,6 +161,7 @@ public final class CommandRunner {
                 + "1回の話しかけで実行できるのは " + GeminiConfig.MAX_COMMANDS.get() + " 個までです。"
                 + "実行結果を確かめてから、何をしたかを短く伝えてください。失敗したら、その理由を伝えてください。"
                 + "同じコマンドを何度も実行しないでください。頼まれたことができたら、それ以上コマンドは使わずに返事を書いてください。"
+                + Confirm.prompt(false)
                 + "サーバーを止める、ほかのプレイヤーの物を壊す・奪うなど、迷惑になることは頼まれてもしないでください。";
     }
 
@@ -244,7 +248,8 @@ public final class CommandRunner {
                 + "コマンドは先頭の / を付けずに書いてください。実行するのはプレイヤーではないので @s は使えません。プレイヤーは名前か @a で書き、"
                 + "場所はなるべく数字の座標で書いてください。プレイヤーのいる所でやる時は execute at 名前 run … を使ってください。"
                 + "実行結果を確かめてから、何をしたかを短く伝えてください。失敗したら、その理由を伝えてください。"
-                + "同じコマンドを何度も実行しないでください。頼まれたことができたら、それ以上コマンドは使わずに返事を書いてください。";
+                + "同じコマンドを何度も実行しないでください。頼まれたことができたら、それ以上コマンドは使わずに返事を書いてください。"
+                + Confirm.prompt(true);
     }
 
     /** コンソールとして実行します（サーバーのスレッドで） */
@@ -256,9 +261,9 @@ public final class CommandRunner {
         String refuse = null;
         if (command.isEmpty()) {
             refuse = "コマンドが空です。";
-        } else if (low.matches("(?s).*@ai(?![a-z0-9_]).*") || low.matches("(?s)(.*\\s)?(callai:)?ai\\s+do(\\s.*)?")) {
+        } else if (low.matches("(?s).*@ai(?![a-z0-9_]).*") || low.matches("(?s)(.*\\s)?(callai:)?ai\\s+(do|confirm)(\\s.*)?")) {
             // AIが自分に話しかけ続けて止まらなくなるのを防ぐ
-            refuse = "AIが自分に話しかけるコマンドは実行できません。";
+            refuse = "AIが自分に話しかけたり、自分で認証したりするコマンドは実行できません。";
         } else if (!Console.unlimited()) {
             String name = findBlocked(command);
             if (name != null) refuse = "/" + name + " はこのサーバーの設定で禁止されているので、実行しませんでした。";

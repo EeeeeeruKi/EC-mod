@@ -89,6 +89,8 @@ public final class GeminiChat {
 
     /** /tell @ai */
     public static void talk(ServerPlayer player, String message) {
+        // 認証を待っている時の「はい」「いいえ」
+        if (Confirm.chat(player.getUUID(), message, true)) return;
         whisper(player, message, message, false);
     }
 
@@ -221,6 +223,7 @@ public final class GeminiChat {
      * publicly が true（say @ai）なら、返事はチャットで全員に、false（tell @ai・/ai do）ならコンソールにだけ出します。
      */
     public static void talkServer(CommandSourceStack src, String text, boolean viaDo, boolean publicly) {
+        if (!viaDo && Confirm.chat(Console.SERVER, text, true)) return;
         MinecraftServer server = src.getServer();
         if (viaDo && !CommandRunner.allowed(true)) {
             src.sendFailure(Component.literal(Console.t("このサーバーでは、AIがコマンドを実行できないように設定されています（/ai commands mode）。", "AI commands are turned off on this server (/ai commands mode).")));
@@ -279,6 +282,7 @@ public final class GeminiChat {
         }
         boolean lite = Lite.enabled();
         CMD_LOG.remove(uuid);
+        Confirm.begin(uuid, message);
         Compact.begin(uuid);
         while (lite && turns.size() > Lite.HISTORY_TURNS * 2) turns.remove(0);
         turns.addAll(0, Compact.summaryTurns(summary));
@@ -522,6 +526,7 @@ public final class GeminiChat {
         }
         boolean lite = Lite.enabled();
         CMD_LOG.remove(player.getUUID());
+        Confirm.begin(player.getUUID(), message);
         Compact.begin(player.getUUID());
         boolean[] liteRan = {false};
         // かんたんモードでは、古い会話は短めに
@@ -722,12 +727,21 @@ public final class GeminiChat {
     private static CompletableFuture<String> liteRun(Backend backend, JsonObject body, String reply, MinecraftServer server,
                                                      UUID uuid, String botName, int[] counts, boolean[] ran) {
         record Ran(String text, List<String> commands, List<JsonObject> results) {}
+        boolean console = Console.SERVER.equals(uuid);
         return CompletableFuture.supplyAsync(() -> {
             ServerPlayer p = server.getPlayerList().getPlayer(uuid);
-            boolean console = Console.SERVER.equals(uuid);
-            if (p == null && !console) return (Ran) null;
+            if (p == null && !console) return (Lite.Parsed) null;
             Lite.Parsed parsed = Lite.parse(p, reply, botName);
-            if (parsed.commands().isEmpty()) return (Ran) null;
+            return parsed.commands().isEmpty() ? null : parsed;
+        }, server).thenCompose(parsed -> {
+            java.util.Map<Integer, String> toCheck = new java.util.HashMap<>();
+            for (int i = 0; parsed != null && i < parsed.commands().size() && i < CommandRunner.maxCommands(console); i++) {
+                toCheck.put(i, parsed.commands().get(i));
+            }
+            // 実行する前に、ほかの人に危なそうかを確かめる
+            return Confirm.gate(server, uuid, toCheck, botName).thenApplyAsync(verdicts -> {
+            ServerPlayer p = server.getPlayerList().getPlayer(uuid);
+            if (parsed == null || (p == null && !console)) return (Ran) null;
             ran[0] = true;
             ChatTap.start(uuid);
             int max = CommandRunner.maxCommands(console);
@@ -736,11 +750,20 @@ public final class GeminiChat {
             for (int i = 0; i < parsed.commands().size() && i < max; i++) {
                 String c = parsed.commands().get(i);
                 cmds.add(c);
+                String verdict = verdicts.get(i);
+                if (verdict == null || !verdict.isEmpty()) {
+                    JsonObject no = new JsonObject();
+                    no.addProperty("success", false);
+                    no.addProperty("output", verdict == null ? "安全か確かめられなかったので、実行しませんでした。" : verdict);
+                    results.add(no);
+                    continue;
+                }
                 counts[0]++;
                 results.add(console ? CommandRunner.runConsole(server, c, botName) : CommandRunner.run(p, c, botName));
             }
             return new Ran(parsed.text(), cmds, results);
-        }, server).thenCompose(r -> {
+            }, server);
+        }).thenCompose(r -> {
             if (r == null) return CompletableFuture.completedFuture(reply);
             return waitLate(server, uuid, r.results()).thenCompose(results -> {
                 StringBuilder sb = new StringBuilder("コマンドを実行した結果です。\n");
@@ -801,6 +824,23 @@ public final class GeminiChat {
 
     /** コマンドを実行してから、あとから届くメッセージを待つ時間 */
     private static final long LATE_WAIT_MS = 2000;
+
+    private static String commandOf(GeminiClient.FunctionCall call) {
+        return call.args().has("command") && call.args().get("command").isJsonPrimitive() ? call.args().get("command").getAsString() : "";
+    }
+
+    /** calls の index 番目が、この話しかけの中でもう頼まれたコマンドなら true（同じ回に2つある時は、1つ目だけ実行する） */
+    private static boolean repeated(JsonArray contents, List<GeminiClient.FunctionCall> calls, int index) {
+        String cmd = commandOf(calls.get(index));
+        String want = normalizeCommand(cmd);
+        int now = 0;
+        for (int i = 0; i < calls.size(); i++) {
+            if (!CommandRunner.TOOL_NAME.equals(calls.get(i).name()) || !normalizeCommand(commandOf(calls.get(i))).equals(want)) continue;
+            if (i < index) return true;
+            now++;
+        }
+        return timesAsked(contents, cmd) > now;
+    }
 
     /** この話しかけの中で、同じコマンドが何回頼まれたか（今回の分も含む） */
     private static int timesAsked(JsonArray contents, String command) {
@@ -886,7 +926,15 @@ public final class GeminiChat {
                 }));
             }
 
-            return CompletableFuture.allOf(searches.values().toArray(new CompletableFuture[0])).thenCompose(done -> CompletableFuture.supplyAsync(() -> {
+            // 実行する前に、ほかの人に危なそうかを別のAIに確かめてもらう（危なそうなら本人の認証を待つ）
+            java.util.Map<Integer, String> toCheck = new java.util.HashMap<>();
+            for (int i = 0; cmds && i < calls.size(); i++) {
+                if (CommandRunner.TOOL_NAME.equals(calls.get(i).name()) && !repeated(contents, calls, i)) toCheck.put(i, commandOf(calls.get(i)));
+            }
+
+            return CompletableFuture.allOf(searches.values().toArray(new CompletableFuture[0]))
+                    .thenCompose(done -> Confirm.gate(server, uuid, toCheck, botName))
+                    .thenCompose(verdicts -> CompletableFuture.supplyAsync(() -> {
                 ServerPlayer p = server.getPlayerList().getPlayer(uuid);
                 if (cmds && p != null) ChatTap.start(uuid);
                 int max = CommandRunner.maxCommands(console);
@@ -919,13 +967,22 @@ public final class GeminiChat {
                         r.addProperty("success", false);
                         r.addProperty("output", "1回の話しかけで実行できるコマンドの数（" + max + "個）を超えたので、実行しませんでした。");
                     } else {
-                        String cmd = call.args().has("command") ? call.args().get("command").getAsString() : "";
-                        if (timesAsked(contents, cmd) > 1) {
+                        String cmd = commandOf(call);
+                        String verdict = verdicts.get(ci);
+                        if (repeated(contents, calls, ci) && Confirm.wasDenied(uuid, cmd)) {
+                            r = new JsonObject();
+                            r.addProperty("success", false);
+                            r.addProperty("output", Confirm.REFUSED);
+                        } else if (repeated(contents, calls, ci)) {
                             // 同じコマンドを何度も実行しないように止める
                             r = new JsonObject();
                             r.addProperty("success", true);
                             r.addProperty("output", "このコマンドはもう実行済みなので、もう一度は実行しませんでした。"
                                     + "これ以上コマンドは使わずに、何をしたかをプレイヤーに短く伝えてください。");
+                        } else if (verdict == null || !verdict.isEmpty()) {
+                            r = new JsonObject();
+                            r.addProperty("success", false);
+                            r.addProperty("output", verdict == null ? "安全か確かめられなかったので、実行しませんでした。" : verdict);
                         } else {
                             commandsRun[0]++;
                             r = console ? CommandRunner.runConsole(server, cmd, botName) : CommandRunner.run(p, cmd, botName);
@@ -1004,9 +1061,11 @@ public final class GeminiChat {
     public static void forget(UUID uuid) {
         SESSIONS.remove(uuid);
         SEARCH_KEYS.remove(uuid);
+        Confirm.forget(uuid);
     }
 
     public static void clearAll() {
+        Confirm.clear();
         SESSIONS.clear();
         SEARCH_KEYS.clear();
         CMD_LOG.clear();
