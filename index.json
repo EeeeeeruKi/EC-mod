@@ -27,11 +27,61 @@
         },
         {
           "version": "26.12.28",
+          "mc": "26.3",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.3-fabric/claudeupdater-26.12.28-fabric-26.3.jar",
+          "fileName": "claudeupdater-26.12.28-fabric-26.3.jar",
+          "sha256": "7901068685ee4f162dad3cdb576f6ef401907cd8c387245b3708508af5a7eb5f",
+          "changelog": "Fabric の Minecraft 26.4 と 26.4.1 に対応しました（全40種類）。専用サーバーのログと、コンソールで使ったときの /update の表示を英語にしました（文字化けを防ぐためです。ゲーム内のチャットは日本語のままです）。入れ替え待ちの版をもう一度選んだとき、ダウンロードし直さないようにしました。古い版に戻すときなどの案内文を直しました。1.12.2 では、普通のOPなら /update を使えるようにしました。",
+          "released": "2026-12-28"
+        },
+        {
+          "version": "26.12.28",
+          "mc": "26.3",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.3-neoforge/claudeupdater-26.12.28-neoforge-26.3.jar",
+          "fileName": "claudeupdater-26.12.28-neoforge-26.3.jar",
+          "sha256": "5ad129b786de7942b6d5bcdc437a5e7bc47f56afac707ef1b8043339680ad9be",
+          "changelog": "Fabric の Minecraft 26.4 と 26.4.1 に対応しました（全40種類）。専用サーバーのログと、コンソールで使ったときの /update の表示を英語にしました（文字化けを防ぐためです。ゲーム内のチャットは日本語のままです）。入れ替え待ちの版をもう一度選んだとき、ダウンロードし直さないようにしました。古い版に戻すときなどの案内文を直しました。1.12.2 では、普通のOPなら /update を使えるようにしました。",
+          "released": "2026-12-28"
+        },
+        {
+          "version": "26.12.28",
+          "mc": "26.3",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.3-forge/claudeupdater-26.12.28-forge-26.3.jar",
+          "fileName": "claudeupdater-26.12.28-forge-26.3.jar",
+          "sha256": "ec5525a62a6b5c3c2f75a3e01e575b5f5f4a055afe0bb8cb4ec1971554b1ef1e",
+          "changelog": "Fabric の Minecraft 26.4 と 26.4.1 に対応しました（全40種類）。専用サーバーのログと、コンソールで使ったときの /update の表示を英語にしました（文字化けを防ぐためです。ゲーム内のチャットは日本語のままです）。入れ替え待ちの版をもう一度選んだとき、ダウンロードし直さないようにしました。古い版に戻すときなどの案内文を直しました。1.12.2 では、普通のOPなら /update を使えるようにしました。",
+          "released": "2026-12-28"
+        },
+        {
+          "version": "26.12.28",
+          "mc": "26.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.2-fabric/claudeupdater-26.12.28-fabric-26.2.jar",
+          "fileName": "claudeupdater-26.12.28-fabric-26.2.jar",
+          "sha256": "f0f779c8d82a4bf7a09bdb1fb963c48becbdf34a9f90a52297c72129d070032a",
+          "changelog": "Fabric の Minecraft 26.4 と 26.4.1 に対応しました（全40種類）。専用サーバーのログと、コンソールで使ったときの /update の表示を英語にしました（文字化けを防ぐためです。ゲーム内のチャットは日本語のままです）。入れ替え待ちの版をもう一度選んだとき、ダウンロードし直さないようにしました。古い版に戻すときなどの案内文を直しました。1.12.2 では、普通のOPなら /update を使えるようにしました。",
+          "released": "2026-12-28"
+        },
+        {
+          "version": "26.12.28",
           "mc": "26.2",
           "loader": "neoforge",
           "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.2-neoforge/claudeupdater-26.12.28-neoforge-26.2.jar",
           "fileName": "claudeupdater-26.12.28-neoforge-26.2.jar",
           "sha256": "4e6f8c50e2845fd7240e1e965b19f7e576df219498d2146186790b2d2c42f923",
+          "changelog": "Fabric の Minecraft 26.4 と 26.4.1 に対応しました（全40種類）。専用サーバーのログと、コンソールで使ったときの /update の表示を英語にしました（文字化けを防ぐためです。ゲーム内のチャットは日本語のままです）。入れ替え待ちの版をもう一度選んだとき、ダウンロードし直さないようにしました。古い版に戻すときなどの案内文を直しました。1.12.2 では、普通のOPなら /update を使えるようにしました。",
+          "released": "2026-12-28"
+        },
+        {
+          "version": "26.12.28",
+          "mc": "26.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.2-forge/claudeupdater-26.12.28-forge-26.2.jar",
+          "fileName": "claudeupdater-26.12.28-forge-26.2.jar",
+          "sha256": "f152ba0f9baba4555ce3e10fe5d4b7fa5bcc7fa5a5d98ebad3b2ba89ae582a11",
           "changelog": "Fabric の Minecraft 26.4 と 26.4.1 に対応しました（全40種類）。専用サーバーのログと、コンソールで使ったときの /update の表示を英語にしました（文字化けを防ぐためです。ゲーム内のチャットは日本語のままです）。入れ替え待ちの版をもう一度選んだとき、ダウンロードし直さないようにしました。古い版に戻すときなどの案内文を直しました。1.12.2 では、普通のOPなら /update を使えるようにしました。",
           "released": "2026-12-28"
         },
