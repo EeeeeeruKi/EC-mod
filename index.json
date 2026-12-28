@@ -8,6 +8,26 @@
         {
           "version": "26.12.28",
           "mc": "26.4.1",
+          "loader": "paper",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.4.1-paper/claudeupdater-26.12.28-paper-26.4.1.jar",
+          "fileName": "claudeupdater-26.12.28-paper-26.4.1.jar",
+          "sha256": "429a513144c8a5354c2abe83c96c29cb35d51c86828aad09d66c91678e6acd10",
+          "changelog": "Paper 26.4.1 に対応しました。コンソールの表示とログを英語にしました（文字化けを防ぐためです。ゲーム内のチャットは日本語のままです）。minEcraft twEEk の Paper 版が更新の対象にならなかったのを直しました。入れ替え待ちの版をもう一度選んだとき、ダウンロードし直さないようにしました。",
+          "released": "2026-12-28"
+        },
+        {
+          "version": "26.12.28",
+          "mc": "26.4",
+          "loader": "paper",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.4-paper/claudeupdater-26.12.28-paper-26.4.jar",
+          "fileName": "claudeupdater-26.12.28-paper-26.4.jar",
+          "sha256": "429a513144c8a5354c2abe83c96c29cb35d51c86828aad09d66c91678e6acd10",
+          "changelog": "Paper 26.4.1 に対応しました。コンソールの表示とログを英語にしました（文字化けを防ぐためです。ゲーム内のチャットは日本語のままです）。minEcraft twEEk の Paper 版が更新の対象にならなかったのを直しました。入れ替え待ちの版をもう一度選んだとき、ダウンロードし直さないようにしました。",
+          "released": "2026-12-28"
+        },
+        {
+          "version": "26.12.28",
+          "mc": "26.4.1",
           "loader": "fabric",
           "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.4.1-fabric/claudeupdater-26.12.28-fabric-26.4.1.jar",
           "fileName": "claudeupdater-26.12.28-fabric-26.4.1.jar",

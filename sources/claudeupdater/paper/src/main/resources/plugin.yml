@@ -1,7 +1,7 @@
 name: ClaudeUpdater
 version: '${version}'
 main: com.eeeeeeruki.claudeupdater.paper.ClaudeUpdaterPaper
-api-version: '${mc}'
+api-version: '26.4'
 author: EeeeeeruKi
 description: MODライブラリ（EC-mod）にあるプラグインの新しい版を確認して、サーバーを止めたときに入れ替えます。
 commands:

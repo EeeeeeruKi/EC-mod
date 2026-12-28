@@ -52,7 +52,7 @@ public final class ClaudeUpdaterPaper extends JavaPlugin implements Listener {
             updater = new Updater(serverDir, pluginsDir, getDataFolder().toPath().toAbsolutePath().normalize(),
                     Bukkit.getMinecraftVersion(), getPluginMeta().getVersion());
         } catch (Exception e) {
-            getLogger().severe("設定を読めませんでした: " + e);
+            getLogger().severe("Could not read the config: " + e);
             return;
         }
         getServer().getPluginManager().registerEvents(this, this);
@@ -76,7 +76,7 @@ public final class ClaudeUpdaterPaper extends JavaPlugin implements Listener {
                 Path jar = Path.of(p.getClass().getProtectionDomain().getCodeSource().getLocation().toURI())
                         .toAbsolutePath().normalize();
                 if (!Files.isRegularFile(jar) || !pluginsDir.equals(jar.getParent())) continue;
-                out.add(new Updater.Installed(p.getName().toLowerCase(Locale.ROOT), p.getName(),
+                out.add(new Updater.Installed(updater.libraryId(p.getName(), p.getClass().getName()), p.getName(),
                         p.getPluginMeta().getVersion(), jar));
             } catch (Exception ignored) {
             }
@@ -99,21 +99,21 @@ public final class ClaudeUpdaterPaper extends JavaPlugin implements Listener {
                 List<Updater.Offer> shown = new ArrayList<>();
                 for (Updater.Offer o : ups) if (!updater.config.ignored.contains(o.release().id)) shown.add(o);
                 if (shown.isEmpty()) {
-                    getLogger().info("プラグインはすべて最新です。");
+                    getLogger().info("All plugins are up to date.");
                 } else if (updater.config.autoUpdate) {
                     autoUpdate(shown);
                 } else {
-                    getLogger().info("新しい版があるプラグインが " + shown.size() + " 個あります（" + CMD + " update all で、まとめてダウンロードできます）:");
+                    getLogger().info(shown.size() + " plugin update(s) available (" + CMD + " all downloads them):");
                     for (Updater.Offer o : shown) {
-                        getLogger().info("  " + o.release().name + " " + o.installed().version() + " → " + o.release().version);
+                        getLogger().info("  " + o.release().name + " " + o.installed().version() + " -> " + o.release().version);
                     }
                 }
                 return;
             }
             sync(() -> showUpdates(sender, ups, updater.installable(installed(), index).size()));
         } catch (Exception e) {
-            if (sender == null) getLogger().warning("更新を確認できませんでした: " + e.getMessage());
-            else sync(() -> sender.sendMessage(err("更新を確認できませんでした: " + e.getMessage())));
+            if (sender == null) getLogger().warning("Could not check for updates: " + e.getMessage());
+            else sync(() -> sender.sendMessage(err(t(sender, "更新を確認できませんでした: ", "Could not check for updates: ") + e.getMessage())));
         }
     }
 
@@ -123,15 +123,15 @@ public final class ClaudeUpdaterPaper extends JavaPlugin implements Listener {
     private void autoUpdate(List<Updater.Offer> ups) {
         if (!busy.compareAndSet(false, true)) return;
         try {
-            getLogger().info("自動更新: 新しい版があるプラグインが " + ups.size() + " 個あるので、ダウンロードします。");
+            getLogger().info("Auto update: downloading " + ups.size() + " update(s).");
             int got = 0;
             for (Updater.Offer o : ups) {
                 try {
                     updater.download(o);
                     got++;
-                    getLogger().info("  " + o.release().name + " " + o.installed().version() + " → " + o.release().version + " をダウンロードしました。");
+                    getLogger().info("  Downloaded " + o.release().name + " " + o.installed().version() + " -> " + o.release().version);
                 } catch (Exception e) {
-                    getLogger().warning("  " + o.release().name + " をダウンロードできませんでした: " + e.getMessage());
+                    getLogger().warning("  Could not download " + o.release().name + ": " + e.getMessage());
                 }
             }
             if (got == 0) return;
@@ -143,7 +143,7 @@ public final class ClaudeUpdaterPaper extends JavaPlugin implements Listener {
             long now = System.currentTimeMillis();
             try {
                 if (Files.isRegularFile(stamp) && now - Long.parseLong(Files.readString(stamp).trim()) < 10 * 60 * 1000L) {
-                    getLogger().warning("自動更新: 10分以内に自動で再起動したばかりなので、今回は再起動しません。サーバーを止めたときに入れ替わります。");
+                    getLogger().warning("Auto update: restarted by itself less than 10 minutes ago, so not restarting now. The jars are swapped when the server stops.");
                     return;
                 }
             } catch (Exception ignored) {
@@ -153,11 +153,11 @@ public final class ClaudeUpdaterPaper extends JavaPlugin implements Listener {
             Path script = updater.restartScript();
             if (mode.equals("auto")) mode = script != null ? "script" : "none";
             if (mode.equals("script") && script == null) {
-                getLogger().warning("自動更新: spigot.yml の restart-script（起動スクリプト）が見つからないので、再起動しません。サーバーを止めたときに入れ替わります。");
+                getLogger().warning("Auto update: restart-script in spigot.yml was not found, so not restarting. The jars are swapped when the server stops.");
                 return;
             }
             if (!mode.equals("script") && !mode.equals("stop")) {
-                getLogger().info("自動更新: サーバーを止めたときに入れ替わります（config/claudeupdater-paper.json の restartMode が \"none\" か、起動スクリプトがありません）。");
+                getLogger().info("Auto update: the jars are swapped when the server stops (restartMode in config/claudeupdater-paper.json is \"none\", or there is no start script).");
                 return;
             }
             if (mode.equals("script")) {
@@ -167,10 +167,10 @@ public final class ClaudeUpdaterPaper extends JavaPlugin implements Listener {
             Files.writeString(stamp, Long.toString(now));
             int delay = updater.config.restartDelaySeconds;
             boolean restartAfter = mode.equals("script");
-            getLogger().info("自動更新: " + delay + " 秒後にサーバーを" + (restartAfter ? "再起動" : "止め") + "ます（入れ替えのため）。");
+            getLogger().info("Auto update: the server will " + (restartAfter ? "restart" : "stop") + " in " + delay + " seconds to swap the jars.");
             sync(() -> countdown(delay, restartAfter));
         } catch (Exception e) {
-            getLogger().warning("自動更新に失敗しました: " + e);
+            getLogger().warning("Auto update failed: " + e);
         } finally {
             busy.set(false);
         }
@@ -179,42 +179,43 @@ public final class ClaudeUpdaterPaper extends JavaPlugin implements Listener {
     /** Warns the players, then stops the server. The helper swaps the jars and (script mode) starts it again. */
     private void countdown(int seconds, boolean restartAfter) {
         String what = restartAfter ? "再起動" : "停止";
+        String whatEn = restartAfter ? "restarting" : "stopping";
         int[] left = {seconds};
         Bukkit.getScheduler().runTaskTimer(this, task -> {
             int t = left[0]--;
             if (t <= 0) {
                 task.cancel();
-                Bukkit.broadcast(info("プラグインを更新するため、サーバーを" + what + "します。"));
+                tellAll("プラグインを更新するため、サーバーを" + what + "します。", "The server is " + whatEn + " now to update plugins.");
                 Bukkit.shutdown();
                 return;
             }
             if (t == seconds || t == 30 || t == 10 || t <= 5) {
-                Bukkit.broadcast(info("プラグインを更新するため、" + t + " 秒後にサーバーを" + what + "します。"));
+                tellAll("プラグインを更新するため、" + t + " 秒後にサーバーを" + what + "します。", "The server is " + whatEn + " in " + t + " seconds to update plugins.");
             }
         }, 0L, 20L);
     }
 
     private void showUpdates(CommandSender s, List<Updater.Offer> ups, int installable) {
         if (ups.isEmpty()) {
-            s.sendMessage(ok("プラグインはすべて最新です。"));
+            s.sendMessage(ok(t(s, "プラグインはすべて最新です。", "All plugins are up to date.")));
         } else {
-            s.sendMessage(info("新しい版があるプラグイン（" + ups.size() + " 個）:"));
+            s.sendMessage(info(t(s, "新しい版があるプラグイン（" + ups.size() + " 個）:", "Plugin updates (" + ups.size() + "):")));
             for (Updater.Offer o : ups) {
                 Updater.Release r = o.release();
                 Component line = Component.text("  " + r.name + " ", NamedTextColor.WHITE)
                         .append(Component.text(o.installed().version() + " → " + r.version, NamedTextColor.GRAY))
-                        .append(Component.text(" [更新する]", NamedTextColor.GREEN)
+                        .append(Component.text(t(s, " [更新する]", " (" + CMD + " update " + r.id + ")"), NamedTextColor.GREEN)
                                 .clickEvent(ClickEvent.runCommand(CMD + " update " + r.id))
                                 .hoverEvent(HoverEvent.showText(Component.text(changes(r)))));
                 s.sendMessage(line);
             }
-            s.sendMessage(Component.text("[すべて更新する]", NamedTextColor.GREEN)
+            s.sendMessage(Component.text(t(s, "[すべて更新する]", CMD + " all downloads every update."), NamedTextColor.GREEN)
                     .clickEvent(ClickEvent.runCommand(CMD + " update all"))
                     .hoverEvent(HoverEvent.showText(Component.text(CMD + " update all"))));
         }
         if (installable > 0) {
-            s.sendMessage(Component.text("まだ入っていないプラグインが " + installable + " 個あります。", NamedTextColor.GRAY)
-                    .append(Component.text(" [見る]", NamedTextColor.AQUA).clickEvent(ClickEvent.runCommand(CMD + " install"))));
+            s.sendMessage(Component.text(t(s, "まだ入っていないプラグインが " + installable + " 個あります。", installable + " plugin(s) in the library are not installed yet."), NamedTextColor.GRAY)
+                    .append(Component.text(t(s, " [見る]", " (" + CMD + " install)"), NamedTextColor.AQUA).clickEvent(ClickEvent.runCommand(CMD + " install"))));
         }
     }
 
@@ -229,10 +230,10 @@ public final class ClaudeUpdaterPaper extends JavaPlugin implements Listener {
 
     private void update(CommandSender s, String which) {
         if (!busy.compareAndSet(false, true)) {
-            s.sendMessage(err("いまダウンロード中です。終わるまで待ってください。"));
+            s.sendMessage(err(t(s, "いまダウンロード中です。終わるまで待ってください。", "A download is running. Please wait.")));
             return;
         }
-        s.sendMessage(info("新しい版を確認しています…"));
+        s.sendMessage(info(t(s, "新しい版を確認しています…", "Checking for updates...")));
         Bukkit.getScheduler().runTaskAsynchronously(this, () -> {
             try {
                 Map<String, Updater.Release> index = updater.fetchIndex();
@@ -244,34 +245,34 @@ public final class ClaudeUpdaterPaper extends JavaPlugin implements Listener {
                 }
                 if (chosen.isEmpty()) {
                     boolean known = which.equalsIgnoreCase("all") || inst.stream().anyMatch(p -> p.id().equalsIgnoreCase(which));
-                    sync(() -> s.sendMessage(known ? ok("ダウンロードする新しい版はありません。")
-                            : err("「" + which + "」というプラグインは入っていません。")));
+                    sync(() -> s.sendMessage(known ? ok(t(s, "ダウンロードする新しい版はありません。", "Nothing new to download."))
+                            : err(t(s, "「" + which + "」というプラグインは入っていません。", "\"" + which + "\" is not installed."))));
                     return;
                 }
                 List<Path> got = new ArrayList<>();
                 for (Updater.Offer o : chosen) {
                     try {
                         got.add(updater.download(o));
-                        sync(() -> s.sendMessage(ok(o.release().name + " " + o.release().version + " をダウンロードしました。")));
+                        sync(() -> s.sendMessage(ok(t(s, o.release().name + " " + o.release().version + " をダウンロードしました。", "Downloaded " + o.release().name + " " + o.release().version + "."))));
                     } catch (Exception e) {
-                        sync(() -> s.sendMessage(err(o.release().name + " をダウンロードできませんでした: " + e.getMessage())));
+                        sync(() -> s.sendMessage(err(t(s, o.release().name + " をダウンロードできませんでした: ", "Could not download " + o.release().name + ": ") + e.getMessage())));
                     }
                 }
                 if (!got.isEmpty()) {
                     startHelper();
                     lastUpdates = updater.updates(inst, index);
-                    List<Component> deps = dependencyNotes(got, inst, index);
+                    List<Component> deps = dependencyNotes(s, got, inst, index);
                     sync(() -> {
-                        s.sendMessage(info("サーバーを止めると、新しい版に入れ替わります（次に起動したときから新しい版になります）。"));
-                        s.sendMessage(Component.text("すぐに入れ替えるときは ", NamedTextColor.GRAY)
+                        s.sendMessage(info(t(s, "サーバーを止めると、新しい版に入れ替わります（次に起動したときから新しい版になります）。", "The new versions are swapped in when the server stops (used from the next start).")));
+                        s.sendMessage(Component.text(t(s, "すぐに入れ替えるときは ", "To swap now, use "), NamedTextColor.GRAY)
                                 .append(Component.text(CMD + " restart", NamedTextColor.AQUA)
                                         .clickEvent(ClickEvent.suggestCommand(CMD + " restart")))
-                                .append(Component.text(" でサーバーを再起動してください。", NamedTextColor.GRAY)));
+                                .append(Component.text(t(s, " でサーバーを再起動してください。", " to restart the server."), NamedTextColor.GRAY)));
                         for (Component c : deps) s.sendMessage(c);
                     });
                 }
             } catch (Exception e) {
-                sync(() -> s.sendMessage(err("更新を確認できませんでした: " + e.getMessage())));
+                sync(() -> s.sendMessage(err(t(s, "更新を確認できませんでした: ", "Could not check for updates: ") + e.getMessage())));
             } finally {
                 busy.set(false);
             }
@@ -280,7 +281,7 @@ public final class ClaudeUpdaterPaper extends JavaPlugin implements Listener {
 
     private void install(CommandSender s, String which) {
         if (!busy.compareAndSet(false, true)) {
-            s.sendMessage(err("いまダウンロード中です。終わるまで待ってください。"));
+            s.sendMessage(err(t(s, "いまダウンロード中です。終わるまで待ってください。", "A download is running. Please wait.")));
             return;
         }
         Bukkit.getScheduler().runTaskAsynchronously(this, () -> {
@@ -291,16 +292,16 @@ public final class ClaudeUpdaterPaper extends JavaPlugin implements Listener {
                 if (which == null) {
                     sync(() -> {
                         if (can.isEmpty()) {
-                            s.sendMessage(ok("追加できるプラグインはありません（この版の Minecraft 用のものは、すべて入っています）。"));
+                            s.sendMessage(ok(t(s, "追加できるプラグインはありません（この版の Minecraft 用のものは、すべて入っています）。", "No more plugins to add (everything for this Minecraft version is installed).")));
                             return;
                         }
-                        s.sendMessage(info("MODライブラリにある、まだ入っていないプラグイン:"));
+                        s.sendMessage(info(t(s, "MODライブラリにある、まだ入っていないプラグイン:", "Plugins in the library that are not installed:")));
                         for (Updater.Offer o : can) {
                             Updater.Release r = o.release();
                             String sum = r.summary == null ? "" : r.summary;
                             s.sendMessage(Component.text("  " + r.name + " ", NamedTextColor.WHITE)
                                     .append(Component.text("v" + r.version, NamedTextColor.GRAY))
-                                    .append(Component.text(" [入れる]", NamedTextColor.GREEN)
+                                    .append(Component.text(t(s, " [入れる]", " (" + CMD + " install " + r.id + ")"), NamedTextColor.GREEN)
                                             .clickEvent(ClickEvent.runCommand(CMD + " install " + r.id))
                                             .hoverEvent(HoverEvent.showText(Component.text(r.name + "\n" + sum)))));
                         }
@@ -311,20 +312,20 @@ public final class ClaudeUpdaterPaper extends JavaPlugin implements Listener {
                 for (Updater.Offer o : can) if (o.release().id.equalsIgnoreCase(which)) chosen = o;
                 if (chosen == null) {
                     boolean have = inst.stream().anyMatch(p -> p.id().equalsIgnoreCase(which));
-                    sync(() -> s.sendMessage(err(have ? "「" + which + "」はもう入っています。"
-                            : "「" + which + "」は MODライブラリにありません（この版の Minecraft 用のものがありません）。")));
+                    sync(() -> s.sendMessage(err(have ? t(s, "「" + which + "」はもう入っています。", "\"" + which + "\" is already installed.")
+                            : t(s, "「" + which + "」は MODライブラリにありません（この版の Minecraft 用のものがありません）。", "\"" + which + "\" is not in the library (nothing for this Minecraft version)."))));
                     return;
                 }
                 Path jar = updater.download(chosen);
                 Updater.Offer done = chosen;
-                List<Component> deps = dependencyNotes(List.of(jar), inst, index);
+                List<Component> deps = dependencyNotes(s, List.of(jar), inst, index);
                 sync(() -> {
-                    s.sendMessage(ok(done.release().name + " " + done.release().version + " を plugins フォルダに入れました。"));
-                    s.sendMessage(info("次にサーバーを起動したときから使えます。"));
+                    s.sendMessage(ok(t(s, done.release().name + " " + done.release().version + " を plugins フォルダに入れました。", "Put " + done.release().name + " " + done.release().version + " in the plugins folder.")));
+                    s.sendMessage(info(t(s, "次にサーバーを起動したときから使えます。", "It loads on the next start.")));
                     for (Component c : deps) s.sendMessage(c);
                 });
             } catch (Exception e) {
-                sync(() -> s.sendMessage(err("ダウンロードできませんでした: " + e.getMessage())));
+                sync(() -> s.sendMessage(err(t(s, "ダウンロードできませんでした: ", "Could not download: ") + e.getMessage())));
             } finally {
                 busy.set(false);
             }
@@ -332,7 +333,7 @@ public final class ClaudeUpdaterPaper extends JavaPlugin implements Listener {
     }
 
     /** Plugins the downloaded jars need that are not on the server (and not just downloaded). */
-    private List<Component> dependencyNotes(List<Path> jars, List<Updater.Installed> inst, Map<String, Updater.Release> index) {
+    private List<Component> dependencyNotes(CommandSender s, List<Path> jars, List<Updater.Installed> inst, Map<String, Updater.Release> index) {
         Set<String> have = new HashSet<>();
         for (Updater.Installed p : inst) have.add(p.id());
         for (Plugin p : Bukkit.getPluginManager().getPlugins()) have.add(p.getName().toLowerCase(Locale.ROOT));
@@ -346,17 +347,17 @@ public final class ClaudeUpdaterPaper extends JavaPlugin implements Listener {
             for (String dep : Updater.requiredPlugins(j)) {
                 String id = dep.toLowerCase(Locale.ROOT);
                 if (have.contains(id) || !seen.add(id)) continue;
-                if (out.isEmpty()) out.add(Component.text("ダウンロードしたプラグインには、ほかのプラグインが必要です。入れないと読み込まれません:", NamedTextColor.YELLOW));
+                if (out.isEmpty()) out.add(Component.text(t(s, "ダウンロードしたプラグインには、ほかのプラグインが必要です。入れないと読み込まれません:", "The downloaded plugins need these plugins, and do not load without them:"), NamedTextColor.YELLOW));
                 Updater.Release r = index.get(id);
                 if (r != null) {
                     out.add(Component.text("  " + dep + " ", NamedTextColor.WHITE)
-                            .append(Component.text("（MODライブラリにあります）", NamedTextColor.GRAY))
-                            .append(Component.text(" [入れる]", NamedTextColor.GREEN).clickEvent(ClickEvent.runCommand(CMD + " install " + id))));
+                            .append(Component.text(t(s, "（MODライブラリにあります）", "(in the library)"), NamedTextColor.GRAY))
+                            .append(Component.text(t(s, " [入れる]", " (" + CMD + " install " + id + ")"), NamedTextColor.GREEN).clickEvent(ClickEvent.runCommand(CMD + " install " + id))));
                 } else {
                     String url = Updater.modrinthSearch(dep);
                     out.add(Component.text("  " + dep + " ", NamedTextColor.WHITE)
-                            .append(Component.text("（MODライブラリにはありません）", NamedTextColor.GRAY))
-                            .append(Component.text(" [Modrinthで探す]", NamedTextColor.AQUA)
+                            .append(Component.text(t(s, "（MODライブラリにはありません）", "(not in the library)"), NamedTextColor.GRAY))
+                            .append(Component.text(t(s, " [Modrinthで探す]", " " + url), NamedTextColor.AQUA)
                                     .clickEvent(ClickEvent.openUrl(url)).hoverEvent(HoverEvent.showText(Component.text(url)))));
                 }
             }
@@ -391,7 +392,7 @@ public final class ClaudeUpdaterPaper extends JavaPlugin implements Listener {
             pb.start();
         } catch (Exception e) {
             helperStarted.set(false);
-            getLogger().warning("入れ替え用のプロセスを起動できませんでした: " + e);
+            getLogger().warning("Could not start the swap helper: " + e);
         }
     }
 
@@ -406,14 +407,14 @@ public final class ClaudeUpdaterPaper extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender s, Command command, String label, String[] args) {
         if (updater == null) {
-            s.sendMessage(err("設定を読めなかったので、動いていません。サーバーのログを見てください。"));
+            s.sendMessage(err(t(s, "設定を読めなかったので、動いていません。サーバーのログを見てください。", "Not running: the config could not be read. See the server log.")));
             return true;
         }
         String sub = args.length == 0 ? "help" : args[0].toLowerCase(Locale.ROOT);
         // /update all = /update update all
         switch (sub) {
             case "check" -> {
-                s.sendMessage(info("新しい版を確認しています…"));
+                s.sendMessage(info(t(s, "新しい版を確認しています…", "Checking for updates...")));
                 Bukkit.getScheduler().runTaskAsynchronously(this, () -> check(s, false));
             }
             case "update" -> update(s, args.length >= 2 ? args[1] : "all");
@@ -425,15 +426,15 @@ public final class ClaudeUpdaterPaper extends JavaPlugin implements Listener {
             case "cancel" -> {
                 try {
                     int n = updater.cancelPending();
-                    s.sendMessage(n == 0 ? info("入れ替えを待っているプラグインはありません。")
-                            : ok(n + " 個の入れ替えを取り消しました。今の版のまま使い続けます。"));
+                    s.sendMessage(n == 0 ? info(t(s, "入れ替えを待っているプラグインはありません。", "No plugins are waiting to be swapped."))
+                            : ok(t(s, n + " 個の入れ替えを取り消しました。今の版のまま使い続けます。", "Cancelled " + n + " swap(s). Staying on the current versions.")));
                 } catch (Exception e) {
-                    s.sendMessage(err("取り消せませんでした: " + e));
+                    s.sendMessage(err(t(s, "取り消せませんでした: ", "Could not cancel: ") + e));
                 }
             }
             case "ignore", "unignore" -> {
                 if (args.length < 2) {
-                    s.sendMessage(err("使い方: " + CMD + " " + sub + " <プラグイン名>"));
+                    s.sendMessage(err(t(s, "使い方: ", "Usage: ") + CMD + " " + sub + t(s, " <プラグイン名>", " <plugin>")));
                     break;
                 }
                 String id = args[1].toLowerCase(Locale.ROOT);
@@ -445,15 +446,15 @@ public final class ClaudeUpdaterPaper extends JavaPlugin implements Listener {
                 try {
                     updater.saveConfig();
                 } catch (Exception e) {
-                    s.sendMessage(err("設定を保存できませんでした: " + e));
+                    s.sendMessage(err(t(s, "設定を保存できませんでした: ", "Could not save the config: ") + e));
                     break;
                 }
-                s.sendMessage(ok(sub.equals("ignore") ? args[1] + " の更新は、起動時に知らせないようにしました。"
-                        : args[1] + " の更新を、起動時にまた知らせるようにしました。"));
+                s.sendMessage(ok(sub.equals("ignore") ? t(s, args[1] + " の更新は、起動時に知らせないようにしました。", "Updates of " + args[1] + " are no longer announced at startup.")
+                        : t(s, args[1] + " の更新を、起動時にまた知らせるようにしました。", "Updates of " + args[1] + " are announced at startup again.")));
             }
             case "restart" -> {
-                if (updater.readPending().isEmpty()) s.sendMessage(info("入れ替えを待っているプラグインはありませんが、再起動します。"));
-                s.sendMessage(info("サーバーを再起動します。spigot.yml の restart-script が設定されていないときは、止まるだけなので、手で起動してください。"));
+                if (updater.readPending().isEmpty()) s.sendMessage(info(t(s, "入れ替えを待っているプラグインはありませんが、再起動します。", "No plugins are waiting to be swapped, restarting anyway.")));
+                s.sendMessage(info(t(s, "サーバーを再起動します。spigot.yml の restart-script が設定されていないときは、止まるだけなので、手で起動してください。", "Restarting the server. Without restart-script in spigot.yml it only stops, so start it by hand.")));
                 Bukkit.getScheduler().runTask(this, () -> Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "restart"));
             }
             // /update <name> [version]: list the versions, or change to that version
@@ -464,7 +465,7 @@ public final class ClaudeUpdaterPaper extends JavaPlugin implements Listener {
 
     private void auto(CommandSender s, String arg) {
         if (arg != null && !arg.equals("on") && !arg.equals("off")) {
-            s.sendMessage(err("使い方: " + CMD + " auto [on|off]"));
+            s.sendMessage(err(t(s, "使い方: " + CMD + " auto [on|off]", "Usage: " + CMD + " auto [on|off]")));
             return;
         }
         if (arg != null) {
@@ -472,35 +473,38 @@ public final class ClaudeUpdaterPaper extends JavaPlugin implements Listener {
             try {
                 updater.saveConfig();
             } catch (Exception e) {
-                s.sendMessage(err("設定を保存できませんでした: " + e));
+                s.sendMessage(err(t(s, "設定を保存できませんでした: ", "Could not save the config: ") + e));
                 return;
             }
         }
         if (!updater.config.autoUpdate) {
-            s.sendMessage(info("自動更新はオフです。" + (arg == null ? "オンにするときは " + CMD + " auto on" : "")));
+            s.sendMessage(info(t(s, "自動更新はオフです。" + (arg == null ? "オンにするときは " + CMD + " auto on" : ""),
+                    "Auto update is off." + (arg == null ? " Turn it on with " + CMD + " auto on" : ""))));
             return;
         }
-        s.sendMessage(ok("自動更新はオンです。サーバーの起動時に新しい版があれば、ダウンロードしてから再起動して入れ替えます。"));
+        s.sendMessage(ok(t(s, "自動更新はオンです。サーバーの起動時に新しい版があれば、ダウンロードしてから再起動して入れ替えます。", "Auto update is on. New versions are downloaded at startup, then the server restarts to swap them.")));
         String mode = updater.config.restartMode.toLowerCase(Locale.ROOT);
         Path script = updater.restartScript();
         if ((mode.equals("auto") || mode.equals("script")) && script == null) {
-            s.sendMessage(Component.text("ただし、spigot.yml の restart-script（起動スクリプト）が見つからないので、今は再起動できません。"
-                    + "ダウンロードだけして、サーバーを止めたときに入れ替えます。起動スクリプトを置くか、"
-                    + "config/claudeupdater-paper.json の restartMode を \"stop\"（止めるだけ。起動し直しはパネルや起動ループに任せる）にしてください。",
+            s.sendMessage(Component.text(t(s, "ただし、spigot.yml の restart-script（起動スクリプト）が見つからないので、今は再起動できません。"
+                            + "ダウンロードだけして、サーバーを止めたときに入れ替えます。起動スクリプトを置くか、"
+                            + "config/claudeupdater-paper.json の restartMode を \"stop\"（止めるだけ。起動し直しはパネルや起動ループに任せる）にしてください。",
+                    "restart-script in spigot.yml was not found, so it cannot restart: updates are only downloaded, and swapped when the server stops. "
+                            + "Add a start script, or set restartMode in config/claudeupdater-paper.json to \"stop\" (only stops; a panel or start loop starts it again)."),
                     NamedTextColor.YELLOW));
         } else if (mode.equals("stop")) {
-            s.sendMessage(Component.text("restartMode が \"stop\" なので、止めるだけです（起動し直しはサーバーのパネルや起動ループに任せます）。", NamedTextColor.GRAY));
+            s.sendMessage(Component.text(t(s, "restartMode が \"stop\" なので、止めるだけです（起動し直しはサーバーのパネルや起動ループに任せます）。", "restartMode is \"stop\": it only stops (a panel or start loop starts it again)."), NamedTextColor.GRAY));
         } else if (mode.equals("none")) {
-            s.sendMessage(Component.text("restartMode が \"none\" なので、再起動はしません。サーバーを止めたときに入れ替わります。", NamedTextColor.GRAY));
+            s.sendMessage(Component.text(t(s, "restartMode が \"none\" なので、再起動はしません。サーバーを止めたときに入れ替わります。", "restartMode is \"none\": it does not restart. The jars are swapped when the server stops."), NamedTextColor.GRAY));
         } else if (script != null) {
-            s.sendMessage(Component.text("再起動には " + script.getFileName() + " を使います（" + updater.config.restartDelaySeconds + " 秒前からチャットで知らせます）。", NamedTextColor.GRAY));
+            s.sendMessage(Component.text(t(s, "再起動には " + script.getFileName() + " を使います（" + updater.config.restartDelaySeconds + " 秒前からチャットで知らせます）。", "Restarts with " + script.getFileName() + " (announced in chat from " + updater.config.restartDelaySeconds + " seconds before)."), NamedTextColor.GRAY));
         }
     }
 
     /** /update <name> [version]. Without a version: every downloadable version, the installed one marked. */
     private void pick(CommandSender s, String name, String version) {
         if (!busy.compareAndSet(false, true)) {
-            s.sendMessage(err("いまダウンロード中です。終わるまで待ってください。"));
+            s.sendMessage(err(t(s, "いまダウンロード中です。終わるまで待ってください。", "A download is running. Please wait.")));
             return;
         }
         Bukkit.getScheduler().runTaskAsynchronously(this, () -> {
@@ -513,8 +517,8 @@ public final class ClaudeUpdaterPaper extends JavaPlugin implements Listener {
                 Updater.Installed inst = null;
                 for (Updater.Installed p : installed()) if (p.id().equals(id)) inst = p;
                 if (list == null) {
-                    sync(() -> s.sendMessage(err("「" + name + "」は MODライブラリにありません（この版の Minecraft 用のものがありません）。"
-                            + " 使い方は " + CMD + " help で見られます。")));
+                    sync(() -> s.sendMessage(err(t(s, "「" + name + "」は MODライブラリにありません（この版の Minecraft 用のものがありません）。使い方は " + CMD + " help で見られます。",
+                            "\"" + name + "\" is not in the library (nothing for this Minecraft version). See " + CMD + " help."))));
                     return;
                 }
                 Updater.Installed installed = inst;
@@ -523,24 +527,24 @@ public final class ClaudeUpdaterPaper extends JavaPlugin implements Listener {
                 String waiting = pendingVer;
                 if (version == null) {
                     sync(() -> {
-                        s.sendMessage(info(list.get(0).name + " の版（新しい順）:"));
+                        s.sendMessage(info(t(s, list.get(0).name + " の版（新しい順）:", "Versions of " + list.get(0).name + " (newest first):")));
                         for (int i = 0; i < list.size(); i++) {
                             Updater.Release r = list.get(i);
                             Component line = Component.text("  " + r.version, NamedTextColor.WHITE);
                             boolean here = installed != null && Versions.compare(r.version, installed.version()) == 0;
-                            if (i == 0) line = line.append(Component.text(" 最新", NamedTextColor.AQUA));
+                            if (i == 0) line = line.append(Component.text(t(s, " 最新", " latest"), NamedTextColor.AQUA));
                             if (here) {
-                                line = line.append(Component.text(" 導入済み", NamedTextColor.GREEN));
+                                line = line.append(Component.text(t(s, " 導入済み", " installed"), NamedTextColor.GREEN));
                             } else if (r.version.equals(waiting)) {
-                                line = line.append(Component.text(" 入れ替え待ち", NamedTextColor.YELLOW));
+                                line = line.append(Component.text(t(s, " 入れ替え待ち", " waiting"), NamedTextColor.YELLOW));
                             } else {
-                                line = line.append(Component.text(installed == null ? " [入れる]" : " [この版にする]", NamedTextColor.GREEN)
+                                line = line.append(Component.text(t(s, installed == null ? " [入れる]" : " [この版にする]", ""), NamedTextColor.GREEN)
                                         .clickEvent(ClickEvent.runCommand(CMD + " " + r.id + " " + r.version))
                                         .hoverEvent(HoverEvent.showText(Component.text(changes(r)))));
                             }
                             s.sendMessage(line);
                         }
-                        if (installed == null) s.sendMessage(Component.text("  （まだ入っていません）", NamedTextColor.GRAY));
+                        if (installed == null) s.sendMessage(Component.text(t(s, "  （まだ入っていません）", "  (not installed)"), NamedTextColor.GRAY));
                     });
                     return;
                 }
@@ -548,17 +552,22 @@ public final class ClaudeUpdaterPaper extends JavaPlugin implements Listener {
                 for (Updater.Release r : list) if (r.version.equalsIgnoreCase(version)) chosen = r;
                 if (chosen == null) for (Updater.Release r : list) if (Versions.compare(r.version, version) == 0) chosen = r;
                 if (chosen == null) {
-                    sync(() -> s.sendMessage(err(list.get(0).name + " に「" + version + "」という版はありません。"
-                            + CMD + " " + id + " で、ダウンロードできる版を見られます。")));
+                    sync(() -> s.sendMessage(err(t(s, list.get(0).name + " に「" + version + "」という版はありません。" + CMD + " " + id + " で、ダウンロードできる版を見られます。",
+                            list.get(0).name + " has no version \"" + version + "\". " + CMD + " " + id + " lists the versions."))));
                     return;
                 }
                 if (installed != null && Versions.compare(chosen.version, installed.version()) == 0) {
                     if (waiting != null) {
                         updater.cancelOne(id); // back to the installed one: forget the swap that was waiting
-                        sync(() -> s.sendMessage(ok("入れ替えを取り消しました。今の " + installed.version() + " のまま使い続けます。")));
+                        sync(() -> s.sendMessage(ok(t(s, "入れ替えを取り消しました。今の " + installed.version() + " のまま使い続けます。", "Cancelled the swap. Staying on " + installed.version() + "."))));
                     } else {
-                        sync(() -> s.sendMessage(info("その版はもう入っています（導入済み）。")));
+                        sync(() -> s.sendMessage(info(t(s, "その版はもう入っています（導入済み）。", "That version is already installed."))));
                     }
+                    return;
+                }
+                if (installed != null && chosen.version.equals(waiting)) {
+                    sync(() -> s.sendMessage(info(t(s, "その版はダウンロード済みで、入れ替え待ちです。サーバーを止めると入れ替わります。",
+                            "That version is already downloaded. It is swapped in when the server stops."))));
                     return;
                 }
                 Updater.Release r = chosen;
@@ -570,15 +579,17 @@ public final class ClaudeUpdaterPaper extends JavaPlugin implements Listener {
                 boolean older = installed != null && Versions.compare(r.version, installed.version()) < 0;
                 sync(() -> {
                     if (installed == null) {
-                        s.sendMessage(ok(r.name + " " + r.version + " を plugins フォルダに入れました。次にサーバーを起動したときから使えます。"));
+                        s.sendMessage(ok(t(s, r.name + " " + r.version + " を plugins フォルダに入れました。次にサーバーを起動したときから使えます。", "Put " + r.name + " " + r.version + " in the plugins folder. It loads on the next start.")));
                     } else {
-                        s.sendMessage(ok(r.name + " " + r.version + " をダウンロードしました（" + installed.version() + " → " + r.version
-                                + (older ? "、古い版に戻します" : "") + "）。"));
-                        s.sendMessage(info("サーバーを止めると入れ替わります。すぐに入れ替えるときは " + CMD + " restart で再起動してください。"));
+                        s.sendMessage(ok(t(s, r.name + " " + r.version + " をダウンロードしました（" + installed.version() + " → " + r.version
+                                        + (older ? "、古い版に戻します" : "") + "）。",
+                                "Downloaded " + r.name + " " + r.version + " (" + installed.version() + " -> " + r.version
+                                        + (older ? ", going back to an older version" : "") + ").")));
+                        s.sendMessage(info(t(s, "サーバーを止めると入れ替わります。すぐに入れ替えるときは " + CMD + " restart で再起動してください。", "It is swapped in when the server stops. To swap now: " + CMD + " restart")));
                     }
                 });
             } catch (Exception e) {
-                sync(() -> s.sendMessage(err("ダウンロードできませんでした: " + e.getMessage())));
+                sync(() -> s.sendMessage(err(t(s, "ダウンロードできませんでした: ", "Could not download: ") + e.getMessage())));
             } finally {
                 busy.set(false);
             }
@@ -588,32 +599,32 @@ public final class ClaudeUpdaterPaper extends JavaPlugin implements Listener {
     private void status(CommandSender s) {
         List<Apply.Op> ops = updater.readPending();
         if (ops.isEmpty()) {
-            s.sendMessage(info("入れ替えを待っているプラグインはありません。"));
+            s.sendMessage(info(t(s, "入れ替えを待っているプラグインはありません。", "No plugins are waiting to be swapped.")));
             return;
         }
-        s.sendMessage(info("サーバーを止めたときに入れ替わるプラグイン:"));
+        s.sendMessage(info(t(s, "サーバーを止めたときに入れ替わるプラグイン:", "Swapped in when the server stops:")));
         for (Apply.Op op : ops) s.sendMessage(Component.text("  " + op.id + " → " + op.version, NamedTextColor.WHITE));
-        s.sendMessage(Component.text("やめるときは " + CMD + " cancel", NamedTextColor.GRAY));
+        s.sendMessage(Component.text(t(s, "やめるときは " + CMD + " cancel", "To cancel: " + CMD + " cancel"), NamedTextColor.GRAY));
     }
 
     private void help(CommandSender s) {
-        s.sendMessage(info("Claude MOD Updater（Paper） " + getPluginMeta().getVersion()));
+        s.sendMessage(info("Claude MOD Updater (Paper) " + getPluginMeta().getVersion()));
         String[][] rows = {
-                {"all", "新しい版があるプラグインを、すべてダウンロードします"},
-                {"<名前>", "ダウンロードできる版を表示します（今入っている版には「導入済み」と出ます）"},
-                {"<名前> <版>", "その版をダウンロードします（古い版に戻すこともできます）"},
-                {"check", "新しい版があるか確認します"},
-                {"update [名前|all]", "新しい版をダウンロードします（サーバーを止めたときに入れ替わります）"},
-                {"install [名前]", "まだ入っていないプラグインを表示する・入れます"},
-                {"status", "入れ替えを待っているプラグインを表示します"},
-                {"cancel", "入れ替えを取り消します"},
-                {"auto [on|off]", "起動時に自動で更新して、再起動して入れ替えます"},
-                {"ignore / unignore <名前>", "起動時に、そのプラグインの更新を知らせない・また知らせます"},
-                {"restart", "サーバーを再起動して、すぐに入れ替えます"},
+                {"all", "新しい版があるプラグインを、すべてダウンロードします", "all", "download every update"},
+                {"<名前>", "ダウンロードできる版を表示します（今入っている版には「導入済み」と出ます）", "<name>", "list the versions you can download (the current one is marked installed)"},
+                {"<名前> <版>", "その版をダウンロードします（古い版に戻すこともできます）", "<name> <version>", "download that version (older ones too)"},
+                {"check", "新しい版があるか確認します", "check", "check for new versions"},
+                {"update [名前|all]", "新しい版をダウンロードします（サーバーを止めたときに入れ替わります）", "update [name|all]", "download updates (swapped in when the server stops)"},
+                {"install [名前]", "まだ入っていないプラグインを表示する・入れます", "install [name]", "list or add plugins that are not installed"},
+                {"status", "入れ替えを待っているプラグインを表示します", "status", "show the plugins waiting to be swapped"},
+                {"cancel", "入れ替えを取り消します", "cancel", "cancel the waiting swaps"},
+                {"auto [on|off]", "起動時に自動で更新して、再起動して入れ替えます", "auto [on|off]", "update by itself at startup, then restart to swap"},
+                {"ignore / unignore <名前>", "起動時に、そのプラグインの更新を知らせない・また知らせます", "ignore / unignore <name>", "stop / start announcing updates of a plugin at startup"},
+                {"restart", "サーバーを再起動して、すぐに入れ替えます", "restart", "restart the server and swap now"},
         };
         for (String[] r : rows) {
-            s.sendMessage(Component.text("  " + CMD + " " + r[0], NamedTextColor.AQUA)
-                    .append(Component.text("  " + r[1], NamedTextColor.GRAY)));
+            s.sendMessage(Component.text("  " + CMD + " " + t(s, r[0], r[2]), NamedTextColor.AQUA)
+                    .append(Component.text("  " + t(s, r[1], r[3]), NamedTextColor.GRAY)));
         }
     }
 
@@ -702,6 +713,16 @@ public final class ClaudeUpdaterPaper extends JavaPlugin implements Listener {
     private void sync(Runnable r) {
         if (Bukkit.isPrimaryThread()) r.run();
         else Bukkit.getScheduler().runTask(this, r);
+    }
+
+    /** Japanese for players, English for the console and RCON (many consoles turn Japanese into garbage). */
+    private static String t(CommandSender to, String ja, String en) {
+        return to instanceof Player ? ja : en;
+    }
+
+    private static void tellAll(String ja, String en) {
+        for (Player p : Bukkit.getOnlinePlayers()) p.sendMessage(info(ja));
+        Bukkit.getConsoleSender().sendMessage(info(en));
     }
 
     private static Component info(String s) {

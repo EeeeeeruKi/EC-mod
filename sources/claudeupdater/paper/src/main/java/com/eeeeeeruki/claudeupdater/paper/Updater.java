@@ -91,6 +91,8 @@ public final class Updater {
     private final String mcVersion;
     private final String userAgent;
     final Config config;
+    /** Every mod ID in the library (index.json), from the last check. */
+    private volatile Set<String> knownIds = new HashSet<>();
     private final HttpClient http;
 
     Updater(Path serverDir, Path pluginsDir, Path workDir, String mcVersion, String selfVersion) throws IOException {
@@ -154,6 +156,9 @@ public final class Updater {
     Map<String, List<Release>> fetchAll() throws IOException, InterruptedException {
         String body = getText(config.indexUrl);
         JsonObject mods = JsonParser.parseString(body).getAsJsonObject().getAsJsonObject("mods");
+        Set<String> ids = new HashSet<>();
+        for (String k : mods.keySet()) ids.add(k.toLowerCase(Locale.ROOT));
+        knownIds = ids;
         Map<String, List<Release>> out = new LinkedHashMap<>();
         for (Map.Entry<String, JsonElement> e : mods.entrySet()) {
             JsonObject mod = e.getValue().getAsJsonObject();
@@ -184,6 +189,18 @@ public final class Updater {
             out.put(id, list);
         }
         return out;
+    }
+
+    /**
+     * The library ID of an installed plugin: its name, or (when the library has no such ID, like "minEcraft-twEEk")
+     * the part of its main class package that is one, like com.eeeeeeruki.minecrafttweak.paper.
+     */
+    String libraryId(String pluginName, String mainClass) {
+        String id = pluginName.toLowerCase(Locale.ROOT);
+        Set<String> known = knownIds;
+        if (known.contains(id) || !mainClass.startsWith("com.eeeeeeruki.")) return id;
+        for (String part : mainClass.toLowerCase(Locale.ROOT).split("\\.")) if (known.contains(part)) return part;
+        return id;
     }
 
     /** "26.4" matches this server; "*" or a range like "26.1-26.4" too. */
@@ -268,7 +285,7 @@ public final class Updater {
             String got = hex(md.digest());
             if (!got.equalsIgnoreCase(r.sha256.trim())) {
                 Files.deleteIfExists(tmp);
-                throw new IOException("ファイルが壊れています（SHA-256 が合いません）");
+                throw new IOException("SHA-256 does not match (damaged download)");
             }
         }
         if (o.installed() == null) {

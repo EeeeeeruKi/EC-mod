@@ -12,8 +12,8 @@ repositories {
 }
 
 dependencies {
-    // Paper 26.4 はまだアルファ版なので、出ている中で一番新しいビルドを使う
-    compileOnly 'io.papermc.paper:paper-api:26.4.build.+'
+    // その版の Paper API の、出ている中で一番新しいビルドを使う
+    compileOnly "io.papermc.paper:paper-api:${minecraft_version}.build.+"
 }
 
 java {
