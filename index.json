@@ -27,6 +27,56 @@
         },
         {
           "version": "26.12.28",
+          "mc": "26.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.2-neoforge/claudeupdater-26.12.28-neoforge-26.2.jar",
+          "fileName": "claudeupdater-26.12.28-neoforge-26.2.jar",
+          "sha256": "4e6f8c50e2845fd7240e1e965b19f7e576df219498d2146186790b2d2c42f923",
+          "changelog": "Fabric の Minecraft 26.4 と 26.4.1 に対応しました（全40種類）。専用サーバーのログと、コンソールで使ったときの /update の表示を英語にしました（文字化けを防ぐためです。ゲーム内のチャットは日本語のままです）。入れ替え待ちの版をもう一度選んだとき、ダウンロードし直さないようにしました。古い版に戻すときなどの案内文を直しました。1.12.2 では、普通のOPなら /update を使えるようにしました。",
+          "released": "2026-12-28"
+        },
+        {
+          "version": "26.12.28",
+          "mc": "26.1.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.1.2-fabric/claudeupdater-26.12.28-fabric-26.1.2.jar",
+          "fileName": "claudeupdater-26.12.28-fabric-26.1.2.jar",
+          "sha256": "bce8467d6a37b4650113e0bb51df2c1c3b4440214ac8affd72a16c5070e52e04",
+          "changelog": "Fabric の Minecraft 26.4 と 26.4.1 に対応しました（全40種類）。専用サーバーのログと、コンソールで使ったときの /update の表示を英語にしました（文字化けを防ぐためです。ゲーム内のチャットは日本語のままです）。入れ替え待ちの版をもう一度選んだとき、ダウンロードし直さないようにしました。古い版に戻すときなどの案内文を直しました。1.12.2 では、普通のOPなら /update を使えるようにしました。",
+          "released": "2026-12-28"
+        },
+        {
+          "version": "26.12.28",
+          "mc": "26.1.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.1.2-neoforge/claudeupdater-26.12.28-neoforge-26.1.2.jar",
+          "fileName": "claudeupdater-26.12.28-neoforge-26.1.2.jar",
+          "sha256": "75651495f7c1b483107eb629a9175f920d491702c1a5e1b99bd3a60f2202be74",
+          "changelog": "Fabric の Minecraft 26.4 と 26.4.1 に対応しました（全40種類）。専用サーバーのログと、コンソールで使ったときの /update の表示を英語にしました（文字化けを防ぐためです。ゲーム内のチャットは日本語のままです）。入れ替え待ちの版をもう一度選んだとき、ダウンロードし直さないようにしました。古い版に戻すときなどの案内文を直しました。1.12.2 では、普通のOPなら /update を使えるようにしました。",
+          "released": "2026-12-28"
+        },
+        {
+          "version": "26.12.28",
+          "mc": "26.1.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/26.1.2-forge/claudeupdater-26.12.28-forge-26.1.2.jar",
+          "fileName": "claudeupdater-26.12.28-forge-26.1.2.jar",
+          "sha256": "6d8d739ec9d169add1866f9cd486af734abff0d487aadac79103400464dbd822",
+          "changelog": "Fabric の Minecraft 26.4 と 26.4.1 に対応しました（全40種類）。専用サーバーのログと、コンソールで使ったときの /update の表示を英語にしました（文字化けを防ぐためです。ゲーム内のチャットは日本語のままです）。入れ替え待ちの版をもう一度選んだとき、ダウンロードし直さないようにしました。古い版に戻すときなどの案内文を直しました。1.12.2 では、普通のOPなら /update を使えるようにしました。",
+          "released": "2026-12-28"
+        },
+        {
+          "version": "26.12.28",
+          "mc": "1.21.11",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.11-fabric/claudeupdater-26.12.28-fabric-1.21.11.jar",
+          "fileName": "claudeupdater-26.12.28-fabric-1.21.11.jar",
+          "sha256": "0e653971e8a4a1838a7df370dfeef337f71a41d02e3d246a5c7f9a18308d43dd",
+          "changelog": "Fabric の Minecraft 26.4 と 26.4.1 に対応しました（全40種類）。専用サーバーのログと、コンソールで使ったときの /update の表示を英語にしました（文字化けを防ぐためです。ゲーム内のチャットは日本語のままです）。入れ替え待ちの版をもう一度選んだとき、ダウンロードし直さないようにしました。古い版に戻すときなどの案内文を直しました。1.12.2 では、普通のOPなら /update を使えるようにしました。",
+          "released": "2026-12-28"
+        },
+        {
+          "version": "26.12.28",
           "mc": "1.21.11",
           "loader": "neoforge",
           "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/claudeupdater/1.21.11-neoforge/claudeupdater-26.12.28-neoforge-1.21.11.jar",
