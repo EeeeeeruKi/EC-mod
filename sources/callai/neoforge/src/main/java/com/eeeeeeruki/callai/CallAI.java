@@ -412,6 +412,30 @@ public class CallAI {
                                 .then(Commands.literal("sub")
                                         .then(Commands.argument("apiKey", StringArgumentType.word())
                                                 .executes(ctx -> setServerKey(ctx, "sub"))))))
+                // OP: 返事の下に、使った量を出すか
+                .then(Commands.literal("usage")
+                        .requires(s -> s.hasPermission(2))
+                        .executes(ctx -> {
+                            String now = GeminiConfig.USAGE_SHOW.get() ? "on" : "off";
+                            String ja = "返事の下に、検索の回数・トークン・時間を出す: " + now + "（/ai usage <on|off> で変えられます）";
+                            String msg = Console.isAdmin(ctx.getSource()) ? Console.t(ja, "Show searches, tokens and time under replies: " + now) : ja;
+                            ctx.getSource().sendSuccess(() -> Component.literal(msg), false);
+                            return 1;
+                        })
+                        .then(Commands.literal("on").executes(ctx -> {
+                            GeminiConfig.USAGE_SHOW.set(true);
+                            GeminiConfig.USAGE_SHOW.save();
+                            String msg = Console.isAdmin(ctx.getSource()) ? Console.t("返事の下に、検索の回数・トークン・時間を出すようにしました。", "Usage is now shown under replies.") : "返事の下に、検索の回数・トークン・時間を出すようにしました。";
+                            ctx.getSource().sendSuccess(() -> Component.literal(msg), true);
+                            return 1;
+                        }))
+                        .then(Commands.literal("off").executes(ctx -> {
+                            GeminiConfig.USAGE_SHOW.set(false);
+                            GeminiConfig.USAGE_SHOW.save();
+                            String msg = Console.isAdmin(ctx.getSource()) ? Console.t("返事の下に、使った量を出さないようにしました。", "Usage is now hidden.") : "返事の下に、使った量を出さないようにしました。";
+                            ctx.getSource().sendSuccess(() -> Component.literal(msg), true);
+                            return 1;
+                        })))
                 // OP: 返事を待つ最大秒数
                 .then(Commands.literal("timeout")
                         .requires(s -> s.hasPermission(2))

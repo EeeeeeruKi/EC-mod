@@ -94,6 +94,7 @@ public final class GeminiConfig {
     public static final ModConfigSpec.ConfigValue<String> CONSOLE_LANGUAGE;
     public static final ModConfigSpec.ConfigValue<String> CONFIRM_MODE;
     public static final ModConfigSpec.IntValue CONFIRM_TIMEOUT;
+    public static final ModConfigSpec.BooleanValue USAGE_SHOW;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -256,6 +257,12 @@ public final class GeminiConfig {
                 .define("mode", "sub");
         CONFIRM_TIMEOUT = b.comment("認証を待つ秒数です。過ぎたら実行しません。/ai confirm timeout <秒> でも変えられます。")
                 .defineInRange("timeoutSeconds", 60, 10, 600);
+
+        b.pop();
+        b.push("usage");
+
+        USAGE_SHOW = b.comment("AIの返事のいちばん下に、返事までに使った検索の回数・トークン・時間を出すかどうかです。/ai usage <on|off> でも変えられます。")
+                .define("show", true);
 
         b.pop();
         SPEC = b.build();

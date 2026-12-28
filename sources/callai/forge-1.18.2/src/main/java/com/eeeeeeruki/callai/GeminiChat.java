@@ -125,6 +125,7 @@ public final class GeminiChat {
 
         request(player, s, message, viaDo, false, (reply, err) -> server.execute(() -> {
             ServerPlayer p = server.getPlayerList().getPlayer(uuid);
+            String usage = Usage.take(uuid, false);
             if (err != null) {
                 synchronized (s) {
                     s.busy = false;
@@ -139,9 +140,9 @@ public final class GeminiChat {
             if (p != null && MentionBridge.available()) {
                 MentionBridge.setStatus(p, botName, MentionBridge.REPLYING);
                 CompletableFuture.delayedExecutor(replyDelayMs(reply), TimeUnit.MILLISECONDS)
-                        .execute(() -> server.execute(() -> deliver(server, uuid, s, botName, reply)));
+                        .execute(() -> server.execute(() -> deliver(server, uuid, s, botName, reply, usage)));
             } else {
-                deliver(server, uuid, s, botName, reply);
+                deliver(server, uuid, s, botName, reply, usage);
             }
         }));
     }
@@ -150,11 +151,13 @@ public final class GeminiChat {
     public static boolean askPublic(ServerPlayer player, String message, BiConsumer<String, String> callback) {
         Session s = begin(player, false);
         if (s == null) return false;
+        UUID uuid = player.getUUID();
         request(player, s, message, false, true, (reply, err) -> {
+            String usage = Usage.take(uuid, false);
             synchronized (s) {
                 s.busy = false;
             }
-            callback.accept(reply, err);
+            callback.accept(reply == null || reply.isBlank() || usage.isEmpty() ? reply : reply + "\n" + usage, err);
         });
         return true;
     }
@@ -257,12 +260,14 @@ public final class GeminiChat {
         if (publicly) com.eeeeeeruki.callai.Compat.broadcast(server, new net.minecraft.network.chat.TextComponent("[" + Console.NAME + "] @ai " + text));
         String message = viaDo ? "次のことを、必要なコマンドを実行してやってください。終わったら何をしたかを短く教えてください。\n" + text : text;
         BiConsumer<String, String> callback = (reply, err) -> server.execute(() -> {
+            String usage = Usage.take(Console.SERVER, !publicly && Console.english());
+            if (!usage.isEmpty()) usage = "\n" + usage;
             synchronized (s) {
                 s.busy = false;
             }
             if (err != null) Console.say(server, "[" + bot + "] " + Console.t("AIから返事をもらえませんでした: ", "No answer from the AI: ") + err);
-            else if (publicly) com.eeeeeeruki.callai.Compat.broadcast(server, new net.minecraft.network.chat.TextComponent("<" + bot + "> " + reply));
-            else Console.say(server, "[" + bot + " -> " + Console.NAME + "] " + reply);
+            else if (publicly) com.eeeeeeruki.callai.Compat.broadcast(server, new net.minecraft.network.chat.TextComponent("<" + bot + "> " + reply + usage));
+            else Console.say(server, "[" + bot + " -> " + Console.NAME + "] " + reply + usage);
         });
         try {
             requestServer(server, s, message, viaDo, publicly, main, sub, callback);
@@ -287,6 +292,7 @@ public final class GeminiChat {
         boolean lite = Lite.enabled();
         CMD_LOG.remove(uuid);
         Confirm.begin(uuid, message);
+        Usage.begin(uuid);
         Compact.begin(uuid);
         while (lite && turns.size() > Lite.HISTORY_TURNS * 2) turns.remove(0);
         turns.addAll(0, Compact.summaryTurns(summary));
@@ -426,6 +432,7 @@ public final class GeminiChat {
         }
         String q = m.group(1).trim();
         notifySearch(server, uuid, q);
+        Usage.search(uuid);
         int left = limit - used - 1;
         return Search.run(q, searchKey(uuid)).thenCompose(res -> {
             JsonArray contents = body.getAsJsonArray("contents");
@@ -531,6 +538,7 @@ public final class GeminiChat {
         boolean lite = Lite.enabled();
         CMD_LOG.remove(player.getUUID());
         Confirm.begin(player.getUUID(), message);
+        Usage.begin(player.getUUID());
         Compact.begin(player.getUUID());
         boolean[] liteRan = {false};
         // かんたんモードでは、古い会話は短めに
@@ -879,6 +887,7 @@ public final class GeminiChat {
         CompletableFuture<JsonObject> sent = backend.call(body, timeout);
         return sent.thenCompose(candidate -> {
             Compact.note(uuid, candidate);
+            Usage.add(uuid, candidate);
             if (candidate.has("_advised")) {
                 logAction(uuid, "アドバイザーに相談 → " + candidate.get("_advised").getAsString());
                 candidate.remove("_advised");
@@ -912,6 +921,7 @@ public final class GeminiChat {
                 commandsRun[1]++;
                 String q = call.args().has("query") ? call.args().get("query").getAsString() : "";
                 notifySearch(server, uuid, q);
+                Usage.search(uuid);
                 // あと何回調べられるかもAIに伝えて、見つからなかった時にすぐあきらめないようにする
                 final int left = GeminiConfig.SEARCH_MAX_PER_MESSAGE.get() - commandsRun[1];
                 searches.put(i, Search.run(q, searchKey(uuid)).thenApply(res -> {
@@ -1008,7 +1018,7 @@ public final class GeminiChat {
         });
     }
 
-    private static void deliver(MinecraftServer server, UUID uuid, Session s, String botName, String reply) {
+    private static void deliver(MinecraftServer server, UUID uuid, Session s, String botName, String reply, String usage) {
         synchronized (s) {
             s.busy = false;
         }
@@ -1018,6 +1028,7 @@ public final class GeminiChat {
         com.eeeeeeruki.callai.Compat.send(p, new net.minecraft.network.chat.TranslatableComponent("commands.message.display.incoming",
                         new net.minecraft.network.chat.TextComponent(botName), new net.minecraft.network.chat.TextComponent(reply))
                 .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+        if (!usage.isEmpty()) com.eeeeeeruki.callai.Compat.send(p, new net.minecraft.network.chat.TextComponent(usage).withStyle(ChatFormatting.DARK_GRAY));
     }
 
     public static void reset(UUID uuid) {
@@ -1066,10 +1077,12 @@ public final class GeminiChat {
         SESSIONS.remove(uuid);
         SEARCH_KEYS.remove(uuid);
         Confirm.forget(uuid);
+        Usage.forget(uuid);
     }
 
     public static void clearAll() {
         Confirm.clear();
+        Usage.clear();
         SESSIONS.clear();
         SEARCH_KEYS.clear();
         CMD_LOG.clear();

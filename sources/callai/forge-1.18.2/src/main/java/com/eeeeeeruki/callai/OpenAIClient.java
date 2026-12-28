@@ -44,7 +44,10 @@ public final class OpenAIClient {
         return send(baseUrl, apiKey, req, timeoutSeconds).thenCompose(candidate -> {
             // ツールを付けると空の返事になるサーバーがあるので、その時はツール無しで送り直す
             if (isEmpty(candidate) && req.has("tools")) {
-                return send(baseUrl, apiKey, convert(model, body, false), timeoutSeconds);
+                return send(baseUrl, apiKey, convert(model, body, false), timeoutSeconds).thenApply(second -> {
+                    Usage.merge(candidate, second);
+                    return second;
+                });
             }
             return CompletableFuture.completedFuture(candidate);
         }).thenApply(candidate -> {
@@ -318,6 +321,7 @@ public final class OpenAIClient {
         candidate.addProperty("_raw", raw.length() > 2000 ? raw.substring(0, 2000) : raw);
         if (json.has("usage") && json.get("usage").isJsonObject()) {
             JsonObject u = json.getAsJsonObject("usage");
+            if (u.has("prompt_tokens")) candidate.add(Usage.KEY, Usage.openai(u));
             if (u.has("prompt_tokens") && u.get("prompt_tokens").isJsonPrimitive()) {
                 candidate.addProperty("_inputTokens", u.get("prompt_tokens").getAsInt());
             }

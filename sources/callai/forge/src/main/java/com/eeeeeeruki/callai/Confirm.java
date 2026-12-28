@@ -135,9 +135,11 @@ public final class Confirm {
             Wait old = WAITING.put(uuid, w);
             if (old != null) old.answer().complete(Answer.NO);
             int seconds = GeminiConfig.CONFIRM_TIMEOUT.get();
+            long asked = System.nanoTime();
             server.execute(() -> show(server, uuid, console, bot, lines, bad, w, seconds));
             return w.answer().completeOnTimeout(Answer.TIMEOUT, seconds, TimeUnit.SECONDS).thenApply(a -> {
                 WAITING.remove(uuid, w);
+                Usage.waited(uuid, System.nanoTime() - asked);
                 CallAI.LOGGER.info("[Call AI] {} の認証: {}", name, a);
                 if (a == Answer.TIMEOUT) tell(server, uuid, console, Console.t("時間切れになったので、コマンドを実行しませんでした。", "Timed out, so the command was not run."), "時間切れになったので、コマンドを実行しませんでした。");
                 for (int n = 0; n < ask.size(); n++) {
@@ -188,17 +190,20 @@ public final class Confirm {
         JsonObject body = GeminiClient.buildBody(system, List.of(new GeminiClient.Turn(true, sb.toString())), (byte[]) null, "low", null);
 
         int timeout = Math.min(CHECK_TIMEOUT, GeminiConfig.TIMEOUT_SECONDS.get());
-        CompletableFuture<Map<Integer, String>> r = send(first, body, timeout, commands.size());
-        if (second != null) r = r.exceptionallyCompose(err -> send(second, body, timeout, commands.size()));
+        CompletableFuture<Map<Integer, String>> r = send(uuid, first, body, timeout, commands.size());
+        if (second != null) r = r.exceptionallyCompose(err -> send(uuid, second, body, timeout, commands.size()));
         return r.exceptionally(err -> {
             CallAI.LOGGER.warn("[Call AI] 確認役のAIから返事をもらえませんでした: {}", GeminiClient.unwrap(err).toString());
             return unknown(commands.size(), console ? Console.t("安全か確かめられませんでした", "could not be checked") : "安全か確かめられませんでした");
         });
     }
 
-    private static CompletableFuture<Map<Integer, String>> send(Backend b, JsonObject body, int timeout, int count) {
+    private static CompletableFuture<Map<Integer, String>> send(UUID uuid, Backend b, JsonObject body, int timeout, int count) {
         if (!b.usable()) return CompletableFuture.failedFuture(new GeminiClient.GeminiException("確認役のAIが設定されていません"));
-        return b.call(body.deepCopy(), timeout).thenApply(GeminiClient::requireText).thenApply(t -> parse(t, count));
+        return b.call(body.deepCopy(), timeout).thenApply(c -> {
+            Usage.add(uuid, c);
+            return GeminiClient.requireText(c);
+        }).thenApply(t -> parse(t, count));
     }
 
     private static final Pattern LINE = Pattern.compile(

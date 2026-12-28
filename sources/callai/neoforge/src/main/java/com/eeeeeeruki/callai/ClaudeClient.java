@@ -161,6 +161,7 @@ public final class ClaudeClient {
                         JsonArray merged = content.deepCopy();
                         if (next.has("content") && next.get("content").isJsonArray()) merged.addAll(next.getAsJsonArray("content"));
                         next.add("content", merged);
+                        Usage.merge(res, next);
                         return next;
                     });
                 });
@@ -307,6 +308,7 @@ public final class ClaudeClient {
         }
         if (json.has("usage")) {
             JsonObject u = json.getAsJsonObject("usage");
+            json.add(Usage.KEY, Usage.claude(u));
             CallAI.LOGGER.info("[Call AI] Claude usage: input {} / cache read {} / cache write {} / output {}",
                     num(u, "input_tokens"), num(u, "cache_read_input_tokens"), num(u, "cache_creation_input_tokens"),
                     num(u, "output_tokens"));
@@ -387,6 +389,7 @@ public final class ClaudeClient {
         candidate.add("content", c);
         if (compacted != null && !compacted.isEmpty()) candidate.addProperty("_compacted", compacted);
         if (advised != null) candidate.addProperty("_advised", advised);
+        if (json.has(Usage.KEY)) candidate.add(Usage.KEY, json.get(Usage.KEY));
         if (json.has("usage") && json.get("usage").isJsonObject()) {
             JsonObject u = json.getAsJsonObject("usage");
             candidate.addProperty("_inputTokens", num(u, "input_tokens") + num(u, "cache_read_input_tokens")

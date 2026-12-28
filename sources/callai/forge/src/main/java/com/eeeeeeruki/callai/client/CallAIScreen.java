@@ -114,6 +114,7 @@ public class CallAIScreen extends Screen {
             cycle("コマンドの権限の上限", server("cmdLevel"), List.of("0", "1", "2", "3", "4"), "ai commands level %s");
             cycle("危ないコマンドの確認", server("confirmMode"), List.of("sub", "advisor", "off"), "ai confirm mode %s");
             text("認証を待つ秒数", server("confirmTimeout"), "ai confirm timeout %s");
+            cycle("使った量を返事の下に出す", server("usage"), List.of("on", "off"), "ai usage %s");
             text("クールダウン /tell（秒）", server("cdTell"), "ai cooldown tell %s");
             text("クールダウン チャット（秒）", server("cdChat"), "ai cooldown chat %s");
             text("クールダウン コンソール（秒）", server("cdConsole"), "ai cooldown console %s");
