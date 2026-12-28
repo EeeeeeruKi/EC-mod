@@ -59,7 +59,7 @@ public final class Sys {
             lockChannel = new RandomAccessFile(lockFile.toFile(), "rw").getChannel();
             lock = lockChannel.tryLock();
         } catch (Exception e) {
-            Log.warn("ロックファイルを作れませんでした: " + e);
+            Log.warn(Lang.t("ロックファイルを作れませんでした: ", "Could not create the lock file: ") + e);
         }
     }
 

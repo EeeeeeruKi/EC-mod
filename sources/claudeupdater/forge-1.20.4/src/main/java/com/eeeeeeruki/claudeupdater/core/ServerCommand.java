@@ -29,17 +29,30 @@ public final class ServerCommand {
     /** Where the lines go (the command class sends them as chat messages on the server thread). */
     public interface Out {
         void send(String line);
+
+        /** True for the console, RCON and command blocks: many consoles cannot show Japanese. */
+        default boolean english() {
+            return false;
+        }
+
+        default void send(String ja, String en) {
+            send(english() ? en : ja);
+        }
     }
 
     private static final String P = "§6[Claude MOD Updater] §r";
     private static final AtomicBoolean busy = new AtomicBoolean();
 
     public static void help(Out out) {
-        out.send(P + "§fMODの更新");
-        out.send("§b  /update all §7… 新しい版があるMODを、すべてダウンロードします");
-        out.send("§b  /update <MOD> §7… ダウンロードできる版を表示します（今入っている版には「導入済み」と出ます）");
-        out.send("§b  /update <MOD> <版> §7… その版をダウンロードします（古い版に戻すこともできます）");
-        out.send("§7  ダウンロードしたMODは、サーバーを止めたときに入れ替わります。");
+        out.send(P + "§fMODの更新", P + "§fMod updates");
+        out.send("§b  /update all §7… 新しい版があるMODを、すべてダウンロードします",
+                "§b  /update all §7- download every update");
+        out.send("§b  /update <MOD> §7… ダウンロードできる版を表示します（今入っている版には「導入済み」と出ます）",
+                "§b  /update <mod> §7- list the versions you can download (the current one is marked \"installed\")");
+        out.send("§b  /update <MOD> <版> §7… その版をダウンロードします（古い版に戻すこともできます）",
+                "§b  /update <mod> <version> §7- download that version (older ones too)");
+        out.send("§7  ダウンロードしたMODは、サーバーを止めたときに入れ替わります。",
+                "§7  Downloaded mods are swapped in when the server stops.");
     }
 
     /** /update all */
@@ -49,20 +62,26 @@ public final class ServerCommand {
             List<UpdateCandidate> list = UpdaterCore.check(UpdaterCore.installed(), true);
             if (list.isEmpty()) {
                 int w = Apply.read(UpdaterCore.env().pendingFile()).size();
-                out.send(P + "§aダウンロードする新しい版はありません。" + (w > 0 ? "§7（" + w + " 個のMODが、最新版をダウンロード済みで入れ替え待ちです。サーバーを止めると入れ替わります）" : "すべて最新です。"));
+                out.send(P + "§aダウンロードする新しい版はありません。" + (w > 0 ? "§7（" + w + " 個のMODが入れ替え待ちです。サーバーを止めると入れ替わります）" : "すべて最新です。"),
+                        P + "§aNothing new to download. " + (w > 0 ? "§7(" + w + " mod(s) waiting to be swapped in when the server stops)" : "Everything is up to date."));
                 return;
             }
-            out.send(P + "§f新しい版があるMODが " + list.size() + " 個あります。ダウンロードします…");
+            out.send(P + "§f新しい版があるMODが " + list.size() + " 個あります。ダウンロードします…",
+                    P + "§f" + list.size() + " update(s) found. Downloading...");
             List<UpdateCandidate> done = new ArrayList<>();
             for (UpdateCandidate c : list) {
                 c.selected = true;
                 if (UpdaterCore.fetch(c)) UpdaterCore.commit(c);
                 if (c.state == UpdateCandidate.State.DONE) {
                     done.add(c);
+                    boolean replaced = waitingBefore.containsKey(c.id);
                     out.send("§a  " + c.name + " " + c.installed.version() + " → " + c.release.version
-                            + (waitingBefore.containsKey(c.id) ? " §7（入れ替え待ちだった古い版と差し替えました）" : ""));
+                                    + (replaced ? " §7（入れ替え待ちだった古い版と差し替えました）" : ""),
+                            "§a  " + c.name + " " + c.installed.version() + " -> " + c.release.version
+                                    + (replaced ? " §7(replaces the older one that was waiting)" : ""));
                 } else {
-                    out.send("§c  " + c.name + " をダウンロードできませんでした: " + c.error);
+                    out.send("§c  " + c.name + " をダウンロードできませんでした: " + c.error,
+                            "§c  Could not download " + c.name + ": " + c.error);
                 }
             }
             finish(out, done);
@@ -78,62 +97,77 @@ public final class ServerCommand {
             List<ModIndex.Release> list = releases(entry);
             InstalledMod inst = installed(id);
             if (list.isEmpty()) {
-                out.send(P + "§c「" + modArg + "」は、MODライブラリにありません（この Minecraft とローダー用の版がありません）。");
+                out.send(P + "§c「" + modArg + "」は、MODライブラリにありません（この Minecraft とローダー用の版がありません）。",
+                        P + "§c\"" + modArg + "\" is not in the mod library (nothing for this Minecraft version and loader).");
                 return;
             }
             String name = entry.name != null && !entry.name.trim().isEmpty() ? entry.name : id;
             String waiting = waitingVersion(id, list);
             if (versionArg == null) {
-                out.send(P + "§f" + name + " の版（新しい順）:");
+                boolean en = out.english();
+                out.send(P + "§f" + name + " の版（新しい順）:", P + "§fVersions of " + name + " (newest first):");
                 for (int i = 0; i < list.size(); i++) {
                     ModIndex.Release r = list.get(i);
                     StringBuilder sb = new StringBuilder("§f  ").append(label(r));
-                    if (i == 0) sb.append(" §b最新");
-                    if (inst != null && same(r, inst)) sb.append(" §a導入済み");
-                    else if (inst == null && placed(r)) sb.append(" §a導入済み（次の起動から）");
-                    else if (label(r).equals(waiting)) sb.append(" §e入れ替え待ち");
+                    if (i == 0) sb.append(en ? " §blatest" : " §b最新");
+                    if (inst != null && same(r, inst)) sb.append(en ? " §ainstalled" : " §a導入済み");
+                    else if (inst == null && placed(r)) sb.append(en ? " §ainstalled (from the next start)" : " §a導入済み（次の起動から）");
+                    else if (label(r).equals(waiting)) sb.append(en ? " §ewaiting" : " §e入れ替え待ち");
                     if (r.released != null) sb.append(" §8").append(r.released);
                     out.send(sb.toString());
                 }
                 boolean anyPlaced = false;
                 for (ModIndex.Release r : list) anyPlaced |= placed(r);
-                if (inst == null && !anyPlaced) out.send("§7  （まだ入っていません）");
-                out.send("§7  /update " + id + " <版> で、その版をダウンロードします。");
+                if (inst == null && !anyPlaced) out.send("§7  （まだ入っていません）", "§7  (not installed)");
+                out.send("§7  /update " + id + " <版> で、その版をダウンロードします。",
+                        "§7  /update " + id + " <version> downloads that version.");
                 return;
             }
             ModIndex.Release chosen = null;
             for (ModIndex.Release r : list) if (label(r).equalsIgnoreCase(versionArg)) chosen = r;
             if (chosen == null) for (ModIndex.Release r : list) if (Versions.compare(r.version, versionArg) == 0) chosen = r;
             if (chosen == null) {
-                out.send(P + "§c" + name + " に「" + versionArg + "」という版はありません。/update " + id + " で、ダウンロードできる版を見られます。");
+                out.send(P + "§c" + name + " に「" + versionArg + "」という版はありません。/update " + id + " で、ダウンロードできる版を見られます。",
+                        P + "§c" + name + " has no version \"" + versionArg + "\". /update " + id + " lists the versions.");
                 return;
             }
             if (inst != null && same(chosen, inst)) {
                 if (waiting != null) {
                     cancel(id);
-                    out.send(P + "§a入れ替えを取り消しました。今の " + inst.version() + " のまま使い続けます。");
+                    out.send(P + "§a入れ替えを取り消しました。今の " + inst.version() + " のまま使い続けます。",
+                            P + "§aCancelled the swap. Staying on " + inst.version() + ".");
                 } else {
-                    out.send(P + "§fその版はもう入っています（導入済み）。");
+                    out.send(P + "§fその版はもう入っています（導入済み）。", P + "§fThat version is already installed.");
                 }
                 return;
             }
             if (inst == null && placed(chosen)) {
-                out.send(P + "§fその版はもう mods フォルダに入っています。次にサーバーを起動したときから使えます。");
+                out.send(P + "§fその版はもう mods フォルダに入っています。次にサーバーを起動したときから使えます。",
+                        P + "§fThat version is already in the mods folder. It loads on the next start.");
+                return;
+            }
+            if (inst != null && label(chosen).equals(waiting)) {
+                out.send(P + "§fその版はダウンロード済みで、入れ替え待ちです。サーバーを止めると入れ替わります。",
+                        P + "§fThat version is already downloaded. It is swapped in when the server stops.");
                 return;
             }
             UpdateCandidate c = inst != null ? new UpdateCandidate(inst, name, chosen) : new UpdateCandidate(id, name, entry.summary, chosen);
             c.selected = true;
             if (UpdaterCore.fetch(c)) UpdaterCore.commit(c);
             if (c.state != UpdateCandidate.State.DONE) {
-                out.send(P + "§c" + name + " をダウンロードできませんでした: " + c.error);
+                out.send(P + "§c" + name + " をダウンロードできませんでした: " + c.error,
+                        P + "§cCould not download " + name + ": " + c.error);
                 return;
             }
             if (inst == null) {
-                out.send(P + "§a" + name + " " + chosen.version + " を mods フォルダに入れました。次にサーバーを起動したときから使えます。");
+                out.send(P + "§a" + name + " " + chosen.version + " を mods フォルダに入れました。次にサーバーを起動したときから使えます。",
+                        P + "§aPut " + name + " " + chosen.version + " in the mods folder. It loads on the next start.");
             } else {
                 boolean older = Versions.compare(chosen.version, inst.version()) < 0;
                 out.send(P + "§a" + name + " " + chosen.version + " をダウンロードしました（" + inst.version() + " → " + chosen.version
-                        + (older ? "、古い版に戻します" : "") + "）。");
+                        + (older ? "、古い版に戻します" : "") + "）。",
+                        P + "§aDownloaded " + name + " " + chosen.version + " (" + inst.version() + " -> " + chosen.version
+                                + (older ? ", going back to an older version" : "") + ").");
             }
             List<UpdateCandidate> done = new ArrayList<>();
             done.add(c);
@@ -185,14 +219,15 @@ public final class ServerCommand {
 
     private static void run(Out out, Job job) {
         if (!busy.compareAndSet(false, true)) {
-            out.send(P + "§cいまダウンロード中です。終わるまで待ってください。");
+            out.send(P + "§cいまダウンロード中です。終わるまで待ってください。", P + "§cA download is running. Please wait.");
             return;
         }
         Thread t = new Thread(() -> {
             try {
                 job.run();
             } catch (Exception e) {
-                out.send(P + "§c更新を確認できませんでした: " + (e.getMessage() == null ? e.toString() : e.getMessage()));
+                String why = e.getMessage() == null ? e.toString() : e.getMessage();
+                out.send(P + "§c更新を確認できませんでした: " + why, P + "§cCould not check for updates: " + why);
             } finally {
                 busy.set(false);
             }
@@ -218,14 +253,17 @@ public final class ServerCommand {
         UpdaterCore.scheduleSwap();
         UpdaterCore.MissingDeps m = UpdaterCore.missingDeps(done);
         for (UpdateCandidate d : m.library) {
-            out.send("§e  " + d.neededBy + " には " + d.name + " が必要です（" + d.source + "にあります。/update " + d.id + " で入れられます）。");
+            out.send("§e  " + d.neededBy + " には " + d.name + " が必要です（" + d.source + "にあります。/update " + d.id + " で入れられます）。",
+                    "§e  " + d.neededBy + " needs " + d.name + " (/update " + d.id + " installs it).");
         }
         for (UpdaterCore.MissingDeps.External x : m.external) {
-            out.send("§e  " + x.neededBy() + " には " + x.name() + "（" + x.id() + "）が必要です。");
+            out.send("§e  " + x.neededBy() + " には " + x.name() + "（" + x.id() + "）が必要です。",
+                    "§e  " + x.neededBy() + " needs " + x.name() + " (" + x.id() + ").");
         }
         boolean swap = false;
         for (UpdateCandidate c : done) swap |= c.installed != null;
-        if (swap) out.send(P + "§fサーバーを止めると、新しい版に入れ替わります（次に起動したときから新しい版になります）。");
+        if (swap) out.send(P + "§fサーバーを止めると、ダウンロードした版に入れ替わります（次に起動したときから使えます）。",
+                P + "§fThe downloaded version is swapped in when the server stops (used from the next start).");
     }
 
     /** Usable versions of a mod for this game version and loader, newest first (one per version: the latest build). */

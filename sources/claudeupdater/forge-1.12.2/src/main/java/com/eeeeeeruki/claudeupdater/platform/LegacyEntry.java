@@ -25,7 +25,7 @@ import java.util.Map;
 import java.util.Set;
 
 /** Forge 1.12.2 entry point. */
-@Mod(modid = ClaudeUpdater.MODID, name = "Claude MOD Updater", version = "1.10.1",
+@Mod(modid = ClaudeUpdater.MODID, name = "Claude MOD Updater", version = "26.12.28",
         acceptedMinecraftVersions = "[1.12.2]",
         guiFactory = "com.eeeeeeruki.claudeupdater.client.LegacyGuiFactory")
 public class LegacyEntry {

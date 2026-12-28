@@ -125,6 +125,7 @@ public final class UpdaterCore {
     public static void start(Env e, List<InstalledMod> installed, Set<String> loadedIds, boolean dedicatedServer) {
         env = e;
         dedicated = dedicatedServer;
+        Lang.english = dedicatedServer;
         installedMods = new ArrayList<>(installed);
         UpdaterCore.loadedIds = new HashSet<>(loadedIds);
         config = UpdaterConfig.load(e.configFile());
@@ -144,22 +145,22 @@ public final class UpdaterCore {
             try {
                 found = check(installed, false); // hidden mods are left out at startup (screen and server alike)
                 if (found.isEmpty()) {
-                    Log.info("すべてのMODが最新です（確認したMOD: " + installed.size() + "個）");
+                    Log.info(Lang.t("すべてのMODが最新です（確認したMOD: " + installed.size() + "個）", "All mods are up to date (" + installed.size() + " checked)"));
                 } else {
                     for (UpdateCandidate c : found) {
-                        Log.info("新しい版があります: " + c.name + " " + c.installed.version() + " -> " + c.release.version);
+                        Log.info(Lang.t("新しい版があります: ", "Update available: ") + c.name + " " + c.installed.version() + " -> " + c.release.version);
                     }
                 }
                 if (dedicatedServer && config.serverAutoUpdate && !found.isEmpty()) {
                     downloadAll(found);
-                    Log.info("ダウンロードした更新は、サーバーを停止したあとに入れ替わります。");
+                    Log.info(Lang.t("ダウンロードした更新は、サーバーを停止したあとに入れ替わります。", "Downloaded updates are swapped in after the server stops."));
                     MissingDeps m = missingDeps(found);
-                    for (UpdateCandidate c : m.library) Log.warn(c.neededBy + " には " + c.name + " が必要です（" + c.source + "にあります）");
-                    for (MissingDeps.External x : m.external) Log.warn(x.neededBy() + " には " + x.name() + "（" + x.id() + "）が必要です");
+                    for (UpdateCandidate c : m.library) Log.warn(Lang.t(c.neededBy + " には " + c.name + " が必要です（" + c.source + "にあります）", c.neededBy + " needs " + c.name + " (/update " + c.id + ")"));
+                    for (MissingDeps.External x : m.external) Log.warn(Lang.t(x.neededBy() + " には " + x.name() + "（" + x.id() + "）が必要です", x.neededBy() + " needs " + x.name() + " (" + x.id() + ")"));
                 }
             } catch (Exception ex) {
                 checkError = ex.getMessage() == null ? ex.toString() : ex.getMessage();
-                Log.warn("更新の確認に失敗しました: " + checkError);
+                Log.warn(Lang.t("更新の確認に失敗しました: ", "Could not check for updates: ") + checkError);
             } finally {
                 checked = true;
             }
@@ -206,9 +207,9 @@ public final class UpdaterCore {
         String url = config.indexUrl + (config.indexUrl.contains("?") ? "&" : "?") + "t=" + System.currentTimeMillis() / 60000;
         int[] status = new int[1];
         String body = Http.getText(url, USER_AGENT, config.timeoutSeconds, status);
-        if (status[0] != 200) throw new IOException("index.json の取得に失敗しました (HTTP " + status[0] + ")");
+        if (status[0] != 200) throw new IOException(Lang.t("index.json の取得に失敗しました (HTTP ", "Could not get index.json (HTTP ") + status[0] + ")");
         ModIndex index = UpdaterConfig.parseIndex(body);
-        if (index == null || index.mods == null) throw new IOException("index.json の形式が正しくありません");
+        if (index == null || index.mods == null) throw new IOException(Lang.t("index.json の形式が正しくありません", "index.json is not valid"));
         lastIndex = index;
         return index;
     }
@@ -360,7 +361,7 @@ public final class UpdaterCore {
             String got = hex(sha.digest());
             String want = sha256 ? c.release.sha256 : c.release.sha512;
             if (want == null || !got.equalsIgnoreCase(want)) {
-                throw new IOException("ファイルが壊れています（" + (sha256 ? "SHA-256" : "SHA-512") + "が一致しません）");
+                throw new IOException(Lang.t("ファイルが壊れています（" + (sha256 ? "SHA-256" : "SHA-512") + "が一致しません）", "The file is damaged (" + (sha256 ? "SHA-256" : "SHA-512") + " does not match)"));
             }
             Files.move(tmp, staged, StandardCopyOption.REPLACE_EXISTING);
             c.file = staged;
@@ -370,7 +371,7 @@ public final class UpdaterCore {
         } catch (Exception e) {
             c.error = e.getMessage() == null ? e.toString() : e.getMessage();
             c.state = UpdateCandidate.State.FAILED;
-            Log.warn(c.name + " のダウンロードに失敗しました: " + c.error);
+            Log.warn(Lang.t(c.name + " のダウンロードに失敗しました: ", "Could not download " + c.name + ": ") + c.error);
             if (tmp != null) {
                 try {
                     Files.deleteIfExists(tmp);
@@ -386,13 +387,13 @@ public final class UpdaterCore {
         try {
             String fileName = safeFileName(c);
             Path staged = c.file;
-            if (staged == null || !Files.isRegularFile(staged)) throw new IOException("ダウンロードしたファイルが見つかりません");
+            if (staged == null || !Files.isRegularFile(staged)) throw new IOException(Lang.t("ダウンロードしたファイルが見つかりません", "The downloaded file is missing"));
             Path target = env.modsDir().resolve(fileName);
             if (c.isNewInstall()) {
                 // nothing to replace: a new jar can go straight into the mods folder, it loads on the next launch
                 if (Files.exists(target)) {
                     Files.deleteIfExists(staged);
-                    throw new IOException("mods フォルダに同じ名前のファイルがあります: " + fileName);
+                    throw new IOException(Lang.t("mods フォルダに同じ名前のファイルがあります: ", "The mods folder already has this file: ") + fileName);
                 }
                 Files.move(staged, target);
             } else {
@@ -410,12 +411,12 @@ public final class UpdaterCore {
             c.file = c.isNewInstall() ? target : staged;
             c.fetched = false;
             c.state = UpdateCandidate.State.DONE;
-            Log.info("ダウンロードしました: " + c.name + " " + c.release.version);
+            Log.info(Lang.t("ダウンロードしました: ", "Downloaded: ") + c.name + " " + c.release.version);
         } catch (Exception e) {
             c.error = e.getMessage() == null ? e.toString() : e.getMessage();
             c.state = UpdateCandidate.State.FAILED;
             c.fetched = false;
-            Log.warn(c.name + " を入れられませんでした: " + c.error);
+            Log.warn(Lang.t(c.name + " を入れられませんでした: ", "Could not install " + c.name + ": ") + c.error);
         }
     }
 
@@ -469,7 +470,7 @@ public final class UpdaterCore {
             try {
                 index = fetchIndex();
             } catch (Exception e) {
-                Log.warn("必要なMODをライブラリで探せませんでした: " + e);
+                Log.warn(Lang.t("必要なMODをライブラリで探せませんでした: ", "Could not look up required mods in the library: ") + e);
             }
         }
         for (Map.Entry<String, List<String>> e : need.entrySet()) {
@@ -507,7 +508,7 @@ public final class UpdaterCore {
                 note = "§6Modrinth には " + env.mcVersion() + " " + ModSites.loaderName(env.loader())
                         + " 版がありませんでした。名前をコピーして探してください。";
             } catch (Exception ex) {
-                Log.warn("Modrinth で " + id + " を探せませんでした: " + ex);
+                Log.warn(Lang.t("Modrinth で " + id + " を探せませんでした: ", "Could not look up " + id + " on Modrinth: ") + ex);
                 note = "§7Modrinth に接続できなかったため、あるか確かめられませんでした。";
             }
             String url = ModSites.launcher(env.gameDir()) == ModSites.Launcher.CURSEFORGE
@@ -541,7 +542,7 @@ public final class UpdaterCore {
         }
         if (!name.toLowerCase(Locale.ROOT).endsWith(".jar") || name.contains("/") || name.contains("\\")
                 || name.contains("..") || name.length() > 200) {
-            throw new IOException("ファイル名が不正です: " + name);
+            throw new IOException(Lang.t("ファイル名が不正です: ", "Bad file name: ") + name);
         }
         return name;
     }
@@ -575,7 +576,7 @@ public final class UpdaterCore {
     private static void applyLeftovers() {
         List<Apply.Op> ops = Apply.read(env.pendingFile());
         if (ops.isEmpty()) return;
-        Log.warn("前回入れ替えられなかった更新が " + ops.size() + " 件あります。ゲームを終了すると入れ替えます。");
+        Log.warn(Lang.t("前回入れ替えられなかった更新が " + ops.size() + " 件あります。ゲームを終了すると入れ替えます。", ops.size() + " update(s) could not be swapped in last time; trying again when the server stops."));
         startHelper();
     }
 
@@ -625,7 +626,7 @@ public final class UpdaterCore {
                 if (Apply.applyNow(env.pendingFile(), applyLog()).isEmpty()) return;
                 startHelper(); // still locked: let the helper retry after the process is gone
             } catch (Throwable t) {
-                System.err.println("[ClaudeUpdater] 入れ替えに失敗しました: " + t);
+                System.err.println("[ClaudeUpdater] " + Lang.t("入れ替えに失敗しました: ", "Could not swap the mods: ") + t);
             }
         }, "ClaudeUpdater-Apply"));
     }
@@ -648,11 +649,11 @@ public final class UpdaterCore {
             pb.redirectErrorStream(true);
             pb.redirectOutput(ProcessBuilder.Redirect.appendTo(applyLog().toFile()));
             pb.start();
-            Log.info("入れ替え用のプロセスを起動しました（ゲームの終了を待っています）");
+            Log.info(Lang.t("入れ替え用のプロセスを起動しました（ゲームの終了を待っています）", "Started the swap helper (waiting for the server to exit)"));
         } catch (Throwable t) {
             helperStarted.set(false);
             Apply.appendLog(applyLog(), java.time.LocalDateTime.now().withNano(0) + " 入れ替え用のプロセスを起動できませんでした: " + t + "\n");
-            Log.warn("入れ替え用のプロセスを起動できませんでした: " + t);
+            Log.warn(Lang.t("入れ替え用のプロセスを起動できませんでした: ", "Could not start the swap helper: ") + t);
         }
     }
 

@@ -46,7 +46,7 @@ public final class Deps {
         try (InputStream in = Files.newInputStream(jar)) {
             readZip(in, info, client, 0);
         } catch (Exception e) {
-            Log.warn("必要なMODを確認できませんでした: " + jar.getFileName() + " " + e);
+            Log.warn(Lang.t("必要なMODを確認できませんでした: ", "Could not read the required mods: ") + jar.getFileName() + " " + e);
         }
         info.requires.removeAll(info.provides);
         info.requires.removeAll(PLATFORM);

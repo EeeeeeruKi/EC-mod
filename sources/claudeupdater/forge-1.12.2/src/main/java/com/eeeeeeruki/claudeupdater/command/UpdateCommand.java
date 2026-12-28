@@ -20,17 +20,28 @@ public class UpdateCommand extends CommandBase {
 
     @Override
     public String getUsage(ICommandSender sender) {
-        return "/update [all | <MOD> [版]]";
+        return "/update [all | <mod> [version]]";
     }
 
     @Override
     public int getRequiredPermissionLevel() {
-        return 3;
+        return 2; // ops cannot easily be given separate levels here, so any normal op may use it
     }
 
     @Override
     public void execute(MinecraftServer server, ICommandSender sender, String[] args) {
-        ServerCommand.Out out = line -> server.addScheduledTask(() -> sender.sendMessage(new TextComponentString(line)));
+        boolean english = !(sender instanceof net.minecraft.entity.player.EntityPlayer);
+        ServerCommand.Out out = new ServerCommand.Out() {
+            @Override
+            public void send(String line) {
+                server.addScheduledTask(() -> sender.sendMessage(new TextComponentString(line)));
+            }
+
+            @Override
+            public boolean english() {
+                return english;
+            }
+        };
         if (args.length == 0) ServerCommand.help(out);
         else if (args.length == 1 && args[0].equalsIgnoreCase("all")) ServerCommand.all(out);
         else ServerCommand.pick(out, args[0], args.length >= 2 ? args[1] : null);

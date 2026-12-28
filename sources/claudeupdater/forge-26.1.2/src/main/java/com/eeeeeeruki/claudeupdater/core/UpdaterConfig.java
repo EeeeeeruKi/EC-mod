@@ -36,7 +36,7 @@ public class UpdaterConfig {
             try (Reader r = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
                 cfg = GSON.fromJson(r, UpdaterConfig.class);
             } catch (Exception e) {
-                Log.warn("設定ファイルを読めなかったため初期値を使います: " + e);
+                Log.warn(Lang.t("設定ファイルを読めなかったため初期値を使います: ", "Could not read the config file, using the defaults: ") + e);
             }
         }
         if (cfg == null) cfg = new UpdaterConfig();
@@ -58,7 +58,7 @@ public class UpdaterConfig {
                 GSON.toJson(this, w);
             }
         } catch (Exception e) {
-            Log.warn("設定ファイルを保存できませんでした: " + e);
+            Log.warn(Lang.t("設定ファイルを保存できませんでした: ", "Could not save the config file: ") + e);
         }
     }
 

@@ -1,5 +1,5 @@
 {
-  "mod_version": "1.10.1",
+  "mod_version": "26.12.28",
   "common_props": {
     "mod_id": "claudeupdater",
     "mod_name": "Claude MOD Updater",
@@ -309,6 +309,35 @@
         [
           "(\\bminecraft|\\bmc|Minecraft\\.getInstance\\(\\)|this\\.minecraft)\\.screen\\b(?!\\()",
           "\\1.gui.screen()"
+        ]
+      ]
+    },
+    {
+      "if": "MC>=260400",
+      "java": [
+        [
+          "public void extractRenderState\\(GuiGraphicsExtractor (\\w+), int (\\w+), int (\\w+), float (\\w+)\\) \\{",
+          "public void extractRenderState(GuiGraphicsExtractor \\1) {\n        int \\2 = \\1.mouseX(), \\3 = \\1.mouseY();\n        float \\4 = \\1.partialTicks();"
+        ],
+        [
+          "protected void (extractContents|extractWidgetRenderState)\\(GuiGraphicsExtractor (\\w+), int (\\w+), int (\\w+), float (\\w+)\\) \\{",
+          "protected void \\1(GuiGraphicsExtractor \\2) {\n        int \\3 = \\2.mouseX(), \\4 = \\2.mouseY();\n        float \\5 = \\2.partialTicks();"
+        ],
+        [
+          "\\bsuper\\.(extractRenderState|extractWidgetRenderState|extractContents)\\((\\w+), \\w+, \\w+, \\w+\\)",
+          "super.\\1(\\2)"
+        ],
+        [
+          "\\bextractBackground\\((\\w+), \\w+, \\w+, \\w+\\)",
+          "extractBackground(\\1)"
+        ],
+        [
+          "\\b(\\w+)\\.visible\\b(?!\\s*=[^=])",
+          "\\1.isVisible()"
+        ],
+        [
+          "net\\.minecraft\\.client\\.renderer\\.RenderPipelines\\.GUI_TEXTURED",
+          "net.minecraft.client.gui.GuiPipeline.TEXTURED"
         ]
       ]
     },
@@ -1244,6 +1273,54 @@
         "loader_version": "0.20.1",
         "loom_version": "1.19.7",
         "fabric_version": "0.168.0+26.3",
+        "compile_only": "com.terraformersmc:modmenu:21.0.2"
+      },
+      "vars": {
+        "MIXIN_JAVA": 25
+      }
+    },
+    {
+      "id": "fabric-26.4",
+      "loader": "fabric",
+      "mc": "26.4",
+      "java": 25,
+      "run_java": 25,
+      "gradle": "9.8.2",
+      "flags": {
+        "MODMENU": true,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx2G",
+        "loader_version": "0.20.1",
+        "loom_version": "1.19.7",
+        "fabric_version": "0.169.4+26.4",
+        "compile_only": "com.terraformersmc:modmenu:21.0.2"
+      },
+      "vars": {
+        "MIXIN_JAVA": 25
+      }
+    },
+    {
+      "id": "fabric-26.4.1",
+      "loader": "fabric",
+      "mc": "26.4.1",
+      "java": 25,
+      "run_java": 25,
+      "gradle": "9.8.2",
+      "flags": {
+        "MODMENU": true,
+        "DOWNGRADE": false,
+        "REFMAP": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx2G",
+        "loader_version": "0.20.1",
+        "loom_version": "1.19.7",
+        "fabric_version": "0.170.1+26.4.1",
         "compile_only": "com.terraformersmc:modmenu:21.0.2"
       },
       "vars": {

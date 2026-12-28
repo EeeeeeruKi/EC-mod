@@ -65,7 +65,7 @@ public final class Http {
             if (status == 301 || status == 302 || status == 303 || status == 307 || status == 308) {
                 String next = c.getHeaderField("Location");
                 c.disconnect();
-                if (next == null) throw new IOException("HTTP " + status + "（転送先がありません）");
+                if (next == null) throw new IOException("HTTP " + status + Lang.t("（転送先がありません）", " (redirect without a target)"));
                 current = new URL(new URL(current), next).toString();
                 continue;
             }
@@ -73,7 +73,7 @@ public final class Http {
             if (in == null) in = new java.io.ByteArrayInputStream(new byte[0]);
             return new Response(status, in, c);
         }
-        throw new IOException("転送が多すぎます: " + url);
+        throw new IOException(Lang.t("転送が多すぎます: ", "Too many redirects: ") + url);
     }
 
     /** GET and read the whole body as UTF-8 text. */
