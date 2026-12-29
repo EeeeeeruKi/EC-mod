@@ -2730,6 +2730,26 @@
       "summary": "ひじき豆とひじブロックを追加するMOD。v1.0.2 から「弱いよ」と「弱いよブロック」、v1.0.5 から「iri」と「iriブロック」、v1.1.0 から「ひじウィザー」も入っています。",
       "versions": [
         {
+          "version": "26.12.29.2",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/hijiki/1.21.1-neoforge/hijiki-neoforge-1.21.1-26.12.29.2.jar",
+          "fileName": "hijiki-neoforge-1.21.1-26.12.29.2.jar",
+          "sha256": "77eeff21a3f65503ed840481fcffed27f3a7412ada708cfd04a78e0b306a855f",
+          "changelog": "v26.12.29.2 で、config/hijiki-common.toml を追加しました。出さないエンティティとタグを書けます。生き物（Mob）だけにすることもできます。何も書かなければ、これまでどおりすべてのエンティティが出ます。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29.2",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/hijiki/1.20.1-forge/hijiki-forge-1.20.1-26.12.29.2.jar",
+          "fileName": "hijiki-forge-1.20.1-26.12.29.2.jar",
+          "sha256": "f99145e4fcb48a453a1912913bfa3b0fb6b55efd341e509390a5efcfeaf67454",
+          "changelog": "v26.12.29.2 で、config/hijiki-common.toml を追加しました。出さないエンティティとタグを書けます。生き物（Mob）だけにすることもできます。何も書かなければ、これまでどおりすべてのエンティティが出ます。",
+          "released": "2026-12-29"
+        },
+        {
           "version": "1.1.2-neoforge",
           "mc": "1.21.1",
           "loader": "neoforge",
