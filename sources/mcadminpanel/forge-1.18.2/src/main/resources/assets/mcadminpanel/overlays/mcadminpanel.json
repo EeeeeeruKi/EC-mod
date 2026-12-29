@@ -1,0 +1,29 @@
+{
+  "modid": "mcadminpanel",
+  "name": {"en_us": "mcAdminPanel", "ja_jp": "mcAdminPanel（この管理パネル）"},
+  "categories": [
+    {"id": "permission", "name": {"en_us": "Permissions", "ja_jp": "権限"}},
+    {"id": "behavior", "name": {"en_us": "Behavior", "ja_jp": "動作"}},
+    {"id": "personal", "name": {"en_us": "Personal (this PC only)", "ja_jp": "個人設定（このPCのみ）"}}
+  ],
+  "entries": {
+    "requiredPermissionLevel": {"category": "permission", "order": 1, "recommended": "2"},
+    "sensitivePermissionLevel": {"category": "permission", "order": 2, "recommended": "3"},
+    "allowServerConfigEdit": {"category": "permission", "order": 3},
+    "allowModFileEdit": {"category": "permission", "order": 4},
+    "notifyOps": {"category": "behavior", "order": 1, "recommended": "true"},
+    "refreshIntervalTicks": {"category": "behavior", "order": 2, "recommended": "20"},
+    "confirmDangerous": {"category": "personal", "order": 1, "recommended": "true"},
+    "quickBar": {"category": "personal", "order": 2},
+    "favorites": {"category": "personal", "order": 3},
+    "customSlots.slot1": {"category": "personal", "order": 11, "label": {"en_us": "Custom slot 1", "ja_jp": "カスタム枠 1"}},
+    "customSlots.slot2": {"category": "personal", "order": 12, "label": {"en_us": "Custom slot 2", "ja_jp": "カスタム枠 2"}},
+    "customSlots.slot3": {"category": "personal", "order": 13, "label": {"en_us": "Custom slot 3", "ja_jp": "カスタム枠 3"}},
+    "customSlots.slot4": {"category": "personal", "order": 14, "label": {"en_us": "Custom slot 4", "ja_jp": "カスタム枠 4"}},
+    "customSlots.slot5": {"category": "personal", "order": 15, "label": {"en_us": "Custom slot 5", "ja_jp": "カスタム枠 5"}},
+    "customSlots.slot6": {"category": "personal", "order": 16, "label": {"en_us": "Custom slot 6", "ja_jp": "カスタム枠 6"}},
+    "customSlots.slot7": {"category": "personal", "order": 17, "label": {"en_us": "Custom slot 7", "ja_jp": "カスタム枠 7"}},
+    "customSlots.slot8": {"category": "personal", "order": 18, "label": {"en_us": "Custom slot 8", "ja_jp": "カスタム枠 8"}},
+    "customSlots.slot9": {"category": "personal", "order": 19, "label": {"en_us": "Custom slot 9", "ja_jp": "カスタム枠 9"}}
+  }
+}

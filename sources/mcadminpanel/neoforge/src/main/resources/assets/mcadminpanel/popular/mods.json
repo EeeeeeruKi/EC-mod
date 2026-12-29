@@ -1,0 +1,5012 @@
+{
+ "_comment": "Top 100 Modrinth mods (NeoForge 1.21.1, by downloads, as of 2026-11). Add your own files in config/mcadminpanel/popular/*.json with the same format; entries with the same id replace these.",
+ "mods": [
+  {
+   "id": "sodium",
+   "rank": 1,
+   "slug": "sodium",
+   "name": {
+    "ja_jp": "Sodium",
+    "en_us": "Sodium"
+   },
+   "summary": {
+    "ja_jp": "描画を大幅に軽くする最適化MODです。",
+    "en_us": "Rendering optimization mod."
+   },
+   "side": "client",
+   "files": [
+    {
+     "paths": [
+      "sodium-options.json"
+     ],
+     "format": "json",
+     "restart": true
+    }
+   ],
+   "categories": [
+    {
+     "id": "performance",
+     "name": {
+      "ja_jp": "パフォーマンス",
+      "en_us": "Performance"
+     }
+    },
+    {
+     "id": "quality",
+     "name": {
+      "ja_jp": "画質",
+      "en_us": "Quality"
+     }
+    },
+    {
+     "id": "advanced",
+     "name": {
+      "ja_jp": "上級者向け",
+      "en_us": "Advanced"
+     }
+    }
+   ],
+   "entries": {
+    "performance.chunk_builder_threads": {
+     "category": "performance",
+     "order": 1,
+     "label": {
+      "ja_jp": "チャンク生成のスレッド数",
+      "en_us": "Chunk builder threads"
+     },
+     "description": {
+      "ja_jp": "チャンクの描画データを作るスレッドの数です。0にすると自動で決まります。",
+      "en_us": "Threads used to build chunk meshes. 0 = automatic."
+     },
+     "min": "0",
+     "max": "64",
+     "recommended": "0"
+    },
+    "performance.chunk_build_defer_mode": {
+     "category": "performance",
+     "order": 2,
+     "label": {
+      "ja_jp": "チャンク更新の遅延",
+      "en_us": "Chunk update deferral"
+     },
+     "description": {
+      "ja_jp": "ブロックの変化を画面に反映するタイミングです。ALWAYS が一番軽く、ZERO_FRAMES は反映が速い代わりに重くなります。",
+      "en_us": "When block changes are shown. ALWAYS is fastest, ZERO_FRAMES is most responsive."
+     },
+     "options": [
+      "ALWAYS",
+      "ONE_FRAME",
+      "ZERO_FRAMES"
+     ],
+     "recommended": "ALWAYS"
+    },
+    "performance.animate_only_visible_textures": {
+     "category": "performance",
+     "order": 3,
+     "label": {
+      "ja_jp": "見えているテクスチャだけ動かす",
+      "en_us": "Animate only visible textures"
+     },
+     "description": {
+      "ja_jp": "画面に映っているブロックだけテクスチャのアニメーションを更新します。",
+      "en_us": "画面に映っているブロックだけテクスチャのアニメーションを更新します。"
+     },
+     "recommended": "true"
+    },
+    "performance.use_entity_culling": {
+     "category": "performance",
+     "order": 4,
+     "label": {
+      "ja_jp": "見えないエンティティを描画しない",
+      "en_us": "Entity culling"
+     },
+     "description": {
+      "ja_jp": "壁の向こうなど、見えないエンティティを描画しません。",
+      "en_us": "壁の向こうなど、見えないエンティティを描画しません。"
+     },
+     "recommended": "true"
+    },
+    "performance.use_fog_occlusion": {
+     "category": "performance",
+     "order": 5,
+     "label": {
+      "ja_jp": "霧の向こうを描画しない",
+      "en_us": "Fog occlusion"
+     },
+     "description": {
+      "ja_jp": "霧で完全に隠れているチャンクを描画しません。",
+      "en_us": "霧で完全に隠れているチャンクを描画しません。"
+     },
+     "recommended": "true"
+    },
+    "performance.use_block_face_culling": {
+     "category": "performance",
+     "order": 6,
+     "label": {
+      "ja_jp": "見えないブロック面を描画しない",
+      "en_us": "Block face culling"
+     },
+     "description": {
+      "ja_jp": "カメラから見えない向きのブロック面を描画しません。",
+      "en_us": "カメラから見えない向きのブロック面を描画しません。"
+     },
+     "recommended": "true"
+    },
+    "performance.use_no_error_g_l_context": {
+     "category": "performance",
+     "order": 7,
+     "label": {
+      "ja_jp": "OpenGLのエラーチェックを省く",
+      "en_us": "No-error OpenGL context"
+     },
+     "description": {
+      "ja_jp": "少し軽くなります。描画の不具合を調べるときはオフにしてください。",
+      "en_us": "Slightly faster. Turn off when debugging rendering issues."
+     },
+     "recommended": "true"
+    },
+    "performance.quad_splitting_mode": {
+     "category": "performance",
+     "order": 8,
+     "label": {
+      "ja_jp": "半透明面の分割",
+      "en_us": "Translucent quad splitting"
+     },
+     "description": {
+      "ja_jp": "重なった半透明ブロックを正しく描くための処理です。OFF は軽く、UNLIMITED は一番正確です。",
+      "en_us": "Splits translucent faces so they sort correctly."
+     },
+     "options": [
+      "OFF",
+      "SAFE",
+      "UNLIMITED"
+     ],
+     "recommended": "SAFE"
+    },
+    "quality.weather_quality": {
+     "category": "quality",
+     "order": 1,
+     "label": {
+      "ja_jp": "天気の画質",
+      "en_us": "Weather quality"
+     },
+     "description": {
+      "ja_jp": "DEFAULT はグラフィック設定に合わせます。",
+      "en_us": "DEFAULT follows the graphics setting."
+     },
+     "options": [
+      "DEFAULT",
+      "FANCY",
+      "FAST"
+     ]
+    },
+    "quality.leaves_quality": {
+     "category": "quality",
+     "order": 2,
+     "label": {
+      "ja_jp": "葉の画質",
+      "en_us": "Leaves quality"
+     },
+     "description": {
+      "ja_jp": "DEFAULT はグラフィック設定に合わせます。FAST にすると葉が不透明になって軽くなります。",
+      "en_us": "DEFAULT follows the graphics setting."
+     },
+     "options": [
+      "DEFAULT",
+      "FANCY",
+      "FAST"
+     ]
+    },
+    "quality.enable_vignette": {
+     "category": "quality",
+     "order": 3,
+     "label": {
+      "ja_jp": "画面の端を暗くする",
+      "en_us": "Vignette"
+     },
+     "description": {
+      "ja_jp": "画面の四隅を少し暗くする効果です。",
+      "en_us": "画面の四隅を少し暗くする効果です。"
+     }
+    },
+    "quality.use_closest_point_entity_sort": {
+     "category": "quality",
+     "order": 4,
+     "label": {
+      "ja_jp": "エンティティの並べ替えを近い点で行う",
+      "en_us": "Closest-point entity sorting"
+     },
+     "description": {
+      "ja_jp": "半透明のエンティティを描く順番の決め方です。",
+      "en_us": "半透明のエンティティを描く順番の決め方です。"
+     }
+    },
+    "advanced.use_advanced_staging_buffers": {
+     "category": "advanced",
+     "order": 1,
+     "label": {
+      "ja_jp": "高度なステージングバッファ",
+      "en_us": "Advanced staging buffers"
+     },
+     "description": {
+      "ja_jp": "GPUへのデータ転送を速くします。描画がおかしいときはオフにしてください。",
+      "en_us": "GPUへのデータ転送を速くします。描画がおかしいときはオフにしてください。"
+     },
+     "recommended": "true"
+    },
+    "advanced.cpu_render_ahead_limit": {
+     "category": "advanced",
+     "order": 2,
+     "label": {
+      "ja_jp": "CPUの先行フレーム数",
+      "en_us": "CPU render-ahead limit"
+     },
+     "description": {
+      "ja_jp": "CPUが先に準備しておくフレーム数です。小さくすると操作の遅れが減り、大きくするとFPSが安定します。",
+      "en_us": "Frames the CPU may prepare ahead of the GPU."
+     },
+     "min": "0",
+     "max": "9",
+     "recommended": "3"
+    },
+    "advanced.enable_memory_tracing": {
+     "category": "advanced",
+     "order": 3,
+     "label": {
+      "ja_jp": "メモリ使用量の記録",
+      "en_us": "Memory tracing"
+     },
+     "description": {
+      "ja_jp": "デバッグ用です。普段はオフのままにしてください。",
+      "en_us": "For debugging."
+     },
+     "recommended": "false"
+    },
+    "debug.terrain_sorting_enabled": {
+     "category": "advanced",
+     "order": 4,
+     "label": {
+      "ja_jp": "半透明の地形を並べ替える",
+      "en_us": "Terrain translucency sorting"
+     },
+     "description": {
+      "ja_jp": "デバッグ用です。オフにすると水などの重なりが正しく描かれなくなります。",
+      "en_us": "For debugging."
+     },
+     "recommended": "true"
+    },
+    "notifications.has_cleared_donation_button": {
+     "hidden": true
+    },
+    "notifications.has_seen_donation_prompt": {
+     "hidden": true
+    }
+   },
+   "note": {
+    "ja_jp": "Sodium のビデオ設定画面で設定を変えると、ここで変えた値が上書きされることがあります。",
+    "en_us": "Changing settings in Sodium's own video settings screen may overwrite values set here."
+   }
+  },
+  {
+   "id": "iris",
+   "rank": 2,
+   "slug": "iris",
+   "name": {
+    "ja_jp": "Iris Shaders",
+    "en_us": "Iris Shaders"
+   },
+   "summary": {
+    "ja_jp": "シェーダーパックを読み込むMODです。",
+    "en_us": "Loads shader packs."
+   },
+   "side": "client",
+   "files": [
+    {
+     "paths": [
+      "iris.properties"
+     ],
+     "format": "properties",
+     "restart": true
+    }
+   ],
+   "categories": [
+    {
+     "id": "shaders",
+     "name": {
+      "ja_jp": "シェーダー",
+      "en_us": "Shaders"
+     }
+    },
+    {
+     "id": "general",
+     "name": {
+      "ja_jp": "全般",
+      "en_us": "General"
+     }
+    }
+   ],
+   "entries": {
+    "enableShaders": {
+     "category": "shaders",
+     "order": 1,
+     "label": {
+      "ja_jp": "シェーダーを有効にする",
+      "en_us": "Enable shaders"
+     },
+     "default": "true"
+    },
+    "shaderPack": {
+     "category": "shaders",
+     "order": 2,
+     "label": {
+      "ja_jp": "使うシェーダーパック",
+      "en_us": "Shader pack"
+     },
+     "description": {
+      "ja_jp": "shaderpacks フォルダの中のファイル名（またはフォルダ名）を入力します。",
+      "en_us": "File or folder name inside the shaderpacks folder."
+     },
+     "default": ""
+    },
+    "maxShadowRenderDistance": {
+     "category": "shaders",
+     "order": 3,
+     "label": {
+      "ja_jp": "影の描画距離（チャンク）",
+      "en_us": "Max shadow render distance"
+     },
+     "description": {
+      "ja_jp": "影を描く最大の距離です。小さくすると軽くなります。",
+      "en_us": "Smaller is faster."
+     },
+     "default": "32",
+     "min": "0",
+     "max": "64"
+    },
+    "colorSpace": {
+     "category": "shaders",
+     "order": 4,
+     "label": {
+      "ja_jp": "色空間",
+      "en_us": "Color space"
+     },
+     "description": {
+      "ja_jp": "モニターが対応していない場合は SRGB のままにしてください。",
+      "en_us": "Keep SRGB unless your monitor supports wide gamut."
+     },
+     "default": "SRGB",
+     "options": [
+      "SRGB",
+      "DCI_P3",
+      "DISPLAY_P3",
+      "REC2020"
+     ]
+    },
+    "disableUpdateMessage": {
+     "category": "general",
+     "order": 1,
+     "label": {
+      "ja_jp": "更新のお知らせを表示しない",
+      "en_us": "Disable update message"
+     },
+     "default": "false"
+    },
+    "allowUnknownShaders": {
+     "category": "general",
+     "order": 2,
+     "label": {
+      "ja_jp": "対応外のシェーダーも読み込む",
+      "en_us": "Allow unknown shaders"
+     },
+     "description": {
+      "ja_jp": "動作確認されていないシェーダーも読み込みます。不具合が出ることがあります。",
+      "en_us": "動作確認されていないシェーダーも読み込みます。不具合が出ることがあります。"
+     },
+     "default": "false"
+    },
+    "enableDebugOptions": {
+     "category": "general",
+     "order": 3,
+     "label": {
+      "ja_jp": "デバッグ機能を有効にする",
+      "en_us": "Enable debug options"
+     },
+     "description": {
+      "ja_jp": "シェーダー開発者向けの機能です。",
+      "en_us": "For shader developers."
+     },
+     "default": "false"
+    }
+   }
+  },
+  {
+   "id": "entityculling",
+   "rank": 3,
+   "slug": "entityculling",
+   "name": {
+    "ja_jp": "Entity Culling",
+    "en_us": "Entity Culling"
+   },
+   "summary": {
+    "ja_jp": "見えないエンティティやブロックエンティティを描画しないようにする最適化MODです。",
+    "en_us": "Skips rendering entities you can't see."
+   },
+   "side": "client",
+   "files": [
+    {
+     "paths": [
+      "entityculling.json"
+     ],
+     "format": "json",
+     "restart": true
+    }
+   ],
+   "categories": [
+    {
+     "id": "culling",
+     "name": {
+      "ja_jp": "カリング（描画の省略）",
+      "en_us": "Culling"
+     }
+    },
+    {
+     "id": "tick",
+     "name": {
+      "ja_jp": "処理の間引き",
+      "en_us": "Tick culling"
+     }
+    },
+    {
+     "id": "misc",
+     "name": {
+      "ja_jp": "その他",
+      "en_us": "Misc"
+     }
+    }
+   ],
+   "entries": {
+    "skipEntityCulling": {
+     "category": "culling",
+     "order": 1,
+     "label": {
+      "ja_jp": "エンティティのカリングをしない",
+      "en_us": "Disable entity culling"
+     },
+     "description": {
+      "ja_jp": "オンにすると、エンティティは常に描画されます。",
+      "en_us": "オンにすると、エンティティは常に描画されます。"
+     }
+    },
+    "skipBlockEntityCulling": {
+     "category": "culling",
+     "order": 2,
+     "label": {
+      "ja_jp": "ブロックエンティティのカリングをしない",
+      "en_us": "Disable block entity culling"
+     },
+     "description": {
+      "ja_jp": "オンにすると、チェストなどは常に描画されます。",
+      "en_us": "オンにすると、チェストなどは常に描画されます。"
+     }
+    },
+    "blockEntityFrustumCulling": {
+     "category": "culling",
+     "order": 3,
+     "label": {
+      "ja_jp": "画面外のブロックエンティティを描画しない",
+      "en_us": "Block entity frustum culling"
+     },
+     "recommended": "true"
+    },
+    "tracingDistance": {
+     "category": "culling",
+     "order": 4,
+     "label": {
+      "ja_jp": "判定する距離（ブロック）",
+      "en_us": "Tracing distance"
+     },
+     "description": {
+      "ja_jp": "この距離より遠いものは常に描画されます。",
+      "en_us": "Things further away are always rendered."
+     },
+     "recommended": "128"
+    },
+    "sleepDelay": {
+     "category": "culling",
+     "order": 5,
+     "label": {
+      "ja_jp": "判定の間隔（ミリ秒）",
+      "en_us": "Sleep delay"
+     },
+     "description": {
+      "ja_jp": "見えるかどうかを調べ直す間隔です。小さくすると正確になりますが重くなります。",
+      "en_us": "見えるかどうかを調べ直す間隔です。小さくすると正確になりますが重くなります。"
+     },
+     "recommended": "10"
+    },
+    "hitboxLimit": {
+     "category": "culling",
+     "order": 6,
+     "label": {
+      "ja_jp": "判定する大きさの上限",
+      "en_us": "Hitbox limit"
+     },
+     "description": {
+      "ja_jp": "これより大きいエンティティは常に描画されます。",
+      "en_us": "これより大きいエンティティは常に描画されます。"
+     }
+    },
+    "renderNametagsThroughWalls": {
+     "category": "culling",
+     "order": 7,
+     "label": {
+      "ja_jp": "壁越しの名札を表示",
+      "en_us": "Render nametags through walls"
+     }
+    },
+    "solidLeaves": {
+     "category": "culling",
+     "order": 8,
+     "label": {
+      "ja_jp": "葉を不透明として扱う",
+      "en_us": "Treat leaves as solid"
+     },
+     "description": {
+      "ja_jp": "葉の向こうにあるものも描画しなくなります。",
+      "en_us": "葉の向こうにあるものも描画しなくなります。"
+     }
+    },
+    "tickCulling": {
+     "category": "tick",
+     "order": 1,
+     "label": {
+      "ja_jp": "見えないエンティティの動作を間引く",
+      "en_us": "Tick culling"
+     },
+     "description": {
+      "ja_jp": "見えないエンティティのアニメーションなどの処理を省きます（クライアント側だけです）。",
+      "en_us": "Skips client-side ticking of hidden entities."
+     },
+     "recommended": "true"
+    },
+    "disableF3": {
+     "category": "misc",
+     "order": 1,
+     "label": {
+      "ja_jp": "F3画面に情報を出さない",
+      "en_us": "Hide from F3 screen"
+     }
+    },
+    "debugMode": {
+     "category": "misc",
+     "order": 2,
+     "label": {
+      "ja_jp": "デバッグ表示",
+      "en_us": "Debug mode"
+     },
+     "recommended": "false"
+    },
+    "configVersion": {
+     "hidden": true
+    }
+   }
+  },
+  {
+   "id": "cloth_config",
+   "rank": 4,
+   "slug": "cloth-config",
+   "name": {
+    "ja_jp": "Cloth Config API",
+    "en_us": "Cloth Config API"
+   },
+   "summary": {
+    "ja_jp": "ほかのMODが設定画面を作るためのライブラリです。",
+    "en_us": "Config screen library for other mods."
+   },
+   "side": "client",
+   "library": true
+  },
+  {
+   "id": "ferritecore",
+   "rank": 5,
+   "slug": "ferrite-core",
+   "name": {
+    "ja_jp": "FerriteCore",
+    "en_us": "FerriteCore"
+   },
+   "summary": {
+    "ja_jp": "メモリの使用量を減らす最適化MODです。",
+    "en_us": "Reduces memory usage."
+   },
+   "side": "both",
+   "files": [
+    {
+     "paths": [
+      "ferritecore-mixin.toml"
+     ],
+     "format": "toml",
+     "restart": true
+    }
+   ],
+   "categories": [
+    {
+     "id": "memory",
+     "name": {
+      "ja_jp": "メモリ節約（通常はすべてオン）",
+      "en_us": "Memory savings (normally all on)"
+     }
+    },
+    {
+     "id": "optin",
+     "name": {
+      "ja_jp": "追加の節約（自己責任）",
+      "en_us": "Opt-in (use at your own risk)"
+     }
+    }
+   ],
+   "entries": {
+    "replaceNeighborLookup": {
+     "category": "memory",
+     "order": 1,
+     "label": {
+      "ja_jp": "ブロック状態の隣接表を置き換える",
+      "en_us": "Replace neighbor lookup"
+     },
+     "recommended": "true"
+    },
+    "replacePropertyMap": {
+     "category": "memory",
+     "order": 2,
+     "label": {
+      "ja_jp": "ブロック状態のプロパティを保存しない",
+      "en_us": "Replace property map"
+     },
+     "description": {
+      "ja_jp": "上の「隣接表を置き換える」がオンのときだけ使えます。",
+      "en_us": "Requires the neighbor lookup option."
+     },
+     "recommended": "true"
+    },
+    "cacheMultipartPredicates": {
+     "category": "memory",
+     "order": 3,
+     "label": {
+      "ja_jp": "マルチパートモデルの条件をキャッシュ",
+      "en_us": "Cache multipart predicates"
+     },
+     "recommended": "true"
+    },
+    "multipartDeduplication": {
+     "category": "memory",
+     "order": 4,
+     "label": {
+      "ja_jp": "マルチパートモデルの重複をまとめる",
+      "en_us": "Multipart deduplication"
+     },
+     "description": {
+      "ja_jp": "上の「条件をキャッシュ」がオンのときだけ使えます。",
+      "en_us": "上の「条件をキャッシュ」がオンのときだけ使えます。"
+     },
+     "recommended": "true"
+    },
+    "modelResourceLocations": {
+     "category": "memory",
+     "order": 5,
+     "label": {
+      "ja_jp": "モデル名の文字列を作り直さない",
+      "en_us": "Model resource locations"
+     },
+     "recommended": "true"
+    },
+    "blockstateCacheDeduplication": {
+     "category": "memory",
+     "order": 6,
+     "label": {
+      "ja_jp": "ブロック状態のキャッシュの重複をまとめる",
+      "en_us": "Blockstate cache deduplication"
+     },
+     "recommended": "true"
+    },
+    "bakedQuadDeduplication": {
+     "category": "memory",
+     "order": 7,
+     "label": {
+      "ja_jp": "モデルの頂点データの重複をまとめる",
+      "en_us": "Baked quad deduplication"
+     },
+     "recommended": "true"
+    },
+    "modelSides": {
+     "category": "memory",
+     "order": 8,
+     "label": {
+      "ja_jp": "単純なモデルに小さいデータを使う",
+      "en_us": "Compact model sides"
+     },
+     "recommended": "true"
+    },
+    "dataComponentPatch": {
+     "category": "memory",
+     "order": 9,
+     "label": {
+      "ja_jp": "空のデータコンポーネントの無駄を省く",
+      "en_us": "Data component patch"
+     },
+     "recommended": "true"
+    },
+    "useSmallThreadingDetector": {
+     "category": "optin",
+     "order": 1,
+     "label": {
+      "ja_jp": "小さいスレッド検出を使う",
+      "en_us": "Small threading detector"
+     },
+     "description": {
+      "ja_jp": "ごくまれに原因の分かりにくいクラッシュが起きることがあります。",
+      "en_us": "Can cause very rare crashes."
+     },
+     "recommended": "false"
+    },
+    "compactFastMap": {
+     "category": "optin",
+     "order": 2,
+     "label": {
+      "ja_jp": "よりコンパクトなブロック状態表現",
+      "en_us": "Compact fast map"
+     },
+     "description": {
+      "ja_jp": "メモリはさらに減りますが、少し遅くなります。",
+      "en_us": "Smaller but slightly slower."
+     },
+     "recommended": "false"
+    },
+    "populateNeighborTable": {
+     "category": "optin",
+     "order": 3,
+     "label": {
+      "ja_jp": "バニラの隣接表も作る",
+      "en_us": "Populate neighbor table"
+     },
+     "description": {
+      "ja_jp": "隣接表を直接使うMODとの互換性のための設定です。少しメモリが増えます。",
+      "en_us": "隣接表を直接使うMODとの互換性のための設定です。少しメモリが増えます。"
+     },
+     "recommended": "false"
+    }
+   }
+  },
+  {
+   "id": "lithium",
+   "rank": 6,
+   "slug": "lithium",
+   "name": {
+    "ja_jp": "Lithium",
+    "en_us": "Lithium"
+   },
+   "summary": {
+    "ja_jp": "ゲームの処理（モブ・ブロック・チャンクなど）を軽くする最適化MODです。",
+    "en_us": "Game logic optimization mod."
+   },
+   "side": "both",
+   "files": [
+    {
+     "paths": [
+      "lithium.properties"
+     ],
+     "format": "properties",
+     "restart": true
+    }
+   ],
+   "categories": [
+    {
+     "id": "rules",
+     "name": {
+      "ja_jp": "最適化の種類（通常はすべてオン）",
+      "en_us": "Optimizations (normally all on)"
+     }
+    }
+   ],
+   "entries": {
+    "mixin.ai": {
+     "category": "rules",
+     "order": 1,
+     "label": {
+      "ja_jp": "モブのAIの最適化",
+      "en_us": "Mob AI"
+     },
+     "description": {
+      "ja_jp": "オフにすると、この種類の最適化をまとめて無効にします。不具合の原因を探すときに使ってください。",
+      "en_us": "Turning this off disables this whole group of optimizations."
+     },
+     "default": "true",
+     "recommended": "true"
+    },
+    "mixin.alloc": {
+     "category": "rules",
+     "order": 2,
+     "label": {
+      "ja_jp": "メモリ確保の削減",
+      "en_us": "Allocation reduction"
+     },
+     "description": {
+      "ja_jp": "オフにすると、この種類の最適化をまとめて無効にします。不具合の原因を探すときに使ってください。",
+      "en_us": "Turning this off disables this whole group of optimizations."
+     },
+     "default": "true",
+     "recommended": "true"
+    },
+    "mixin.block": {
+     "category": "rules",
+     "order": 3,
+     "label": {
+      "ja_jp": "ブロックの処理の最適化",
+      "en_us": "Blocks"
+     },
+     "description": {
+      "ja_jp": "オフにすると、この種類の最適化をまとめて無効にします。不具合の原因を探すときに使ってください。",
+      "en_us": "Turning this off disables this whole group of optimizations."
+     },
+     "default": "true",
+     "recommended": "true"
+    },
+    "mixin.chunk": {
+     "category": "rules",
+     "order": 4,
+     "label": {
+      "ja_jp": "チャンクの処理の最適化",
+      "en_us": "Chunks"
+     },
+     "description": {
+      "ja_jp": "オフにすると、この種類の最適化をまとめて無効にします。不具合の原因を探すときに使ってください。",
+      "en_us": "Turning this off disables this whole group of optimizations."
+     },
+     "default": "true",
+     "recommended": "true"
+    },
+    "mixin.collections": {
+     "category": "rules",
+     "order": 5,
+     "label": {
+      "ja_jp": "データ構造の最適化",
+      "en_us": "Collections"
+     },
+     "description": {
+      "ja_jp": "オフにすると、この種類の最適化をまとめて無効にします。不具合の原因を探すときに使ってください。",
+      "en_us": "Turning this off disables this whole group of optimizations."
+     },
+     "default": "true",
+     "recommended": "true"
+    },
+    "mixin.entity": {
+     "category": "rules",
+     "order": 6,
+     "label": {
+      "ja_jp": "エンティティの処理の最適化",
+      "en_us": "Entities"
+     },
+     "description": {
+      "ja_jp": "オフにすると、この種類の最適化をまとめて無効にします。不具合の原因を探すときに使ってください。",
+      "en_us": "Turning this off disables this whole group of optimizations."
+     },
+     "default": "true",
+     "recommended": "true"
+    },
+    "mixin.gen": {
+     "category": "rules",
+     "order": 7,
+     "label": {
+      "ja_jp": "ワールド生成の最適化",
+      "en_us": "World generation"
+     },
+     "description": {
+      "ja_jp": "オフにすると、この種類の最適化をまとめて無効にします。不具合の原因を探すときに使ってください。",
+      "en_us": "Turning this off disables this whole group of optimizations."
+     },
+     "default": "true",
+     "recommended": "true"
+    },
+    "mixin.math": {
+     "category": "rules",
+     "order": 8,
+     "label": {
+      "ja_jp": "計算の高速化",
+      "en_us": "Math"
+     },
+     "description": {
+      "ja_jp": "オフにすると、この種類の最適化をまとめて無効にします。不具合の原因を探すときに使ってください。",
+      "en_us": "Turning this off disables this whole group of optimizations."
+     },
+     "default": "true",
+     "recommended": "true"
+    },
+    "mixin.shapes": {
+     "category": "rules",
+     "order": 9,
+     "label": {
+      "ja_jp": "当たり判定の形の最適化",
+      "en_us": "Shapes"
+     },
+     "description": {
+      "ja_jp": "オフにすると、この種類の最適化をまとめて無効にします。不具合の原因を探すときに使ってください。",
+      "en_us": "Turning this off disables this whole group of optimizations."
+     },
+     "default": "true",
+     "recommended": "true"
+    },
+    "mixin.world": {
+     "category": "rules",
+     "order": 10,
+     "label": {
+      "ja_jp": "ワールドの処理の最適化",
+      "en_us": "World"
+     },
+     "description": {
+      "ja_jp": "オフにすると、この種類の最適化をまとめて無効にします。不具合の原因を探すときに使ってください。",
+      "en_us": "Turning this off disables this whole group of optimizations."
+     },
+     "default": "true",
+     "recommended": "true"
+    },
+    "mixin.util": {
+     "category": "rules",
+     "order": 11,
+     "label": {
+      "ja_jp": "共通の部品",
+      "en_us": "Shared utilities"
+     },
+     "description": {
+      "ja_jp": "オフにすると、この種類の最適化をまとめて無効にします。不具合の原因を探すときに使ってください。",
+      "en_us": "Turning this off disables this whole group of optimizations."
+     },
+     "default": "true",
+     "recommended": "true"
+    },
+    "mixin.minimal_nonvanilla": {
+     "category": "rules",
+     "order": 12,
+     "label": {
+      "ja_jp": "わずかにバニラと違う最適化",
+      "en_us": "Minimal non-vanilla"
+     },
+     "description": {
+      "ja_jp": "オフにすると、この種類の最適化をまとめて無効にします。不具合の原因を探すときに使ってください。",
+      "en_us": "Turning this off disables this whole group of optimizations."
+     },
+     "default": "true",
+     "recommended": "true"
+    }
+   }
+  },
+  {
+   "id": "immediatelyfast",
+   "rank": 7,
+   "slug": "immediatelyfast",
+   "name": {
+    "ja_jp": "ImmediatelyFast",
+    "en_us": "ImmediatelyFast"
+   },
+   "summary": {
+    "ja_jp": "HUDや文字などの描画をまとめて軽くする最適化MODです。",
+    "en_us": "Speeds up immediate-mode rendering."
+   },
+   "side": "client",
+   "files": [
+    {
+     "paths": [
+      "immediatelyfast.json"
+     ],
+     "format": "json",
+     "restart": true
+    }
+   ],
+   "categories": [
+    {
+     "id": "regular",
+     "name": {
+      "ja_jp": "最適化",
+      "en_us": "Optimizations"
+     }
+    },
+    {
+     "id": "cosmetic",
+     "name": {
+      "ja_jp": "見た目",
+      "en_us": "Cosmetic"
+     }
+    },
+    {
+     "id": "experimental",
+     "name": {
+      "ja_jp": "実験的（表示が崩れることがあります）",
+      "en_us": "Experimental"
+     }
+    }
+   ],
+   "entries": {
+    "font_atlas_resizing": {
+     "category": "regular",
+     "order": 1,
+     "label": {
+      "ja_jp": "フォント画像の作り直しを減らす",
+      "en_us": "Font atlas resizing"
+     },
+     "recommended": "true"
+    },
+    "map_atlas_generation": {
+     "category": "regular",
+     "order": 2,
+     "label": {
+      "ja_jp": "地図をまとめて描画",
+      "en_us": "Map atlas generation"
+     },
+     "recommended": "true"
+    },
+    "hud_batching": {
+     "category": "regular",
+     "order": 3,
+     "label": {
+      "ja_jp": "HUDをまとめて描画",
+      "en_us": "HUD batching"
+     },
+     "recommended": "true"
+    },
+    "fast_text_lookup": {
+     "category": "regular",
+     "order": 4,
+     "label": {
+      "ja_jp": "文字の検索を速くする",
+      "en_us": "Fast text lookup"
+     },
+     "recommended": "true"
+    },
+    "fast_buffer_upload": {
+     "category": "regular",
+     "order": 5,
+     "label": {
+      "ja_jp": "バッファの転送を速くする",
+      "en_us": "Fast buffer upload"
+     },
+     "recommended": "true"
+    },
+    "dont_add_info_into_debug_hud": {
+     "category": "cosmetic",
+     "order": 1,
+     "label": {
+      "ja_jp": "F3画面に情報を出さない",
+      "en_us": "Hide from F3 screen"
+     }
+    },
+    "experimental_disable_error_checking": {
+     "category": "experimental",
+     "order": 1,
+     "label": {
+      "ja_jp": "OpenGLのエラーチェックを省く",
+      "en_us": "Disable error checking"
+     },
+     "recommended": "false"
+    },
+    "experimental_disable_resource_pack_conflict_handling": {
+     "category": "experimental",
+     "order": 2,
+     "label": {
+      "ja_jp": "リソースパックの競合対策をしない",
+      "en_us": "Disable resource pack conflict handling"
+     },
+     "recommended": "false"
+    },
+    "experimental_sign_text_buffering": {
+     "category": "experimental",
+     "order": 3,
+     "label": {
+      "ja_jp": "看板の文字をまとめて描画",
+      "en_us": "Sign text buffering"
+     },
+     "recommended": "false"
+    },
+    "experimental_screen_batching": {
+     "category": "experimental",
+     "order": 4,
+     "label": {
+      "ja_jp": "画面（GUI）をまとめて描画",
+      "en_us": "Screen batching"
+     },
+     "recommended": "false"
+    },
+    "REGULAR_INFO": {
+     "hidden": true
+    },
+    "COSMETIC_INFO": {
+     "hidden": true
+    },
+    "EXPERIMENTAL_INFO": {
+     "hidden": true
+    },
+    "DEBUG_INFO": {
+     "hidden": true
+    },
+    "debug_only_and_not_recommended_disable_universal_batching": {
+     "hidden": true
+    },
+    "debug_only_and_not_recommended_disable_mod_conflict_handling": {
+     "hidden": true
+    },
+    "debug_only_and_not_recommended_disable_hardware_conflict_handling": {
+     "hidden": true
+    },
+    "debug_only_print_additional_error_information": {
+     "hidden": true
+    },
+    "debug_only_use_last_usage_for_batch_ordering": {
+     "hidden": true
+    },
+    "debug_only_detailed_memory_leak_detection": {
+     "hidden": true
+    }
+   }
+  },
+  {
+   "id": "yet_another_config_lib_v3",
+   "rank": 8,
+   "slug": "yacl",
+   "name": {
+    "ja_jp": "YetAnotherConfigLib (YACL)",
+    "en_us": "YetAnotherConfigLib (YACL)"
+   },
+   "summary": {
+    "ja_jp": "ほかのMODが設定画面を作るためのライブラリです。",
+    "en_us": "Config library for other mods."
+   },
+   "side": "both",
+   "library": true
+  },
+  {
+   "id": "xaerominimap",
+   "rank": 9,
+   "slug": "xaeros-minimap",
+   "name": {
+    "ja_jp": "Xaero's Minimap",
+    "en_us": "Xaero's Minimap"
+   },
+   "summary": {
+    "ja_jp": "画面の隅にミニマップを表示するMODです。",
+    "en_us": "Minimap mod."
+   },
+   "side": "client",
+   "files": [
+    {
+     "paths": [
+      "xaero/minimap.txt",
+      "xaero/minimap/config.txt",
+      "xaerominimap.txt"
+     ],
+     "format": "colon",
+     "restart": true
+    }
+   ],
+   "note": {
+    "ja_jp": "Xaero のMODは設定ファイルの形式が公開されていないため、ファイルから読み取れた ON/OFF と数値だけを表示します。くわしい設定は「MODの設定画面」から変更してください。",
+    "en_us": "Xaero's config format is not documented, so only on/off and number values found in the file are shown. Use the mod's own settings screen for everything else."
+   }
+  },
+  {
+   "id": "entity_texture_features",
+   "rank": 10,
+   "slug": "entitytexturefeatures",
+   "name": {
+    "ja_jp": "Entity Texture Features (ETF)",
+    "en_us": "Entity Texture Features (ETF)"
+   },
+   "summary": {
+    "ja_jp": "モブのランダムテクスチャや発光テクスチャに対応させるMODです。",
+    "en_us": "Random and emissive entity textures."
+   },
+   "side": "client",
+   "files": [
+    {
+     "paths": [
+      "entity_texture_features.json"
+     ],
+     "format": "json",
+     "restart": true
+    }
+   ],
+   "categories": [
+    {
+     "id": "textures",
+     "name": {
+      "ja_jp": "テクスチャ",
+      "en_us": "Textures"
+     }
+    },
+    {
+     "id": "emissive",
+     "name": {
+      "ja_jp": "発光",
+      "en_us": "Emissive"
+     }
+    },
+    {
+     "id": "skin",
+     "name": {
+      "ja_jp": "プレイヤースキン",
+      "en_us": "Player skins"
+     }
+    },
+    {
+     "id": "blink",
+     "name": {
+      "ja_jp": "まばたき",
+      "en_us": "Blinking"
+     }
+    },
+    {
+     "id": "misc",
+     "name": {
+      "ja_jp": "その他",
+      "en_us": "Misc"
+     }
+    }
+   ],
+   "entries": {
+    "enableCustomTextures": {
+     "category": "textures",
+     "order": 1,
+     "label": {
+      "ja_jp": "ランダム・カスタムテクスチャ",
+      "en_us": "Custom textures"
+     },
+     "recommended": "true"
+    },
+    "enableCustomBlockEntities": {
+     "category": "textures",
+     "order": 2,
+     "label": {
+      "ja_jp": "ブロックエンティティにも使う",
+      "en_us": "Custom block entities"
+     }
+    },
+    "textureUpdateFrequency_V2": {
+     "category": "textures",
+     "order": 3,
+     "label": {
+      "ja_jp": "テクスチャの更新頻度",
+      "en_us": "Texture update frequency"
+     },
+     "description": {
+      "ja_jp": "条件によって変わるテクスチャを調べ直す頻度です。遅くすると軽くなります。",
+      "en_us": "条件によって変わるテクスチャを調べ直す頻度です。遅くすると軽くなります。"
+     },
+     "options": [
+      "Never",
+      "Slow",
+      "Average",
+      "Fast",
+      "Instant"
+     ]
+    },
+    "enableArmorAndTrims": {
+     "category": "textures",
+     "order": 4,
+     "label": {
+      "ja_jp": "防具と装飾にも使う",
+      "en_us": "Armor and trims"
+     }
+    },
+    "enableEnchantedTextures": {
+     "category": "textures",
+     "order": 5,
+     "label": {
+      "ja_jp": "エンチャント用テクスチャ",
+      "en_us": "Enchanted textures"
+     }
+    },
+    "enableFullBodyWardenTextures": {
+     "category": "textures",
+     "order": 6,
+     "label": {
+      "ja_jp": "ウォーデンの全身テクスチャ",
+      "en_us": "Full-body warden textures"
+     }
+    },
+    "enableEmissiveTextures": {
+     "category": "emissive",
+     "order": 1,
+     "label": {
+      "ja_jp": "発光テクスチャ",
+      "en_us": "Emissive textures"
+     }
+    },
+    "enableEmissiveBlockEntities": {
+     "category": "emissive",
+     "order": 2,
+     "label": {
+      "ja_jp": "ブロックエンティティの発光",
+      "en_us": "Emissive block entities"
+     }
+    },
+    "emissiveRenderMode": {
+     "category": "emissive",
+     "order": 3,
+     "label": {
+      "ja_jp": "発光の明るさ",
+      "en_us": "Emissive render mode"
+     },
+     "description": {
+      "ja_jp": "BRIGHT にすると発光部分がより明るくなります。",
+      "en_us": "BRIGHT にすると発光部分がより明るくなります。"
+     },
+     "options": [
+      "DULL",
+      "BRIGHT"
+     ]
+    },
+    "skinFeaturesEnabled": {
+     "category": "skin",
+     "order": 1,
+     "label": {
+      "ja_jp": "スキンの追加機能",
+      "en_us": "Skin features"
+     }
+    },
+    "enableEnemyTeamPlayersSkinFeatures": {
+     "category": "skin",
+     "order": 2,
+     "label": {
+      "ja_jp": "敵チームのプレイヤーにも使う",
+      "en_us": "Enemy team players"
+     }
+    },
+    "use3DSkinLayerPatch": {
+     "category": "skin",
+     "order": 3,
+     "label": {
+      "ja_jp": "3D Skin Layers との連携",
+      "en_us": "3D Skin Layers patch"
+     }
+    },
+    "enableBlinking": {
+     "category": "blink",
+     "order": 1,
+     "label": {
+      "ja_jp": "まばたき",
+      "en_us": "Blinking"
+     }
+    },
+    "blinkFrequency": {
+     "category": "blink",
+     "order": 2,
+     "label": {
+      "ja_jp": "まばたきの間隔（tick）",
+      "en_us": "Blink frequency"
+     },
+     "min": "1"
+    },
+    "blinkLength": {
+     "category": "blink",
+     "order": 3,
+     "label": {
+      "ja_jp": "まばたきの長さ（tick）",
+      "en_us": "Blink length"
+     },
+     "min": "1"
+    },
+    "hideConfigButton": {
+     "category": "misc",
+     "order": 1,
+     "label": {
+      "ja_jp": "スキン画面の設定ボタンを隠す",
+      "en_us": "Hide config button"
+     }
+    }
+   }
+  },
+  {
+   "id": "architectury",
+   "rank": 11,
+   "slug": "architectury-api",
+   "name": {
+    "ja_jp": "Architectury API",
+    "en_us": "Architectury API"
+   },
+   "summary": {
+    "ja_jp": "複数のMODローダーに対応したMODを作るためのライブラリです。",
+    "en_us": "Multi-loader library."
+   },
+   "side": "both",
+   "library": true
+  },
+  {
+   "id": "sodium_extra",
+   "rank": 12,
+   "slug": "sodium-extra",
+   "name": {
+    "ja_jp": "Sodium Extra",
+    "en_us": "Sodium Extra"
+   },
+   "summary": {
+    "ja_jp": "Sodium に細かい描画設定を追加するMODです。",
+    "en_us": "Extra options for Sodium."
+   },
+   "side": "client",
+   "files": [
+    {
+     "paths": [
+      "sodium-extra-options.json"
+     ],
+     "format": "json",
+     "restart": true
+    }
+   ],
+   "categories": [
+    {
+     "id": "animation",
+     "name": {
+      "ja_jp": "アニメーション",
+      "en_us": "Animations"
+     }
+    },
+    {
+     "id": "particle",
+     "name": {
+      "ja_jp": "パーティクル",
+      "en_us": "Particles"
+     }
+    },
+    {
+     "id": "detail",
+     "name": {
+      "ja_jp": "空と細部",
+      "en_us": "Details"
+     }
+    },
+    {
+     "id": "render",
+     "name": {
+      "ja_jp": "描画",
+      "en_us": "Render"
+     }
+    },
+    {
+     "id": "fog",
+     "name": {
+      "ja_jp": "霧",
+      "en_us": "Fog"
+     }
+    },
+    {
+     "id": "extra",
+     "name": {
+      "ja_jp": "表示・その他",
+      "en_us": "Extras"
+     }
+    }
+   ],
+   "entries": {
+    "animation_settings.animation": {
+     "category": "animation",
+     "order": 1,
+     "label": {
+      "ja_jp": "アニメーション全体",
+      "en_us": "All animations"
+     }
+    },
+    "animation_settings.water": {
+     "category": "animation",
+     "order": 2,
+     "label": {
+      "ja_jp": "水",
+      "en_us": "Water"
+     }
+    },
+    "animation_settings.lava": {
+     "category": "animation",
+     "order": 3,
+     "label": {
+      "ja_jp": "溶岩",
+      "en_us": "Lava"
+     }
+    },
+    "animation_settings.fire": {
+     "category": "animation",
+     "order": 4,
+     "label": {
+      "ja_jp": "火",
+      "en_us": "Fire"
+     }
+    },
+    "animation_settings.portal": {
+     "category": "animation",
+     "order": 5,
+     "label": {
+      "ja_jp": "ポータル",
+      "en_us": "Portal"
+     }
+    },
+    "animation_settings.block_animations": {
+     "category": "animation",
+     "order": 6,
+     "label": {
+      "ja_jp": "ブロックのアニメーション",
+      "en_us": "Block animations"
+     }
+    },
+    "animation_settings.sculk_sensor": {
+     "category": "animation",
+     "order": 7,
+     "label": {
+      "ja_jp": "スカルクセンサー",
+      "en_us": "Sculk sensor"
+     }
+    },
+    "particle_settings.particles": {
+     "category": "particle",
+     "order": 1,
+     "label": {
+      "ja_jp": "パーティクル全体",
+      "en_us": "All particles"
+     }
+    },
+    "particle_settings.rain_splash": {
+     "category": "particle",
+     "order": 2,
+     "label": {
+      "ja_jp": "雨のしぶき",
+      "en_us": "Rain splash"
+     }
+    },
+    "particle_settings.block_break": {
+     "category": "particle",
+     "order": 3,
+     "label": {
+      "ja_jp": "ブロックを壊したとき",
+      "en_us": "Block break"
+     }
+    },
+    "particle_settings.block_breaking": {
+     "category": "particle",
+     "order": 4,
+     "label": {
+      "ja_jp": "ブロックを掘っている間",
+      "en_us": "Block breaking"
+     }
+    },
+    "detail_settings.sky": {
+     "category": "detail",
+     "order": 1,
+     "label": {
+      "ja_jp": "空",
+      "en_us": "Sky"
+     }
+    },
+    "detail_settings.sun": {
+     "category": "detail",
+     "order": 2,
+     "label": {
+      "ja_jp": "太陽",
+      "en_us": "Sun"
+     }
+    },
+    "detail_settings.moon": {
+     "category": "detail",
+     "order": 3,
+     "label": {
+      "ja_jp": "月",
+      "en_us": "Moon"
+     }
+    },
+    "detail_settings.stars": {
+     "category": "detail",
+     "order": 4,
+     "label": {
+      "ja_jp": "星",
+      "en_us": "Stars"
+     }
+    },
+    "detail_settings.rain_snow": {
+     "category": "detail",
+     "order": 5,
+     "label": {
+      "ja_jp": "雨と雪",
+      "en_us": "Rain and snow"
+     }
+    },
+    "detail_settings.biome_colors": {
+     "category": "detail",
+     "order": 6,
+     "label": {
+      "ja_jp": "バイオームの色",
+      "en_us": "Biome colors"
+     }
+    },
+    "detail_settings.sky_colors": {
+     "category": "detail",
+     "order": 7,
+     "label": {
+      "ja_jp": "空の色",
+      "en_us": "Sky colors"
+     }
+    },
+    "render_settings.light_updates": {
+     "category": "render",
+     "order": 1,
+     "label": {
+      "ja_jp": "明るさの更新",
+      "en_us": "Light updates"
+     },
+     "description": {
+      "ja_jp": "オフにすると明るさが更新されなくなります。普段はオンにしてください。",
+      "en_us": "オフにすると明るさが更新されなくなります。普段はオンにしてください。"
+     },
+     "recommended": "true"
+    },
+    "render_settings.item_frame": {
+     "category": "render",
+     "order": 2,
+     "label": {
+      "ja_jp": "額縁",
+      "en_us": "Item frames"
+     }
+    },
+    "render_settings.armor_stand": {
+     "category": "render",
+     "order": 3,
+     "label": {
+      "ja_jp": "防具立て",
+      "en_us": "Armor stands"
+     }
+    },
+    "render_settings.painting": {
+     "category": "render",
+     "order": 4,
+     "label": {
+      "ja_jp": "絵画",
+      "en_us": "Paintings"
+     }
+    },
+    "render_settings.piston": {
+     "category": "render",
+     "order": 5,
+     "label": {
+      "ja_jp": "ピストンの動き",
+      "en_us": "Pistons"
+     }
+    },
+    "render_settings.beacon_beam": {
+     "category": "render",
+     "order": 6,
+     "label": {
+      "ja_jp": "ビーコンの光",
+      "en_us": "Beacon beam"
+     }
+    },
+    "render_settings.limit_beacon_beam_height": {
+     "category": "render",
+     "order": 7,
+     "label": {
+      "ja_jp": "ビーコンの光の高さを制限",
+      "en_us": "Limit beacon beam height"
+     }
+    },
+    "render_settings.enchanting_table_book": {
+     "category": "render",
+     "order": 8,
+     "label": {
+      "ja_jp": "エンチャント台の本",
+      "en_us": "Enchanting table book"
+     }
+    },
+    "render_settings.item_frame_name_tag": {
+     "category": "render",
+     "order": 9,
+     "label": {
+      "ja_jp": "額縁の名前表示",
+      "en_us": "Item frame name tags"
+     }
+    },
+    "render_settings.player_name_tag": {
+     "category": "render",
+     "order": 10,
+     "label": {
+      "ja_jp": "プレイヤーの名前表示",
+      "en_us": "Player name tags"
+     }
+    },
+    "render_settings.fog_distance": {
+     "category": "fog",
+     "order": 1,
+     "label": {
+      "ja_jp": "霧の距離",
+      "en_us": "Fog distance"
+     },
+     "description": {
+      "ja_jp": "0 で描画距離に合わせます。",
+      "en_us": "0 = render distance."
+     }
+    },
+    "render_settings.fog_start": {
+     "category": "fog",
+     "order": 2,
+     "label": {
+      "ja_jp": "霧の始まり（%）",
+      "en_us": "Fog start (%)"
+     }
+    },
+    "render_settings.fog_settings.advanced": {
+     "category": "fog",
+     "order": 3,
+     "label": {
+      "ja_jp": "霧の詳細設定を使う",
+      "en_us": "Advanced fog"
+     }
+    },
+    "render_settings.fog_settings.atmospheric.distance_chunks": {
+     "category": "fog",
+     "order": 4,
+     "label": {
+      "ja_jp": "霧の距離（チャンク）",
+      "en_us": "Fog distance (chunks)"
+     }
+    },
+    "render_settings.fog_settings.atmospheric.start_percent": {
+     "category": "fog",
+     "order": 5,
+     "label": {
+      "ja_jp": "霧の始まり（%）",
+      "en_us": "Fog start (%)"
+     },
+     "min": "0",
+     "max": "100"
+    },
+    "render_settings.fog_settings.atmospheric.shape_mode": {
+     "category": "fog",
+     "order": 6,
+     "label": {
+      "ja_jp": "霧の形",
+      "en_us": "Fog shape"
+     },
+     "options": [
+      "VANILLA",
+      "CYLINDRICAL",
+      "RADIAL",
+      "PLANAR"
+     ]
+    },
+    "render_settings.fog_settings.multi_dimension_fog_control": {
+     "category": "fog",
+     "order": 7,
+     "label": {
+      "ja_jp": "ディメンションごとに霧を設定",
+      "en_us": "Per-dimension fog"
+     }
+    },
+    "extra_settings.show_fps": {
+     "category": "extra",
+     "order": 1,
+     "label": {
+      "ja_jp": "FPSを表示",
+      "en_us": "Show FPS"
+     }
+    },
+    "extra_settings.show_f_p_s_extended": {
+     "category": "extra",
+     "order": 2,
+     "label": {
+      "ja_jp": "FPSの詳細を表示",
+      "en_us": "Extended FPS"
+     }
+    },
+    "extra_settings.show_coords": {
+     "category": "extra",
+     "order": 3,
+     "label": {
+      "ja_jp": "座標を表示",
+      "en_us": "Show coordinates"
+     }
+    },
+    "extra_settings.overlay_corner": {
+     "category": "extra",
+     "order": 4,
+     "label": {
+      "ja_jp": "表示する位置",
+      "en_us": "Overlay corner"
+     },
+     "options": [
+      "TOP_LEFT",
+      "TOP_RIGHT",
+      "BOTTOM_LEFT",
+      "BOTTOM_RIGHT"
+     ]
+    },
+    "extra_settings.text_contrast": {
+     "category": "extra",
+     "order": 5,
+     "label": {
+      "ja_jp": "文字の見やすさ",
+      "en_us": "Text contrast"
+     },
+     "options": [
+      "NONE",
+      "BACKGROUND",
+      "SHADOW"
+     ]
+    },
+    "extra_settings.cloud_height": {
+     "category": "extra",
+     "order": 6,
+     "label": {
+      "ja_jp": "雲の高さ",
+      "en_us": "Cloud height"
+     }
+    },
+    "extra_settings.instant_sneak": {
+     "category": "extra",
+     "order": 7,
+     "label": {
+      "ja_jp": "すぐにしゃがむ",
+      "en_us": "Instant sneak"
+     }
+    },
+    "extra_settings.prevent_shaders": {
+     "category": "extra",
+     "order": 8,
+     "label": {
+      "ja_jp": "シェーダーを使わない",
+      "en_us": "Prevent shaders"
+     }
+    },
+    "extra_settings.toasts": {
+     "category": "extra",
+     "order": 9,
+     "label": {
+      "ja_jp": "右上の通知（トースト）",
+      "en_us": "Toasts"
+     }
+    },
+    "extra_settings.advancement_toast": {
+     "category": "extra",
+     "order": 10,
+     "label": {
+      "ja_jp": "進捗の通知",
+      "en_us": "Advancement toasts"
+     }
+    },
+    "extra_settings.recipe_toast": {
+     "category": "extra",
+     "order": 11,
+     "label": {
+      "ja_jp": "レシピの通知",
+      "en_us": "Recipe toasts"
+     }
+    },
+    "extra_settings.system_toast": {
+     "category": "extra",
+     "order": 12,
+     "label": {
+      "ja_jp": "システムの通知",
+      "en_us": "System toasts"
+     }
+    },
+    "extra_settings.tutorial_toast": {
+     "category": "extra",
+     "order": 13,
+     "label": {
+      "ja_jp": "チュートリアルの通知",
+      "en_us": "Tutorial toasts"
+     }
+    },
+    "extra_settings.steady_debug_hud": {
+     "category": "extra",
+     "order": 14,
+     "label": {
+      "ja_jp": "F3画面の更新を抑える",
+      "en_us": "Steady debug HUD"
+     }
+    }
+   },
+   "note": {
+    "ja_jp": "Sodium のビデオ設定画面で設定を変えると、ここで変えた値が上書きされることがあります。",
+    "en_us": "Changing settings in Sodium's own video settings screen may overwrite values set here."
+   }
+  },
+  {
+   "id": "xaeroworldmap",
+   "rank": 13,
+   "slug": "xaeros-world-map",
+   "name": {
+    "ja_jp": "Xaero's World Map",
+    "en_us": "Xaero's World Map"
+   },
+   "summary": {
+    "ja_jp": "全体マップ（ワールドマップ）を追加するMODです。",
+    "en_us": "World map mod."
+   },
+   "side": "client",
+   "files": [
+    {
+     "paths": [
+      "xaero/world-map.txt",
+      "xaero/worldmap/config.txt",
+      "xaeroworldmap.txt"
+     ],
+     "format": "colon",
+     "restart": true
+    }
+   ],
+   "note": {
+    "ja_jp": "Xaero のMODは設定ファイルの形式が公開されていないため、ファイルから読み取れた ON/OFF と数値だけを表示します。くわしい設定は「MODの設定画面」から変更してください。",
+    "en_us": "Xaero's config format is not documented, so only on/off and number values found in the file are shown. Use the mod's own settings screen for everything else."
+   }
+  },
+  {
+   "id": "entity_model_features",
+   "rank": 14,
+   "slug": "entity-model-features",
+   "name": {
+    "ja_jp": "Entity Model Features (EMF)",
+    "en_us": "Entity Model Features (EMF)"
+   },
+   "summary": {
+    "ja_jp": "リソースパックでモブのモデルを変えられるようにするMODです。",
+    "en_us": "Custom entity models from resource packs."
+   },
+   "side": "client",
+   "files": [
+    {
+     "paths": [
+      "entity_model_features.json"
+     ],
+     "format": "json",
+     "restart": true
+    }
+   ],
+   "categories": [
+    {
+     "id": "models",
+     "name": {
+      "ja_jp": "モデル",
+      "en_us": "Models"
+     }
+    },
+    {
+     "id": "performance",
+     "name": {
+      "ja_jp": "パフォーマンス",
+      "en_us": "Performance"
+     }
+    },
+    {
+     "id": "debug",
+     "name": {
+      "ja_jp": "デバッグ",
+      "en_us": "Debug"
+     }
+    }
+   ],
+   "entries": {
+    "allowedCEM": {
+     "category": "models",
+     "order": 1,
+     "label": {
+      "ja_jp": "使うカスタムモデル",
+      "en_us": "Allowed custom models"
+     },
+     "description": {
+      "ja_jp": "ALL はすべて、OFF は使いません。",
+      "en_us": "ALL はすべて、OFF は使いません。"
+     },
+     "options": [
+      "OFF",
+      "ALL",
+      "KNOWN_ONLY",
+      "UNKNOWN_ONLY"
+     ]
+    },
+    "onlyClientPlayerModel": {
+     "category": "models",
+     "order": 2,
+     "label": {
+      "ja_jp": "自分のモデルだけ変える",
+      "en_us": "Only my player model"
+     }
+    },
+    "preventFirstPersonHandAnimating": {
+     "category": "models",
+     "order": 3,
+     "label": {
+      "ja_jp": "一人称の手は動かさない",
+      "en_us": "No first-person hand animation"
+     }
+    },
+    "doubleChestAnimFix": {
+     "category": "models",
+     "order": 4,
+     "label": {
+      "ja_jp": "ラージチェストのアニメーションを直す",
+      "en_us": "Double chest animation fix"
+     }
+    },
+    "showReloadErrorToast": {
+     "category": "models",
+     "order": 5,
+     "label": {
+      "ja_jp": "読み込みエラーを通知",
+      "en_us": "Show reload error toast"
+     }
+    },
+    "modelUpdateFrequency": {
+     "category": "performance",
+     "order": 1,
+     "label": {
+      "ja_jp": "モデルの更新頻度",
+      "en_us": "Model update frequency"
+     },
+     "options": [
+      "Never",
+      "Slow",
+      "Average",
+      "Fast",
+      "Instant"
+     ]
+    },
+    "animationLODDistance": {
+     "category": "performance",
+     "order": 2,
+     "label": {
+      "ja_jp": "アニメーションを省略し始める距離",
+      "en_us": "Animation LOD distance"
+     }
+    },
+    "retainDetailOnLowFps": {
+     "category": "performance",
+     "order": 3,
+     "label": {
+      "ja_jp": "FPSが低くても細かさを保つ",
+      "en_us": "Keep detail on low FPS"
+     }
+    },
+    "retainDetailOnLargerMobs": {
+     "category": "performance",
+     "order": 4,
+     "label": {
+      "ja_jp": "大きなモブは細かさを保つ",
+      "en_us": "Keep detail on larger mobs"
+     }
+    },
+    "animationFrameSkipDuringIrisShadowPass": {
+     "category": "performance",
+     "order": 5,
+     "label": {
+      "ja_jp": "影の描画中はアニメーションを省く",
+      "en_us": "Skip animation in shadow pass"
+     }
+    },
+    "renderModeChoice": {
+     "category": "debug",
+     "order": 1,
+     "label": {
+      "ja_jp": "表示モード",
+      "en_us": "Render mode"
+     },
+     "description": {
+      "ja_jp": "NORMAL 以外はモデル作成者向けです。",
+      "en_us": "NORMAL 以外はモデル作成者向けです。"
+     },
+     "options": [
+      "NORMAL",
+      "LINES_AND_TEXTURE",
+      "LINES_AND_TEXTURE_FLASH",
+      "LINES",
+      "NONE"
+     ],
+     "recommended": "NORMAL"
+    },
+    "logModelCreationData": {
+     "category": "debug",
+     "order": 2,
+     "label": {
+      "ja_jp": "モデルの作成情報をログに出す",
+      "en_us": "Log model creation data"
+     }
+    }
+   }
+  },
+  {
+   "id": "veinminer",
+   "rank": 15,
+   "slug": "veinminer",
+   "name": {
+    "ja_jp": "VeinMiner",
+    "en_us": "VeinMiner"
+   },
+   "summary": {
+    "ja_jp": "つながった鉱石や木をまとめて壊せるMODです。",
+    "en_us": "Mine connected ores and trees at once."
+   },
+   "side": "server",
+   "files": [
+    {
+     "paths": [
+      "Veinminer/settings.json"
+     ],
+     "format": "json",
+     "restart": false,
+     "reloadCommand": "veinminer reload"
+    }
+   ],
+   "categories": [
+    {
+     "id": "mining",
+     "name": {
+      "ja_jp": "一括破壊",
+      "en_us": "Vein mining"
+     }
+    },
+    {
+     "id": "cost",
+     "name": {
+      "ja_jp": "コスト",
+      "en_us": "Cost"
+     }
+    },
+    {
+     "id": "client",
+     "name": {
+      "ja_jp": "クライアントMOD",
+      "en_us": "Client mod"
+     }
+    },
+    {
+     "id": "misc",
+     "name": {
+      "ja_jp": "その他",
+      "en_us": "Misc"
+     }
+    }
+   ],
+   "entries": {
+    "maxChain": {
+     "category": "mining",
+     "order": 1,
+     "label": {
+      "ja_jp": "一度に壊せる最大ブロック数",
+      "en_us": "Max blocks per vein"
+     },
+     "min": "1"
+    },
+    "searchRadius": {
+     "category": "mining",
+     "order": 2,
+     "label": {
+      "ja_jp": "つながりを探す範囲",
+      "en_us": "Search radius"
+     },
+     "description": {
+      "ja_jp": "1 だと隣り合ったブロックだけ、2 以上だと少し離れたブロックもつながっているとみなします。",
+      "en_us": "1 だと隣り合ったブロックだけ、2 以上だと少し離れたブロックもつながっているとみなします。"
+     },
+     "min": "1"
+    },
+    "mustSneak": {
+     "category": "mining",
+     "order": 3,
+     "label": {
+      "ja_jp": "しゃがんでいるときだけ使える",
+      "en_us": "Must sneak"
+     }
+    },
+    "needCorrectTool": {
+     "category": "mining",
+     "order": 4,
+     "label": {
+      "ja_jp": "適正ツールが必要",
+      "en_us": "Need correct tool"
+     }
+    },
+    "cooldown": {
+     "category": "mining",
+     "order": 5,
+     "label": {
+      "ja_jp": "クールダウン（tick）",
+      "en_us": "Cooldown (ticks)"
+     },
+     "description": {
+      "ja_jp": "20 tick = 1秒です。",
+      "en_us": "20 ticks = 1 second."
+     },
+     "min": "0"
+    },
+    "delay": {
+     "category": "mining",
+     "order": 6,
+     "label": {
+      "ja_jp": "1ブロックごとの遅延（tick）",
+      "en_us": "Delay per block (ticks)"
+     },
+     "min": "0"
+    },
+    "mergeItemDrops": {
+     "category": "mining",
+     "order": 7,
+     "label": {
+      "ja_jp": "ドロップを1か所にまとめる",
+      "en_us": "Merge item drops"
+     }
+    },
+    "permissionRestricted": {
+     "category": "mining",
+     "order": 8,
+     "label": {
+      "ja_jp": "権限を持つプレイヤーだけ使える",
+      "en_us": "Permission restricted"
+     }
+    },
+    "decreaseDurability": {
+     "category": "cost",
+     "order": 1,
+     "label": {
+      "ja_jp": "ツールの耐久値を減らす",
+      "en_us": "Decrease durability"
+     }
+    },
+    "hungerPerBlock": {
+     "category": "cost",
+     "order": 2,
+     "label": {
+      "ja_jp": "1ブロックごとの空腹",
+      "en_us": "Hunger per block"
+     },
+     "min": "0"
+    },
+    "miningSpeedModifier": {
+     "category": "cost",
+     "order": 3,
+     "label": {
+      "ja_jp": "大きな鉱脈ほど掘るのを遅くする",
+      "en_us": "Mining speed modifier"
+     },
+     "description": {
+      "ja_jp": "0 で影響なし、1 に近いほど大きな鉱脈を掘るのに時間がかかります。",
+      "en_us": "0 = no effect, up to 1."
+     },
+     "min": "0",
+     "max": "1"
+    },
+    "client.allow": {
+     "category": "client",
+     "order": 1,
+     "label": {
+      "ja_jp": "クライアントMODの使用を許可",
+      "en_us": "Allow client mod"
+     }
+    },
+    "client.require": {
+     "category": "client",
+     "order": 2,
+     "label": {
+      "ja_jp": "クライアントMODを必須にする",
+      "en_us": "Require client mod"
+     }
+    },
+    "client.translucentBlockHighlight": {
+     "category": "client",
+     "order": 3,
+     "label": {
+      "ja_jp": "壊す範囲を半透明で表示",
+      "en_us": "Translucent block highlight"
+     }
+    },
+    "client.allBlocks": {
+     "category": "client",
+     "order": 4,
+     "label": {
+      "ja_jp": "すべてのブロックを対象にする",
+      "en_us": "All blocks"
+     }
+    },
+    "autoUpdate": {
+     "category": "misc",
+     "order": 1,
+     "label": {
+      "ja_jp": "自動アップデート",
+      "en_us": "Auto update"
+     }
+    },
+    "debug": {
+     "category": "misc",
+     "order": 2,
+     "label": {
+      "ja_jp": "デバッグログ",
+      "en_us": "Debug log"
+     },
+     "recommended": "false"
+    }
+   }
+  },
+  {
+   "id": "appleskin",
+   "rank": 16,
+   "slug": "appleskin",
+   "name": {
+    "ja_jp": "AppleSkin",
+    "en_us": "AppleSkin"
+   },
+   "summary": {
+    "ja_jp": "食べ物の回復量や隠し満腹度を表示するMODです。",
+    "en_us": "Shows food values and saturation."
+   },
+   "side": "client",
+   "files": [
+    {
+     "paths": [
+      "appleskin-client.toml"
+     ],
+     "format": "toml",
+     "restart": false
+    }
+   ],
+   "categories": [
+    {
+     "id": "tooltip",
+     "name": {
+      "ja_jp": "ツールチップ",
+      "en_us": "Tooltips"
+     }
+    },
+    {
+     "id": "hud",
+     "name": {
+      "ja_jp": "HUD",
+      "en_us": "HUD"
+     }
+    },
+    {
+     "id": "debug",
+     "name": {
+      "ja_jp": "デバッグ",
+      "en_us": "Debug"
+     }
+    }
+   ],
+   "entries": {
+    "client.showFoodValuesInTooltip": {
+     "category": "tooltip",
+     "order": 1,
+     "label": {
+      "ja_jp": "食べ物の回復量をツールチップに表示",
+      "en_us": "Food values in tooltip"
+     }
+    },
+    "client.showFoodValuesInTooltipAlways": {
+     "category": "tooltip",
+     "order": 2,
+     "label": {
+      "ja_jp": "Shift を押さなくても表示",
+      "en_us": "Always show in tooltip"
+     }
+    },
+    "client.showSaturationHudOverlay": {
+     "category": "hud",
+     "order": 1,
+     "label": {
+      "ja_jp": "隠し満腹度をHUDに表示",
+      "en_us": "Saturation overlay"
+     }
+    },
+    "client.showFoodValuesHudOverlay": {
+     "category": "hud",
+     "order": 2,
+     "label": {
+      "ja_jp": "食べたときの回復量をHUDに予告",
+      "en_us": "Food value preview"
+     }
+    },
+    "client.showFoodValuesHudOverlayWhenOffhand": {
+     "category": "hud",
+     "order": 3,
+     "label": {
+      "ja_jp": "オフハンドの食べ物も予告",
+      "en_us": "Preview off-hand food"
+     }
+    },
+    "client.showFoodHealthHudOverlay": {
+     "category": "hud",
+     "order": 4,
+     "label": {
+      "ja_jp": "回復する体力をHUDに予告",
+      "en_us": "Health preview"
+     }
+    },
+    "client.showFoodExhaustionHudUnderlay": {
+     "category": "hud",
+     "order": 5,
+     "label": {
+      "ja_jp": "消耗度をHUDに表示",
+      "en_us": "Exhaustion underlay"
+     }
+    },
+    "client.showVanillaAnimationsOverlay": {
+     "category": "hud",
+     "order": 6,
+     "label": {
+      "ja_jp": "バニラの揺れアニメーションに合わせる",
+      "en_us": "Follow vanilla animations"
+     }
+    },
+    "client.maxHudOverlayFlashAlpha": {
+     "category": "hud",
+     "order": 7,
+     "label": {
+      "ja_jp": "予告表示の点滅の濃さ",
+      "en_us": "Preview flash alpha"
+     },
+     "description": {
+      "ja_jp": "0〜1 で指定します。",
+      "en_us": "0 to 1."
+     }
+    },
+    "client.showFoodStatsInDebugOverlay": {
+     "category": "debug",
+     "order": 1,
+     "label": {
+      "ja_jp": "F3画面に食料の情報を表示",
+      "en_us": "Food stats in F3"
+     }
+    }
+   }
+  },
+  {
+   "id": "notenoughanimations",
+   "rank": 17,
+   "slug": "not-enough-animations",
+   "name": {
+    "ja_jp": "Not Enough Animations",
+    "en_us": "Not Enough Animations"
+   },
+   "summary": {
+    "ja_jp": "三人称視点のプレイヤーにいろいろな動きを追加するMODです。",
+    "en_us": "Adds third-person player animations."
+   },
+   "side": "client",
+   "files": [
+    {
+     "paths": [
+      "notenoughanimations.json"
+     ],
+     "format": "json",
+     "restart": true
+    }
+   ],
+   "categories": [
+    {
+     "id": "general",
+     "name": {
+      "ja_jp": "全般",
+      "en_us": "General"
+     }
+    },
+    {
+     "id": "actions",
+     "name": {
+      "ja_jp": "動作",
+      "en_us": "Actions"
+     }
+    },
+    {
+     "id": "items",
+     "name": {
+      "ja_jp": "アイテム",
+      "en_us": "Items"
+     }
+    },
+    {
+     "id": "fun",
+     "name": {
+      "ja_jp": "おまけ",
+      "en_us": "Extras"
+     }
+    }
+   ],
+   "entries": {
+    "enableAnimationSmoothing": {
+     "category": "general",
+     "order": 1,
+     "label": {
+      "ja_jp": "動きをなめらかにする",
+      "en_us": "Animation smoothing"
+     }
+    },
+    "animationSmoothingSpeed": {
+     "category": "general",
+     "order": 2,
+     "label": {
+      "ja_jp": "なめらかにする速さ",
+      "en_us": "Smoothing speed"
+     }
+    },
+    "disableLegSmoothing": {
+     "category": "general",
+     "order": 3,
+     "label": {
+      "ja_jp": "脚はなめらかにしない",
+      "en_us": "Disable leg smoothing"
+     }
+    },
+    "enableLadderAnimation": {
+     "category": "actions",
+     "order": 1,
+     "label": {
+      "ja_jp": "はしごを登る動き",
+      "en_us": "Ladder animation"
+     }
+    },
+    "enableRotateToLadder": {
+     "category": "actions",
+     "order": 2,
+     "label": {
+      "ja_jp": "はしごの方を向く",
+      "en_us": "Rotate to ladder"
+     }
+    },
+    "enableEatDrinkAnimation": {
+     "category": "actions",
+     "order": 3,
+     "label": {
+      "ja_jp": "食べる・飲む動き",
+      "en_us": "Eat/drink animation"
+     }
+    },
+    "enableRowBoatAnimation": {
+     "category": "actions",
+     "order": 4,
+     "label": {
+      "ja_jp": "ボートをこぐ動き",
+      "en_us": "Row boat animation"
+     }
+    },
+    "enableHorseAnimation": {
+     "category": "actions",
+     "order": 5,
+     "label": {
+      "ja_jp": "馬に乗る動き",
+      "en_us": "Horse animation"
+     }
+    },
+    "enableHorseLegAnimation": {
+     "category": "actions",
+     "order": 6,
+     "label": {
+      "ja_jp": "馬に乗ったときの脚の動き",
+      "en_us": "Horse leg animation"
+     }
+    },
+    "enableCrawlingAnimation": {
+     "category": "actions",
+     "order": 7,
+     "label": {
+      "ja_jp": "はう動き",
+      "en_us": "Crawling animation"
+     }
+    },
+    "tweakElytraAnimation": {
+     "category": "actions",
+     "order": 8,
+     "label": {
+      "ja_jp": "エリトラの動きを調整",
+      "en_us": "Elytra tweak"
+     }
+    },
+    "fallingAnimation": {
+     "category": "actions",
+     "order": 9,
+     "label": {
+      "ja_jp": "落下の動き",
+      "en_us": "Falling animation"
+     }
+    },
+    "freezingAnimation": {
+     "category": "actions",
+     "order": 10,
+     "label": {
+      "ja_jp": "凍える動き",
+      "en_us": "Freezing animation"
+     }
+    },
+    "burningAnimation": {
+     "category": "actions",
+     "order": 11,
+     "label": {
+      "ja_jp": "燃えているときの動き",
+      "en_us": "Burning animation"
+     }
+    },
+    "dontHoldItemsInBed": {
+     "category": "actions",
+     "order": 12,
+     "label": {
+      "ja_jp": "ベッドではアイテムを持たない",
+      "en_us": "No items in bed"
+     }
+    },
+    "freezeArmsInBed": {
+     "category": "actions",
+     "order": 13,
+     "label": {
+      "ja_jp": "ベッドでは腕を動かさない",
+      "en_us": "Freeze arms in bed"
+     }
+    },
+    "enableInWorldMapRendering": {
+     "category": "items",
+     "order": 1,
+     "label": {
+      "ja_jp": "持っている地図を見る動き",
+      "en_us": "Hold maps"
+     }
+    },
+    "enableOffhandHiding": {
+     "category": "items",
+     "order": 2,
+     "label": {
+      "ja_jp": "使っていないオフハンドを隠す",
+      "en_us": "Hide unused off-hand"
+     }
+    },
+    "itemSwapAnimation": {
+     "category": "items",
+     "order": 3,
+     "label": {
+      "ja_jp": "持ち替えの動き",
+      "en_us": "Item swap animation"
+     }
+    },
+    "animateLanterns": {
+     "category": "items",
+     "order": 4,
+     "label": {
+      "ja_jp": "ランタンを揺らす",
+      "en_us": "Swing lanterns"
+     }
+    },
+    "showLastUsedSword": {
+     "category": "items",
+     "order": 5,
+     "label": {
+      "ja_jp": "最後に使った剣を腰に表示",
+      "en_us": "Show last used sword"
+     }
+    },
+    "petAnimation": {
+     "category": "fun",
+     "order": 1,
+     "label": {
+      "ja_jp": "ペットをなでる動き",
+      "en_us": "Pet animation"
+     }
+    },
+    "huggingAnimation": {
+     "category": "fun",
+     "order": 2,
+     "label": {
+      "ja_jp": "抱きしめる動き",
+      "en_us": "Hugging animation"
+     }
+    },
+    "narutoRunning": {
+     "category": "fun",
+     "order": 3,
+     "label": {
+      "ja_jp": "忍者走り",
+      "en_us": "Naruto running"
+     }
+    },
+    "configVersion": {
+     "hidden": true
+    }
+   }
+  },
+  {
+   "id": "reeses_sodium_options",
+   "rank": 18,
+   "slug": "reeses-sodium-options",
+   "name": {
+    "ja_jp": "Reese's Sodium Options",
+    "en_us": "Reese's Sodium Options"
+   },
+   "summary": {
+    "ja_jp": "Sodium のビデオ設定画面を使いやすくするMODです。",
+    "en_us": "Better Sodium video settings screen."
+   },
+   "side": "client",
+   "files": [
+    {
+     "paths": [
+      "reeses_sodium_options.json"
+     ],
+     "format": "json",
+     "restart": true
+    }
+   ],
+   "categories": [
+    {
+     "id": "screen",
+     "name": {
+      "ja_jp": "設定画面",
+      "en_us": "Screen"
+     }
+    },
+    {
+     "id": "search",
+     "name": {
+      "ja_jp": "検索",
+      "en_us": "Search"
+     }
+    }
+   ],
+   "entries": {
+    "enabled": {
+     "category": "screen",
+     "order": 1,
+     "label": {
+      "ja_jp": "この画面を使う",
+      "en_us": "Use this screen"
+     },
+     "description": {
+      "ja_jp": "オフにすると Sodium 標準の設定画面に戻ります。",
+      "en_us": "オフにすると Sodium 標準の設定画面に戻ります。"
+     }
+    },
+    "tabHeaders": {
+     "category": "screen",
+     "order": 2,
+     "label": {
+      "ja_jp": "タブの見出しを表示",
+      "en_us": "Tab headers"
+     }
+    },
+    "tabHeaderIcons": {
+     "category": "screen",
+     "order": 3,
+     "label": {
+      "ja_jp": "タブにアイコンを表示",
+      "en_us": "Tab header icons"
+     }
+    },
+    "tabHeaderVersionLabels": {
+     "category": "screen",
+     "order": 4,
+     "label": {
+      "ja_jp": "タブにバージョンを表示",
+      "en_us": "Tab version labels"
+     }
+    },
+    "collapsibleGroups": {
+     "category": "screen",
+     "order": 5,
+     "label": {
+      "ja_jp": "グループを折りたためるようにする",
+      "en_us": "Collapsible groups"
+     }
+    },
+    "collapseSinglePageGroups": {
+     "category": "screen",
+     "order": 6,
+     "label": {
+      "ja_jp": "1ページだけのグループをまとめる",
+      "en_us": "Collapse single-page groups"
+     }
+    },
+    "colorThemes": {
+     "category": "screen",
+     "order": 7,
+     "label": {
+      "ja_jp": "色のテーマ",
+      "en_us": "Color themes"
+     }
+    },
+    "reducedMotion": {
+     "category": "screen",
+     "order": 8,
+     "label": {
+      "ja_jp": "動きを減らす",
+      "en_us": "Reduced motion"
+     }
+    },
+    "tooltipDelayMs": {
+     "category": "screen",
+     "order": 9,
+     "label": {
+      "ja_jp": "説明が出るまでの時間（ミリ秒）",
+      "en_us": "Tooltip delay (ms)"
+     },
+     "min": "0",
+     "max": "5000"
+    },
+    "reverseCyclingControls": {
+     "category": "screen",
+     "order": 10,
+     "label": {
+      "ja_jp": "切り替えボタンの向きを逆にする",
+      "en_us": "Reverse cycling controls"
+     }
+    },
+    "shiftScrollSliderAdjustments": {
+     "category": "screen",
+     "order": 11,
+     "label": {
+      "ja_jp": "Shift+スクロールでスライダーを動かす",
+      "en_us": "Shift-scroll sliders"
+     }
+    },
+    "searchResultLimit": {
+     "category": "search",
+     "order": 1,
+     "label": {
+      "ja_jp": "検索結果の最大数",
+      "en_us": "Search result limit"
+     },
+     "min": "1",
+     "max": "50"
+    },
+    "hideNonMatchingOptions": {
+     "category": "search",
+     "order": 2,
+     "label": {
+      "ja_jp": "検索に合わない設定を隠す",
+      "en_us": "Hide non-matching options"
+     }
+    }
+   }
+  },
+  {
+   "id": "jei",
+   "rank": 19,
+   "slug": "jei",
+   "name": {
+    "ja_jp": "Just Enough Items (JEI)",
+    "en_us": "Just Enough Items (JEI)"
+   },
+   "summary": {
+    "ja_jp": "アイテムの一覧とレシピを表示するMODです。",
+    "en_us": "Item list and recipe viewer."
+   },
+   "side": "client",
+   "files": [
+    {
+     "paths": [
+      "jei/jei-client.ini",
+      "jei/client/jei-client.ini"
+     ],
+     "format": "ini",
+     "restart": true
+    }
+   ],
+   "entries": {
+    "centerSearch": {
+     "order": 1,
+     "label": {
+      "ja_jp": "検索欄を中央に置く",
+      "en_us": "Center search bar"
+     }
+    },
+    "maxColumns": {
+     "order": 2,
+     "label": {
+      "ja_jp": "アイテム一覧の最大列数",
+      "en_us": "Max columns"
+     }
+    },
+    "recipeGuiHeight": {
+     "order": 3,
+     "label": {
+      "ja_jp": "レシピ画面の最大の高さ",
+      "en_us": "Max recipe GUI height"
+     }
+    },
+    "maxRecipeGuiHeight": {
+     "order": 3,
+     "label": {
+      "ja_jp": "レシピ画面の最大の高さ",
+      "en_us": "Max recipe GUI height"
+     }
+    },
+    "giveMode": {
+     "order": 4,
+     "label": {
+      "ja_jp": "アイテムの出し方（チートモード）",
+      "en_us": "Give mode"
+     }
+    },
+    "cheatToHotbarUsingHotkeysEnabled": {
+     "order": 5,
+     "label": {
+      "ja_jp": "数字キーでホットバーに直接出す",
+      "en_us": "Cheat to hotbar with hotkeys"
+     }
+    },
+    "showHiddenIngredients": {
+     "order": 6,
+     "label": {
+      "ja_jp": "隠されたアイテムも表示",
+      "en_us": "Show hidden ingredients"
+     }
+    },
+    "showTagRecipesEnabled": {
+     "order": 7,
+     "label": {
+      "ja_jp": "タグのレシピを表示",
+      "en_us": "Show tag recipes"
+     }
+    },
+    "addBookmarksToFrontEnabled": {
+     "order": 8,
+     "label": {
+      "ja_jp": "ブックマークを先頭に追加",
+      "en_us": "Add bookmarks to front"
+     }
+    },
+    "dragToRearrangeBookmarksEnabled": {
+     "order": 9,
+     "label": {
+      "ja_jp": "ドラッグでブックマークを並べ替え",
+      "en_us": "Drag to rearrange bookmarks"
+     }
+    },
+    "showCreativeTabNamesEnabled": {
+     "order": 10,
+     "label": {
+      "ja_jp": "クリエイティブタブ名を表示",
+      "en_us": "Show creative tab names"
+     }
+    },
+    "tagContentTooltipEnabled": {
+     "order": 11,
+     "label": {
+      "ja_jp": "タグの中身をツールチップに表示",
+      "en_us": "Tag content tooltip"
+     }
+    },
+    "lookupFluidContentsEnabled": {
+     "order": 12,
+     "label": {
+      "ja_jp": "容器の中の液体も調べる",
+      "en_us": "Look up fluid contents"
+     }
+    },
+    "lookupBlockTagsEnabled": {
+     "order": 13,
+     "label": {
+      "ja_jp": "ブロックタグも調べる",
+      "en_us": "Look up block tags"
+     }
+    },
+    "smoothScrollingEnabled": {
+     "order": 14,
+     "label": {
+      "ja_jp": "なめらかにスクロール",
+      "en_us": "Smooth scrolling"
+     }
+    },
+    "catchRenderErrorsEnabled": {
+     "order": 15,
+     "label": {
+      "ja_jp": "描画エラーでクラッシュしない",
+      "en_us": "Catch render errors"
+     },
+     "description": {
+      "ja_jp": "ほかのMODのアイテムで描画エラーが起きても、クラッシュせずに続けます。",
+      "en_us": "ほかのMODのアイテムで描画エラーが起きても、クラッシュせずに続けます。"
+     }
+    }
+   }
+  },
+  {
+   "id": "skinlayers3d",
+   "rank": 20,
+   "slug": "3dskinlayers",
+   "name": {
+    "ja_jp": "3D Skin Layers",
+    "en_us": "3D Skin Layers"
+   },
+   "summary": {
+    "ja_jp": "スキンの外側のレイヤーを立体的に表示するMODです。",
+    "en_us": "Renders skin overlays in 3D."
+   },
+   "side": "client",
+   "files": [
+    {
+     "paths": [
+      "skinlayers.json"
+     ],
+     "format": "json",
+     "restart": true
+    }
+   ],
+   "categories": [
+    {
+     "id": "parts",
+     "name": {
+      "ja_jp": "立体にする部分",
+      "en_us": "Parts"
+     }
+    },
+    {
+     "id": "size",
+     "name": {
+      "ja_jp": "大きさ",
+      "en_us": "Size"
+     }
+    },
+    {
+     "id": "performance",
+     "name": {
+      "ja_jp": "パフォーマンス・互換性",
+      "en_us": "Performance & compatibility"
+     }
+    }
+   ],
+   "entries": {
+    "enableHat": {
+     "category": "parts",
+     "order": 1,
+     "label": {
+      "ja_jp": "帽子レイヤー",
+      "en_us": "Hat"
+     }
+    },
+    "enableJacket": {
+     "category": "parts",
+     "order": 2,
+     "label": {
+      "ja_jp": "上着レイヤー",
+      "en_us": "Jacket"
+     }
+    },
+    "enableLeftSleeve": {
+     "category": "parts",
+     "order": 3,
+     "label": {
+      "ja_jp": "左袖",
+      "en_us": "Left sleeve"
+     }
+    },
+    "enableRightSleeve": {
+     "category": "parts",
+     "order": 4,
+     "label": {
+      "ja_jp": "右袖",
+      "en_us": "Right sleeve"
+     }
+    },
+    "enableLeftPants": {
+     "category": "parts",
+     "order": 5,
+     "label": {
+      "ja_jp": "左ズボン",
+      "en_us": "Left pants"
+     }
+    },
+    "enableRightPants": {
+     "category": "parts",
+     "order": 6,
+     "label": {
+      "ja_jp": "右ズボン",
+      "en_us": "Right pants"
+     }
+    },
+    "enableSkulls": {
+     "category": "parts",
+     "order": 7,
+     "label": {
+      "ja_jp": "頭ブロックも立体にする",
+      "en_us": "Skull blocks"
+     }
+    },
+    "enableSkullsItems": {
+     "category": "parts",
+     "order": 8,
+     "label": {
+      "ja_jp": "頭アイテムも立体にする",
+      "en_us": "Skull items"
+     }
+    },
+    "baseVoxelSize": {
+     "category": "size",
+     "order": 1,
+     "label": {
+      "ja_jp": "体の立体の大きさ",
+      "en_us": "Base voxel size"
+     }
+    },
+    "bodyVoxelWidthSize": {
+     "category": "size",
+     "order": 2,
+     "label": {
+      "ja_jp": "体の立体の幅",
+      "en_us": "Body voxel width"
+     }
+    },
+    "headVoxelSize": {
+     "category": "size",
+     "order": 3,
+     "label": {
+      "ja_jp": "頭の立体の大きさ",
+      "en_us": "Head voxel size"
+     }
+    },
+    "skullVoxelSize": {
+     "category": "size",
+     "order": 4,
+     "label": {
+      "ja_jp": "頭ブロックの立体の大きさ",
+      "en_us": "Skull voxel size"
+     }
+    },
+    "firstPersonPixelScaling": {
+     "category": "size",
+     "order": 5,
+     "label": {
+      "ja_jp": "一人称の腕の大きさ",
+      "en_us": "First-person scaling"
+     }
+    },
+    "renderDistanceLOD": {
+     "category": "performance",
+     "order": 1,
+     "label": {
+      "ja_jp": "立体で表示する距離（ブロック）",
+      "en_us": "3D render distance"
+     },
+     "description": {
+      "ja_jp": "これより遠いプレイヤーは平面のスキンで表示します。",
+      "en_us": "これより遠いプレイヤーは平面のスキンで表示します。"
+     }
+    },
+    "fastRender": {
+     "category": "performance",
+     "order": 2,
+     "label": {
+      "ja_jp": "高速描画",
+      "en_us": "Fast render"
+     },
+     "recommended": "true"
+    },
+    "compatibilityMode": {
+     "category": "performance",
+     "order": 3,
+     "label": {
+      "ja_jp": "互換モード",
+      "en_us": "Compatibility mode"
+     }
+    },
+    "irisCompatibilityMode": {
+     "category": "performance",
+     "order": 4,
+     "label": {
+      "ja_jp": "Iris 互換モード",
+      "en_us": "Iris compatibility mode"
+     },
+     "description": {
+      "ja_jp": "シェーダー使用中に表示がおかしいときにオンにしてください。",
+      "en_us": "シェーダー使用中に表示がおかしいときにオンにしてください。"
+     }
+    },
+    "applySodiumWorkaround": {
+     "category": "performance",
+     "order": 5,
+     "label": {
+      "ja_jp": "Sodium 対策",
+      "en_us": "Sodium workaround"
+     }
+    }
+   }
+  },
+  {
+   "id": "modernfix",
+   "rank": 21,
+   "slug": "modernfix",
+   "name": {
+    "ja_jp": "ModernFix",
+    "en_us": "ModernFix"
+   },
+   "summary": {
+    "ja_jp": "読み込み時間とメモリ使用量を減らす最適化MODです。",
+    "en_us": "Faster loading and lower memory use."
+   },
+   "side": "both",
+   "files": [
+    {
+     "paths": [
+      "modernfix-mixins.properties"
+     ],
+     "format": "properties",
+     "restart": true
+    }
+   ],
+   "categories": [
+    {
+     "id": "perf",
+     "name": {
+      "ja_jp": "パフォーマンス",
+      "en_us": "Performance"
+     }
+    },
+    {
+     "id": "feature",
+     "name": {
+      "ja_jp": "機能",
+      "en_us": "Features"
+     }
+    }
+   ],
+   "entries": {
+    "mixin.perf.dynamic_resources": {
+     "category": "perf",
+     "order": 1,
+     "label": {
+      "ja_jp": "モデルを必要なときだけ読み込む",
+      "en_us": "Dynamic resources"
+     },
+     "description": {
+      "ja_jp": "大きなMODパックでメモリと起動時間を大きく減らしますが、一部のMODと相性が悪いことがあります。",
+      "en_us": "Saves a lot of memory in big packs but can break some mods."
+     },
+     "default": "false"
+    },
+    "mixin.perf.dynamic_entity_renderers": {
+     "category": "perf",
+     "order": 2,
+     "label": {
+      "ja_jp": "エンティティの描画を必要なときだけ準備",
+      "en_us": "Dynamic entity renderers"
+     },
+     "default": "false"
+    },
+    "mixin.perf.faster_item_rendering": {
+     "category": "perf",
+     "order": 3,
+     "label": {
+      "ja_jp": "アイテムの描画を速くする",
+      "en_us": "Faster item rendering"
+     },
+     "default": "false"
+    },
+    "mixin.perf.remove_spawn_chunks": {
+     "category": "perf",
+     "order": 4,
+     "label": {
+      "ja_jp": "スポーンチャンクを常に読み込まない",
+      "en_us": "Remove spawn chunks"
+     },
+     "description": {
+      "ja_jp": "スポーン地点の周りを常に読み込むのをやめます。スポーンチャンクを使った装置は止まります。",
+      "en_us": "Spawn-chunk machines will stop."
+     },
+     "default": "false"
+    },
+    "mixin.feature.integrated_server_watchdog": {
+     "category": "feature",
+     "order": 1,
+     "label": {
+      "ja_jp": "シングルプレイのフリーズ検出",
+      "en_us": "Integrated server watchdog"
+     },
+     "default": "true"
+    },
+    "mixin.feature.warn_missing_perf_mods": {
+     "category": "feature",
+     "order": 2,
+     "label": {
+      "ja_jp": "おすすめの軽量化MODがないと知らせる",
+      "en_us": "Warn about missing perf mods"
+     },
+     "default": "true"
+    },
+    "mixin.feature.snapshot_easter_egg": {
+     "category": "feature",
+     "order": 3,
+     "label": {
+      "ja_jp": "タイトル画面のおまけ",
+      "en_us": "Snapshot easter egg"
+     },
+     "default": "true"
+    },
+    "mixin.feature.log_stdout_in_log_files": {
+     "category": "feature",
+     "order": 4,
+     "label": {
+      "ja_jp": "標準出力もログに残す",
+      "en_us": "Log stdout in log files"
+     },
+     "default": "true"
+    },
+    "mixin.feature.remove_chat_signing": {
+     "category": "feature",
+     "order": 5,
+     "label": {
+      "ja_jp": "チャットの署名を無効にする",
+      "en_us": "Remove chat signing"
+     },
+     "default": "false"
+    },
+    "mixin.feature.spam_thread_dump": {
+     "category": "feature",
+     "order": 6,
+     "label": {
+      "ja_jp": "フリーズ時にスレッドの情報を出し続ける",
+      "en_us": "Spam thread dump"
+     },
+     "description": {
+      "ja_jp": "原因を調べるとき用です。",
+      "en_us": "For debugging."
+     },
+     "default": "false"
+    }
+   },
+   "note": {
+    "ja_jp": "ここに出ていない設定は、ファイルのコメントに一覧があります。「MODの設定画面」からも変更できます。",
+    "en_us": "Other options are listed in the file's comments, or use the mod's settings screen."
+   }
+  },
+  {
+   "id": "continuity",
+   "rank": 22,
+   "slug": "continuity",
+   "name": {
+    "ja_jp": "Continuity",
+    "en_us": "Continuity"
+   },
+   "summary": {
+    "ja_jp": "つながるテクスチャ（CTM）や発光テクスチャに対応させるMODです。",
+    "en_us": "Connected and emissive textures."
+   },
+   "side": "client",
+   "files": [
+    {
+     "paths": [
+      "continuity.json"
+     ],
+     "format": "json",
+     "restart": true
+    }
+   ],
+   "categories": [
+    {
+     "id": "main",
+     "name": {
+      "ja_jp": "テクスチャ",
+      "en_us": "Textures"
+     }
+    }
+   ],
+   "entries": {
+    "connected_textures": {
+     "category": "main",
+     "order": 1,
+     "label": {
+      "ja_jp": "つながるテクスチャ",
+      "en_us": "Connected textures"
+     },
+     "recommended": "true"
+    },
+    "emissive_textures": {
+     "category": "main",
+     "order": 2,
+     "label": {
+      "ja_jp": "発光テクスチャ",
+      "en_us": "Emissive textures"
+     }
+    },
+    "custom_block_layers": {
+     "category": "main",
+     "order": 3,
+     "label": {
+      "ja_jp": "リソースパックの描画レイヤー指定",
+      "en_us": "Custom block layers"
+     }
+    },
+    "use_manual_culling": {
+     "category": "main",
+     "order": 4,
+     "label": {
+      "ja_jp": "面の省略を自前で行う",
+      "en_us": "Manual culling"
+     },
+     "description": {
+      "ja_jp": "表示がおかしいときだけ切り替えてください。",
+      "en_us": "表示がおかしいときだけ切り替えてください。"
+     }
+    }
+   }
+  },
+  {
+   "id": "geckolib",
+   "rank": 23,
+   "slug": "geckolib",
+   "name": {
+    "ja_jp": "GeckoLib",
+    "en_us": "GeckoLib"
+   },
+   "summary": {
+    "ja_jp": "ほかのMODがアニメーション付きのモデルを作るためのライブラリです。",
+    "en_us": "Animation library for other mods."
+   },
+   "side": "both",
+   "library": true
+  },
+  {
+   "id": "voicechat",
+   "rank": 24,
+   "slug": "simple-voice-chat",
+   "name": {
+    "ja_jp": "Simple Voice Chat",
+    "en_us": "Simple Voice Chat"
+   },
+   "summary": {
+    "ja_jp": "近くのプレイヤーと声で話せるボイスチャットMODです。",
+    "en_us": "Proximity voice chat."
+   },
+   "side": "both",
+   "files": [
+    {
+     "paths": [
+      "voicechat/voicechat-server.properties"
+     ],
+     "format": "properties",
+     "restart": true,
+     "side": "server"
+    },
+    {
+     "paths": [
+      "voicechat/voicechat-client.properties"
+     ],
+     "format": "properties",
+     "restart": false,
+     "side": "client"
+    }
+   ],
+   "categories": [
+    {
+     "id": "server",
+     "name": {
+      "ja_jp": "サーバー設定",
+      "en_us": "Server"
+     }
+    },
+    {
+     "id": "client",
+     "name": {
+      "ja_jp": "このPCの設定",
+      "en_us": "Client"
+     }
+    }
+   ],
+   "entries": {
+    "port": {
+     "category": "server",
+     "order": 1,
+     "label": {
+      "ja_jp": "ボイスチャットのポート",
+      "en_us": "Voice chat port"
+     },
+     "description": {
+      "ja_jp": "サーバーで開けるUDPポートです。-1 にするとマイクラと同じポートを使います。",
+      "en_us": "UDP port. -1 = same as the game."
+     },
+     "min": "-1",
+     "max": "65535"
+    },
+    "max_voice_distance": {
+     "category": "server",
+     "order": 2,
+     "label": {
+      "ja_jp": "声が届く距離",
+      "en_us": "Max voice distance"
+     },
+     "min": "1"
+    },
+    "whisper_distance": {
+     "category": "server",
+     "order": 3,
+     "label": {
+      "ja_jp": "ささやきが届く距離",
+      "en_us": "Whisper distance"
+     },
+     "min": "1"
+    },
+    "codec": {
+     "category": "server",
+     "order": 4,
+     "label": {
+      "ja_jp": "音声の品質",
+      "en_us": "Codec"
+     },
+     "description": {
+      "ja_jp": "VOIP は会話向け、AUDIO は音質優先です。",
+      "en_us": "VOIP は会話向け、AUDIO は音質優先です。"
+     },
+     "options": [
+      "VOIP",
+      "AUDIO",
+      "RESTRICTED_LOWDELAY"
+     ]
+    },
+    "enable_groups": {
+     "category": "server",
+     "order": 5,
+     "label": {
+      "ja_jp": "グループ通話を使えるようにする",
+      "en_us": "Enable groups"
+     }
+    },
+    "allow_recording": {
+     "category": "server",
+     "order": 6,
+     "label": {
+      "ja_jp": "録音を許可",
+      "en_us": "Allow recording"
+     }
+    },
+    "force_voice_chat": {
+     "category": "server",
+     "order": 7,
+     "label": {
+      "ja_jp": "ボイスチャットMODを必須にする",
+      "en_us": "Force voice chat"
+     }
+    },
+    "spectator_interaction": {
+     "category": "server",
+     "order": 8,
+     "label": {
+      "ja_jp": "スペクテイターの声も届く",
+      "en_us": "Spectator interaction"
+     }
+    },
+    "voice_host": {
+     "category": "server",
+     "order": 9,
+     "label": {
+      "ja_jp": "接続先のアドレス",
+      "en_us": "Voice host"
+     },
+     "description": {
+      "ja_jp": "プロキシなどで別のアドレスから接続させたいときだけ入力します。",
+      "en_us": "プロキシなどで別のアドレスから接続させたいときだけ入力します。"
+     }
+    },
+    "broadcast_range": {
+     "category": "server",
+     "order": 10,
+     "label": {
+      "ja_jp": "全体放送の範囲",
+      "en_us": "Broadcast range"
+     },
+     "description": {
+      "ja_jp": "-1 で制限なしです。",
+      "en_us": "-1 = unlimited."
+     }
+    },
+    "voice_chat_volume": {
+     "category": "client",
+     "order": 1,
+     "label": {
+      "ja_jp": "相手の声の音量",
+      "en_us": "Voice chat volume"
+     }
+    },
+    "microphone_amplification": {
+     "category": "client",
+     "order": 2,
+     "label": {
+      "ja_jp": "マイクの音量",
+      "en_us": "Microphone amplification"
+     }
+    },
+    "microphone_activation_type": {
+     "category": "client",
+     "order": 3,
+     "label": {
+      "ja_jp": "マイクの使い方",
+      "en_us": "Microphone activation"
+     },
+     "description": {
+      "ja_jp": "PTT は押して話す、VOICE は声で自動です。",
+      "en_us": "PTT は押して話す、VOICE は声で自動です。"
+     },
+     "options": [
+      "PTT",
+      "VOICE"
+     ]
+    },
+    "voice_activation_threshold": {
+     "category": "client",
+     "order": 4,
+     "label": {
+      "ja_jp": "声で反応する大きさ（dB）",
+      "en_us": "Voice activation threshold"
+     }
+    },
+    "denoiser": {
+     "category": "client",
+     "order": 5,
+     "label": {
+      "ja_jp": "ノイズ除去",
+      "en_us": "Denoiser"
+     }
+    },
+    "stereo": {
+     "category": "client",
+     "order": 6,
+     "label": {
+      "ja_jp": "立体音響",
+      "en_us": "Stereo"
+     }
+    },
+    "disabled": {
+     "category": "client",
+     "order": 7,
+     "label": {
+      "ja_jp": "ボイスチャットをオフ",
+      "en_us": "Disabled"
+     }
+    },
+    "muted": {
+     "category": "client",
+     "order": 8,
+     "label": {
+      "ja_jp": "マイクをミュート",
+      "en_us": "Muted"
+     }
+    },
+    "show_icons": {
+     "category": "client",
+     "order": 9,
+     "label": {
+      "ja_jp": "話している人のアイコンを表示",
+      "en_us": "Show icons"
+     }
+    },
+    "hide_icons": {
+     "category": "client",
+     "order": 10,
+     "label": {
+      "ja_jp": "アイコンを隠す",
+      "en_us": "Hide icons"
+     }
+    }
+   }
+  },
+  {
+   "id": "veinminer_client",
+   "rank": 25,
+   "slug": "veinminer-client",
+   "name": {
+    "ja_jp": "VeinMiner Hotkey",
+    "en_us": "VeinMiner Hotkey"
+   },
+   "summary": {
+    "ja_jp": "VeinMiner をキーで操作できるようにするクライアント用MODです。",
+    "en_us": "Client hotkey for VeinMiner."
+   },
+   "side": "client"
+  },
+  {
+   "id": "moreculling",
+   "rank": 26,
+   "slug": "moreculling",
+   "name": {
+    "ja_jp": "More Culling",
+    "en_us": "More Culling"
+   },
+   "summary": {
+    "ja_jp": "見えないブロックの面などを描画しないようにする最適化MODです。",
+    "en_us": "Extra culling optimizations."
+   },
+   "side": "client"
+  },
+  {
+   "id": "jade",
+   "rank": 27,
+   "slug": "jade",
+   "name": {
+    "ja_jp": "Jade",
+    "en_us": "Jade"
+   },
+   "summary": {
+    "ja_jp": "見ているブロックやモブの情報を画面上に表示するMODです。",
+    "en_us": "Shows info about what you're looking at."
+   },
+   "side": "client",
+   "files": [
+    {
+     "paths": [
+      "jade/jade.json"
+     ],
+     "format": "json",
+     "restart": false
+    }
+   ],
+   "categories": [
+    {
+     "id": "display",
+     "name": {
+      "ja_jp": "表示",
+      "en_us": "Display"
+     }
+    },
+    {
+     "id": "overlay",
+     "name": {
+      "ja_jp": "見た目",
+      "en_us": "Overlay"
+     }
+    },
+    {
+     "id": "misc",
+     "name": {
+      "ja_jp": "その他",
+      "en_us": "Misc"
+     }
+    }
+   ],
+   "entries": {
+    "general.displayTooltip": {
+     "category": "display",
+     "order": 1,
+     "label": {
+      "ja_jp": "情報を表示する",
+      "en_us": "Display tooltip"
+     }
+    },
+    "general.displayBlocks": {
+     "category": "display",
+     "order": 2,
+     "label": {
+      "ja_jp": "ブロックの情報",
+      "en_us": "Blocks"
+     }
+    },
+    "general.displayEntities": {
+     "category": "display",
+     "order": 3,
+     "label": {
+      "ja_jp": "エンティティの情報",
+      "en_us": "Entities"
+     }
+    },
+    "general.displayBosses": {
+     "category": "display",
+     "order": 4,
+     "label": {
+      "ja_jp": "ボスの情報",
+      "en_us": "Bosses"
+     }
+    },
+    "general.displayMode": {
+     "category": "display",
+     "order": 5,
+     "label": {
+      "ja_jp": "表示のしかた",
+      "en_us": "Display mode"
+     },
+     "description": {
+      "ja_jp": "TOGGLE はキーで切り替え、HOLD_KEY は押している間だけ、LITE は簡易表示です。",
+      "en_us": "TOGGLE はキーで切り替え、HOLD_KEY は押している間だけ、LITE は簡易表示です。"
+     },
+     "options": [
+      "TOGGLE",
+      "HOLD_KEY",
+      "LITE"
+     ]
+    },
+    "general.fluidMode": {
+     "category": "display",
+     "order": 6,
+     "label": {
+      "ja_jp": "液体の表示",
+      "en_us": "Fluid mode"
+     },
+     "options": [
+      "NONE",
+      "ANY",
+      "SOURCE_ONLY",
+      "FALLBACK"
+     ]
+    },
+    "general.reachDistance": {
+     "category": "display",
+     "order": 7,
+     "label": {
+      "ja_jp": "情報を出す距離",
+      "en_us": "Reach distance"
+     },
+     "description": {
+      "ja_jp": "0 でいつものリーチと同じです。",
+      "en_us": "0 = normal reach."
+     },
+     "min": "0",
+     "max": "20"
+    },
+    "general.itemModNameTooltip": {
+     "category": "display",
+     "order": 8,
+     "label": {
+      "ja_jp": "アイテムの説明にMOD名を表示",
+      "en_us": "Mod name in item tooltips"
+     }
+    },
+    "overlay.overlayScale": {
+     "category": "overlay",
+     "order": 1,
+     "label": {
+      "ja_jp": "大きさ",
+      "en_us": "Scale"
+     },
+     "min": "0.2",
+     "max": "2"
+    },
+    "overlay.alpha": {
+     "category": "overlay",
+     "order": 2,
+     "label": {
+      "ja_jp": "背景の濃さ",
+      "en_us": "Background alpha"
+     },
+     "min": "0",
+     "max": "1"
+    },
+    "overlay.overlayPosX": {
+     "category": "overlay",
+     "order": 3,
+     "label": {
+      "ja_jp": "横の位置",
+      "en_us": "Position X"
+     },
+     "description": {
+      "ja_jp": "0〜1 で指定します。",
+      "en_us": "0 to 1."
+     }
+    },
+    "overlay.overlayPosY": {
+     "category": "overlay",
+     "order": 4,
+     "label": {
+      "ja_jp": "縦の位置",
+      "en_us": "Position Y"
+     },
+     "description": {
+      "ja_jp": "0〜1 で指定します。",
+      "en_us": "0 to 1."
+     }
+    },
+    "overlay.overlaySquare": {
+     "category": "overlay",
+     "order": 5,
+     "label": {
+      "ja_jp": "角を四角にする",
+      "en_us": "Square corners"
+     }
+    },
+    "overlay.flipMainHand": {
+     "category": "overlay",
+     "order": 6,
+     "label": {
+      "ja_jp": "利き手側に寄せる",
+      "en_us": "Flip main hand"
+     }
+    },
+    "overlay.animation": {
+     "category": "overlay",
+     "order": 7,
+     "label": {
+      "ja_jp": "アニメーション",
+      "en_us": "Animation"
+     }
+    },
+    "general.hideFromDebug": {
+     "category": "misc",
+     "order": 1,
+     "label": {
+      "ja_jp": "F3画面では隠す",
+      "en_us": "Hide in F3 screen"
+     }
+    },
+    "general.hideFromTabList": {
+     "category": "misc",
+     "order": 2,
+     "label": {
+      "ja_jp": "Tab一覧を開いているときは隠す",
+      "en_us": "Hide with tab list"
+     }
+    },
+    "general.enableTextToSpeech": {
+     "category": "misc",
+     "order": 3,
+     "label": {
+      "ja_jp": "読み上げ",
+      "en_us": "Text to speech"
+     }
+    }
+   },
+   "note": {
+    "ja_jp": "Jade の設定画面で変えると、ここで変えた値が上書きされることがあります。",
+    "en_us": "Changes in Jade's own settings screen may overwrite values set here."
+   }
+  },
+  {
+   "id": "dynamic_fps",
+   "rank": 28,
+   "slug": "dynamic-fps",
+   "name": {
+    "ja_jp": "Dynamic FPS",
+    "en_us": "Dynamic FPS"
+   },
+   "summary": {
+    "ja_jp": "ゲームを裏に回したときなどにFPSを下げて、PCの負担を減らすMODです。",
+    "en_us": "Lowers FPS when the game is in the background."
+   },
+   "side": "client",
+   "aliases": [
+    "dynamicfps"
+   ]
+  },
+  {
+   "id": "forgeconfigapiport",
+   "rank": 29,
+   "slug": "forge-config-api-port",
+   "name": {
+    "ja_jp": "Forge Config API Port",
+    "en_us": "Forge Config API Port"
+   },
+   "summary": {
+    "ja_jp": "ほかのMODが設定ファイルを使うためのライブラリです。",
+    "en_us": "Config library."
+   },
+   "side": "both",
+   "library": true
+  },
+  {
+   "id": "collective",
+   "rank": 30,
+   "slug": "collective",
+   "name": {
+    "ja_jp": "Collective",
+    "en_us": "Collective"
+   },
+   "summary": {
+    "ja_jp": "Serilum さんのMODで使われる共通ライブラリです。",
+    "en_us": "Library for Serilum's mods."
+   },
+   "side": "both",
+   "library": true
+  },
+  {
+   "id": "fancymenu",
+   "rank": 31,
+   "slug": "fancymenu",
+   "name": {
+    "ja_jp": "FancyMenu",
+    "en_us": "FancyMenu"
+   },
+   "summary": {
+    "ja_jp": "タイトル画面などのメニュー画面を自由に作り変えられるMODです。",
+    "en_us": "Customize menu screens."
+   },
+   "side": "client"
+  },
+  {
+   "id": "puzzleslib",
+   "rank": 32,
+   "slug": "puzzles-lib",
+   "name": {
+    "ja_jp": "Puzzles Lib",
+    "en_us": "Puzzles Lib"
+   },
+   "summary": {
+    "ja_jp": "Fuzs さんのMODで使われる共通ライブラリです。",
+    "en_us": "Library for Fuzs' mods."
+   },
+   "side": "both",
+   "library": true
+  },
+  {
+   "id": "konkrete",
+   "rank": 33,
+   "slug": "konkrete",
+   "name": {
+    "ja_jp": "Konkrete",
+    "en_us": "Konkrete"
+   },
+   "summary": {
+    "ja_jp": "FancyMenu などで使われるライブラリです。",
+    "en_us": "Library for FancyMenu."
+   },
+   "side": "both",
+   "library": true
+  },
+  {
+   "id": "mousetweaks",
+   "rank": 34,
+   "slug": "mouse-tweaks",
+   "name": {
+    "ja_jp": "Mouse Tweaks",
+    "en_us": "Mouse Tweaks"
+   },
+   "summary": {
+    "ja_jp": "インベントリでのアイテムの移動をマウス操作で楽にするMODです。",
+    "en_us": "Better inventory mouse controls."
+   },
+   "side": "client"
+  },
+  {
+   "id": "balm",
+   "rank": 35,
+   "slug": "balm",
+   "name": {
+    "ja_jp": "Balm",
+    "en_us": "Balm"
+   },
+   "summary": {
+    "ja_jp": "BlayTheNinth さんのMODで使われる共通ライブラリです。",
+    "en_us": "Library for BlayTheNinth's mods."
+   },
+   "side": "both",
+   "library": true
+  },
+  {
+   "id": "lambdynlights",
+   "rank": 36,
+   "slug": "lambdynamiclights",
+   "name": {
+    "ja_jp": "LambDynamicLights",
+    "en_us": "LambDynamicLights"
+   },
+   "summary": {
+    "ja_jp": "たいまつなどを手に持つと周りが明るくなるMODです。",
+    "en_us": "Dynamic lights from held items."
+   },
+   "side": "client",
+   "aliases": [
+    "lambdynamiclights"
+   ]
+  },
+  {
+   "id": "nochatreports",
+   "rank": 37,
+   "slug": "no-chat-reports",
+   "name": {
+    "ja_jp": "No Chat Reports",
+    "en_us": "No Chat Reports"
+   },
+   "summary": {
+    "ja_jp": "チャットの署名を外して、チャットの報告機能を使えなくするMODです。",
+    "en_us": "Removes chat signing."
+   },
+   "side": "both"
+  },
+  {
+   "id": "sound_physics_remastered",
+   "rank": 38,
+   "slug": "sound-physics-remastered",
+   "name": {
+    "ja_jp": "Sound Physics Remastered",
+    "en_us": "Sound Physics Remastered"
+   },
+   "summary": {
+    "ja_jp": "音の反響やこもり方をリアルにするMODです。",
+    "en_us": "Realistic sound reverb and occlusion."
+   },
+   "side": "client"
+  },
+  {
+   "id": "creativecore",
+   "rank": 39,
+   "slug": "creativecore",
+   "name": {
+    "ja_jp": "CreativeCore",
+    "en_us": "CreativeCore"
+   },
+   "summary": {
+    "ja_jp": "CreativeMD さんのMODで使われる共通ライブラリです。",
+    "en_us": "Library for CreativeMD's mods."
+   },
+   "side": "both",
+   "library": true
+  },
+  {
+   "id": "kotlinforforge",
+   "rank": 40,
+   "slug": "kotlin-for-forge",
+   "name": {
+    "ja_jp": "Kotlin for Forge",
+    "en_us": "Kotlin for Forge"
+   },
+   "summary": {
+    "ja_jp": "Kotlin で作られたMODを動かすためのライブラリです。",
+    "en_us": "Kotlin language adapter."
+   },
+   "side": "both",
+   "library": true
+  },
+  {
+   "id": "melody",
+   "rank": 41,
+   "slug": "melody",
+   "name": {
+    "ja_jp": "Melody",
+    "en_us": "Melody"
+   },
+   "summary": {
+    "ja_jp": "FancyMenu などで使われるライブラリです。",
+    "en_us": "Library for FancyMenu."
+   },
+   "side": "both",
+   "library": true
+  },
+  {
+   "id": "chat_heads",
+   "rank": 42,
+   "slug": "chat-heads",
+   "name": {
+    "ja_jp": "Chat Heads",
+    "en_us": "Chat Heads"
+   },
+   "summary": {
+    "ja_jp": "チャットの名前の横に、そのプレイヤーの顔を表示するMODです。",
+    "en_us": "Player heads in chat."
+   },
+   "side": "client",
+   "aliases": [
+    "chatheads"
+   ]
+  },
+  {
+   "id": "owo",
+   "rank": 43,
+   "slug": "owo-lib",
+   "name": {
+    "ja_jp": "oωo (owo-lib)",
+    "en_us": "oωo (owo-lib)"
+   },
+   "summary": {
+    "ja_jp": "ほかのMODの画面や設定を作るためのライブラリです。",
+    "en_us": "UI and config library."
+   },
+   "side": "both",
+   "library": true
+  },
+  {
+   "id": "bookshelf",
+   "rank": 44,
+   "slug": "bookshelf-lib",
+   "name": {
+    "ja_jp": "Bookshelf",
+    "en_us": "Bookshelf"
+   },
+   "summary": {
+    "ja_jp": "Darkhax さんのMODで使われる共通ライブラリです。",
+    "en_us": "Library for Darkhax's mods."
+   },
+   "side": "both",
+   "library": true
+  },
+  {
+   "id": "essential",
+   "rank": 45,
+   "slug": "essential",
+   "name": {
+    "ja_jp": "Essential",
+    "en_us": "Essential"
+   },
+   "summary": {
+    "ja_jp": "友だちのワールドに招待して遊べるようにしたり、スキンや衣装を変えたりできるMODです。",
+    "en_us": "Social features and cosmetics."
+   },
+   "side": "client"
+  },
+  {
+   "id": "badoptimizations",
+   "rank": 46,
+   "slug": "badoptimizations",
+   "name": {
+    "ja_jp": "BadOptimizations",
+    "en_us": "BadOptimizations"
+   },
+   "summary": {
+    "ja_jp": "ライトや空の計算などを減らして軽くする最適化MODです。",
+    "en_us": "Small client optimizations."
+   },
+   "side": "client"
+  },
+  {
+   "id": "fzzy_config",
+   "rank": 47,
+   "slug": "fzzy-config",
+   "name": {
+    "ja_jp": "Fzzy Config",
+    "en_us": "Fzzy Config"
+   },
+   "summary": {
+    "ja_jp": "ほかのMODが設定を作るためのライブラリです。",
+    "en_us": "Config library."
+   },
+   "side": "both",
+   "library": true
+  },
+  {
+   "id": "moonlight",
+   "rank": 48,
+   "slug": "moonlight",
+   "name": {
+    "ja_jp": "Moonlight Lib",
+    "en_us": "Moonlight Lib"
+   },
+   "summary": {
+    "ja_jp": "MehVahdJukaar さんのMOD（Supplementaries など）で使われるライブラリです。",
+    "en_us": "Library for MehVahdJukaar's mods."
+   },
+   "side": "both",
+   "library": true
+  },
+  {
+   "id": "clumps",
+   "rank": 49,
+   "slug": "clumps",
+   "name": {
+    "ja_jp": "Clumps",
+    "en_us": "Clumps"
+   },
+   "summary": {
+    "ja_jp": "経験値オーブを1つにまとめて、重さを減らすMODです。",
+    "en_us": "Merges XP orbs."
+   },
+   "side": "both"
+  },
+  {
+   "id": "terrablender",
+   "rank": 50,
+   "slug": "terrablender",
+   "name": {
+    "ja_jp": "TerraBlender",
+    "en_us": "TerraBlender"
+   },
+   "summary": {
+    "ja_jp": "バイオームを追加するMODが一緒に使えるようにするライブラリです。",
+    "en_us": "Biome mod compatibility library."
+   },
+   "side": "both",
+   "library": true
+  },
+  {
+   "id": "searchables",
+   "rank": 51,
+   "slug": "searchables",
+   "name": {
+    "ja_jp": "Searchables",
+    "en_us": "Searchables"
+   },
+   "summary": {
+    "ja_jp": "ほかのMODの画面に検索欄を付けるためのライブラリです。",
+    "en_us": "Search bar library."
+   },
+   "side": "client",
+   "library": true
+  },
+  {
+   "id": "controlling",
+   "rank": 52,
+   "slug": "controlling",
+   "name": {
+    "ja_jp": "Controlling",
+    "en_us": "Controlling"
+   },
+   "summary": {
+    "ja_jp": "キー設定の画面に検索と絞り込みを追加するMODです。",
+    "en_us": "Search for key bindings."
+   },
+   "side": "client"
+  },
+  {
+   "id": "inventoryprofilesnext",
+   "rank": 53,
+   "slug": "inventory-profiles-next",
+   "name": {
+    "ja_jp": "Inventory Profiles Next",
+    "en_us": "Inventory Profiles Next"
+   },
+   "summary": {
+    "ja_jp": "インベントリやチェストの整理・自動補充をしてくれるMODです。",
+    "en_us": "Inventory sorting and refilling."
+   },
+   "side": "client"
+  },
+  {
+   "id": "shulkerboxtooltip",
+   "rank": 54,
+   "slug": "shulkerboxtooltip",
+   "name": {
+    "ja_jp": "Shulker Box Tooltip",
+    "en_us": "Shulker Box Tooltip"
+   },
+   "summary": {
+    "ja_jp": "シュルカーボックスの中身をツールチップで見られるMODです。",
+    "en_us": "Shulker box contents in tooltips."
+   },
+   "side": "both"
+  },
+  {
+   "id": "ambientsounds",
+   "rank": 55,
+   "slug": "ambientsounds",
+   "name": {
+    "ja_jp": "AmbientSounds",
+    "en_us": "AmbientSounds"
+   },
+   "summary": {
+    "ja_jp": "場所や時間に合わせた環境音を追加するMODです。",
+    "en_us": "Ambient sounds."
+   },
+   "side": "client"
+  },
+  {
+   "id": "enchdesc",
+   "rank": 56,
+   "slug": "enchantment-descriptions",
+   "name": {
+    "ja_jp": "Enchantment Descriptions",
+    "en_us": "Enchantment Descriptions"
+   },
+   "summary": {
+    "ja_jp": "エンチャントの説明をツールチップに表示するMODです。",
+    "en_us": "Enchantment descriptions in tooltips."
+   },
+   "side": "both"
+  },
+  {
+   "id": "biomesoplenty",
+   "rank": 57,
+   "slug": "biomes-o-plenty",
+   "name": {
+    "ja_jp": "Biomes O' Plenty",
+    "en_us": "Biomes O' Plenty"
+   },
+   "summary": {
+    "ja_jp": "新しいバイオームを大量に追加するMODです。",
+    "en_us": "Adds many biomes."
+   },
+   "side": "both"
+  },
+  {
+   "id": "distanthorizons",
+   "rank": 58,
+   "slug": "distanthorizons",
+   "name": {
+    "ja_jp": "Distant Horizons",
+    "en_us": "Distant Horizons"
+   },
+   "summary": {
+    "ja_jp": "遠くの地形を簡略化して描画し、とても遠くまで見えるようにするMODです。",
+    "en_us": "Far terrain rendering."
+   },
+   "side": "both"
+  },
+  {
+   "id": "iceberg",
+   "rank": 59,
+   "slug": "iceberg",
+   "name": {
+    "ja_jp": "Iceberg",
+    "en_us": "Iceberg"
+   },
+   "summary": {
+    "ja_jp": "Grend さんのMODで使われる共通ライブラリです。",
+    "en_us": "Library for Grend's mods."
+   },
+   "side": "both",
+   "library": true
+  },
+  {
+   "id": "embeddium",
+   "rank": 60,
+   "slug": "embeddium",
+   "name": {
+    "ja_jp": "Embeddium",
+    "en_us": "Embeddium"
+   },
+   "summary": {
+    "ja_jp": "Sodium をもとにした、描画を軽くする最適化MODです。",
+    "en_us": "Rendering optimization (Sodium fork)."
+   },
+   "side": "client"
+  },
+  {
+   "id": "resourcefullib",
+   "rank": 61,
+   "slug": "resourceful-lib",
+   "name": {
+    "ja_jp": "Resourceful Lib",
+    "en_us": "Resourceful Lib"
+   },
+   "summary": {
+    "ja_jp": "Team Resourceful のMODで使われる共通ライブラリです。",
+    "en_us": "Library for Team Resourceful's mods."
+   },
+   "side": "both",
+   "library": true
+  },
+  {
+   "id": "patchouli",
+   "rank": 62,
+   "slug": "patchouli",
+   "name": {
+    "ja_jp": "Patchouli",
+    "en_us": "Patchouli"
+   },
+   "summary": {
+    "ja_jp": "MODの説明書（ガイドブック）を作るためのライブラリです。",
+    "en_us": "Guide book library."
+   },
+   "side": "both",
+   "library": true
+  },
+  {
+   "id": "cobblemon",
+   "rank": 63,
+   "slug": "cobblemon",
+   "name": {
+    "ja_jp": "Cobblemon",
+    "en_us": "Cobblemon"
+   },
+   "summary": {
+    "ja_jp": "ポケモンのような生き物を捕まえて育てたり、バトルしたりできるMODです。",
+    "en_us": "Catch and battle creatures."
+   },
+   "side": "both"
+  },
+  {
+   "id": "yungsapi",
+   "rank": 64,
+   "slug": "yungs-api",
+   "name": {
+    "ja_jp": "YUNG's API",
+    "en_us": "YUNG's API"
+   },
+   "summary": {
+    "ja_jp": "YUNG さんのMODで使われる共通ライブラリです。",
+    "en_us": "Library for YUNG's mods."
+   },
+   "side": "both",
+   "library": true
+  },
+  {
+   "id": "libipn",
+   "rank": 65,
+   "slug": "libipn",
+   "name": {
+    "ja_jp": "libIPN",
+    "en_us": "libIPN"
+   },
+   "summary": {
+    "ja_jp": "Inventory Profiles Next で使われるライブラリです。",
+    "en_us": "Library for Inventory Profiles Next."
+   },
+   "side": "client",
+   "library": true
+  },
+  {
+   "id": "betterf3",
+   "rank": 66,
+   "slug": "betterf3",
+   "name": {
+    "ja_jp": "BetterF3",
+    "en_us": "BetterF3"
+   },
+   "summary": {
+    "ja_jp": "F3 のデバッグ画面を見やすく、色分けして表示するMODです。",
+    "en_us": "Better F3 screen."
+   },
+   "side": "client"
+  },
+  {
+   "id": "supermartijn642configlib",
+   "rank": 67,
+   "slug": "supermartijn642s-config-lib",
+   "name": {
+    "ja_jp": "SuperMartijn642's Config Lib",
+    "en_us": "SuperMartijn642's Config Lib"
+   },
+   "summary": {
+    "ja_jp": "SuperMartijn642 さんのMODで使われる設定用ライブラリです。",
+    "en_us": "Config library."
+   },
+   "side": "both",
+   "library": true
+  },
+  {
+   "id": "cherishedworlds",
+   "rank": 68,
+   "slug": "cherished-worlds",
+   "name": {
+    "ja_jp": "Cherished Worlds",
+    "en_us": "Cherished Worlds"
+   },
+   "summary": {
+    "ja_jp": "お気に入りのワールドやサーバーを一覧の上に固定できるMODです。",
+    "en_us": "Favorite worlds and servers."
+   },
+   "side": "client"
+  },
+  {
+   "id": "curios",
+   "rank": 69,
+   "slug": "curios",
+   "name": {
+    "ja_jp": "Curios API",
+    "en_us": "Curios API"
+   },
+   "summary": {
+    "ja_jp": "指輪やお守りなどを付けるスロットを追加するライブラリです。",
+    "en_us": "Accessory slot library."
+   },
+   "side": "both",
+   "library": true
+  },
+  {
+   "id": "modelfix",
+   "rank": 70,
+   "slug": "modelfix",
+   "name": {
+    "ja_jp": "Model Gap Fix",
+    "en_us": "Model Gap Fix"
+   },
+   "summary": {
+    "ja_jp": "アイテムのモデルにできるすき間を直すMODです。",
+    "en_us": "Fixes gaps in item models."
+   },
+   "side": "client"
+  },
+  {
+   "id": "coroutil",
+   "rank": 71,
+   "slug": "coroutil",
+   "name": {
+    "ja_jp": "CoroUtil",
+    "en_us": "CoroUtil"
+   },
+   "summary": {
+    "ja_jp": "Corosus さんのMODで使われる共通ライブラリです。",
+    "en_us": "Library for Corosus' mods."
+   },
+   "side": "both",
+   "library": true
+  },
+  {
+   "id": "packetfixer",
+   "rank": 72,
+   "slug": "packet-fixer",
+   "name": {
+    "ja_jp": "Packet Fixer",
+    "en_us": "Packet Fixer"
+   },
+   "summary": {
+    "ja_jp": "大きなMODパックで通信のサイズ制限に引っかかって切断されるのを防ぐMODです。",
+    "en_us": "Raises packet size limits."
+   },
+   "side": "both"
+  },
+  {
+   "id": "midnightlib",
+   "rank": 73,
+   "slug": "midnightlib",
+   "name": {
+    "ja_jp": "MidnightLib",
+    "en_us": "MidnightLib"
+   },
+   "summary": {
+    "ja_jp": "ほかのMODが設定画面を作るためのライブラリです。",
+    "en_us": "Config library."
+   },
+   "side": "both",
+   "library": true
+  },
+  {
+   "id": "emi",
+   "rank": 74,
+   "slug": "emi",
+   "name": {
+    "ja_jp": "EMI",
+    "en_us": "EMI"
+   },
+   "summary": {
+    "ja_jp": "アイテムの一覧とレシピを表示するMODです。",
+    "en_us": "Item and recipe viewer."
+   },
+   "side": "client"
+  },
+  {
+   "id": "fabric_api",
+   "rank": 75,
+   "slug": "forgified-fabric-api",
+   "name": {
+    "ja_jp": "Forgified Fabric API",
+    "en_us": "Forgified Fabric API"
+   },
+   "summary": {
+    "ja_jp": "Fabric 向けのMODを動かすためのライブラリです。",
+    "en_us": "Fabric API for (Neo)Forge."
+   },
+   "side": "both",
+   "library": true
+  },
+  {
+   "id": "euphoria_patcher",
+   "rank": 76,
+   "slug": "euphoria-patches",
+   "name": {
+    "ja_jp": "Euphoria Patches",
+    "en_us": "Euphoria Patches"
+   },
+   "summary": {
+    "ja_jp": "シェーダーパック Complementary に機能を追加するMODです。",
+    "en_us": "Add-on for Complementary shaders."
+   },
+   "side": "client",
+   "aliases": [
+    "euphoriapatcher"
+   ]
+  },
+  {
+   "id": "cubes_without_borders",
+   "rank": 77,
+   "slug": "cubes-without-borders",
+   "name": {
+    "ja_jp": "Cubes Without Borders",
+    "en_us": "Cubes Without Borders"
+   },
+   "summary": {
+    "ja_jp": "フルスクリーンを枠なしウィンドウにするMODです。",
+    "en_us": "Borderless fullscreen."
+   },
+   "side": "client",
+   "aliases": [
+    "cubeswithoutborders"
+   ]
+  },
+  {
+   "id": "supplementaries",
+   "rank": 78,
+   "slug": "supplementaries",
+   "name": {
+    "ja_jp": "Supplementaries",
+    "en_us": "Supplementaries"
+   },
+   "summary": {
+    "ja_jp": "看板・ジャー・風見鶏など、便利な小物ブロックをたくさん追加するMODです。",
+    "en_us": "Many decorative and handy blocks."
+   },
+   "side": "both"
+  },
+  {
+   "id": "rrls",
+   "rank": 79,
+   "slug": "rrls",
+   "name": {
+    "ja_jp": "Remove Reloading Screen",
+    "en_us": "Remove Reloading Screen"
+   },
+   "summary": {
+    "ja_jp": "リソースの再読み込み中も画面を隠さず、ゲームを続けられるようにするMODです。",
+    "en_us": "Hides the reloading screen."
+   },
+   "side": "client"
+  },
+  {
+   "id": "playeranimator",
+   "rank": 80,
+   "slug": "playeranimator",
+   "name": {
+    "ja_jp": "playerAnimator",
+    "en_us": "playerAnimator"
+   },
+   "summary": {
+    "ja_jp": "プレイヤーのアニメーションを作るためのライブラリです。",
+    "en_us": "Player animation library."
+   },
+   "side": "both",
+   "library": true
+  },
+  {
+   "id": "create",
+   "rank": 81,
+   "slug": "create",
+   "name": {
+    "ja_jp": "Create",
+    "en_us": "Create"
+   },
+   "summary": {
+    "ja_jp": "歯車や回転の力で動く機械を作れる、技術系のMODです。",
+    "en_us": "Rotational-power machines."
+   },
+   "side": "both"
+  },
+  {
+   "id": "carryon",
+   "rank": 82,
+   "slug": "carry-on",
+   "name": {
+    "ja_jp": "Carry On",
+    "en_us": "Carry On"
+   },
+   "summary": {
+    "ja_jp": "チェストや動物を、中身ごと持ち上げて運べるMODです。",
+    "en_us": "Pick up and carry blocks and mobs."
+   },
+   "side": "both"
+  },
+  {
+   "id": "waystones",
+   "rank": 83,
+   "slug": "waystones",
+   "name": {
+    "ja_jp": "Waystones",
+    "en_us": "Waystones"
+   },
+   "summary": {
+    "ja_jp": "ウェイストーンを置いた場所どうしをテレポートできるMODです。",
+    "en_us": "Teleport between waystones."
+   },
+   "side": "both"
+  },
+  {
+   "id": "betteradvancements",
+   "rank": 84,
+   "slug": "better-advancements",
+   "name": {
+    "ja_jp": "Better Advancements",
+    "en_us": "Better Advancements"
+   },
+   "summary": {
+    "ja_jp": "進捗の画面を大きく見やすくするMODです。",
+    "en_us": "Better advancements screen."
+   },
+   "side": "client"
+  },
+  {
+   "id": "handcrafted",
+   "rank": 85,
+   "slug": "handcrafted",
+   "name": {
+    "ja_jp": "Handcrafted",
+    "en_us": "Handcrafted"
+   },
+   "summary": {
+    "ja_jp": "椅子やテーブルなどの家具を追加するMODです。",
+    "en_us": "Furniture."
+   },
+   "side": "both"
+  },
+  {
+   "id": "naturescompass",
+   "rank": 86,
+   "slug": "natures-compass",
+   "name": {
+    "ja_jp": "Nature's Compass",
+    "en_us": "Nature's Compass"
+   },
+   "summary": {
+    "ja_jp": "探したいバイオームの方向を教えてくれるコンパスを追加するMODです。",
+    "en_us": "Biome-finding compass."
+   },
+   "side": "both"
+  },
+  {
+   "id": "puzzle",
+   "rank": 87,
+   "slug": "puzzle",
+   "name": {
+    "ja_jp": "Puzzle",
+    "en_us": "Puzzle"
+   },
+   "summary": {
+    "ja_jp": "見た目や描画の細かな調整をまとめたライブラリです。",
+    "en_us": "Client tweaks library."
+   },
+   "side": "client",
+   "library": true
+  },
+  {
+   "id": "roughlyenoughitems",
+   "rank": 88,
+   "slug": "rei",
+   "name": {
+    "ja_jp": "Roughly Enough Items (REI)",
+    "en_us": "Roughly Enough Items (REI)"
+   },
+   "summary": {
+    "ja_jp": "アイテムの一覧とレシピを表示するMODです。",
+    "en_us": "Item and recipe viewer."
+   },
+   "side": "both"
+  },
+  {
+   "id": "connector",
+   "rank": 89,
+   "slug": "connector",
+   "name": {
+    "ja_jp": "Sinytra Connector",
+    "en_us": "Sinytra Connector"
+   },
+   "summary": {
+    "ja_jp": "Fabric 向けのMODを NeoForge で動かすためのMODです。",
+    "en_us": "Runs Fabric mods on NeoForge."
+   },
+   "side": "both",
+   "library": true
+  },
+  {
+   "id": "visualworkbench",
+   "rank": 90,
+   "slug": "visual-workbench",
+   "name": {
+    "ja_jp": "Visual Workbench",
+    "en_us": "Visual Workbench"
+   },
+   "summary": {
+    "ja_jp": "作業台の上に置いたアイテムが見えるようにするMODです。",
+    "en_us": "Shows items on crafting tables."
+   },
+   "side": "both"
+  },
+  {
+   "id": "resourcefulconfig",
+   "rank": 91,
+   "slug": "resourceful-config",
+   "name": {
+    "ja_jp": "Resourceful Config",
+    "en_us": "Resourceful Config"
+   },
+   "summary": {
+    "ja_jp": "Team Resourceful のMODで使われる設定用ライブラリです。",
+    "en_us": "Config library."
+   },
+   "side": "both",
+   "library": true
+  },
+  {
+   "id": "e4mc_minecraft",
+   "rank": 92,
+   "slug": "e4mc",
+   "name": {
+    "ja_jp": "e4mc",
+    "en_us": "e4mc"
+   },
+   "summary": {
+    "ja_jp": "LANに公開したワールドに、インターネット越しで友だちが入れるようにするMODです。",
+    "en_us": "Open LAN worlds to the internet."
+   },
+   "side": "both",
+   "aliases": [
+    "e4mc"
+   ]
+  },
+  {
+   "id": "polymorph",
+   "rank": 93,
+   "slug": "polymorph",
+   "name": {
+    "ja_jp": "Polymorph",
+    "en_us": "Polymorph"
+   },
+   "summary": {
+    "ja_jp": "同じ材料で作れるレシピが複数あるとき、どれを作るか選べるようにするMODです。",
+    "en_us": "Choose between conflicting recipes."
+   },
+   "side": "both"
+  },
+  {
+   "id": "quark",
+   "rank": 94,
+   "slug": "quark",
+   "name": {
+    "ja_jp": "Quark",
+    "en_us": "Quark"
+   },
+   "summary": {
+    "ja_jp": "バニラの雰囲気に合う小さな機能やブロックをたくさん追加するMODです。",
+    "en_us": "Many vanilla-style tweaks."
+   },
+   "side": "both"
+  },
+  {
+   "id": "fastipping",
+   "rank": 95,
+   "slug": "fast-ip-ping",
+   "name": {
+    "ja_jp": "Fast IP Ping",
+    "en_us": "Fast IP Ping"
+   },
+   "summary": {
+    "ja_jp": "サーバー一覧の読み込みを速くするMODです。",
+    "en_us": "Faster server list pings."
+   },
+   "side": "client",
+   "aliases": [
+    "fast_ip_ping"
+   ]
+  },
+  {
+   "id": "farmersdelight",
+   "rank": 96,
+   "slug": "farmers-delight",
+   "name": {
+    "ja_jp": "Farmer's Delight",
+    "en_us": "Farmer's Delight"
+   },
+   "summary": {
+    "ja_jp": "料理と農業を広げるMODです。",
+    "en_us": "Cooking and farming."
+   },
+   "side": "both"
+  },
+  {
+   "id": "lithostitched",
+   "rank": 97,
+   "slug": "lithostitched",
+   "name": {
+    "ja_jp": "Lithostitched",
+    "en_us": "Lithostitched"
+   },
+   "summary": {
+    "ja_jp": "ワールド生成のデータパックを作るためのライブラリです。",
+    "en_us": "World generation library."
+   },
+   "side": "server",
+   "library": true
+  },
+  {
+   "id": "netherportalfix",
+   "rank": 98,
+   "slug": "netherportalfix",
+   "name": {
+    "ja_jp": "NetherPortalFix",
+    "en_us": "NetherPortalFix"
+   },
+   "summary": {
+    "ja_jp": "ネザーゲートで別のゲートにつながってしまうのを防ぐMODです。",
+    "en_us": "Nether portals link back correctly."
+   },
+   "side": "server"
+  },
+  {
+   "id": "controlify",
+   "rank": 99,
+   "slug": "controlify",
+   "name": {
+    "ja_jp": "Controlify",
+    "en_us": "Controlify"
+   },
+   "summary": {
+    "ja_jp": "ゲームコントローラーで遊べるようにするMODです。",
+    "en_us": "Controller support."
+   },
+   "side": "client"
+  },
+  {
+   "id": "letmedespawn",
+   "rank": 100,
+   "slug": "lmd",
+   "name": {
+    "ja_jp": "Let Me Despawn",
+    "en_us": "Let Me Despawn"
+   },
+   "summary": {
+    "ja_jp": "アイテムを拾ったモブも、普通に消えるようにするMODです。",
+    "en_us": "Mobs that picked up items can despawn."
+   },
+   "side": "server",
+   "aliases": [
+    "lmd"
+   ]
+  }
+ ]
+}

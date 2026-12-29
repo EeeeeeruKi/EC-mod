@@ -1,0 +1,484 @@
+{
+  "categories": [
+    {"id": "player", "name": {"en_us": "Players", "ja_jp": "プレイヤー"}},
+    {"id": "items", "name": {"en_us": "Items & effects", "ja_jp": "アイテム・効果"}},
+    {"id": "world", "name": {"en_us": "World", "ja_jp": "ワールド"}},
+    {"id": "time", "name": {"en_us": "Time & weather", "ja_jp": "時間・天気"}},
+    {"id": "chat", "name": {"en_us": "Chat & messages", "ja_jp": "チャット・メッセージ"}},
+    {"id": "server", "name": {"en_us": "Server management", "ja_jp": "サーバー管理"}}
+  ],
+  "commands": [
+    {
+      "name": "gamemode", "category": "player",
+      "description": {"en_us": "Changes a player's game mode.", "ja_jp": "プレイヤーのゲームモードを変更します。"},
+      "forms": [{
+        "label": {"en_us": "Set game mode", "ja_jp": "ゲームモードを変更"},
+        "template": "gamemode {mode} {target}",
+        "args": [
+          {"name": "mode", "type": "choice", "options": ["survival", "creative", "adventure", "spectator"], "label": {"en_us": "Mode", "ja_jp": "モード"}},
+          {"name": "target", "type": "player", "optional": true, "label": {"en_us": "Player", "ja_jp": "プレイヤー"}, "hint": {"en_us": "Empty = yourself", "ja_jp": "空欄なら自分"}}
+        ]
+      }]
+    },
+    {
+      "name": "tp", "category": "player",
+      "description": {"en_us": "Teleports players to another player or to coordinates.", "ja_jp": "プレイヤーを、別のプレイヤーのところや指定した座標へテレポートします。"},
+      "forms": [
+        {
+          "label": {"en_us": "Player → player", "ja_jp": "プレイヤーをプレイヤーの所へ"},
+          "template": "tp {who} {dest}",
+          "args": [
+            {"name": "who", "type": "player", "default": "@s", "label": {"en_us": "Who", "ja_jp": "誰を"}},
+            {"name": "dest", "type": "player", "label": {"en_us": "To player", "ja_jp": "誰の所へ"}}
+          ]
+        },
+        {
+          "label": {"en_us": "Player → coordinates", "ja_jp": "プレイヤーを座標へ"},
+          "template": "tp {who} {pos}",
+          "args": [
+            {"name": "who", "type": "player", "default": "@s", "label": {"en_us": "Who", "ja_jp": "誰を"}},
+            {"name": "pos", "type": "pos", "default": "~ ~ ~", "label": {"en_us": "Coordinates", "ja_jp": "座標"}}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "kill", "category": "player",
+      "description": {"en_us": "Kills players or other entities.", "ja_jp": "プレイヤーやエンティティを倒します。"},
+      "forms": [{
+        "label": {"en_us": "Kill", "ja_jp": "キル"},
+        "template": "kill {target}",
+        "args": [{"name": "target", "type": "player", "optional": true, "label": {"en_us": "Target", "ja_jp": "対象"}, "hint": {"en_us": "e.g. @e[type=zombie]", "ja_jp": "例: @e[type=zombie]"}}]
+      }]
+    },
+    {
+      "name": "experience", "category": "player",
+      "description": {"en_us": "Adds, sets or shows experience.", "ja_jp": "経験値を追加・設定・確認します。"},
+      "forms": [
+        {
+          "label": {"en_us": "Add levels/points", "ja_jp": "追加する"},
+          "template": "experience add {target} {amount} {unit}",
+          "args": [
+            {"name": "target", "type": "player", "default": "@s", "label": {"en_us": "Player", "ja_jp": "プレイヤー"}},
+            {"name": "amount", "type": "int", "default": "10", "label": {"en_us": "Amount", "ja_jp": "量"}},
+            {"name": "unit", "type": "choice", "options": ["levels", "points"], "label": {"en_us": "Unit", "ja_jp": "単位"}}
+          ]
+        },
+        {
+          "label": {"en_us": "Set levels/points", "ja_jp": "設定する"},
+          "template": "experience set {target} {amount} {unit}",
+          "args": [
+            {"name": "target", "type": "player", "default": "@s", "label": {"en_us": "Player", "ja_jp": "プレイヤー"}},
+            {"name": "amount", "type": "int", "default": "30", "label": {"en_us": "Amount", "ja_jp": "量"}},
+            {"name": "unit", "type": "choice", "options": ["levels", "points"], "label": {"en_us": "Unit", "ja_jp": "単位"}}
+          ]
+        },
+        {
+          "label": {"en_us": "Show", "ja_jp": "確認する"},
+          "template": "experience query {target} {unit}",
+          "args": [
+            {"name": "target", "type": "player", "default": "@s", "label": {"en_us": "Player", "ja_jp": "プレイヤー"}},
+            {"name": "unit", "type": "choice", "options": ["levels", "points"], "label": {"en_us": "Unit", "ja_jp": "単位"}}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "spawnpoint", "category": "player",
+      "description": {"en_us": "Sets where a player respawns.", "ja_jp": "プレイヤーのリスポーン地点を設定します。"},
+      "forms": [{
+        "label": {"en_us": "Set spawn point", "ja_jp": "リスポーン地点を設定"},
+        "template": "spawnpoint {target} {pos}",
+        "args": [
+          {"name": "target", "type": "player", "default": "@s", "label": {"en_us": "Player", "ja_jp": "プレイヤー"}},
+          {"name": "pos", "type": "pos", "optional": true, "label": {"en_us": "Coordinates", "ja_jp": "座標"}, "hint": {"en_us": "Empty = current position", "ja_jp": "空欄なら今いる場所"}}
+        ]
+      }]
+    },
+    {
+      "name": "recipe", "category": "player",
+      "description": {"en_us": "Unlocks or locks recipes in the recipe book.", "ja_jp": "レシピ本のレシピを解放・封印します。"},
+      "forms": [{
+        "label": {"en_us": "Give / take", "ja_jp": "解放 / 封印"},
+        "template": "recipe {action} {target} {recipe}",
+        "args": [
+          {"name": "action", "type": "choice", "options": ["give", "take"], "label": {"en_us": "Action", "ja_jp": "操作"}},
+          {"name": "target", "type": "player", "default": "@s", "label": {"en_us": "Player", "ja_jp": "プレイヤー"}},
+          {"name": "recipe", "type": "text", "default": "*", "label": {"en_us": "Recipe", "ja_jp": "レシピ"}, "hint": {"en_us": "* = all", "ja_jp": "* ならすべて"}}
+        ]
+      }]
+    },
+
+    {
+      "name": "give", "category": "items",
+      "description": {"en_us": "Gives an item to players.", "ja_jp": "プレイヤーにアイテムを渡します。"},
+      "forms": [{
+        "label": {"en_us": "Give item", "ja_jp": "アイテムを渡す"},
+        "template": "give {target} {item} {count}",
+        "args": [
+          {"name": "target", "type": "player", "default": "@s", "label": {"en_us": "Player", "ja_jp": "プレイヤー"}},
+          {"name": "item", "type": "item", "label": {"en_us": "Item", "ja_jp": "アイテム"}},
+          {"name": "count", "type": "int", "optional": true, "default": "1", "label": {"en_us": "Count", "ja_jp": "個数"}}
+        ]
+      }]
+    },
+    {
+      "name": "clear", "category": "items",
+      "description": {"en_us": "Removes items from players' inventories.", "ja_jp": "プレイヤーの持ち物からアイテムを消します。"},
+      "forms": [{
+        "label": {"en_us": "Clear items", "ja_jp": "アイテムを消す"},
+        "template": "clear {target} {item} {count}",
+        "args": [
+          {"name": "target", "type": "player", "default": "@s", "label": {"en_us": "Player", "ja_jp": "プレイヤー"}},
+          {"name": "item", "type": "item", "optional": true, "label": {"en_us": "Item", "ja_jp": "アイテム"}, "hint": {"en_us": "Empty = everything", "ja_jp": "空欄ならすべて"}},
+          {"name": "count", "type": "int", "optional": true, "label": {"en_us": "Max count", "ja_jp": "最大個数"}}
+        ]
+      }]
+    },
+    {
+      "name": "effect", "category": "items",
+      "description": {"en_us": "Adds or removes status effects.", "ja_jp": "ポーション効果を付与・解除します。"},
+      "forms": [
+        {
+          "label": {"en_us": "Give effect", "ja_jp": "効果を付与"},
+          "template": "effect give {target} {effect} {seconds} {amplifier} {hide}",
+          "args": [
+            {"name": "target", "type": "player", "default": "@s", "label": {"en_us": "Target", "ja_jp": "対象"}},
+            {"name": "effect", "type": "effect", "label": {"en_us": "Effect", "ja_jp": "効果"}},
+            {"name": "seconds", "type": "int", "optional": true, "default": "30", "label": {"en_us": "Seconds", "ja_jp": "秒数"}},
+            {"name": "amplifier", "type": "int", "optional": true, "default": "0", "label": {"en_us": "Amplifier", "ja_jp": "強さ"}, "hint": {"en_us": "0 = level I", "ja_jp": "0 でレベルI"}},
+            {"name": "hide", "type": "bool", "optional": true, "label": {"en_us": "Hide particles", "ja_jp": "パーティクルを隠す"}}
+          ]
+        },
+        {
+          "label": {"en_us": "Clear effects", "ja_jp": "効果を解除"},
+          "template": "effect clear {target} {effect}",
+          "args": [
+            {"name": "target", "type": "player", "default": "@s", "label": {"en_us": "Target", "ja_jp": "対象"}},
+            {"name": "effect", "type": "effect", "optional": true, "label": {"en_us": "Effect", "ja_jp": "効果"}, "hint": {"en_us": "Empty = all", "ja_jp": "空欄ならすべて"}}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "enchant", "category": "items",
+      "description": {"en_us": "Enchants the item a player is holding.", "ja_jp": "プレイヤーが手に持っているアイテムにエンチャントを付けます。"},
+      "forms": [{
+        "label": {"en_us": "Enchant held item", "ja_jp": "持っている物にエンチャント"},
+        "template": "enchant {target} {enchantment} {level}",
+        "args": [
+          {"name": "target", "type": "player", "default": "@s", "label": {"en_us": "Player", "ja_jp": "プレイヤー"}},
+          {"name": "enchantment", "type": "enchantment", "label": {"en_us": "Enchantment", "ja_jp": "エンチャント"}},
+          {"name": "level", "type": "int", "optional": true, "default": "1", "label": {"en_us": "Level", "ja_jp": "レベル"}}
+        ]
+      }]
+    },
+
+    {
+      "name": "gamerule", "category": "world",
+      "description": {"en_us": "Shows or changes a gamerule. The Gamerules tab is easier for browsing.", "ja_jp": "ゲームルールを確認・変更します。一覧で見たいときは「ゲームルール」タブが便利です。"},
+      "forms": [{
+        "label": {"en_us": "Set / show", "ja_jp": "変更 / 確認"},
+        "template": "gamerule {rule} {value}",
+        "args": [
+          {"name": "rule", "type": "gamerule", "label": {"en_us": "Rule", "ja_jp": "ルール"}},
+          {"name": "value", "type": "text", "optional": true, "label": {"en_us": "New value", "ja_jp": "新しい値"}, "hint": {"en_us": "Empty = show current", "ja_jp": "空欄なら今の値を表示"}}
+        ]
+      }]
+    },
+    {
+      "name": "difficulty", "category": "world",
+      "description": {"en_us": "Changes the difficulty.", "ja_jp": "難易度を変更します。"},
+      "forms": [{
+        "label": {"en_us": "Set difficulty", "ja_jp": "難易度を変更"},
+        "template": "difficulty {level}",
+        "args": [{"name": "level", "type": "choice", "options": ["peaceful", "easy", "normal", "hard"], "label": {"en_us": "Difficulty", "ja_jp": "難易度"}}]
+      }]
+    },
+    {
+      "name": "setworldspawn", "category": "world",
+      "description": {"en_us": "Sets the world spawn point.", "ja_jp": "ワールドの初期スポーン地点を設定します。"},
+      "forms": [{
+        "label": {"en_us": "Set world spawn", "ja_jp": "初期スポーン地点を設定"},
+        "template": "setworldspawn {pos}",
+        "args": [{"name": "pos", "type": "pos", "optional": true, "label": {"en_us": "Coordinates", "ja_jp": "座標"}, "hint": {"en_us": "Empty = here", "ja_jp": "空欄なら今いる場所"}}]
+      }]
+    },
+    {
+      "name": "setblock", "category": "world",
+      "description": {"en_us": "Places a block.", "ja_jp": "ブロックを1つ置きます。"},
+      "forms": [{
+        "label": {"en_us": "Place block", "ja_jp": "ブロックを置く"},
+        "template": "setblock {pos} {block} {mode}",
+        "args": [
+          {"name": "pos", "type": "pos", "default": "~ ~ ~", "label": {"en_us": "Coordinates", "ja_jp": "座標"}},
+          {"name": "block", "type": "block", "label": {"en_us": "Block", "ja_jp": "ブロック"}},
+          {"name": "mode", "type": "choice", "optional": true, "options": ["replace", "keep", "destroy"], "label": {"en_us": "Mode", "ja_jp": "置き方"}}
+        ]
+      }]
+    },
+    {
+      "name": "fill", "category": "world",
+      "description": {"en_us": "Fills a box with a block (max 32768 blocks).", "ja_jp": "指定した範囲をブロックで埋めます（最大32768ブロック）。"},
+      "forms": [{
+        "label": {"en_us": "Fill area", "ja_jp": "範囲を埋める"},
+        "template": "fill {from} {to} {block} {mode}",
+        "args": [
+          {"name": "from", "type": "pos", "label": {"en_us": "Corner 1", "ja_jp": "角1"}},
+          {"name": "to", "type": "pos", "label": {"en_us": "Corner 2", "ja_jp": "角2"}},
+          {"name": "block", "type": "block", "label": {"en_us": "Block", "ja_jp": "ブロック"}},
+          {"name": "mode", "type": "choice", "optional": true, "options": ["replace", "keep", "destroy", "hollow", "outline"], "label": {"en_us": "Mode", "ja_jp": "埋め方"}}
+        ]
+      }]
+    },
+    {
+      "name": "summon", "category": "world",
+      "description": {"en_us": "Spawns an entity.", "ja_jp": "エンティティ（モブなど）を出現させます。"},
+      "forms": [{
+        "label": {"en_us": "Summon", "ja_jp": "召喚"},
+        "template": "summon {entity} {pos}",
+        "args": [
+          {"name": "entity", "type": "entity", "label": {"en_us": "Entity", "ja_jp": "エンティティ"}},
+          {"name": "pos", "type": "pos", "optional": true, "label": {"en_us": "Coordinates", "ja_jp": "座標"}, "hint": {"en_us": "Empty = here", "ja_jp": "空欄なら今いる場所"}}
+        ]
+      }]
+    },
+    {
+      "name": "locate", "category": "world",
+      "description": {"en_us": "Finds the nearest structure or biome.", "ja_jp": "一番近い構造物やバイオームを探します。"},
+      "forms": [
+        {
+          "label": {"en_us": "Structure", "ja_jp": "構造物"},
+          "template": "locate structure {id}",
+          "args": [{"name": "id", "type": "text", "label": {"en_us": "Structure ID", "ja_jp": "構造物のID"}, "hint": {"en_us": "e.g. minecraft:village_plains", "ja_jp": "例: minecraft:village_plains"}}]
+        },
+        {
+          "label": {"en_us": "Biome", "ja_jp": "バイオーム"},
+          "template": "locate biome {id}",
+          "args": [{"name": "id", "type": "text", "label": {"en_us": "Biome ID", "ja_jp": "バイオームのID"}, "hint": {"en_us": "e.g. minecraft:cherry_grove", "ja_jp": "例: minecraft:cherry_grove"}}]
+        }
+      ]
+    },
+    {
+      "name": "worldborder", "category": "world",
+      "description": {"en_us": "Controls the world border.", "ja_jp": "ワールドボーダー（世界の境界）を操作します。"},
+      "forms": [
+        {
+          "label": {"en_us": "Set size", "ja_jp": "大きさを設定"},
+          "template": "worldborder set {size} {seconds}",
+          "args": [
+            {"name": "size", "type": "number", "default": "1000", "label": {"en_us": "Diameter", "ja_jp": "直径"}},
+            {"name": "seconds", "type": "int", "optional": true, "label": {"en_us": "Over seconds", "ja_jp": "変化にかける秒数"}}
+          ]
+        },
+        {
+          "label": {"en_us": "Set center", "ja_jp": "中心を設定"},
+          "template": "worldborder center {x} {z}",
+          "args": [
+            {"name": "x", "type": "number", "default": "0", "label": {"en_us": "X", "ja_jp": "X"}},
+            {"name": "z", "type": "number", "default": "0", "label": {"en_us": "Z", "ja_jp": "Z"}}
+          ]
+        },
+        {"label": {"en_us": "Show size", "ja_jp": "大きさを確認"}, "template": "worldborder get", "args": []}
+      ]
+    },
+    {
+      "name": "defaultgamemode", "category": "world",
+      "description": {"en_us": "Sets the game mode for new players.", "ja_jp": "新しく参加したプレイヤーのゲームモードを設定します。"},
+      "forms": [{
+        "label": {"en_us": "Set", "ja_jp": "設定"},
+        "template": "defaultgamemode {mode}",
+        "args": [{"name": "mode", "type": "choice", "options": ["survival", "creative", "adventure", "spectator"], "label": {"en_us": "Mode", "ja_jp": "モード"}}]
+      }]
+    },
+    {
+      "name": "seed", "category": "world",
+      "description": {"en_us": "Shows the world seed.", "ja_jp": "ワールドのシード値を表示します。"},
+      "forms": [{"label": {"en_us": "Show seed", "ja_jp": "シード値を表示"}, "template": "seed", "args": []}]
+    },
+    {
+      "name": "tick", "category": "world",
+      "description": {"en_us": "Freezes, steps or changes the speed of the game.", "ja_jp": "ゲームの進行を止めたり、速さを変えたりします。"},
+      "forms": [
+        {"label": {"en_us": "Freeze", "ja_jp": "停止"}, "template": "tick freeze", "args": []},
+        {"label": {"en_us": "Unfreeze", "ja_jp": "再開"}, "template": "tick unfreeze", "args": []},
+        {
+          "label": {"en_us": "Set rate", "ja_jp": "速さを設定"},
+          "template": "tick rate {rate}",
+          "args": [{"name": "rate", "type": "number", "default": "20", "label": {"en_us": "Ticks per second", "ja_jp": "1秒あたりのtick数"}, "hint": {"en_us": "Normal = 20", "ja_jp": "通常は20"}}]
+        },
+        {"label": {"en_us": "Show status", "ja_jp": "状態を確認"}, "template": "tick query", "args": []}
+      ]
+    },
+
+    {
+      "name": "time", "category": "time",
+      "description": {"en_us": "Changes or shows the time of day.", "ja_jp": "時刻を変更・確認します。"},
+      "forms": [
+        {
+          "label": {"en_us": "Set to preset", "ja_jp": "決まった時刻にする"},
+          "template": "time set {preset}",
+          "args": [{"name": "preset", "type": "choice", "options": ["day", "noon", "night", "midnight"], "label": {"en_us": "Time", "ja_jp": "時刻"}}]
+        },
+        {
+          "label": {"en_us": "Set to tick", "ja_jp": "tick数で指定"},
+          "template": "time set {ticks}",
+          "args": [{"name": "ticks", "type": "int", "default": "1000", "label": {"en_us": "Ticks", "ja_jp": "tick数"}, "hint": {"en_us": "0 = sunrise, 6000 = noon, 18000 = midnight", "ja_jp": "0 = 日の出、6000 = 正午、18000 = 真夜中"}}]
+        },
+        {
+          "label": {"en_us": "Advance", "ja_jp": "進める"},
+          "template": "time add {ticks}",
+          "args": [{"name": "ticks", "type": "int", "default": "1000", "label": {"en_us": "Ticks", "ja_jp": "tick数"}}]
+        },
+        {
+          "label": {"en_us": "Show", "ja_jp": "確認"},
+          "template": "time query {what}",
+          "args": [{"name": "what", "type": "choice", "options": ["daytime", "gametime", "day"], "label": {"en_us": "What", "ja_jp": "種類"}}]
+        }
+      ]
+    },
+    {
+      "name": "weather", "category": "time",
+      "description": {"en_us": "Changes the weather.", "ja_jp": "天気を変更します。"},
+      "forms": [{
+        "label": {"en_us": "Set weather", "ja_jp": "天気を変更"},
+        "template": "weather {type} {duration}",
+        "args": [
+          {"name": "type", "type": "choice", "options": ["clear", "rain", "thunder"], "label": {"en_us": "Weather", "ja_jp": "天気"}},
+          {"name": "duration", "type": "text", "optional": true, "label": {"en_us": "Duration", "ja_jp": "続く時間"}, "hint": {"en_us": "e.g. 10m, 600s, 1d", "ja_jp": "例: 10m、600s、1d"}}
+        ]
+      }]
+    },
+
+    {
+      "name": "say", "category": "chat",
+      "description": {"en_us": "Sends a message to everyone, shown with your name.", "ja_jp": "全員にメッセージを送ります（あなたの名前付きで表示）。"},
+      "forms": [{
+        "label": {"en_us": "Broadcast", "ja_jp": "全体に送信"},
+        "template": "say {message}",
+        "args": [{"name": "message", "type": "greedy", "label": {"en_us": "Message", "ja_jp": "メッセージ"}}]
+      }]
+    },
+    {
+      "name": "msg", "category": "chat",
+      "description": {"en_us": "Sends a private message.", "ja_jp": "個人あてにメッセージを送ります。"},
+      "forms": [{
+        "label": {"en_us": "Whisper", "ja_jp": "ささやく"},
+        "template": "msg {target} {message}",
+        "args": [
+          {"name": "target", "type": "player", "label": {"en_us": "To", "ja_jp": "あて先"}},
+          {"name": "message", "type": "greedy", "label": {"en_us": "Message", "ja_jp": "メッセージ"}}
+        ]
+      }]
+    },
+    {
+      "name": "title", "category": "chat",
+      "description": {"en_us": "Shows big text on players' screens.", "ja_jp": "プレイヤーの画面に大きな文字を表示します。"},
+      "forms": [
+        {
+          "label": {"en_us": "Title / subtitle / action bar", "ja_jp": "タイトル・サブタイトル・アクションバー"},
+          "template": "title {target} {where} {json}",
+          "args": [
+            {"name": "target", "type": "player", "default": "@a", "label": {"en_us": "Players", "ja_jp": "対象"}},
+            {"name": "where", "type": "choice", "options": ["title", "subtitle", "actionbar"], "label": {"en_us": "Where", "ja_jp": "表示位置"}},
+            {"name": "json", "type": "greedy", "default": "\"Hello\"", "label": {"en_us": "Text (JSON)", "ja_jp": "文字（JSON形式）"}, "hint": {"en_us": "Plain text in double quotes", "ja_jp": "ふつうの文字は \" で囲みます"}}
+          ]
+        },
+        {
+          "label": {"en_us": "Clear", "ja_jp": "消す"},
+          "template": "title {target} clear",
+          "args": [{"name": "target", "type": "player", "default": "@a", "label": {"en_us": "Players", "ja_jp": "対象"}}]
+        }
+      ]
+    },
+
+    {
+      "name": "list", "category": "server",
+      "description": {"en_us": "Lists online players.", "ja_jp": "オンラインのプレイヤーを一覧表示します。"},
+      "forms": [{"label": {"en_us": "List players", "ja_jp": "一覧表示"}, "template": "list {uuids}", "args": [
+        {"name": "uuids", "type": "choice", "optional": true, "options": ["uuids"], "label": {"en_us": "Show UUIDs", "ja_jp": "UUIDも表示"}}
+      ]}]
+    },
+    {
+      "name": "kick", "category": "server",
+      "description": {"en_us": "Disconnects a player from the server.", "ja_jp": "プレイヤーをサーバーから切断します。"},
+      "forms": [{
+        "label": {"en_us": "Kick", "ja_jp": "キック"},
+        "template": "kick {target} {reason}",
+        "args": [
+          {"name": "target", "type": "player", "label": {"en_us": "Player", "ja_jp": "プレイヤー"}},
+          {"name": "reason", "type": "greedy", "optional": true, "label": {"en_us": "Reason", "ja_jp": "理由"}}
+        ]
+      }]
+    },
+    {
+      "name": "ban", "category": "server",
+      "description": {"en_us": "Bans a player from the server.", "ja_jp": "プレイヤーをサーバーから追放（BAN）します。"},
+      "forms": [{
+        "label": {"en_us": "Ban", "ja_jp": "BAN"},
+        "template": "ban {target} {reason}",
+        "args": [
+          {"name": "target", "type": "player", "label": {"en_us": "Player", "ja_jp": "プレイヤー"}},
+          {"name": "reason", "type": "greedy", "optional": true, "label": {"en_us": "Reason", "ja_jp": "理由"}}
+        ]
+      }]
+    },
+    {
+      "name": "pardon", "category": "server",
+      "description": {"en_us": "Removes a player's ban.", "ja_jp": "プレイヤーのBANを解除します。"},
+      "forms": [{
+        "label": {"en_us": "Unban", "ja_jp": "BAN解除"},
+        "template": "pardon {target}",
+        "args": [{"name": "target", "type": "text", "label": {"en_us": "Player name", "ja_jp": "プレイヤー名"}}]
+      }]
+    },
+    {
+      "name": "op", "category": "server",
+      "description": {"en_us": "Makes a player a server operator.", "ja_jp": "プレイヤーをオペレーター（管理者）にします。"},
+      "forms": [{"label": {"en_us": "Give OP", "ja_jp": "OPにする"}, "template": "op {target}", "args": [
+        {"name": "target", "type": "player", "label": {"en_us": "Player", "ja_jp": "プレイヤー"}}
+      ]}]
+    },
+    {
+      "name": "deop", "category": "server",
+      "description": {"en_us": "Removes operator status.", "ja_jp": "オペレーター権限を外します。"},
+      "forms": [{"label": {"en_us": "Remove OP", "ja_jp": "OPを外す"}, "template": "deop {target}", "args": [
+        {"name": "target", "type": "player", "label": {"en_us": "Player", "ja_jp": "プレイヤー"}}
+      ]}]
+    },
+    {
+      "name": "whitelist", "category": "server",
+      "description": {"en_us": "Manages the whitelist (who may join).", "ja_jp": "ホワイトリスト（参加できる人の名簿）を管理します。"},
+      "forms": [
+        {"label": {"en_us": "Add player", "ja_jp": "追加"}, "template": "whitelist add {target}", "args": [
+          {"name": "target", "type": "player", "label": {"en_us": "Player", "ja_jp": "プレイヤー"}}
+        ]},
+        {"label": {"en_us": "Remove player", "ja_jp": "削除"}, "template": "whitelist remove {target}", "args": [
+          {"name": "target", "type": "player", "label": {"en_us": "Player", "ja_jp": "プレイヤー"}}
+        ]},
+        {"label": {"en_us": "Turn on / off", "ja_jp": "オン / オフ"}, "template": "whitelist {state}", "args": [
+          {"name": "state", "type": "choice", "options": ["on", "off"], "label": {"en_us": "State", "ja_jp": "状態"}}
+        ]},
+        {"label": {"en_us": "Show list", "ja_jp": "一覧表示"}, "template": "whitelist list", "args": []},
+        {"label": {"en_us": "Reload file", "ja_jp": "ファイルを再読み込み"}, "template": "whitelist reload", "args": []}
+      ]
+    },
+    {
+      "name": "save-all", "category": "server",
+      "description": {"en_us": "Saves the world to disk now.", "ja_jp": "ワールドを今すぐ保存します。"},
+      "forms": [{"label": {"en_us": "Save", "ja_jp": "保存"}, "template": "save-all {flush}", "args": [
+        {"name": "flush", "type": "choice", "optional": true, "options": ["flush"], "label": {"en_us": "Flush (slower, safer)", "ja_jp": "flush（遅いが確実）"}}
+      ]}]
+    },
+    {
+      "name": "stop", "category": "server",
+      "description": {"en_us": "Saves and stops the server.", "ja_jp": "ワールドを保存してサーバーを停止します。"},
+      "forms": [{"label": {"en_us": "Stop server", "ja_jp": "サーバー停止"}, "template": "stop", "args": []}]
+    },
+    {
+      "name": "reload", "category": "server",
+      "description": {"en_us": "Reloads data packs (loot tables, recipes, functions...).", "ja_jp": "データパック（ドロップ表、レシピ、関数など）を読み込み直します。"},
+      "forms": [{"label": {"en_us": "Reload", "ja_jp": "再読み込み"}, "template": "reload", "args": []}]
+    }
+  ]
+}

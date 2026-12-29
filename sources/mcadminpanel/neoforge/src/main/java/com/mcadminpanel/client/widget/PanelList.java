@@ -1,0 +1,178 @@
+package com.mcadminpanel.client.widget;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.BooleanSupplier;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.ContainerObjectSelectionList;
+import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.narration.NarratableEntry;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
+import org.jetbrains.annotations.Nullable;
+
+/** A scrollable list of rows that can hold widgets, sized to an arbitrary rectangle. */
+public class PanelList extends ContainerObjectSelectionList<PanelList.Row> {
+    public static final int ROW_HEIGHT = 22;
+
+    public PanelList(Minecraft mc, int x, int y, int width, int height) {
+        super(mc, width, height, y, ROW_HEIGHT);
+        setX(x);
+    }
+
+    @Override
+    public int getRowWidth() {
+        return width - 12;
+    }
+
+    @Override
+    protected int getScrollbarPosition() {
+        return getRight() - 6;
+    }
+
+    @Override
+    protected void renderListBackground(GuiGraphics g) {
+        g.fill(getX(), getY(), getRight(), getBottom(), 0x66000000);
+    }
+
+    @Override
+    protected void renderListSeparators(GuiGraphics g) {
+        g.fill(getX(), getY() - 1, getRight(), getY(), 0x33FFFFFF);
+        g.fill(getX(), getBottom(), getRight(), getBottom() + 1, 0x33FFFFFF);
+    }
+
+    public void setRows(List<? extends Row> rows) {
+        double scroll = getScrollAmount();
+        replaceEntries(new ArrayList<>(rows));
+        setScrollAmount(scroll);
+    }
+
+    public void addRow(Row row) {
+        addEntry(row);
+    }
+
+    public List<Row> rows() {
+        return children();
+    }
+
+    public abstract static class Row extends ContainerObjectSelectionList.Entry<Row> {
+        protected final List<AbstractWidget> widgets = new ArrayList<>();
+
+        @Override
+        public List<? extends GuiEventListener> children() {
+            return widgets;
+        }
+
+        @Override
+        public List<? extends NarratableEntry> narratables() {
+            return widgets;
+        }
+    }
+
+    /** A section heading. */
+    public static class HeaderRow extends Row {
+        private final Font font;
+        private final Component text;
+
+        public HeaderRow(Font font, Component text) {
+            this.font = font;
+            this.text = text;
+        }
+
+        @Override
+        public void render(GuiGraphics g, int index, int top, int left, int width, int height, int mouseX, int mouseY,
+                           boolean hovering, float partialTick) {
+            g.drawString(font, text, left + 2, top + (height - 8) / 2, 0xFFE0A030);
+            g.fill(left + 2, top + height - 3, left + width - 4, top + height - 2, 0x44E0A030);
+        }
+    }
+
+    /** A plain line of text (e.g. "loading..."). */
+    public static class TextRow extends Row {
+        private final Font font;
+        private final Component text;
+        private final int color;
+
+        public TextRow(Font font, Component text, int color) {
+            this.font = font;
+            this.text = text;
+            this.color = color;
+        }
+
+        @Override
+        public void render(GuiGraphics g, int index, int top, int left, int width, int height, int mouseX, int mouseY,
+                           boolean hovering, float partialTick) {
+            g.drawString(font, font.substrByWidth(text, width - 4).getString(), left + 2, top + (height - 8) / 2, color);
+        }
+    }
+
+    /** A full-width selectable button; draws a highlight when {@code selected} is true. */
+    public static class ButtonRow extends Row {
+        private final Button button;
+        private final BooleanSupplier selected;
+
+        public ButtonRow(Component text, BooleanSupplier selected, Runnable onPress) {
+            this.button = Button.builder(text, b -> onPress.run()).size(100, 20).build();
+            this.selected = selected;
+            widgets.add(button);
+        }
+
+        @Override
+        public void render(GuiGraphics g, int index, int top, int left, int width, int height, int mouseX, int mouseY,
+                           boolean hovering, float partialTick) {
+            button.setX(left);
+            button.setY(top);
+            button.setWidth(width - 4);
+            button.render(g, mouseX, mouseY, partialTick);
+            if (selected.getAsBoolean()) {
+                g.renderOutline(left - 1, top - 1, width - 2, 22, 0xFFFFFFFF);
+            }
+        }
+    }
+
+    /** A label on the left and widgets aligned to the right. Hovering the label shows {@code tooltip}. */
+    public static class WidgetRow extends Row {
+        private final Font font;
+        private Component label;
+        @Nullable
+        private final List<FormattedCharSequence> tooltip;
+
+        public WidgetRow(Font font, Component label, @Nullable List<FormattedCharSequence> tooltip, AbstractWidget... right) {
+            this.font = font;
+            this.label = label;
+            this.tooltip = tooltip;
+            widgets.addAll(List.of(right));
+        }
+
+        public void setLabel(Component label) {
+            this.label = label;
+        }
+
+        @Override
+        public void render(GuiGraphics g, int index, int top, int left, int width, int height, int mouseX, int mouseY,
+                           boolean hovering, float partialTick) {
+            int x = left + width - 4;
+            for (int i = widgets.size() - 1; i >= 0; i--) {
+                AbstractWidget w = widgets.get(i);
+                x -= w.getWidth();
+                w.setX(x);
+                w.setY(top + (height - 2 - w.getHeight()) / 2);
+                x -= 2;
+            }
+            int labelWidth = x - left - 4;
+            FormattedCharSequence text = font.split(label, Math.max(10, labelWidth)).stream().findFirst()
+                    .orElse(FormattedCharSequence.EMPTY);
+            g.drawString(font, text, left + 2, top + (height - 10) / 2, 0xFFFFFFFF);
+            for (AbstractWidget w : widgets) w.render(g, mouseX, mouseY, partialTick);
+
+            boolean overLabel = mouseX >= left && mouseX < x && mouseY >= top && mouseY < top + height;
+            if (overLabel && tooltip != null && !tooltip.isEmpty() && Minecraft.getInstance().screen != null) {
+                Minecraft.getInstance().screen.setTooltipForNextRenderPass(tooltip);
+            }
+        }
+    }
+}

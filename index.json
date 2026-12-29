@@ -2462,6 +2462,36 @@
       "summary": "OP向けの管理パネル。プレイヤー・ゲームルール・MOD設定（人気MOD上位100件の設定ファイルも）・コマンドをゲーム内のGUIで管理します。",
       "versions": [
         {
+          "version": "26.12.29",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/mcadminpanel/1.21.1-neoforge/mcadminpanel-26.12.29.jar",
+          "fileName": "mcadminpanel-26.12.29.jar",
+          "sha256": "b4c9080f60a9e19295e09cde9507aac3807b1d064f291d88954b8bdf714f5d9e",
+          "changelog": "権限まわりの不具合を直しました：パネルからこのMOD自身のサーバー設定は変更できなくなり、サーバー設定の変更とOP付与・解除には高い権限（OPは常にレベル3以上）が必要です。JSON・JSON5の設定を変えてもコメントが残り、変更前のファイルを .mcadminpanel.bak に保存します。改行を含む値は受け付けません。画面の表示の崩れも直しました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/mcadminpanel/1.20.1-forge/mcadminpanel-forge-1.20.1-26.12.29.jar",
+          "fileName": "mcadminpanel-forge-1.20.1-26.12.29.jar",
+          "sha256": "0ee45e79d7a57841e88ea3ef4435b94dd200ac905906d2431b7c9b2894a44921",
+          "changelog": "権限まわりの不具合を直しました：パネルからこのMOD自身のサーバー設定は変更できなくなり、サーバー設定の変更とOP付与・解除には高い権限（OPは常にレベル3以上）が必要です。JSON・JSON5の設定を変えてもコメントが残り、変更前のファイルを .mcadminpanel.bak に保存します。改行を含む値は受け付けません。画面の表示の崩れも直しました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/mcadminpanel/1.18.2-forge/mcadminpanel-forge-1.18.2-26.12.29.jar",
+          "fileName": "mcadminpanel-forge-1.18.2-26.12.29.jar",
+          "sha256": "829320aa430f69b85b970ea00acb90741b44dfd144e820c33447cf3f4c510fa1",
+          "changelog": "権限まわりの不具合を直しました：パネルからこのMOD自身のサーバー設定は変更できなくなり、サーバー設定の変更とOP付与・解除には高い権限（OPは常にレベル3以上）が必要です。JSON・JSON5の設定を変えてもコメントが残り、変更前のファイルを .mcadminpanel.bak に保存します。改行を含む値は受け付けません。画面の表示の崩れも直しました。",
+          "released": "2026-12-29"
+        },
+        {
           "version": "1.2.1",
           "mc": "1.21.1",
           "loader": "neoforge",

@@ -1,0 +1,116 @@
+{
+  "modid": "neoforge",
+  "name": {"en_us": "NeoForge", "ja_jp": "NeoForge（MODローダー本体）"},
+  "categories": [
+    {"id": "safety", "name": {"en_us": "Crash protection", "ja_jp": "クラッシュ対策"}},
+    {"id": "gameplay", "name": {"en_us": "Gameplay", "ja_jp": "ゲームプレイ"}},
+    {"id": "network", "name": {"en_us": "Server & network", "ja_jp": "サーバー・通信"}},
+    {"id": "graphics", "name": {"en_us": "Graphics", "ja_jp": "描画"}},
+    {"id": "debug", "name": {"en_us": "Logs & debugging", "ja_jp": "ログ・デバッグ"}}
+  ],
+  "entries": {
+    "removeErroringBlockEntities": {
+      "category": "safety", "order": 1, "recommended": "false",
+      "label": {"en_us": "Remove crashing block entities", "ja_jp": "エラーを起こしたブロックエンティティを削除"},
+      "description": {
+        "en_us": "If a block entity (chest, machine...) throws an error while ticking, delete it instead of crashing the server. Can lose data - only turn on to rescue a broken world.",
+        "ja_jp": "チェストや機械などのブロックエンティティが動作中にエラーを起こしたとき、サーバーを落とさずにそのブロックを消します。データが消えることがあるので、壊れたワールドを救出するときだけオンにしてください。"
+      }
+    },
+    "removeErroringEntities": {
+      "category": "safety", "order": 2, "recommended": "false",
+      "label": {"en_us": "Remove crashing entities", "ja_jp": "エラーを起こしたエンティティを削除"},
+      "description": {
+        "en_us": "If an entity throws an error while ticking, delete it instead of crashing the server.",
+        "ja_jp": "モブなどのエンティティが動作中にエラーを起こしたとき、サーバーを落とさずにそのエンティティを消します。"
+      }
+    },
+    "fullBoundingBoxLadders": {
+      "category": "gameplay", "order": 1,
+      "label": {"en_us": "Full-size ladder hitbox", "ja_jp": "はしごの判定を全身にする"},
+      "description": {
+        "en_us": "Check the whole player hitbox for ladders instead of only the feet. Lets you climb ladders that are slightly out of reach.",
+        "ja_jp": "はしごをつかめるかどうかを、足元だけでなく体全体で判定します。少し離れたはしごにも登れるようになります。"
+      }
+    },
+    "permissionHandler": {
+      "category": "network", "order": 1, "recommended": "neoforge:default_handler",
+      "label": {"en_us": "Permission handler", "ja_jp": "権限ハンドラー"},
+      "description": {
+        "en_us": "Which permission system NeoForge uses. Only change this if a permission mod tells you to.",
+        "ja_jp": "NeoForgeが使う権限システムです。権限管理MODの説明で指示されたときだけ変更してください。"
+      }
+    },
+    "advertiseDedicatedServerToLan": {
+      "category": "network", "order": 2,
+      "label": {"en_us": "Show dedicated server on LAN", "ja_jp": "専用サーバーをLANに表示"},
+      "description": {
+        "en_us": "Advertise this dedicated server in the LAN section of the multiplayer screen.",
+        "ja_jp": "この専用サーバーを、マルチプレイ画面の「LAN」欄に表示します。"
+      }
+    },
+    "splitPacketMaxSizeLimitMb": {
+      "category": "network", "order": 3,
+      "label": {"en_us": "Max split packet size (MB)", "ja_jp": "分割パケットの最大サイズ（MB）"},
+      "description": {
+        "en_us": "Largest packet NeoForge will split and send. Raise only if large modpacks fail to sync.",
+        "ja_jp": "NeoForgeが分割して送れるパケットの最大サイズです。大きなMODパックで同期に失敗するときだけ上げてください。"
+      }
+    },
+    "maxAdhocChannelLimit": {
+      "category": "network", "order": 4,
+      "label": {"en_us": "Max network channels", "ja_jp": "通信チャンネル数の上限"},
+      "description": {
+        "en_us": "How many network channels a connection may register. Raise if a big modpack hits the limit.",
+        "ja_jp": "1つの接続で登録できる通信チャンネル数の上限です。大きなMODパックで上限に達したときだけ上げてください。"
+      }
+    },
+    "attributeAdvancedTooltipDebugInfo": {
+      "category": "debug", "order": 1,
+      "label": {"en_us": "Attribute details in F3+H tooltips", "ja_jp": "詳細ツールチップ（F3+H）に属性の内訳を表示"},
+      "description": {
+        "en_us": "Show the breakdown of attribute modifiers when advanced tooltips (F3+H) are on.",
+        "ja_jp": "詳細ツールチップ（F3+H）がオンのとき、攻撃力などの属性の内訳を表示します。"
+      }
+    },
+    "logUntranslatedItemTagWarnings": {
+      "category": "debug", "order": 2,
+      "label": {"en_us": "Warn about untranslated item tags", "ja_jp": "翻訳のないアイテムタグを警告"},
+      "description": {"en_us": "For mod developers.", "ja_jp": "MOD開発者向けの設定です。"}
+    },
+    "logLegacyTagWarnings": {
+      "category": "debug", "order": 3,
+      "label": {"en_us": "Warn about legacy tags", "ja_jp": "古い形式のタグを警告"},
+      "description": {"en_us": "For mod developers.", "ja_jp": "MOD開発者向けの設定です。"}
+    },
+    "showLoadWarnings": {
+      "category": "debug", "order": 4, "recommended": "true",
+      "label": {"en_us": "Show mod loading warnings", "ja_jp": "MOD読み込み時の警告を表示"},
+      "description": {
+        "en_us": "Show a warning screen when mods report problems during loading.",
+        "ja_jp": "MODの読み込み中に問題があったとき、警告画面を表示します。"
+      }
+    },
+    "logUntranslatedConfigurationWarnings": {
+      "category": "debug", "order": 5,
+      "label": {"en_us": "Warn about untranslated config entries", "ja_jp": "翻訳のない設定項目を警告"},
+      "description": {"en_us": "For mod developers.", "ja_jp": "MOD開発者向けの設定です。"}
+    },
+    "experimentalForgeLightPipelineEnabled": {
+      "category": "graphics", "order": 1, "recommended": "false",
+      "label": {"en_us": "Experimental lighting pipeline", "ja_jp": "実験的なライティング処理"},
+      "description": {
+        "en_us": "Use NeoForge's experimental block lighting. May look different or break with some mods.",
+        "ja_jp": "NeoForgeの実験的なブロックの明るさ計算を使います。見た目が変わったり、一部のMODと相性が悪いことがあります。"
+      }
+    },
+    "useCombinedDepthStencilAttachment": {
+      "category": "graphics", "order": 2,
+      "label": {"en_us": "Combined depth/stencil buffer", "ja_jp": "深度とステンシルのバッファを統合"},
+      "description": {
+        "en_us": "Technical rendering option. Only change if a mod asks you to.",
+        "ja_jp": "描画の技術的な設定です。MODの説明で指示されたときだけ変更してください。"
+      }
+    }
+  }
+}
