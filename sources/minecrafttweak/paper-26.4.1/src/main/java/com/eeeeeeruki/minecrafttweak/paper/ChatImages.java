@@ -104,12 +104,16 @@ final class ChatImages {
             return;
         }
         String id = id(bytes);
-        put(id, bytes);
         String text = caption.strip();
         if (text.length() > 256) {
             text = text.substring(0, 256);
         }
-        Component body = (text.isEmpty() ? Component.empty() : Component.text(text + " ")).append(imageTag(id));
+        Component said = ChatPipe.pass(player, text.isEmpty() ? "[画像]" : text);
+        if (said == null) {
+            return; // ミュートなどで止められた
+        }
+        put(id, bytes);
+        Component body = (text.isEmpty() ? Component.empty() : said.append(Component.text(" "))).append(imageTag(id));
         Bukkit.broadcast(Component.translatable("chat.type.text", player.displayName(), body));
         plugin.getLogger().info(player.getName() + " がチャットの画像 " + id + " を送りました（" + bytes.length + " バイト）");
     }

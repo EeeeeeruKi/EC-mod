@@ -52,7 +52,7 @@ public class MentionFeature extends Feature {
     @Override
     protected void addOptions(ModConfigSpec.Builder builder) {
         sound = boolOption(builder, "sound", "Play a sound when you are mentioned.", true);
-        desktopNotify = boolOption(builder, "desktop_notify", "When Minecraft is in the background, show a Windows notification and flash the taskbar.", true);
+        desktopNotify = boolOption(builder, "desktop_notify", "When Minecraft is in the background, show a Windows notification and flash the taskbar.", false);
         suggestions = boolOption(builder, "suggestions", "Show suggestions (players, @OP, @everyone, @ai) when you type @ in chat.", true);
         reply = boolOption(builder, "reply", "Right-click a chat message to reply to it.", true);
     }

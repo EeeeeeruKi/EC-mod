@@ -76,7 +76,7 @@ public final class TextSettings {
                     append(sb, String.valueOf(feature.number()), feature.isEnabledLocally() ? "t" : "f");
                 }
                 for (FeatureOption option : feature.options()) {
-                    if (option.secret()) {
+                    if (option.secret() || option.deviceOnly()) {
                         continue; // APIキーなどは設定コードに入れない
                     }
                     String v = option.textValue();
@@ -241,7 +241,7 @@ public final class TextSettings {
                 }
                 feature.setEnabled(false);
                 for (FeatureOption option : feature.options()) {
-                    if (!option.secret()) {
+                    if (!option.secret() && !option.deviceOnly()) {
                         option.reset(); // APIキーなどは設定コードを入れても消さない
                     }
                 }

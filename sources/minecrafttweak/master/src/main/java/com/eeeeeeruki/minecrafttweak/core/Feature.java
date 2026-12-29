@@ -73,6 +73,7 @@ public abstract class Feature {
     /**
      * 表示しない機能。設定の画面や一覧には出さず、コンフィグ（config/minecrafttweak.toml）にだけ出す。
      * 番号はふつうの機能とは別に数えて、頭に「#」を付ける（#1, #2…）。
+     * 画面に説明が出ないので、コンフィグの説明（comment と、追加設定の comment）に番号・英語・日本語を必ず書く。
      */
     public boolean hiddenFeature() {
         return false;
@@ -143,6 +144,25 @@ public abstract class Feature {
     /** 直前に作った設定を、サーバーに合わせない自分のPCだけの設定にする（ホストの設定に合わせている間も自分で変えられる）。 */
     protected final void localOption() {
         options.get(options.size() - 1).setLocal();
+    }
+
+    /** 直前に作った設定を、設定コードでは変えられないもの（プログラムの場所など）にする。 */
+    protected final void deviceOption() {
+        options.get(options.size() - 1).setDeviceOnly();
+    }
+
+    /** 0 から count-1 までを、ボタンで順に選ぶ設定。詳細設定の画面ではいちばん上に出す。 */
+    protected final ModConfigSpec.IntValue choiceOption(ModConfigSpec.Builder builder, String optionId,
+                                                        String comment, int def, int count) {
+        ModConfigSpec.IntValue value = intOption(builder, optionId, comment, def, 0, count - 1);
+        options.get(options.size() - 1).setChoices(count);
+        options.get(options.size() - 1).setFirst();
+        return value;
+    }
+
+    /** 直前に作った設定を、詳細設定の画面で上のほう（選ぶ設定のすぐ下）に出す。番号は変わらない。 */
+    protected final void showFirst() {
+        options.get(options.size() - 1).setFirst();
     }
 
     protected final void onlyShowWhen(java.util.function.BooleanSupplier visible) {

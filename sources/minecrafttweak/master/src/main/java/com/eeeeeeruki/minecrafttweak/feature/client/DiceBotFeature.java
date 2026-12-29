@@ -77,6 +77,9 @@ public class DiceBotFeature extends Feature {
     public void register(IEventBus modBus) {
 //#if NEO21
         NeoForge.EVENT_BUS.addListener((ServerChatEvent e) -> DiceBot.onChat(e.getPlayer(), e.getRawText()));
+//#elif FORGE and MC>=11900 and MC<11903
+        // 打っている途中の「プレビュー」では振らない
+        MinecraftForge.EVENT_BUS.addListener((ServerChatEvent.Submitted e) -> DiceBot.onChat(e.getPlayer(), e.getRawText()));
 //#elif FORGELIKE
         MinecraftForge.EVENT_BUS.addListener((ServerChatEvent e) -> DiceBot.onChat(e.getPlayer(), e.getRawText()));
 //#else

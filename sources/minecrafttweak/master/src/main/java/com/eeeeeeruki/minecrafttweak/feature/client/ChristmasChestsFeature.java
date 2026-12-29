@@ -12,8 +12,10 @@ public final class ChristmasChestsFeature extends Feature {
 
     public ChristmasChestsFeature() {
         super(ID, FeatureCategory.CLIENT, true,
-                "[#3] From 12/24 to 12/31, Quark and Sophisticated Storage chests look like Christmas presents (tier frames stay). "
-                        + "NeoForge 1.21.1 only. 12/24〜12/31 は Quark と Sophisticated Storage のチェストもクリスマスの見た目にします。");
+                "[#3] From 12/24 to 12/31, Quark and Sophisticated Storage chests look like Christmas presents (tier frames stay).\n"
+                        + "NeoForge 1.21.1 only.\n"
+                        + "12/24〜12/31 は、Quark と Sophisticated Storage のチェストもクリスマスの見た目にします（強化の枠はそのままです）。\n"
+                        + "NeoForge 1.21.1 だけで動きます。");
     }
 
     @Override

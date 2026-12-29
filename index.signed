@@ -1,4 +1,4 @@
-FB4A4bVXN26Ew6l9f9LVW88D/tA/7IfErzER1OOhUUuC1lqG60Tp9mjJPOB+r60Y0pEVynW1lwOm/UtM7cdduIjvHRv82EPV+pDZT766j+L5uCcVJ05GzCaMHPJQlhn1aw9e/LdO2wXrZoRDyZNtf+1tXD9pZ+hoZJHQ3Do7piW3F+bjxSjoNzHLtjm/lXOfOlspAOeXpeLdP5wEpAiUMPaR5PLN1LMYhaaKp0rGitAabi8mpIPoYfKaHHiubmjIlRB1U5ryKyGKl6VDMQ7ufp+0YFLtWjxs7laWCrWKDLBF1j3cZwDNEvUTwQhFPmrsuqaunswe03kKiHhoDdz/y2Maru2FeoACxSfIJDVd8lZpQGbzRLSxgiT3lqRlpiFuwLKFH0Nni5nqzMHi28Hwo0DTq32IcIn0G57AyUZZVGgnZrfDm4rVejqJaXfOH7oQR4p7Ac8aRVlY++sY02b4LbKnOZaKoEM6rbmkYV/SUsgRl1J7w7GlJlNSHvGiyTI8
+hqjdHD/A3YnMvRTNzxrgZAVZ6lRPiD+wL3bTCpUIstq84ihORQHcspkD3f8Knf+TdYC804VpG4gd4kf/Xrd8+lOl1YaiCx1tDeBj1JKYOAjuwtxtgkkdylvjUtorXLWbBXKfz+CkpW2aqsHXu3Ja0fMcCvHiOCY/z4TyzvNNWeA0wgBJTDefjAPAgmUOq9uyXXP4uOFG+6VxRO/hJdbERmD5PmGPFGfoNsSG1N2CpJ7p3N9x2X74tbAf+2lAuURsOfcvCEdqDkXb0D35jVRK/yfMj373uSmgH1gNNtKYw505RGzuI8rYw4MAzhCrB9bHmI2VUE3vN07H/9K8Yw9a4PpOiT+cWbnJQ/JPgVvr7oiSIvgWpvss+U3O3zsM2wvpiNtqwR7SlAJSO7XApNrgkcYigTAlUtQmZIxWWxJFpgtfbPJ5uHtlPu/+9+fnBVRFOjWqKh2JvamNvrrF+iEPx+SCN8p5xOGAHTUn09cZssWgG79UaPo7exMtiANp+64B
 {
   "format": 1,
   "mods": {
@@ -5496,6 +5496,416 @@ FB4A4bVXN26Ew6l9f9LVW88D/tA/7IfErzER1OOhUUuC1lqG60Tp9mjJPOB+r60Y0pEVynW1lwOm/UtM
       "name": "minEcraft twEEk",
       "summary": "Quark にない小さな改善をたくさん詰め込んでいくためのMODです（Quark があれば連携します。なくても動きます）。機能は最初はすべてオフで、ひとつずつオンにできます。このMOD・Quark・バニラ・Sodium の設定を、短い設定コードでまとめてやりとりできます。",
       "versions": [
+        {
+          "version": "26.12.29",
+          "mc": "26.4.1",
+          "loader": "paper",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.4.1-paper/minecrafttweak-paper-26.4.1-26.12.29.jar",
+          "fileName": "minecrafttweak-paper-26.4.1-26.12.29.jar",
+          "sha256": "ba1590d02b8939c34e62b35a07104a36c3ddb1054f9eb788f2ada29d3431061e",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "26.4.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.4.1-fabric/minecrafttweak-fabric-26.4.1-26.12.29.jar",
+          "fileName": "minecrafttweak-fabric-26.4.1-26.12.29.jar",
+          "sha256": "9c95737d836b1ff70315a7b00521a54ce66363f4614053d7694d91a804270097",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "26.3",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-neoforge/minecrafttweak-neoforge-26.3-26.12.29.jar",
+          "fileName": "minecrafttweak-neoforge-26.3-26.12.29.jar",
+          "sha256": "b1e1e30cf610bbe78eb62837541243817aa3137b582b00a1ca8779ce4a63dcad",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "26.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-neoforge/minecrafttweak-neoforge-26.2-26.12.29.jar",
+          "fileName": "minecrafttweak-neoforge-26.2-26.12.29.jar",
+          "sha256": "df832e6019cd154ac46b403911d2f633edfeafad1447e8815fc2c9f034347b60",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "26.1.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-neoforge/minecrafttweak-neoforge-26.1.2-26.12.29.jar",
+          "fileName": "minecrafttweak-neoforge-26.1.2-26.12.29.jar",
+          "sha256": "99fc30de58ee58fe626bb2283dd87a55734ed52f7799f3dd10785ab7680e839a",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.21.8",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-neoforge/minecrafttweak-neoforge-1.21.8-26.12.29.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.8-26.12.29.jar",
+          "sha256": "544ae04bab4abec5bf4078ef72a158148f91d62940ec2ec3fd6f37c19ca17086",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.21.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-neoforge/minecrafttweak-neoforge-1.21.4-26.12.29.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.4-26.12.29.jar",
+          "sha256": "87601a615c8fb5dc5351a06b01dcb1a53721223ddfc263959567d88283bdbda1",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.21.11",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-neoforge/minecrafttweak-neoforge-1.21.11-26.12.29.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.11-26.12.29.jar",
+          "sha256": "41a9b7d2f30787bf4575c2060598800f28950b5ed16c77a5e9429c44662a784e",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.20.6",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-neoforge/minecrafttweak-neoforge-1.20.6-26.12.29.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.6-26.12.29.jar",
+          "sha256": "18794a8598c4f43ea7b45785713b2b7bf0b7d4a4ae5932a33f817565db27871b",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.20.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-neoforge/minecrafttweak-neoforge-1.20.4-26.12.29.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.4-26.12.29.jar",
+          "sha256": "ca8b37fb0f495733603cc611ee49ec6848bdb0ffc768e146ce758ca81733eab5",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "26.3",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-forge/minecrafttweak-forge-26.3-26.12.29.jar",
+          "fileName": "minecrafttweak-forge-26.3-26.12.29.jar",
+          "sha256": "e686aab2a6c0c8abdf359a810b3c7564e362b1001c7ddad3caa6ce1ed50c1188",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "26.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-forge/minecrafttweak-forge-26.2-26.12.29.jar",
+          "fileName": "minecrafttweak-forge-26.2-26.12.29.jar",
+          "sha256": "416ae5e56b9c83acd4900e7456e1e63ed96cfbe2578ab89c94c829e95bc90e8f",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "26.1.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-forge/minecrafttweak-forge-26.1.2-26.12.29.jar",
+          "fileName": "minecrafttweak-forge-26.1.2-26.12.29.jar",
+          "sha256": "23de9415845bcf5bec003c7da65afda6946a4315d180af06f2841d6afee362ef",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.21.8",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-forge/minecrafttweak-forge-1.21.8-26.12.29.jar",
+          "fileName": "minecrafttweak-forge-1.21.8-26.12.29.jar",
+          "sha256": "1cc96537419c1161307efc111eda289d4591e268fe246b36cb3389ed3d282e1a",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.21.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-forge/minecrafttweak-forge-1.21.4-26.12.29.jar",
+          "fileName": "minecrafttweak-forge-1.21.4-26.12.29.jar",
+          "sha256": "492e4b970a051355cd3361cab5329dbeb3d47413e1c43504e735df47accbe1cb",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.21.11",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-forge/minecrafttweak-forge-1.21.11-26.12.29.jar",
+          "fileName": "minecrafttweak-forge-1.21.11-26.12.29.jar",
+          "sha256": "f3a7b8b52c2e672181769791e437ae2c923f2baa8224c5e92fcf0a0184160d1e",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.21.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-forge/minecrafttweak-forge-1.21.1-26.12.29.jar",
+          "fileName": "minecrafttweak-forge-1.21.1-26.12.29.jar",
+          "sha256": "57d305a410b1b52e9921338d8eb9d9b71bf50e1058359ba7a20f41101dd11b07",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.20.6",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-forge/minecrafttweak-forge-1.20.6-26.12.29.jar",
+          "fileName": "minecrafttweak-forge-1.20.6-26.12.29.jar",
+          "sha256": "408f26493677879e1659ba39d695872022bbd0712952cbe2e0b2d06ce56d90d5",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.20.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-forge/minecrafttweak-forge-1.20.4-26.12.29.jar",
+          "fileName": "minecrafttweak-forge-1.20.4-26.12.29.jar",
+          "sha256": "0fa55fc5dc1d4a3225ff0785220c46ca13b9e9a85bbf067e4b60af972bcf0c57",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.19.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.4-forge/minecrafttweak-forge-1.19.4-26.12.29.jar",
+          "fileName": "minecrafttweak-forge-1.19.4-26.12.29.jar",
+          "sha256": "fe33d24f6256ec0bae156817c5b44fb1d1259a2e1a5810113efd87ba23e4f6e8",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.19.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.2-forge/minecrafttweak-forge-1.19.2-26.12.29.jar",
+          "fileName": "minecrafttweak-forge-1.19.2-26.12.29.jar",
+          "sha256": "89793dee5cd911e180e2ce680eb59ecfed4beca305d82c9005376ae040ef2a4b",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-forge/minecrafttweak-forge-1.18.2-26.12.29.jar",
+          "fileName": "minecrafttweak-forge-1.18.2-26.12.29.jar",
+          "sha256": "fa89d7d884d0170ec5d751ba15c8d119edefcf95fef0c0c7bd506c47503f1623",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。「Windows の通知」の安全の問題を直しました（早めの更新をおすすめします）。メンションすると名前が消える問題も直しました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.16.5",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.16.5-forge/minecrafttweak-forge-1.16.5-26.12.29.jar",
+          "fileName": "minecrafttweak-forge-1.16.5-26.12.29.jar",
+          "sha256": "d7672746eb56a7d4cb61fdf4f4504cf5b167b71432b852a2836f5d36e4c4c3d8",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。カスタムスポーンの湧く数の倍率が効かない問題も直しました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.12.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.12.2-forge/minecrafttweak-forge-1.12.2-26.12.29.jar",
+          "fileName": "minecrafttweak-forge-1.12.2-26.12.29.jar",
+          "sha256": "cc00940534d4c7d496205842e6b171e96cc0a5883a802acbe059620e1d812423",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。/minecrafttweak コマンドは、OPレベル3以上で使えるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "26.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.4-fabric/minecrafttweak-fabric-26.4-26.12.29.jar",
+          "fileName": "minecrafttweak-fabric-26.4-26.12.29.jar",
+          "sha256": "c2492ee9ae3405c5436cad5aeedb6133edc597888148fc9a6aebada3ee787ba8",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "26.3",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-fabric/minecrafttweak-fabric-26.3-26.12.29.jar",
+          "fileName": "minecrafttweak-fabric-26.3-26.12.29.jar",
+          "sha256": "cbc4e8e278d5f5414fa901ef4431080d318a6e643660b3193bf7934137c264e4",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "26.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-fabric/minecrafttweak-fabric-26.2-26.12.29.jar",
+          "fileName": "minecrafttweak-fabric-26.2-26.12.29.jar",
+          "sha256": "969a411e8584aedc68ee67b390d31706b553b0413969ee4ef2b9a60e237b9afe",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "26.1.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-fabric/minecrafttweak-fabric-26.1.2-26.12.29.jar",
+          "fileName": "minecrafttweak-fabric-26.1.2-26.12.29.jar",
+          "sha256": "ff23a5186a0bda68e7ac6b27cc37b64c3f430d1ed77528e879f1869516290e71",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.21.8",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-fabric/minecrafttweak-fabric-1.21.8-26.12.29.jar",
+          "fileName": "minecrafttweak-fabric-1.21.8-26.12.29.jar",
+          "sha256": "ca0e846bc839a7e51ad73c111930095e1da0fb854926ef78a104d9d1d5e45d4f",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.21.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-fabric/minecrafttweak-fabric-1.21.4-26.12.29.jar",
+          "fileName": "minecrafttweak-fabric-1.21.4-26.12.29.jar",
+          "sha256": "102578c84fcf461bb1885b4a6ec76eaed940ef626967c6814d1a29933cdbcc7d",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.21.11",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-fabric/minecrafttweak-fabric-1.21.11-26.12.29.jar",
+          "fileName": "minecrafttweak-fabric-1.21.11-26.12.29.jar",
+          "sha256": "6be3991bdefcd192fee7d7328b33368fe93006291f9ba725bafd8dd5c6ff467d",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.21.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-fabric/minecrafttweak-fabric-1.21.1-26.12.29.jar",
+          "fileName": "minecrafttweak-fabric-1.21.1-26.12.29.jar",
+          "sha256": "964023c8f2a344f4cb3b60a09d97ff11404107137c4e5852041ae1ce548e845b",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.20.6",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-fabric/minecrafttweak-fabric-1.20.6-26.12.29.jar",
+          "fileName": "minecrafttweak-fabric-1.20.6-26.12.29.jar",
+          "sha256": "d66732bea8b4eac7db965447d2db55083dc3b02601c91674d6c4fb4a4a5f30e7",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.20.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-fabric/minecrafttweak-fabric-1.20.4-26.12.29.jar",
+          "fileName": "minecrafttweak-fabric-1.20.4-26.12.29.jar",
+          "sha256": "8110afe86e5aaa86f996c5ddefb4255c0de0e6e3d47c0891303dce7b5c5c9f51",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.20.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-fabric/minecrafttweak-fabric-1.20.1-26.12.29.jar",
+          "fileName": "minecrafttweak-fabric-1.20.1-26.12.29.jar",
+          "sha256": "3722b1aa1d2e057476ea6ec995293ac593c72fdc501cba8991c2638f421a7cd1",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.19.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.4-fabric/minecrafttweak-fabric-1.19.4-26.12.29.jar",
+          "fileName": "minecrafttweak-fabric-1.19.4-26.12.29.jar",
+          "sha256": "102e70ee283aa40111f011819182df63adb8c1315a940956b4f18054203d7a06",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.19.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.2-fabric/minecrafttweak-fabric-1.19.2-26.12.29.jar",
+          "fileName": "minecrafttweak-fabric-1.19.2-26.12.29.jar",
+          "sha256": "28998c472b6de271b8befa648d0f24fc32b4f71dc8705f514d494c96db06e076",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.18.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-fabric/minecrafttweak-fabric-1.18.2-26.12.29.jar",
+          "fileName": "minecrafttweak-fabric-1.18.2-26.12.29.jar",
+          "sha256": "f6941af86718683dc03e3bff677e8ad2b051e0b97979a0d4ff6e25911a335deb",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.16.5",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.16.5-fabric/minecrafttweak-fabric-1.16.5-26.12.29.jar",
+          "fileName": "minecrafttweak-fabric-1.16.5-26.12.29.jar",
+          "sha256": "439d33a2d25b39d70da582ca308df3f084eec7eb81936ec44ce3308b892c5997",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-neoforge/minecrafttweak-neoforge-1.21.1-26.12.29.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.1-26.12.29.jar",
+          "sha256": "7faa90c22b0620f49e230d4e423cfd3fbb514f8279f0beb22edce5cf83228bb8",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。「Windows の通知」の安全の問題を直しました（早めの更新をおすすめします）。チャットの読み上げで、棒読みちゃん・Open JTalk・VOICEVOX CORE（選んだ人だけに入ります）も使えるようにしました。サーバーで声を作る担当は、初期設定では OP だけになりました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-forge/minecrafttweak-forge-1.20.1-26.12.29.jar",
+          "fileName": "minecrafttweak-forge-1.20.1-26.12.29.jar",
+          "sha256": "8dfabe6af01c6f1402421ee674269afdb0d322998b5b9cb6cd919da302752cde",
+          "changelog": "安全のための修正です。チャットの画像のリンクは「画像を表示」を押すまで読み込まないようにし、PCや家の中のアドレスと大きすぎる画像は読み込まないようにしました。ダイスは続けて振れる速さと、くり返しの回数（10回まで）に上限を付けました。長いチャットと画像が、ミュートなどのMODやプラグインで止まるようにしました。「Windows の通知」の安全の問題を直しました（早めの更新をおすすめします）。",
+          "released": "2026-12-29"
+        },
         {
           "version": "26.12.28.2",
           "mc": "26.4.1",

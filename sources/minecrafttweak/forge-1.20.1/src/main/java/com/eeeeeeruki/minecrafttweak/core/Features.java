@@ -103,6 +103,8 @@ public final class Features {
         HIDDEN.add(byId("deep_aether_eots_fix"));
         // #3
         addHidden(new com.eeeeeeruki.minecrafttweak.feature.client.ChristmasChestsFeature());
+        // #4
+        addHidden(new com.eeeeeeruki.minecrafttweak.feature.fixes.StopExitFixFeature());
     }
 
     private Features() {

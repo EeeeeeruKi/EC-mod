@@ -29,9 +29,53 @@ public final class VoiceDictionary {
     public record Rule(String from, String to, Pattern pattern) {
         String apply(String s) {
             if (pattern != null) {
-                return pattern.matcher(s).replaceAll(java.util.regex.Matcher.quoteReplacement(to));
+                try {
+                    return pattern.matcher(new Limited(s)).replaceAll(java.util.regex.Matcher.quoteReplacement(to));
+                } catch (TooSlowException | StackOverflowError e) {
+                    return s; // 書き方によっては終わらなくなる正規表現があるので、重すぎたら使わない
+                }
             }
             return s.replace(from, to);
+        }
+    }
+
+    private static final class TooSlowException extends RuntimeException {
+        TooSlowException() {
+            super("regex is too slow", null, false, false);
+        }
+    }
+
+    /** 正規表現に渡す文。文字を見た回数を数えて、多すぎたら止める。 */
+    private static final class Limited implements CharSequence {
+        private static final int MAX_STEPS = 500_000;
+        private final String text;
+        private int steps;
+
+        private Limited(String text) {
+            this.text = text;
+        }
+
+        @Override
+        public int length() {
+            return text.length();
+        }
+
+        @Override
+        public char charAt(int index) {
+            if (++steps > MAX_STEPS) {
+                throw new TooSlowException();
+            }
+            return text.charAt(index);
+        }
+
+        @Override
+        public CharSequence subSequence(int start, int end) {
+            return text.subSequence(start, end);
+        }
+
+        @Override
+        public String toString() {
+            return text;
         }
     }
 

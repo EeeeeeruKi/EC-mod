@@ -19,6 +19,7 @@
     "streamer.StreamerAddressMixin",
     "streamer.StreamerDirectJoinMixin",
     "ChatComponentMixin",
+    "ClipboardMixin",
     "ChatScreenMixin"
   ],
   "injectors": {

@@ -20,7 +20,7 @@ import java.lang.reflect.Field;
  * 受け取った量は数をかけて返す（山ぜんぶでちょうどの量になる）。
  */
 @Mixin(targets = "mekanism.common.capabilities.energy.item.RateLimitEnergyHandler$EnergyCubeRateLimitEnergyContainer", remap = false)
-public abstract class EnergyCubeContainerMixin {
+public abstract class EnergyCubeContainerMixin implements com.eeeeeeruki.minecrafttweak.feature.tweaks.EnergyCubeGuard {
     private static final ThreadLocal<Boolean> MT_INSIDE = ThreadLocal.withInitial(() -> false);
     private static Field mtListener;
 

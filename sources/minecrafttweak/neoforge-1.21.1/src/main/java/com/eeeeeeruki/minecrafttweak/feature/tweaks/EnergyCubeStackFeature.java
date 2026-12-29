@@ -110,7 +110,7 @@ public class EnergyCubeStackFeature extends Feature {
 
     private void onModifyComponents(ModifyDefaultComponentsEvent event) {
         int size = startupStackSize();
-        if (size <= 1) {
+        if (size <= 1 || BuiltInRegistries.ITEM.stream().noneMatch(EnergyCubeStackFeature::isCube) || !EnergyCubeGuard.readyOrWarn()) {
             return;
         }
         for (Item item : BuiltInRegistries.ITEM) {

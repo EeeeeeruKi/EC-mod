@@ -19,6 +19,7 @@
     "chat.ChatDrawAccessMixin",
     "chat.ChatDrawFocusedMixin",
     "chat.ChatClickAccessMixin",
+    "ClipboardMixin",
     "ChatScreenMixin"
   ],
   "injectors": {

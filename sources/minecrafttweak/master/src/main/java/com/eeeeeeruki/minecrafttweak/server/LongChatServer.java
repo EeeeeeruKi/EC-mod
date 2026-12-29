@@ -59,9 +59,14 @@ public final class LongChatServer {
         if (clean.isBlank()) {
             return;
         }
-        Component message = Component.translatable("chat.type.text", player.getDisplayName(), Component.literal(clean));
+        Component message = ChatPipe.line(player, clean, null);
+        if (message == null) {
+            return; // ミュートなどで止められた
+        }
         server.getPlayerList().broadcastSystemMessage(message, false);
-        DiceBot.onChat(player, clean);
+//#if FABRIC
+        DiceBot.onChat(player, clean); // Forge・NeoForge では、チャットのイベントから届く
+//#endif
     }
 
     /** バニラのチャットで使えない文字（制御文字と「§」）を取る。 */

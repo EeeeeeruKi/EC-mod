@@ -22,6 +22,7 @@
     "TooltipMixin",
     "ChatComponentMixin",
     "chat.GuiGraphicsTextMixin",
+    "ClipboardMixin",
     "ChatScreenMixin"
   ],
   "injectors": {

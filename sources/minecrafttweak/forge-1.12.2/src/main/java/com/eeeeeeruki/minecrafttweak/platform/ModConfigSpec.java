@@ -40,11 +40,14 @@ public final class ModConfigSpec {
     public synchronized void load(Path file) {
         this.file = file;
         Map<String, String> raw = new LinkedHashMap<>();
+        List<String> old = null;
         if (Files.isRegularFile(file)) {
             try {
-                parse(Files.readAllLines(file, StandardCharsets.UTF_8), raw);
+                old = Files.readAllLines(file, StandardCharsets.UTF_8);
+                parse(old, raw);
             } catch (IOException e) {
                 MinecraftTweak.LOGGER.warn("minEcraft twEEk: could not read {}", file, e);
+                backup(file);
             }
         }
         boolean missing = false;
@@ -56,8 +59,20 @@ public final class ModConfigSpec {
             }
         }
         loaded = true;
-        if (missing || !Files.isRegularFile(file)) {
+        // 値がそろっていても、説明（コメント）が古い・ないときは書き直す
+        if (missing || old == null || !old.equals(java.util.Arrays.asList(render().split("\n")))) {
             save();
+        }
+    }
+
+    /** 読めなかったファイル（UTF-8 でないなど）は、初期値で上書きする前に写しを残す。 */
+    private static void backup(Path file) {
+        Path copy = file.resolveSibling(file.getFileName() + ".bak");
+        try {
+            Files.copy(file, copy, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            MinecraftTweak.LOGGER.warn("minEcraft twEEk: the old settings were kept as {}", copy);
+        } catch (IOException e) {
+            MinecraftTweak.LOGGER.warn("minEcraft twEEk: could not copy {}", file, e);
         }
     }
 
@@ -65,6 +80,18 @@ public final class ModConfigSpec {
         if (file == null) {
             return;
         }
+        try {
+            Files.createDirectories(file.getParent());
+            Path tmp = file.resolveSibling(file.getFileName() + ".tmp");
+            Files.write(tmp, render().getBytes(StandardCharsets.UTF_8));
+            Files.move(tmp, file, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e) {
+            MinecraftTweak.LOGGER.warn("minEcraft twEEk: could not save {}", file, e);
+        }
+    }
+
+    /** ファイルに書く文字（説明つき）。 */
+    private String render() {
         StringBuilder sb = new StringBuilder();
         String table = "";
         for (ConfigValue<?> v : values) {
@@ -93,14 +120,7 @@ public final class ModConfigSpec {
             }
             sb.append(indent).append(v.key()).append(" = ").append(v.format()).append('\n');
         }
-        try {
-            Files.createDirectories(file.getParent());
-            Path tmp = file.resolveSibling(file.getFileName() + ".tmp");
-            Files.write(tmp, sb.toString().replaceFirst("^\\s+", "").getBytes(StandardCharsets.UTF_8));
-            Files.move(tmp, file, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-        } catch (IOException e) {
-            MinecraftTweak.LOGGER.warn("minEcraft twEEk: could not save {}", file, e);
-        }
+        return sb.toString().replaceFirst("^\\s+", "");
     }
 
     private static String tabs(int n) {

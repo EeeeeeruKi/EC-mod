@@ -212,7 +212,8 @@ public final class ServerChatHandler {
 //#if MC>=11900
         event.setMessage(body);
 //#else
-        event.setComponent(body);
+        // 1.19 より前は「<名前> 文」の形で渡す決まり（文だけを渡すと名前が消える）
+        event.setComponent(Component.translatable("chat.type.text", sender.getDisplayName(), body));
 //#endif
 
         String senderName = sender.getGameProfile().getName();

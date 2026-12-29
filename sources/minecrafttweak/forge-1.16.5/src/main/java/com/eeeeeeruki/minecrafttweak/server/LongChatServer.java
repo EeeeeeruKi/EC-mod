@@ -59,9 +59,11 @@ public final class LongChatServer {
         if (clean.isBlank()) {
             return;
         }
-        Component message = new net.minecraft.network.chat.TranslatableComponent("chat.type.text", player.getDisplayName(), new net.minecraft.network.chat.TextComponent(clean));
+        Component message = ChatPipe.line(player, clean, null);
+        if (message == null) {
+            return; // ミュートなどで止められた
+        }
         server.getPlayerList().broadcastMessage(message, net.minecraft.network.chat.ChatType.SYSTEM, net.minecraft.Util.NIL_UUID);
-        DiceBot.onChat(player, clean);
     }
 
     /** バニラのチャットで使えない文字（制御文字と「§」）を取る。 */

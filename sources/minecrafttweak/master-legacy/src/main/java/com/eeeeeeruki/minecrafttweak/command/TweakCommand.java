@@ -33,7 +33,7 @@ public final class TweakCommand extends CommandBase {
 
     @Override
     public int getRequiredPermissionLevel() {
-        return 2;
+        return 3; // ほかの版と同じ（設定を変えられるので、OP でも強い人だけ）
     }
 
     @Override

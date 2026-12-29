@@ -274,6 +274,7 @@ public final class ModSafety {
         String version = self == null ? "?" : self.getVersion();
         List<Map.Entry<String, String>> list = new ArrayList<>(files.entrySet());
         Map<String, JsonObject> bySha = new LinkedHashMap<>();
+        int retries = 0; // 混んでいるときにやり直した回数（ずっとは続けない）
         for (int i = 0; i < list.size(); i += 100) {
             List<Map.Entry<String, String>> part = list.subList(i, Math.min(list.size(), i + 100));
             StringBuilder q = new StringBuilder();
@@ -297,6 +298,9 @@ public final class ModSafety {
                 conn.disconnect();
             }
             if (statusCode == 429 || statusCode == 503) {
+                if (++retries > 5) {
+                    throw new IllegalStateException("HTTP " + statusCode);
+                }
                 long wait = 30;
                 try {
                     wait = Long.parseLong(String.valueOf(conn.getHeaderField("Retry-After")).trim());

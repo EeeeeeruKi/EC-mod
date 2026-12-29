@@ -69,7 +69,8 @@ public final class ServerChatHandler {
             }
         }
 
-        event.setComponent(body);
+        // 1.19 より前は「<名前> 文」の形で渡す決まり（文だけを渡すと名前が消える）
+        event.setComponent(new net.minecraft.network.chat.TranslatableComponent("chat.type.text", sender.getDisplayName(), body));
 
         String senderName = sender.getGameProfile().getName();
         for (Map.Entry<ServerPlayer, Integer> e : targets.entrySet()) {

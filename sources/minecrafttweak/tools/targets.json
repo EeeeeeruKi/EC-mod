@@ -1,5 +1,5 @@
 {
-  "mod_version": "26.12.28",
+  "mod_version": "26.12.29",
   "common_props": {
     "mod_id": "minecrafttweak",
     "mod_name": "minEcraft twEEk",
@@ -2121,6 +2121,35 @@
       }
     },
     {
+      "id": "fabric-26.4.1",
+      "loader": "fabric",
+      "mc": "26.4.1",
+      "java": 25,
+      "run_java": 25,
+      "gradle": "9.8.2",
+      "flags": {
+        "MODMENU": true,
+        "MEKANISM": false,
+        "DEEP_AETHER": false,
+        "AE2_SEARCH": false,
+        "JEI": false,
+        "EMI": false,
+        "REFMAP": false,
+        "DOWNGRADE": false,
+        "ARCHLOOM": false
+      },
+      "props": {
+        "org.gradle.jvmargs": "-Xmx2G",
+        "loader_version": "0.20.1",
+        "loom_version": "1.19.7",
+        "fabric_version": "0.170.1+26.4.1",
+        "compile_only": "com.terraformersmc:modmenu:21.0.3"
+      },
+      "vars": {
+        "MIXIN_JAVA": 25
+      }
+    },
+    {
       "id": "forge-1.16.5",
       "loader": "forge",
       "mc": "1.16.5",
@@ -2225,6 +2254,7 @@
         "src/main/java/com/eeeeeeruki/minecrafttweak/network/*",
         "src/main/java/com/eeeeeeruki/minecrafttweak/command/*",
         "src/main/java/com/eeeeeeruki/minecrafttweak/server/ChatImageServer.java",
+        "src/main/java/com/eeeeeeruki/minecrafttweak/server/ChatPipe.java",
         "src/main/java/com/eeeeeeruki/minecrafttweak/server/DiceBot.java",
         "src/main/java/com/eeeeeeruki/minecrafttweak/server/DiceThrow.java",
         "src/main/java/com/eeeeeeruki/minecrafttweak/server/FeedbackServer.java",

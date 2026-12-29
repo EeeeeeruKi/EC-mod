@@ -106,17 +106,23 @@ public final class ChatImageServer {
             return;
         }
         String id = ChatImageFormat.id(bytes);
-        store(id, bytes);
         String text = caption.trim();
         if (text.length() > 256) {
             text = text.substring(0, 256);
         }
         Component body = text.isEmpty() ? Component.empty() : Component.literal(text + " ");
         body.append(imageTag(id));
-        Component message = Component.translatable("chat.type.text", Component.of(player.getDisplayName()), body);
+        // ふつうのチャットと同じイベントを通す（ミュートなどで止められたら流さない）
+        net.minecraft.util.text.ITextComponent message = net.minecraftforge.common.ForgeHooks.onServerChatEvent(player.connection,
+                text.isEmpty() ? "[画像]" : text,
+                Component.translatable("chat.type.text", Component.of(player.getDisplayName()), body).toVanilla());
+        if (message == null) {
+            return;
+        }
+        store(id, bytes);
         MinecraftServer server = player.getServer();
         if (server != null) {
-            server.getPlayerList().sendMessage(message.toVanilla(), false);
+            server.getPlayerList().sendMessage(message, false);
         }
         for (java.util.function.BiConsumer<EntityPlayerMP, String> l : LISTENERS) {
             try {

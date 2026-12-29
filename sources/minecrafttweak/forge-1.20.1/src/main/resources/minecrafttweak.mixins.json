@@ -21,6 +21,7 @@
     "streamer.StreamerDirectJoinMixin",
     "AeNameSearchMixin",
     "ChatComponentMixin",
+    "ClipboardMixin",
     "ChatScreenMixin"
   ],
   "injectors": {

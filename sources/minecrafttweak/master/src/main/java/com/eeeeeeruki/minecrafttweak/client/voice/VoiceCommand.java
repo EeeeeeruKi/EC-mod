@@ -67,6 +67,7 @@ public final class VoiceCommand {
         dispatcher.register(Commands.literal("voicevox")
                 .then(Commands.literal("list").executes(ctx -> list()))
                 .then(Commands.literal("dict").executes(ctx -> dict()))
+                .then(Commands.literal("core").executes(ctx -> core()))
                 .then(Commands.literal("volume").executes(ctx -> volume(-1))
                         .then(Commands.argument("percent", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 200))
                                 .executes(ctx -> volume(com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "percent")))))
@@ -176,6 +177,13 @@ public final class VoiceCommand {
         return 1;
     }
 
+    /** /voicevox core: VOICEVOX CORE を入れる画面を開く。 */
+    private static int core() {
+        Minecraft mc = Minecraft.getInstance();
+        mc.tell(() -> mc.setScreen(new VoxCoreScreen(null)));
+        return 1;
+    }
+
     private static int list() {
         speakersAsync().whenComplete((all, err) -> Minecraft.getInstance().execute(() -> {
             if (err != null || all.isEmpty()) {
@@ -223,13 +231,45 @@ public final class VoiceCommand {
         if (name == null) {
             return null;
         }
-        return overrides().get(name.toLowerCase(Locale.ROOT));
+        Integer id = overrides().get(name.toLowerCase(Locale.ROOT));
+        // ほかの読み上げソフトを使っていたときに決めた声は、いまのソフトでは使わない
+        return id != null && softwareOf(id) == (VoiceReader.software() == 3 ? 0 : VoiceReader.software()) ? id : null;
     }
 
     // ---------------------------------------------------------------- キャラクターの一覧（ソフトから読む）
 
+    private static int softwareOf(int id) {
+        return id >= LocalSpeech.JTALK_BASE ? 2 : id >= LocalSpeech.BOUYOMI_BASE ? 1 : 0;
+    }
+
+    /** 棒読みちゃん・Open JTalk の声の一覧（ソフトに聞かずに分かる）。 */
+    private static Map<String, Map<String, Integer>> localSpeakers() {
+        Map<String, Integer> styles = new LinkedHashMap<>();
+        if (VoiceReader.software() == 1) {
+            for (int i = 0; i < LocalSpeech.BOUYOMI_VOICES.length; i++) {
+                styles.put(LocalSpeech.BOUYOMI_VOICES[i], LocalSpeech.BOUYOMI_BASE + 1 + i);
+            }
+            return Map.of("棒読みちゃん", styles);
+        }
+        try {
+            List<String> names = LocalSpeech.jtalkVoices(VoiceReadingFeature.INSTANCE.openjtalkPath.get());
+            for (int i = 0; i < names.size(); i++) {
+                styles.putIfAbsent(names.get(i), LocalSpeech.JTALK_BASE + i);
+            }
+        } catch (java.io.IOException e) {
+            return Map.of();
+        }
+        return Map.of("OpenJTalk", styles);
+    }
+
     private static String where() {
         VoiceReadingFeature f = VoiceReadingFeature.INSTANCE;
+        if (VoiceReader.software() == 2) {
+            return "Open JTalk";
+        }
+        if (VoiceReader.software() == 3) {
+            return "VOICEVOX CORE";
+        }
         return f.webApi.get() ? "api.tts.quest" : f.host.get().trim() + ":" + f.port.get();
     }
 
@@ -259,6 +299,12 @@ public final class VoiceCommand {
     }
 
     private static CompletableFuture<Map<String, Map<String, Integer>>> speakersAsync() {
+        if (VoiceReader.localOnly()) {
+            return CompletableFuture.supplyAsync(VoiceCommand::localSpeakers);
+        }
+        if (VoiceReader.software() == 3) {
+            return CompletableFuture.supplyAsync(VoxCore::installedSpeakers);
+        }
         boolean web = VoiceReadingFeature.INSTANCE.webApi.get();
         String base = web ? WEB_SPEAKERS : "http://" + where();
         long now = System.currentTimeMillis();

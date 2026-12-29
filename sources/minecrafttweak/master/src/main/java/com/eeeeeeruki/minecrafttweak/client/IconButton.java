@@ -32,6 +32,19 @@ public class IconButton extends Button {
         }
     }
 
+//#if MC==12101
+    /** 文字が長くてアイコンに重なるときは、アイコンの右側に寄せる。 */
+    @Override
+    protected void renderScrollingString(GuiGraphics graphics, net.minecraft.client.gui.Font font, int margin, int color) {
+        if (icon.isEmpty() || (getWidth() - font.width(getMessage())) / 2 >= 20) {
+            super.renderScrollingString(graphics, font, margin, color);
+            return;
+        }
+        renderScrollingString(graphics, font, getMessage(), getX() + 20, getY(), getX() + getWidth() - margin,
+                getY() + getHeight(), color);
+    }
+
+//#endif
 //#if MC>=12111
     @Override
     protected void renderContents(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

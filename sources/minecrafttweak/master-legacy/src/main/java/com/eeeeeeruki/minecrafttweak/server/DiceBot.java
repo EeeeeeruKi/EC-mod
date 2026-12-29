@@ -68,6 +68,33 @@ public final class DiceBot {
         }
     }
 
+    /** 人ごとの、次にダイスを振れる時刻（公開の BCDice-API に続けて送りすぎないように）。 */
+    private static final java.util.Map<java.util.UUID, Long> NEXT = new java.util.HashMap<>();
+
+    /** 振ってよければ true。振った回数が多いほど、次まで長く待つ（1回で1秒、10回で約4秒）。 */
+    private static boolean allow(java.util.UUID id, int times) {
+        long now = System.currentTimeMillis();
+        Long next = NEXT.get(id);
+        if (next != null && now < next) {
+            return false;
+        }
+        if (NEXT.size() > 256) {
+            NEXT.values().removeIf(t -> t < now); // メモリの方針: ずっとためこまない
+        }
+        NEXT.put(id, now + 1000L + 300L * (times - 1));
+        return true;
+    }
+
+    /** ふつうの会話（「3人いる」など）ではなく、ダイスのつもりで書いた文か。待つように知らせるのはこのときだけ。 */
+    private static final Pattern DICE_LIKE = Pattern.compile("\\d[dbru]\\d*|^s?(cc|res|cbr|choice|d66|rccb)", Pattern.CASE_INSENSITIVE);
+
+    private static void tooFast(EntityPlayerMP player, String command) {
+        if (DICE_LIKE.matcher(command).find()) {
+            com.eeeeeeruki.minecrafttweak.compat.Texts.sendSystem(player, prefix().append(com.eeeeeeruki.minecrafttweak.compat.Texts.translatableWithFallback(
+                    "minecrafttweak.dicebot.wait", "少し待ってから振ってください。")).withStyle(TextFormatting.RED));
+        }
+    }
+
     /** チャットが送られたとき（サーバーのメインスレッド）。 */
     public static void onChat(EntityPlayerMP player, String message) {
         if (!enabled() || message == null) {
@@ -83,12 +110,20 @@ public final class DiceBot {
             return;
         }
         if (command.equalsIgnoreCase("rccb")) {
+            if (!allow(player.getUniqueID(), 1)) {
+                tooFast(player, command);
+                return;
+            }
             String result = rccb();
             long sentAt = System.currentTimeMillis();
             POOL.submit(() -> afterChat(server, sentAt, () -> broadcast(server, player, Component.literal(result))));
             return;
         }
         if (!currentPattern().matcher(command).find()) {
+            return;
+        }
+        if (!allow(player.getUniqueID(), 1)) {
+            tooFast(player, command);
             return;
         }
         String system = system();

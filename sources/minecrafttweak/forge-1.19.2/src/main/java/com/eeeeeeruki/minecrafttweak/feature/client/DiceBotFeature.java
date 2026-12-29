@@ -54,6 +54,7 @@ public class DiceBotFeature extends Feature {
 
     @Override
     public void register(IEventBus modBus) {
-        MinecraftForge.EVENT_BUS.addListener((ServerChatEvent e) -> DiceBot.onChat(e.getPlayer(), e.getRawText()));
+        // 打っている途中の「プレビュー」では振らない
+        MinecraftForge.EVENT_BUS.addListener((ServerChatEvent.Submitted e) -> DiceBot.onChat(e.getPlayer(), e.getRawText()));
     }
 }

@@ -28,6 +28,8 @@ public class FeatureDetailScreen extends Screen {
 
     /** 詳細設定のほかに専用の画面を持つ機能（機能の id → 画面を作る）。オン/オフの左にボタンが出る。 */
     public static final Map<String, java.util.function.Function<Screen, Screen>> EXTRA = new java.util.HashMap<>();
+    /** 専用の画面のボタンを出す条件（なければいつも出す）。 */
+    public static final Map<String, java.util.function.BooleanSupplier> EXTRA_WHEN = new java.util.HashMap<>();
 
     private final Screen parent;
     private final Feature feature;
@@ -91,7 +93,7 @@ public class FeatureDetailScreen extends Screen {
                 .build());
         toggle.active = !host || hostEdit;
         java.util.function.Function<Screen, Screen> extra = EXTRA.get(feature.id());
-        if (extra != null) {
+        if (extra != null && EXTRA_WHEN.getOrDefault(feature.id(), () -> true).getAsBoolean()) {
             addRenderableWidget(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(new net.minecraft.network.chat.TranslatableComponent(feature.nameKey() + ".screen"), b -> {
                 saveBoxes();
                 if (minecraft != null) {
@@ -107,6 +109,7 @@ public class FeatureDetailScreen extends Screen {
                 options.add(o);
             }
         }
+        options.sort(java.util.Comparator.comparing((FeatureOption o) -> !o.first()));
         int listBottom = height - 52;
         int perPage = Math.max(1, (listBottom - listTop) / ROW_HEIGHT);
         pageCount = Math.max(1, (options.size() + perPage - 1) / perPage);
@@ -125,7 +128,8 @@ public class FeatureDetailScreen extends Screen {
             boolean optionEdit = optHost && HostEditClient.editable(option);
             Tooltip tooltip = optHost && !optionEdit ? Tooltip.create(new net.minecraft.network.chat.TranslatableComponent(feature.hostLockKey()))
                     : Tooltip.create(I18n.exists(option.descriptionKey())
-                    ? new net.minecraft.network.chat.TranslatableComponent(option.descriptionKey()).append("\n").append(rangeLine(option))
+                    ? option.choices() > 0 ? new net.minecraft.network.chat.TranslatableComponent(option.descriptionKey())
+                    : new net.minecraft.network.chat.TranslatableComponent(option.descriptionKey()).append("\n").append(rangeLine(option))
                     : rangeLine(option));
             String hostValue = optHost ? com.eeeeeeruki.minecrafttweak.core.HostSettings.text(feature.id(), option.id()) : null;
 
@@ -140,6 +144,25 @@ public class FeatureDetailScreen extends Screen {
                     this.init(this.minecraft, this.width, this.height);
                 }).bounds(left + rowWidth - 80, rowY, 80, 20).tooltip(tooltip).build());
                 optionButton.active = !optHost || optionEdit;
+            } else if (option.choices() > 0) {
+                String now = hostValue != null ? hostValue : option.textValue();
+                Button choice = addRenderableWidget(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(option.choiceName(now), b -> {
+                    int next;
+                    try {
+                        next = (Integer.parseInt(now) + 1) % option.choices();
+                    } catch (NumberFormatException e) {
+                        next = 0;
+                    }
+                    saveBoxes(); // 選んだものによって出る設定が変わるので、入力の途中のものを先に残す
+                    if (optionEdit) {
+                        HostEditClient.setOption(option, String.valueOf(next));
+                    } else {
+                        option.apply(String.valueOf(next));
+                    }
+                    page = 0;
+                    this.init(this.minecraft, this.width, this.height);
+                }).bounds(left + rowWidth - 120, rowY, 120, 20).tooltip(tooltip).build());
+                choice.active = !optHost || optionEdit;
             } else {
                 boolean text = option.type() == FeatureOption.Type.STRING;
                 boolean browse = text && option.filePatterns() != null;

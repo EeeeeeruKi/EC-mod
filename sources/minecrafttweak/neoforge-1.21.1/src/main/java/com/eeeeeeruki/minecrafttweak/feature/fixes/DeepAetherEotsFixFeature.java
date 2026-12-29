@@ -13,7 +13,10 @@ public class DeepAetherEotsFixFeature extends Feature {
 
     public DeepAetherEotsFixFeature() {
         super("deep_aether_eots_fix", FeatureCategory.FIXES, true,
-                "Fixes a server crash in Deep Aether when the EOTS boss loses its target in the middle of an attack.");
+                "[#2] Fixes a server crash in Deep Aether when the EOTS boss loses its target in the middle of an attack.\n"
+                        + "Does nothing without Deep Aether.\n"
+                        + "Deep Aether のボス「EOTS」が、攻撃の途中で狙う相手を失ったときのクラッシュを防ぎます。\n"
+                        + "Deep Aether がないときは何もしません。");
         INSTANCE = this;
     }
 

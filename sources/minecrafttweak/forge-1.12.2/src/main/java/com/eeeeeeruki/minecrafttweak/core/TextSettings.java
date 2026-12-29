@@ -76,7 +76,7 @@ public final class TextSettings {
                     append(sb, String.valueOf(feature.number()), feature.isEnabledLocally() ? "t" : "f");
                 }
                 for (FeatureOption option : feature.options()) {
-                    if (option.secret()) {
+                    if (option.secret() || option.deviceOnly()) {
                         continue; // APIキーなどは設定コードに入れない
                     }
                     String v = option.textValue();
@@ -241,7 +241,7 @@ public final class TextSettings {
                 }
                 feature.setEnabled(false);
                 for (FeatureOption option : feature.options()) {
-                    if (!option.secret()) {
+                    if (!option.secret() && !option.deviceOnly()) {
                         option.reset(); // APIキーなどは設定コードを入れても消さない
                     }
                 }
@@ -332,6 +332,9 @@ public final class TextSettings {
         Component error = option.apply(raw);
         if (error != null) {
             return error;
+        }
+        if (feature.hiddenFeature()) {
+            return null; // 表示しない機能は、名前を出さない
         }
         messages.add(com.eeeeeeruki.minecrafttweak.legacy.Component.translatable("minecrafttweak.text.set", key,
                 com.eeeeeeruki.minecrafttweak.legacy.Component.translatable(option.nameKey()), option.displayValue()));

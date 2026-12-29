@@ -47,7 +47,7 @@ public class ChatImageFeature extends Feature {
     protected void addOptions(ModConfigSpec.Builder builder) {
         maxHeight = intOption(builder, "max_height", "Largest height of an image in chat (GUI pixels).", 60, 20, 240);
         maxUploadKb = intOption(builder, "max_upload_kb", "Largest image file that can be sent (KB). The server uses its own value too.", 1024, 64, 4096);
-        loadLinks = boolOption(builder, "load_links", "Load images from links in chat (.png .jpg .jpeg .gif .bmp).", true);
+        loadLinks = boolOption(builder, "load_links", "Show a \"Show image\" button for image links in chat (.png .jpg .jpeg .gif .bmp). The image is loaded only when clicked.", true);
     }
 
     @Override

@@ -47,6 +47,8 @@ def make_env(t):
     # TEXTRA: 日本語がないmodを TexTra で翻訳（まず NeoForge 1.21.1 だけ）
     env['TEXTRA'] = env['NEO21'] and env['MC'] == 12101
     env['XMAS'] = env['NEO21'] and env['MC'] == 12101
+    # EXITFIX: 停止後に残るサーバーのプロセスを終了させる（表示しない機能 #4。まず NeoForge 1.21.1 だけ）
+    env['EXITFIX'] = env['NEO21'] and env['MC'] == 12101
     return env
 
 def ev(expr, env, where):

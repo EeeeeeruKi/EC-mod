@@ -77,12 +77,12 @@ public final class VoiceRelay {
 
     /** サーバーが読み上げソフトを使う設定で、自分のPCのソフトは使えない。 */
     static boolean dependsOnServer() {
-        return active && serverEngine > 0 && !localReady;
+        return active && serverEngine > 0 && !localReady && !VoiceReader.localOnly();
     }
 
     /** 自分だけが読む文も、サーバーに声を作ってもらうか。 */
     static boolean serverSpeaksForMe() {
-        return active && serverEngine == 2 && (role >= 3 || !localReady);
+        return active && serverEngine == 2 && (role >= 3 || !localReady) && !VoiceReader.localOnly();
     }
 
     public static boolean canEditDict() {
@@ -123,6 +123,7 @@ public final class VoiceRelay {
         active = true;
         if (first) {
             startBench();
+            watchEngine();
         }
     }
 
@@ -130,6 +131,9 @@ public final class VoiceRelay {
         boolean was = wasWorker;
         role = state;
         wasWorker = state == 1;
+        if (was && state == 0) {
+            localReady = false; // 担当できる人がいなくなった。watchEngine() がもう一度確かめる
+        }
         if (was && (state == 2 || state == 4)) {
             // 交代された。しばらくしてから、もう一度速さを測って知らせる（直っていれば、また担当になれる）
             Thread t = new Thread(() -> {
@@ -143,6 +147,29 @@ public final class VoiceRelay {
             t.setDaemon(true);
             t.start();
         }
+    }
+
+    private static Thread engineWatch;
+
+    /** 入ったあとに読み上げソフトを起動した人も担当になれるように、使えないあいだは30秒ごとに確かめ直す。 */
+    private static synchronized void watchEngine() {
+        if (engineWatch != null && engineWatch.isAlive()) {
+            return;
+        }
+        engineWatch = new Thread(() -> {
+            while (active) {
+                try {
+                    Thread.sleep(30_000);
+                } catch (InterruptedException e) {
+                    return;
+                }
+                if (active && !localReady && VoiceReadingFeature.on()) {
+                    startBench();
+                }
+            }
+        }, "minEcraft twEEk voice engine watch");
+        engineWatch.setDaemon(true);
+        engineWatch.start();
     }
 
     public static void onRelay(String jobId, int index, int total, int rate, byte[] data) {
@@ -188,8 +215,9 @@ public final class VoiceRelay {
         lastBench = now;
         Thread t = new Thread(() -> {
             try {
-                if (VoiceReader.usesWebApi()) {
-                    sendStatus(false, 0); // ウェブのAPIで作る人は担当にしない
+                if (VoiceReader.usesWebApi() || VoiceReader.localOnly()) {
+                    localReady = false;
+                    sendStatus(false, 0); // ウェブのAPIで作る人と、棒読みちゃん・Open JTalk の人は担当にしない
                     return;
                 }
                 long ms = VoiceReader.benchmark(TEST_TEXT);
@@ -213,6 +241,14 @@ public final class VoiceRelay {
                 VoiceNetwork.toServer(new VoiceNetwork.Status(ready, ms));
             }
         });
+    }
+
+    /** 自分が担当なら、声を作れなくなったことを知らせて交代してもらう。 */
+    static void resign() {
+        if (role() == 1) {
+            localReady = false;
+            sendStatus(false, 0);
+        }
     }
 
     /** 声を作ったあと: 20文字あたりに直した所要時間。 */

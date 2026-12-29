@@ -53,6 +53,9 @@ import java.util.Optional;
 public final class TextraTranslator {
     private static final String PACK_ID = "minecrafttweak_textra";
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
+    /** 前の版が「50% chance」の「% c」を書式とまちがえて、おかしく訳した文。 */
+    private static final java.util.regex.Pattern OLD_PERCENT = java.util.regex.Pattern.compile("% +[a-zA-Z]");
+    private static final String CACHE_VERSION = "#version";
     private static final int BATCH_LINES = 20;
     private static final int BATCH_CHARS = 1500;
 
@@ -298,6 +301,9 @@ public final class TextraTranslator {
                 } catch (RuntimeException e) {
                     MinecraftTweak.LOGGER.warn("minEcraft twEEk: ignoring a broken TexTra cache");
                 }
+            }
+            if (!"2".equals(cache.put(CACHE_VERSION, "2"))) {
+                cache.keySet().removeIf(line -> OLD_PERCENT.matcher(line).find()); // 1回だけ訳し直す
             }
             write(root().resolve("pack.mcmeta"),
                     "{\"pack\":{\"pack_format\":34,\"description\":\"Machine translation. Powered by NICT\"}}");

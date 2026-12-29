@@ -140,7 +140,12 @@ public final class VoiceServer {
             if (!LISTENERS.contains(player.getUUID())) {
                 return;
             }
+            boolean known = CANDS.containsKey(player.getUUID());
             Cand c = CANDS.computeIfAbsent(player.getUUID(), k -> new Cand());
+            if (!known || c.ready != ready) {
+                MinecraftTweak.LOGGER.info("[twEEk] voice reading: {} {} generate voices{}",
+                        player.getGameProfile().getName(), ready ? "can" : "cannot", ready ? " (" + ms + " ms)" : "");
+            }
             c.ready = ready;
             c.failures = 0;
             c.score = ready ? Math.max(1, Math.min(600_000, ms)) : Integer.MAX_VALUE;
@@ -168,6 +173,9 @@ public final class VoiceServer {
         ServerPlayer p = server == null ? null : server.getPlayerList().getPlayer(id);
         if (p == null) {
             return false;
+        }
+        if (server.isSingleplayerOwner(p.getGameProfile())) {
+            return true; // ワールドを開いている本人
         }
         if (f.workerOps.get() && server.getPlayerList().isOp(p.getGameProfile())) {
             return true;
@@ -229,7 +237,9 @@ public final class VoiceServer {
         worker = best;
         if (SERVER.equals(worker)) {
             if (reporter == null || !LISTENERS.contains(reporter)) {
-                reporter = LISTENERS.isEmpty() ? null : LISTENERS.iterator().next();
+                // 読む文を送る役も、できるだけ担当になってよい人に任せる
+                reporter = LISTENERS.stream().filter(VoiceServer::mayWork).findFirst()
+                        .orElse(LISTENERS.isEmpty() ? null : LISTENERS.iterator().next());
             }
         } else {
             reporter = null;

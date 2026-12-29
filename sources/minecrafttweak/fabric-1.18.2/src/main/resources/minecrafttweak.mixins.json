@@ -11,6 +11,7 @@
     "SoundEngineMixin",
     "TooltipMixin",
     "ChatComponentMixin",
+    "ClipboardMixin",
     "ChatScreenMixin"
   ],
   "injectors": {

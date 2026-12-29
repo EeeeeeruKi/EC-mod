@@ -45,7 +45,7 @@ final class DiceBot implements Listener {
             "^S?([+\\-(]*\\d+|\\d+B\\d+|\\d+R\\d+|\\d+U\\d+|C[+\\-(]*\\d+|CHOICE|D66|(REPEAT|REP|X)\\d+|CCB|CC|RESB|RES|CBRB|CBR)",
             Pattern.CASE_INSENSITIVE);
     private static final Pattern REPEAT = Pattern.compile("^[xX](\\d{1,4})$");
-    private static final int RCCB_PUBLIC = 10, ROLL_PUBLIC = 20, MAX_REPEAT = 100, PER_LINE = 3, RCCB_THROWN = 4;
+    private static final int RCCB_PUBLIC = 10, ROLL_PUBLIC = 10, MAX_REPEAT = 10, PER_LINE = 3, RCCB_THROWN = 4;
     private static final int MAX_DICE = 20;
     private static final double RANGE = 64;
     private static final int NORMAL = 0, TENS = 1, ONES = 2, D100 = 3;
@@ -92,6 +92,32 @@ final class DiceBot implements Listener {
         Bukkit.getScheduler().runTask(plugin, () -> onChat(player, raw));
     }
 
+    /** 人ごとの、次にダイスを振れる時刻（公開の BCDice-API に続けて送りすぎないように）。 */
+    private static final java.util.Map<java.util.UUID, Long> NEXT = new java.util.HashMap<>();
+
+    /** 振ってよければ true。振った回数が多いほど、次まで長く待つ（1回で1秒、10回で約4秒）。 */
+    private static boolean allow(java.util.UUID id, int times) {
+        long now = System.currentTimeMillis();
+        Long next = NEXT.get(id);
+        if (next != null && now < next) {
+            return false;
+        }
+        if (NEXT.size() > 256) {
+            NEXT.values().removeIf(t -> t < now); // メモリの方針: ずっとためこまない
+        }
+        NEXT.put(id, now + 1000L + 300L * (times - 1));
+        return true;
+    }
+
+    /** ふつうの会話（「3人いる」など）ではなく、ダイスのつもりで書いた文か。待つように知らせるのはこのときだけ。 */
+    private static final Pattern DICE_LIKE = Pattern.compile("\\d[dbru]\\d*|^s?(cc|res|cbr|choice|d66|rccb)", Pattern.CASE_INSENSITIVE);
+
+    private static void tooFast(Player player, String command) {
+        if (DICE_LIKE.matcher(command).find()) {
+            player.sendMessage(prefix().append(Msg.t("minecrafttweak.dicebot.wait", "少し待ってから振ってください。", NamedTextColor.RED)));
+        }
+    }
+
     /** チャットが送られたとき（メインスレッド）。 */
     void onChat(Player player, String message) {
         if (!plugin.settings.on(F) || message == null) {
@@ -115,6 +141,10 @@ final class DiceBot implements Listener {
         }
         int n = times;
         if (command.equalsIgnoreCase("rccb")) {
+            if (!allow(player.getUniqueId(), n)) {
+                tooFast(player, command);
+                return;
+            }
             List<String> results = new ArrayList<>();
             List<int[]> dice = new ArrayList<>();
             for (int k = 0; k < n; k++) {
@@ -143,6 +173,10 @@ final class DiceBot implements Listener {
             return;
         }
         if (!currentPattern().matcher(command).find()) {
+            return;
+        }
+        if (!allow(player.getUniqueId(), n)) {
+            tooFast(player, command);
             return;
         }
         String system = system(), api = api(), cmd = command;

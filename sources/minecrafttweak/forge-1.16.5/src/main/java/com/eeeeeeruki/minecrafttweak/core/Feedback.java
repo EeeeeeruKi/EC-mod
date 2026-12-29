@@ -119,10 +119,20 @@ public final class Feedback {
             return o;
         }
 
+        /** 1行で出すところに使う文字。改行などが混ざると、OPへの知らせやログで別の行に見せかけられる。 */
+        private static String line(String s) {
+            StringBuilder sb = new StringBuilder(s.length());
+            for (int i = 0; i < s.length(); i++) {
+                char c = s.charAt(i);
+                sb.append(Character.isISOControl(c) || c == '\u2028' || c == '\u2029' || c == '§' ? ' ' : c);
+            }
+            return sb.toString();
+        }
+
         static Entry of(JsonObject o) {
             String log = str(o, "log");
-            return new Entry(str(o, "time"), Kind.of(str(o, "kind")).id, cut(str(o, "subject"), MAX_SUBJECT),
-                    cut(str(o, "body"), MAX_BODY), cut(str(o, "env"), 200), o.has("from") ? cut(str(o, "from"), 40) : null,
+            return new Entry(str(o, "time"), Kind.of(str(o, "kind")).id, cut(line(str(o, "subject")), MAX_SUBJECT),
+                    cut(str(o, "body"), MAX_BODY), cut(line(str(o, "env")), 200), o.has("from") ? cut(line(str(o, "from")), 40) : null,
                     LogShare.isLink(log) ? log : null);
         }
     }
@@ -130,12 +140,12 @@ public final class Feedback {
     /** ほかの自作MODの報告のときは、そのMODの名前と版を先頭に付ける */
     public static String environment(AuthorMods.Mod mod) {
         return mod == null || mod.id.equals("minecrafttweak") ? environment()
-                : mod.name + " " + mod.version + " / " + loader() + " 1.16.5 / minEcraft twEEk 26.12.28";
+                : mod.name + " " + mod.version + " / " + loader() + " 1.16.5 / minEcraft twEEk 26.12.29";
     }
 
     /** 送るときに一緒に付ける版の情報 */
     public static String environment() {
-        return "minEcraft twEEk 26.12.28 / " + loader() + " 1.16.5";
+        return "minEcraft twEEk 26.12.29 / " + loader() + " 1.16.5";
     }
 
     private static String loader() {

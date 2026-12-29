@@ -13,6 +13,7 @@ import java.util.List;
 /** TexTra を使う前の警告。利用規約で表示と承諾が決められている事項（別紙1・別紙2）も出す。 */
 public class TextraNoticeScreen extends Screen {
     private static final int LINE = 11;
+    private static final String JAPANESE = "[\\u3000-\\u9fff\\uff00-\\uffef]";
     private final Screen parent;
     private List<FormattedCharSequence> lines = List.of();
     private int scroll;
@@ -29,7 +30,10 @@ public class TextraNoticeScreen extends Screen {
         int textWidth = Math.min(340, width - 30);
         List<FormattedCharSequence> all = new ArrayList<>();
         for (int i = 1; i <= 14; i++) {
-            all.addAll(font.split(Component.translatable("minecrafttweak.textra.notice." + i), textWidth));
+            // 半角スペースがあると、日本語の途中でもそこで改行されてしまうので、日本語のとなりのスペースは詰める
+            String text = Component.translatable("minecrafttweak.textra.notice." + i).getString()
+                    .replaceAll(" (?=(?:§.)*" + JAPANESE + ")|(?<=" + JAPANESE + ") ", "");
+            all.addAll(font.split(Component.literal(text), textWidth));
         }
         lines = all;
         top = 28;

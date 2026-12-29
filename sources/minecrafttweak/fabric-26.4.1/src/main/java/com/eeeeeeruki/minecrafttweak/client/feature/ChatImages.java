@@ -2,6 +2,8 @@ package com.eeeeeeruki.minecrafttweak.client.feature;
 
 import com.eeeeeeruki.minecrafttweak.MinecraftTweak;
 import com.eeeeeeruki.minecrafttweak.client.ChatAttachScreen;
+import com.eeeeeeruki.minecrafttweak.core.NetGuard;
+import com.eeeeeeruki.minecrafttweak.core.SafeImage;
 import com.eeeeeeruki.minecrafttweak.feature.client.ChatImageFeature;
 import com.eeeeeeruki.minecrafttweak.network.ChatImageNetwork;
 import com.eeeeeeruki.minecrafttweak.server.ChatImageFormat;
@@ -221,6 +223,10 @@ public final class ChatImages {
         }
         List<FormattedCharSequence> lines = new ArrayList<>();
         for (String key : keys) {
+            if (key.startsWith("url:") && !APPROVED.contains(key.substring(4))) {
+                lines.add(askLine(key.substring(4)));
+                continue;
+            }
             Img img = get(key);
             if (img.state == LoadState.READY && img.width > 0 && img.height > 0) {
                 double s = Math.min(1.0, Math.min(maxWidth / (double) img.width, maxHeight / (double) img.height));
@@ -235,6 +241,64 @@ public final class ChatImages {
             }
         }
         return lines;
+    }
+
+    // ---------------------------------------------------------------- リンクの画像は、押したら読み込む
+
+    /** 「画像を表示」を押したときの目印（クリックでコピーする文字の頭。ClipboardMixin がコピーのかわりに読み込む）。 */
+    private static final String LOAD_PREFIX = "minecrafttweak:load:";
+    private static final int MAX_LINKS = 200;
+    /** 「画像を表示」を出しているリンクと、押して読み込んでよいことにしたリンク。 */
+    private static final Set<String> ASKED = new LinkedHashSet<>();
+    private static final Set<String> APPROVED = new LinkedHashSet<>();
+
+    /**
+     * まだ読み込んでいないリンクの画像のかわりに出す「画像を表示」の行。
+     * 勝手に読みに行くと、リンクを貼った人に見た人の IP アドレスが分かってしまうため。
+     */
+    private static FormattedCharSequence askLine(String url) {
+        remember(ASKED, url);
+        String host = host(url);
+        Style style = Style.EMPTY.applyFormats(net.minecraft.ChatFormatting.AQUA, net.minecraft.ChatFormatting.UNDERLINE)
+                .withClickEvent(new ClickEvent.CopyToClipboard(LOAD_PREFIX + url))
+                .withHoverEvent(new HoverEvent.ShowText(Component.translatable("minecrafttweak.chat_images.show.hover", host)));
+        return FormattedCharSequence.forward(I18n.get("minecrafttweak.chat_images.show", host), style);
+    }
+
+    private static String host(String url) {
+        String host;
+        try {
+            host = URI.create(url).getHost();
+        } catch (IllegalArgumentException e) {
+            host = null;
+        }
+        if (host == null) {
+            return "?";
+        }
+        return host.length() <= 30 ? host : "…" + host.substring(host.length() - 29); // 本当の行き先が分かる後ろ側を残す
+    }
+
+    private static void remember(Set<String> set, String url) {
+        set.remove(url);
+        set.add(url);
+        Iterator<String> it = set.iterator();
+        while (set.size() > MAX_LINKS && it.hasNext()) {
+            it.next();
+            it.remove();
+        }
+    }
+
+    /** クリックでコピーされる文字（ClipboardMixin から）。「画像を表示」なら読み込んで true（コピーはしない）。 */
+    public static boolean onClipboard(String value) {
+        if (value == null || !value.startsWith(LOAD_PREFIX)) {
+            return false;
+        }
+        String url = value.substring(LOAD_PREFIX.length());
+        if (enabled() && ASKED.contains(url)) {
+            remember(APPROVED, url);
+            queueRefresh();
+        }
+        return true;
     }
 
     private static List<String> findKeys(Component content) {
@@ -383,6 +447,8 @@ public final class ChatImages {
         cachedBytes = 0;
         INCOMING.clear();
         REQUESTED.clear();
+        ASKED.clear();
+        APPROVED.clear();
     }
 
     private static void start(Img img) {
@@ -423,14 +489,42 @@ public final class ChatImages {
 
     private static byte[] download(String url) throws Exception {
         // 通信のたびに作る（ずっと持っていると、使わない間もスレッドとメモリが残るため）
-        HttpClient http = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL)
+        // 転送は自分でたどり、そのたびに行き先を確かめる
+        HttpClient http = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NEVER)
                 .connectTimeout(Duration.ofSeconds(10)).build();
-        HttpRequest request = HttpRequest.newBuilder(URI.create(url))
+        URI uri = URI.create(url);
+        for (int hop = 0; ; hop++) {
+            try {
+                NetGuard.check(uri);
+            } catch (NetGuard.BlockedException e) {
+                throw new LoadException("minecrafttweak.chat_images.reason.blocked");
+            }
+            HttpResponse<InputStream> response = request(http, uri);
+            int status = response.statusCode();
+            String location = response.headers().firstValue("Location").orElse(null);
+            if (status != 301 && status != 302 && status != 303 && status != 307 && status != 308 || location == null) {
+                return readImage(response);
+            }
+            response.body().close();
+            URI next = uri.resolve(location);
+            if (hop >= 5 || "https".equalsIgnoreCase(uri.getScheme()) && !"https".equalsIgnoreCase(next.getScheme())) {
+                throw new LoadException("minecrafttweak.chat_images.reason.http", status);
+            }
+            uri = next;
+        }
+    }
+
+    private static HttpResponse<InputStream> request(HttpClient http, URI uri) throws Exception {
+        HttpRequest request = HttpRequest.newBuilder(uri)
                 .timeout(Duration.ofSeconds(20))
                 .header("User-Agent", "minEcraft-twEEk (Minecraft mod; https://github.com/EeeeeeruKi/EC-mod)")
                 .header("Accept", "image/png,image/jpeg,image/gif,image/bmp,image/*;q=0.5")
                 .GET().build();
-        HttpResponse<InputStream> response = http.send(request, HttpResponse.BodyHandlers.ofInputStream());
+        return http.send(request, HttpResponse.BodyHandlers.ofInputStream());
+    }
+
+    private static byte[] readImage(HttpResponse<InputStream> response) throws Exception {
+        long limit = System.nanoTime() + 60_000_000_000L; // 少しずつ送って待たせ続けるサーバーで、ずっと止まらないように
         try (InputStream in = response.body()) {
             if (response.statusCode() / 100 != 2) {
                 throw new LoadException("minecrafttweak.chat_images.reason.http", response.statusCode());
@@ -440,6 +534,9 @@ public final class ChatImages {
             int n;
             while ((n = in.read(buf)) > 0) {
                 out.write(buf, 0, n);
+                if (System.nanoTime() > limit) {
+                    throw new LoadException("minecrafttweak.chat_images.reason.network");
+                }
                 if (out.size() > MAX_DOWNLOAD) {
                     throw new LoadException("minecrafttweak.chat_images.reason.too_big");
                 }
@@ -455,6 +552,9 @@ public final class ChatImages {
             decoded = decode(bytes);
         } catch (LoadException e) {
             Minecraft.getInstance().execute(() -> fail(img, e.key, e.args));
+            return;
+        } catch (SafeImage.TooLargeException e) {
+            Minecraft.getInstance().execute(() -> fail(img, "minecrafttweak.chat_images.reason.too_big"));
             return;
         } catch (Throwable t) {
             MinecraftTweak.LOGGER.debug("minEcraft twEEk: could not decode a chat image", t);
@@ -565,7 +665,7 @@ public final class ChatImages {
                 return gif;
             }
         }
-        BufferedImage image = ImageIO.read(new ByteArrayInputStream(bytes));
+        BufferedImage image = SafeImage.read(bytes, 512);
         if (image == null) {
             throw new LoadException("minecrafttweak.chat_images.reason.format");
         }
@@ -597,10 +697,10 @@ public final class ChatImages {
                 }
             }
             if (width <= 0 || height <= 0) {
-                BufferedImage first = reader.read(0);
-                width = first.getWidth();
-                height = first.getHeight();
+                width = reader.getWidth(0);
+                height = reader.getHeight(0);
             }
+            SafeImage.checkGif(width, height);
             // 1枚の大きさは、枚数が多いほど小さくする（メモリを使いすぎないように）
             int side = 256;
             while (side > 64 && (long) count * Math.min(side, width) * Math.min(side, height) > 3_000_000L) {
@@ -612,6 +712,7 @@ public final class ChatImages {
             int[] delays = new int[count];
             try {
                 for (int i = 0; i < count; i++) {
+                    SafeImage.checkGif(reader.getWidth(i), reader.getHeight(i));
                     BufferedImage frame = reader.read(i);
                     IIOMetadataNode root = (IIOMetadataNode) reader.getImageMetadata(i).getAsTree("javax_imageio_gif_image_1.0");
                     IIOMetadataNode desc = child(root, "ImageDescriptor");

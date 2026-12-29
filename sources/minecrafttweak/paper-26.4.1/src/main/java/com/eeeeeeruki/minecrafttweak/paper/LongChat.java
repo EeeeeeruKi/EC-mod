@@ -47,8 +47,10 @@ final class LongChat {
         if (clean.isBlank()) {
             return;
         }
-        Bukkit.broadcast(Component.translatable("chat.type.text", player.displayName(), Component.text(clean)));
-        plugin.diceBot.onChat(player, clean);
+        Component said = ChatPipe.pass(player, clean); // ダイスボットやメンションにも、ここから届く
+        if (said != null) {
+            Bukkit.broadcast(Component.translatable("chat.type.text", player.displayName(), said));
+        }
     }
 
     private static String clean(String text) {

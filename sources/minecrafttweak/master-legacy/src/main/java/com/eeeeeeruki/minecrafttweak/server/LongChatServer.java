@@ -61,10 +61,14 @@ public final class LongChatServer {
         if (clean.isEmpty()) {
             return;
         }
-        Component message = Component.translatable("chat.type.text", Component.of(player.getDisplayName()),
+        // ふつうのチャットと同じイベントを通す（ミュートなどで止められたら流さない。ダイスボットもここから届く）
+        Component line = Component.translatable("chat.type.text", Component.of(player.getDisplayName()),
                 Component.of(ForgeHooks.newChatWithLinks(clean)));
-        server.getPlayerList().sendMessage(message.toVanilla(), false);
-        DiceBot.onChat(player, clean);
+        net.minecraft.util.text.ITextComponent message = ForgeHooks.onServerChatEvent(player.connection, clean, line.toVanilla());
+        if (message == null) {
+            return;
+        }
+        server.getPlayerList().sendMessage(message, false);
     }
 
     /** バニラのチャットで使えない文字（制御文字と「§」）を取る。 */

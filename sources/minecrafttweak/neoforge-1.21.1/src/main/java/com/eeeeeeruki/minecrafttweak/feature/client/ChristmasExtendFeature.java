@@ -12,8 +12,10 @@ public final class ChristmasExtendFeature extends Feature {
 
     public ChristmasExtendFeature() {
         super(ID, FeatureCategory.CLIENT, true,
-                "[#1] Christmas easter eggs last from 12/24 to 12/31 (vanilla chests and splash, Mekanism, Forestry Merry Bee). "
-                        + "NeoForge 1.21.1 only. クリスマスのイースターエッグを 12/24〜12/31 までのばします。");
+                "[#1] Christmas easter eggs last from 12/24 to 12/31 (vanilla chests and splash, Mekanism, Forestry Merry Bee).\n"
+                        + "NeoForge 1.21.1 only.\n"
+                        + "クリスマスのイースターエッグを 12/24〜12/31 までのばします（バニラのチェストとタイトルの文字、Mekanism、Forestry の Merry Bee）。\n"
+                        + "NeoForge 1.21.1 だけで動きます。");
     }
 
     /** 26.12.25b4 の「enabled = false」が残っていてもオンになるように、名前を変える。 */

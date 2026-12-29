@@ -280,6 +280,7 @@ public final class ModSafety {
         HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(15)).build();
         List<Map.Entry<String, String>> list = new ArrayList<>(files.entrySet());
         Map<String, JsonObject> bySha = new LinkedHashMap<>();
+        int retries = 0; // 混んでいるときにやり直した回数（ずっとは続けない）
         for (int i = 0; i < list.size(); i += 100) {
             List<Map.Entry<String, String>> part = list.subList(i, Math.min(list.size(), i + 100));
             StringBuilder q = new StringBuilder();
@@ -296,6 +297,9 @@ public final class ModSafety {
                     .GET().build();
             HttpResponse<String> res = client.send(req, HttpResponse.BodyHandlers.ofString());
             if (res.statusCode() == 429 || res.statusCode() == 503) {
+                if (++retries > 5) {
+                    throw new IllegalStateException("HTTP " + res.statusCode());
+                }
                 long wait = res.headers().firstValueAsLong("Retry-After").orElse(30);
                 Thread.sleep(Math.min(120, Math.max(1, wait)) * 1000L);
                 i -= 100; // もう一度

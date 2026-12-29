@@ -140,6 +140,25 @@ public abstract class Feature {
         options.get(options.size() - 1).setLocal();
     }
 
+    /** 直前に作った設定を、設定コードでは変えられないもの（プログラムの場所など）にする。 */
+    protected final void deviceOption() {
+        options.get(options.size() - 1).setDeviceOnly();
+    }
+
+    /** 0 から count-1 までを、ボタンで順に選ぶ設定。詳細設定の画面ではいちばん上に出す。 */
+    protected final ModConfigSpec.IntValue choiceOption(ModConfigSpec.Builder builder, String optionId,
+                                                        String comment, int def, int count) {
+        ModConfigSpec.IntValue value = intOption(builder, optionId, comment, def, 0, count - 1);
+        options.get(options.size() - 1).setChoices(count);
+        options.get(options.size() - 1).setFirst();
+        return value;
+    }
+
+    /** 直前に作った設定を、詳細設定の画面で上のほう（選ぶ設定のすぐ下）に出す。番号は変わらない。 */
+    protected final void showFirst() {
+        options.get(options.size() - 1).setFirst();
+    }
+
     protected final void onlyShowWhen(java.util.function.BooleanSupplier visible) {
         options.get(options.size() - 1).setVisible(visible);
     }

@@ -20,6 +20,7 @@
     "streamer.StreamerDirectJoinMixin",
     "ChatComponentMixin",
     "chat.GuiGraphicsTextMixin",
+    "ClipboardMixin",
     "ChatScreenMixin"
   ],
   "injectors": {

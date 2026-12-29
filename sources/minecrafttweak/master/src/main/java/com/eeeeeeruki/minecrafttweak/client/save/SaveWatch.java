@@ -302,8 +302,8 @@ public final class SaveWatch {
     // ---------------------------------------------------------------- もう一度保存
 
     /**
-     * もう一度保存する。サーバーのスレッドは保存の途中で止まっていることがあるので、別のスレッドで
-     * プレイヤーデータ・level.dat を書き、チャンクの書き込み待ちを流しなおす。
+     * もう一度保存する。プレイヤーデータと level.dat は、サーバーのスレッドに頼んで書く（saveOnServer）。
+     * チャンクの書き込み待ちは、サーバーが保存の途中で止まっていても、別のスレッドから流しなおせる。
      */
     public static void retry() {
         IntegratedServer s = server;
@@ -315,19 +315,7 @@ public final class SaveWatch {
             try {
                 add(new Entry("retry_start", false));
                 MinecraftTweak.LOGGER.info("[twEEk] Saving the world again (requested on the saving screen)");
-                try {
-                    s.getPlayerList().saveAll();
-                    add(new Entry("retry_players", false));
-                } catch (Throwable e) {
-                    fail(e);
-                }
-                try {
-                    ((SaveServerAccess) s).minecrafttweak$storage().saveDataTag(s.registryAccess(), s.getWorldData(),
-                            s.getPlayerList().getSingleplayerData());
-                    add(new Entry("retry_level", false));
-                } catch (Throwable e) {
-                    fail(e);
-                }
+                saveOnServer(s);
                 for (ServerLevel level : s.getAllLevels()) {
                     String dim = level.dimension().location().toString();
                     add(new Entry("retry_chunks", false, dim));
@@ -338,6 +326,8 @@ public final class SaveWatch {
                         fail(e);
                     }
                 }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
             } finally {
                 lastRetryEnd = System.currentTimeMillis();
                 retrying = false;
@@ -345,6 +335,41 @@ public final class SaveWatch {
         }, "twEEk-save-retry");
         t.setDaemon(true);
         t.start();
+    }
+
+    /**
+     * プレイヤーデータと level.dat を、サーバーのスレッドで書く。別のスレッドから書くと、サーバーの保存と重なって
+     * 壊れるおそれがあるため。サーバーが保存中で手が空かなければ、あきらめてサーバーの保存に任せる。
+     */
+    private static void saveOnServer(IntegratedServer s) throws InterruptedException {
+        java.util.concurrent.atomic.AtomicBoolean taken = new java.util.concurrent.atomic.AtomicBoolean();
+        java.util.concurrent.CountDownLatch done = new java.util.concurrent.CountDownLatch(1);
+        s.execute(() -> {
+            if (!taken.compareAndSet(false, true)) {
+                return; // もう待っていない
+            }
+            try {
+                s.getPlayerList().saveAll();
+                add(new Entry("retry_players", false));
+            } catch (Throwable e) {
+                fail(e);
+            }
+            try {
+                ((SaveServerAccess) s).minecrafttweak$storage().saveDataTag(s.registryAccess(), s.getWorldData(),
+                        s.getPlayerList().getSingleplayerData());
+                add(new Entry("retry_level", false));
+            } catch (Throwable e) {
+                fail(e);
+            }
+            done.countDown();
+        });
+        if (!done.await(5, TimeUnit.SECONDS)) {
+            if (taken.compareAndSet(false, true)) {
+                add(new Entry("retry_busy", false));
+            } else {
+                done.await(30, TimeUnit.SECONDS); // もう書き始めているので、終わるのを待つ
+            }
+        }
     }
 
     /**

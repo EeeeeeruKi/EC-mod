@@ -111,7 +111,7 @@ public class EnergyCubeStackFeature extends Feature {
 
     private void onModifyComponents(ModifyDefaultComponentsEvent event) {
         int size = startupStackSize();
-        if (size <= 1) {
+        if (size <= 1 || BuiltInRegistries.ITEM.stream().noneMatch(EnergyCubeStackFeature::isCube) || !EnergyCubeGuard.readyOrWarn()) {
             return;
         }
         for (Item item : BuiltInRegistries.ITEM) {
@@ -440,6 +440,9 @@ public class EnergyCubeStackFeature extends Feature {
         }
         int size = maxStack.get();
         event.enqueueWork(() -> {
+            if (BuiltInRegistries.ITEM.stream().noneMatch(EnergyCubeStackFeature::isCube) || !EnergyCubeGuard.readyOrWarn()) {
+                return;
+            }
             Field field = stackSizeField();
             if (field == null) {
                 MinecraftTweak.LOGGER.warn("minEcraft twEEk: could not change the stack size of energy cubes");

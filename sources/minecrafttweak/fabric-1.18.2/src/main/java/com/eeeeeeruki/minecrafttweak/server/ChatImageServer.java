@@ -7,7 +7,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -118,14 +117,15 @@ public final class ChatImageServer {
             return;
         }
         String id = ChatImageFormat.id(bytes);
-        store(id, bytes);
         String text = caption.strip();
         if (text.length() > 256) {
             text = text.substring(0, 256);
         }
-        MutableComponent body = text.isEmpty() ? net.minecraft.network.chat.TextComponent.EMPTY.copy() : new net.minecraft.network.chat.TextComponent(text + " ");
-        body.append(imageTag(id));
-        Component message = new net.minecraft.network.chat.TranslatableComponent("chat.type.text", player.getDisplayName(), body);
+        Component message = ChatPipe.line(player, text, imageTag(id));
+        if (message == null) {
+            return; // ミュートなどで止められた
+        }
+        store(id, bytes);
         MinecraftServer server = player.getServer();
         if (server != null) {
             server.getPlayerList().broadcastMessage(message, net.minecraft.network.chat.ChatType.SYSTEM, net.minecraft.Util.NIL_UUID);

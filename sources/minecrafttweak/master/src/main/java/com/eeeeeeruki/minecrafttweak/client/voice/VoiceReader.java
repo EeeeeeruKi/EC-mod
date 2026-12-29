@@ -83,6 +83,8 @@ public final class VoiceReader {
         NeoForge.EVENT_BUS.addListener(VoiceReader::onLogout);
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingIn e) -> joinedAt = System.currentTimeMillis());
         VoiceCommand.init();
+        com.eeeeeeruki.minecrafttweak.client.FeatureDetailScreen.EXTRA.put(feature.id(), VoxCoreScreen::new);
+        com.eeeeeeruki.minecrafttweak.client.FeatureDetailScreen.EXTRA_WHEN.put(feature.id(), () -> software() == 3);
     }
 
     // ---------------------------------------------------------------- 受け取る
@@ -102,7 +104,7 @@ public final class VoiceReader {
         String name = event.getBoundChatType().name().getString();
         String account = accountName(sender);
         // サーバーが読み上げを中継しているときは、声はサーバーの設定だけで決める（自分の声の割り当ては使わない）
-        Integer chosen = VoiceRelay.active() ? null : VoiceCommand.voiceFor(account != null ? account : name);
+        Integer chosen = VoiceRelay.active() && !localOnly() ? null : VoiceCommand.voiceFor(account != null ? account : name);
         int voice = chosen != null ? chosen : self ? si(f.speaker, "speaker") : playerVoice(sender);
         speak(self ? null : name, text, voice, true);
     }
@@ -149,7 +151,7 @@ public final class VoiceReader {
             if (!(self ? sb(f.self, "self") : sb(f.others, "others"))) {
                 return;
             }
-            Integer chosen = VoiceRelay.active() ? null : VoiceCommand.voiceFor(split[0]);
+            Integer chosen = VoiceRelay.active() && !localOnly() ? null : VoiceCommand.voiceFor(split[0]);
             net.minecraft.client.multiplayer.PlayerInfo who = Minecraft.getInstance().getConnection() == null ? null
                     : Minecraft.getInstance().getConnection().getPlayerInfo(split[0]);
             int voice = chosen != null ? chosen : who != null ? playerVoice(who.getProfile().getId()) : si(f.speaker, "speaker");
@@ -246,24 +248,25 @@ public final class VoiceReader {
     private static void speak(String name, String text, int speaker, boolean shared) {
         // みんなに見えるチャットは、サーバーで担当が決まっていれば、担当だけが声にして中継する
         boolean relay = false;
-        if (shared && VoiceRelay.active()) {
+        if (shared && VoiceRelay.active() && localOnly()) {
+            VoiceRelay.resign(); // ソフトを切り替えた担当は、声を送れないので交代してもらう
+            if (VoiceRelay.role() == 3) {
+                // サーバーが担当で、文を送る役のとき: みんなの分の文は送って、自分の分は自分のソフトで読む
+                String line = line(name, text, true);
+                if (!line.isBlank()) {
+                    VoiceRelay.sendLine(VoiceRelay.newJobId(), line, sharedSpeaker(speaker));
+                }
+            }
+        } else if (shared && VoiceRelay.active()) {
             int role = VoiceRelay.role();
             if (role == 2 || role == 4) {
                 return; // ほかの人かサーバーが担当。声はサーバーから届く
             }
             relay = role == 1 || role == 3;
         }
-        String body = clean(text, relay);
+        String body = line(name, text, relay);
         if (body.isBlank()) {
             return;
-        }
-        VoiceReadingFeature f = VoiceReadingFeature.INSTANCE;
-        int max = si(f.maxChars, "max_chars");
-        if (body.length() > max) {
-            body = body.substring(0, max) + I18n.get("minecrafttweak.voice.cut");
-        }
-        if (name != null && !name.isBlank() && sb(f.readName, "read_username")) {
-            body = clean(name, relay) + "、" + body;
         }
         if (relay && VoiceRelay.role() == 3) {
             // サーバーが担当: 文だけサーバーに送る（声はサーバーが作ってみんなに中継する。自分にも届く）
@@ -277,6 +280,23 @@ public final class VoiceReader {
         enqueue(new Item(body, speaker, null, relay, relay ? VoiceRelay.newJobId() : null));
     }
 
+    /** 読む文（辞書・省略・名前を入れたもの）。 */
+    private static String line(String name, String text, boolean sharedOut) {
+        String body = clean(text, sharedOut);
+        if (body.isBlank()) {
+            return "";
+        }
+        VoiceReadingFeature f = VoiceReadingFeature.INSTANCE;
+        int max = si(f.maxChars, "max_chars");
+        if (body.length() > max) {
+            body = body.substring(0, max) + I18n.get("minecrafttweak.voice.cut");
+        }
+        if (name != null && !name.isBlank() && sb(f.readName, "read_username")) {
+            body = clean(name, sharedOut) + "、" + body;
+        }
+        return body;
+    }
+
     private static void enqueue(Item item) {
         VoiceReadingFeature f = VoiceReadingFeature.INSTANCE;
         while (QUEUE.size() >= Math.max(1, get(f.queue))) {
@@ -288,8 +308,8 @@ public final class VoiceReader {
 
     /** サーバーから届いた声（WAV）を、順番待ちに入れる。 */
     static void enqueueRelayed(byte[] wav) {
-        if (!VoiceReadingFeature.on()) {
-            return;
+        if (!VoiceReadingFeature.on() || localOnly()) {
+            return; // 棒読みちゃん・Open JTalk の人は、自分のソフトで読む
         }
         enqueue(new Item(null, 0, new Audio(wav, localGain()), false, null));
     }
@@ -302,7 +322,44 @@ public final class VoiceReader {
 
     /** ウェブのAPIで声を作る設定か（その人は担当にならない）。 */
     static boolean usesWebApi() {
-        return get(VoiceReadingFeature.INSTANCE.webApi);
+        return software() == 0 && get(VoiceReadingFeature.INSTANCE.webApi);
+    }
+
+    /** 0: VOICEVOX と互換ソフト、1: 棒読みちゃん、2: Open JTalk、3: VOICEVOX CORE（このmodから入れるもの）。 */
+    static int software() {
+        return get(VoiceReadingFeature.INSTANCE.software);
+    }
+
+    /** 自分にだけ聞こえる読み上げソフト（棒読みちゃん・Open JTalk）を使う設定か。担当にはならない。 */
+    static boolean localOnly() {
+        return software() == 1 || software() == 2;
+    }
+
+    /** /voicevox voice で決めた棒読みちゃん・Open JTalk の声は、サーバーでは使えないので、ふつうの声に戻す。 */
+    private static int sharedSpeaker(int speaker) {
+        return speaker >= LocalSpeech.BOUYOMI_BASE ? si(VoiceReadingFeature.INSTANCE.speaker, "speaker") : speaker;
+    }
+
+    /** 棒読みちゃんに送る。鳴らすのも順番待ちも棒読みちゃんがする。 */
+    private static void speakBouyomi(Item item) throws Exception {
+        VoiceReadingFeature f = VoiceReadingFeature.INSTANCE;
+        int s = item.speaker();
+        int voice = s > LocalSpeech.BOUYOMI_BASE && s <= LocalSpeech.BOUYOMI_BASE + LocalSpeech.BOUYOMI_VOICES.length
+                ? s - LocalSpeech.BOUYOMI_BASE
+                : s == si(f.speaker, "speaker") ? get(f.bouyomiVoice)
+                : 1 + Math.floorMod(s, LocalSpeech.BOUYOMI_VOICES.length);
+        float gain = localGain();
+        LocalSpeech.bouyomi(get(f.host).trim(), get(f.bouyomiPort), item.text(), voice,
+                gain >= 1f ? -1 : Math.max(0, Math.round(gain * 100)));
+    }
+
+    private static Audio synthesizeJTalk(Item item) throws Exception {
+        VoiceReadingFeature f = VoiceReadingFeature.INSTANCE;
+        int s = item.speaker();
+        int voice = s >= LocalSpeech.JTALK_BASE ? s - LocalSpeech.JTALK_BASE
+                : s == si(f.speaker, "speaker") ? get(f.openjtalkVoice) - 1 : s;
+        byte[] wav = LocalSpeech.jtalk(get(f.openjtalkPath), item.text(), voice, si(f.speed, "speed") / 100.0);
+        return wav == null ? null : new Audio(wav, localGain());
     }
 
     /** エンジンで試し文を作って、かかったミリ秒を返す（作れなければ例外）。 */
@@ -367,7 +424,10 @@ public final class VoiceReader {
                 return;
             }
             try {
-                play(prepare(item));
+                Audio audio = prepare(item);
+                if (audio != null) {
+                    play(audio);
+                }
             } catch (Exception e) {
                 if (item.shared()) {
                     VoiceRelay.uploadFail(item.jobId());
@@ -393,12 +453,19 @@ public final class VoiceReader {
     }
 
     private static Audio synthesize(Item item) throws Exception {
+        if (software() == 1) {
+            speakBouyomi(item);
+            return null;
+        }
+        if (software() == 2) {
+            return synthesizeJTalk(item);
+        }
         VoiceReadingFeature f = VoiceReadingFeature.INSTANCE;
         if (http == null) {
             http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5))
                     .followRedirects(HttpClient.Redirect.NORMAL).build();
         }
-        if (get(f.webApi)) {
+        if (usesWebApi()) {
             return synthesizeWeb(item);
         }
         return synthesizeEngine(item, false);
@@ -407,6 +474,9 @@ public final class VoiceReader {
     /** 自分のPCのエンジンで声を作る。neutral なら音量は入れない（みんなに送る声。音量は聞く人が決める）。 */
     private static Audio synthesizeEngine(Item item, boolean neutral) throws Exception {
         VoiceReadingFeature f = VoiceReadingFeature.INSTANCE;
+        if (software() == 3) {
+            return new Audio(VoxCore.synthesize(item.text(), item.speaker(), si(f.speed, "speed")), neutral ? 1f : localGain());
+        }
         if (http == null) {
             http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5))
                     .followRedirects(HttpClient.Redirect.NORMAL).build();
@@ -563,6 +633,7 @@ public final class VoiceReader {
     public static void stop() {
         QUEUE.clear();
         stopPlaying();
+        VoxCore.stop();
     }
 
     /** 声を作れなかったとき、チャットに知らせる（1分に1回まで）。 */
@@ -578,6 +649,23 @@ public final class VoiceReader {
         lastError = now;
         MinecraftTweak.LOGGER.warn("minEcraft twEEk: voice reading failed", e);
         VoiceReadingFeature f = VoiceReadingFeature.INSTANCE;
+        if (e instanceof LocalSpeech.MissingException missing) {
+            tell(Component.translatable("minecrafttweak.voice.openjtalk_" + missing.what));
+            return;
+        }
+        if (software() == 3) {
+            tell(Component.translatable(e instanceof VoxCore.MissingException ? "minecrafttweak.voice.core.missing"
+                    : "minecrafttweak.voice.core.error"));
+            return;
+        }
+        if (software() == 2) {
+            tell(Component.translatable("minecrafttweak.voice.openjtalk_failed"));
+            return;
+        }
+        if (software() == 1) {
+            tell(Component.translatable("minecrafttweak.voice.bouyomi_error", get(f.host).trim() + ":" + get(f.bouyomiPort)));
+            return;
+        }
         String where = !get(f.webApi) ? get(f.host).trim() + ":" + get(f.port)
                 : !get(f.apiKey).trim().isEmpty() && get(f.fastApi) ? "deprecatedapis.tts.quest" : "api.tts.quest";
         String reason = e.getMessage() == null ? "" : e.getMessage();
@@ -607,6 +695,15 @@ public final class VoiceReader {
             if (mc.gui != null) {
                 mc.gui.getChat().addMessage(Component.translatable("minecrafttweak.voice.error", where)
                         .withStyle(ChatFormatting.GRAY));
+            }
+        });
+    }
+
+    private static void tell(Component text) {
+        Minecraft mc = Minecraft.getInstance();
+        mc.execute(() -> {
+            if (mc.gui != null) {
+                mc.gui.getChat().addMessage(text.copy().withStyle(ChatFormatting.GRAY));
             }
         });
     }

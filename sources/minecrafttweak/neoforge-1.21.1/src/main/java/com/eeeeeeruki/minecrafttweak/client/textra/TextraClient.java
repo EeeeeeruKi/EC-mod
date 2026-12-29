@@ -22,9 +22,9 @@ import java.util.regex.Pattern;
 public final class TextraClient {
     public static final String BASE = "https://mt-auto-minhon-mlt.ucri.jgn-x.jp";
     private static final String ENGINE = "generalNT_en_ja";
-    /** 訳さずに残すもの: 書式（%s など）、色コード、{…}、Patchouli の $(…)、< >。 */
+    /** 訳さずに残すもの: 書式（%s など。「50% chance」の「% c」は書式ではないので入れない）、色コード、{…}、Patchouli の $(…)、< >。 */
     private static final Pattern KEEP = Pattern.compile(
-            "%(?:\\d+\\$)?[-+ 0#]*\\d*(?:\\.\\d+)?[a-zA-Z%]|§.|\\$\\([^)]*\\)|\\{[^{}]*\\}|<[^<>]*>");
+            "%(?:\\d+\\$)?[-+0#]*\\d*(?:\\.\\d+)?[a-zA-Z%]|§.|\\$\\([^)]*\\)|\\{[^{}]*\\}|<[^<>]*>");
 
     private final String base;
     private final String userId;

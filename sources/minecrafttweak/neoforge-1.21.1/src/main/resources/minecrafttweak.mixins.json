@@ -41,6 +41,7 @@
     "xmas.XmasStorageChestMixin",
     "AeNameSearchMixin",
     "ChatComponentMixin",
+    "ClipboardMixin",
     "ChatScreenMixin"
   ],
   "injectors": {

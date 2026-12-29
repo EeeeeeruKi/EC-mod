@@ -93,6 +93,34 @@ public final class AudioLoader {
         throw new LoadException("minecrafttweak.menu_music.error.format", "");
     }
 
+    /** 保存しておく曲の上限（数と合計の大きさ）。 */
+    private static final int CACHE_FILES = 10;
+    private static final long CACHE_BYTES = 200L * 1024 * 1024;
+
+    /** ダウンロードした曲がたまりすぎないように、古いものから消す（いま読んだものは残す）。 */
+    private static void cleanCache(Path dir, Path keep) {
+        java.util.List<Path> files = new java.util.ArrayList<>();
+        try (java.nio.file.DirectoryStream<Path> stream = Files.newDirectoryStream(dir, "*.{bin,tmp}")) {
+            for (Path p : stream) {
+                if (Files.isRegularFile(p) && !p.equals(keep)) {
+                    files.add(p);
+                }
+            }
+            files.sort(java.util.Comparator.comparing((Path p) -> p.toFile().lastModified()).reversed());
+            int count = 1;
+            long bytes = Files.size(keep);
+            for (Path p : files) {
+                count++;
+                bytes += Files.size(p);
+                if (count > CACHE_FILES || bytes > CACHE_BYTES || p.toString().endsWith(".tmp")) {
+                    Files.deleteIfExists(p);
+                }
+            }
+        } catch (IOException ignored) {
+            // 次に読み込んだときに、また消す
+        }
+    }
+
     private static byte[] readBytes(String source, Path cacheDir) throws LoadException {
         try {
             if (source.startsWith("http://") || source.startsWith("https://")) {
@@ -120,6 +148,7 @@ public final class AudioLoader {
                 Path tmp = cacheDir.resolve(hash(source) + ".tmp");
                 Files.write(tmp, bytes);
                 Files.move(tmp, cached, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                cleanCache(cacheDir, cached);
                 return bytes;
             }
             Path file = Path.of(source.startsWith("file:") ? URI.create(source).getPath() : source);

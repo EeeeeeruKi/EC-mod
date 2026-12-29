@@ -6,7 +6,7 @@ import net.minecraftforge.eventbus.api.bus.BusGroup;
 import com.eeeeeeruki.minecrafttweak.platform.ModConfigSpec;
 
 /**
- * チャットの読み上げ（自分の画面だけ）。VOICEVOX と、同じ仕組みのソフト（AivisSpeech・COEIROINK など）に
+ * チャットの読み上げ（自分の画面だけ）。VOICEVOX と、同じ仕組みのソフト（AivisSpeech など）に
  * チャットの文を送って声を作ってもらい、このmodで再生する。送り先は最初は自分のPC（127.0.0.1）だけ。
  * ほかの人のチャット・自分の発言・システムメッセージ・Call AI の返事を、それぞれオン/オフできる。
  */
@@ -39,10 +39,16 @@ public class VoiceReadingFeature extends Feature {
     public ModConfigSpec.BooleanValue workerOps;
     public ModConfigSpec.BooleanValue workerWhitelist;
     public ModConfigSpec.BooleanValue workerLottery;
+    /** 0: VOICEVOX と同じ仕組みのソフト、1: 棒読みちゃん、2: Open JTalk、3: VOICEVOX CORE。 */
+    public ModConfigSpec.IntValue software;
+    public ModConfigSpec.IntValue bouyomiPort;
+    public ModConfigSpec.IntValue bouyomiVoice;
+    public ModConfigSpec.ConfigValue<String> openjtalkPath;
+    public ModConfigSpec.IntValue openjtalkVoice;
 
     public VoiceReadingFeature() {
         super("voice_reading", FeatureCategory.CLIENT,
-                "Read chat aloud with VOICEVOX or a compatible engine (AivisSpeech, COEIROINK, ...).");
+                "Read chat aloud with VOICEVOX or a compatible engine (AivisSpeech, ...), Bouyomi-chan or Open JTalk.");
         INSTANCE = this;
     }
 
@@ -56,17 +62,22 @@ public class VoiceReadingFeature extends Feature {
         webApi = boolOption(builder, "web_api",
                 "Use the web VOICEVOX API (TTS QUEST / su-shiki.com) instead of an engine on your PC. Chat text is sent to that service.", false);
         localOption();
+        onlyShowWhen(() -> software.get() == 0);
         apiKey = stringOption(builder, "api_key",
                 "API key for the web API (from su-shiki.com). Empty: the slow free mode. Not included in settings codes.", "");
         secretOption();
         localOption();
+        onlyShowWhen(() -> software.get() == 0);
         fastApi = boolOption(builder, "fast_api",
                 "With an API key, use the fast web API (su-shiki.com, deprecatedapis.tts.quest v2). It uses many points per message (1500 + 100 per character) but supports speed.", true);
         localOption();
+        onlyShowWhen(() -> software.get() == 0);
         host = stringOption(builder, "host", "Address of the engine. Keep 127.0.0.1 unless the engine runs on another PC.", "127.0.0.1");
         localOption();
+        onlyShowWhen(() -> software.get() <= 1 || serverEngine.get()); // サーバー側のソフトを使う設定でも要る
         port = intOption(builder, "port", "Port of the engine. VOICEVOX: 50021, AivisSpeech: 10101, COEIROINK (v1): 50031.", 50021, 1, 65535);
         localOption();
+        onlyShowWhen(() -> software.get() == 0 || serverEngine.get());
         speaker = intOption(builder, "speaker", "Voice (speaker id) for your own messages and system messages. VOICEVOX 3 = Zundamon.", 3, 0, 1000000000);
         aiSpeaker = intOption(builder, "ai_speaker", "Voice (speaker id) for Call AI replies.", 2, 0, 1000000000);
         localOption();
@@ -89,10 +100,39 @@ public class VoiceReadingFeature extends Feature {
         speed = intOption(builder, "speed", "Speed (%).", 120, 50, 200);
         serverEngine = boolOption(builder, "server_engine", "Server only: also use an engine (VOICEVOX etc.) running on the server PC (host / port above) as a candidate for generating voices.", false);
         slowMs = intOption(builder, "slow_ms", "On a server: when the player generating the voices takes longer than this (ms, measured on a 20-character test sentence), another player takes over.", 4000, 500, 60000);
-        workerEveryone = boolOption(builder, "worker_everyone", "Server: any player may generate the voices for everyone. If off, only the groups below (and the server's engine) may.", true);
-        workerOps = boolOption(builder, "worker_ops", "Server: operators may generate the voices for everyone (used when \"worker_everyone\" is off).", false);
-        workerWhitelist = boolOption(builder, "worker_whitelist", "Server: whitelisted players may generate the voices for everyone (used when \"worker_everyone\" is off).", false);
+        workerEveryone = boolOption(builder, "worker_anyone", "Server: any player may generate the voices for everyone. Whoever does it decides what everyone hears, so turn this on only among people you trust. If off, only the groups below (and the server's engine) may.", false);
+        workerOps = boolOption(builder, "worker_operators", "Server: operators may generate the voices for everyone (used when \"worker_anyone\" is off).", true);
+        workerWhitelist = boolOption(builder, "worker_whitelist", "Server: whitelisted players may generate the voices for everyone (used when \"worker_anyone\" is off).", false);
         workerLottery = boolOption(builder, "worker_lottery", "Server: pick who generates the voices at random (among those who are not slow) instead of the fastest one. Whoever is picked keeps the job until they leave or get slow.", false);
+        software = choiceOption(builder, "software",
+                "Speech software on your PC. 0 = VOICEVOX or compatible, 1 = Bouyomi-chan, 2 = Open JTalk, 3 = VOICEVOX CORE (install it from the details screen or /voicevox core). With 1 and 2 only you hear the voices.\n"
+                        + "読み上げソフトです。0 = VOICEVOX と互換ソフト、1 = 棒読みちゃん、2 = Open JTalk、3 = VOICEVOX CORE（詳細設定の画面か /voicevox core で入れます）。1 と 2 の声は自分にだけ聞こえます。", 0, 4);
+        localOption();
+        bouyomiPort = intOption(builder, "bouyomi_port",
+                "Bouyomi-chan: TCP port of its application link (default 50001). The address is \"host\" above.\n"
+                        + "棒読みちゃんのアプリケーション連携の TCP ポートです（初期設定は 50001）。アドレスは上の host を使います。", 50001, 1, 65535);
+        localOption();
+        onlyShowWhen(() -> software.get() == 1);
+        showFirst();
+        bouyomiVoice = intOption(builder, "bouyomi_voice",
+                "Bouyomi-chan: voice for your own and system messages. 0 = Bouyomi-chan's setting, 1-8 = built-in voices.\n"
+                        + "棒読みちゃんで、自分の発言とシステムメッセージを読む声です。0 = 棒読みちゃんの設定、1〜8 = 女性1〜機械2。", 0, 0, 8);
+        localOption();
+        onlyShowWhen(() -> software.get() == 1);
+        showFirst();
+        openjtalkPath = fileOption(builder, "openjtalk_path",
+                "Open JTalk: the open_jtalk program or its folder. The dictionary (sys.dic) and voices (.htsvoice) are searched for nearby. Not changed by settings codes.\n"
+                        + "Open JTalk のプログラム（open_jtalk）か、そのフォルダの場所です。辞書（sys.dic）と声（.htsvoice）は近くから探します。設定コードでは変わりません。",
+                "", "open_jtalk.exe", "open_jtalk");
+        deviceOption();
+        onlyShowWhen(() -> software.get() == 2);
+        showFirst();
+        openjtalkVoice = intOption(builder, "openjtalk_voice",
+                "Open JTalk: voice for your own and system messages (number in file name order, see /voicevox list).\n"
+                        + "Open JTalk で、自分の発言とシステムメッセージを読む声です（ファイル名の順の番号。/voicevox list で確認できます）。", 1, 1, 999);
+        localOption();
+        onlyShowWhen(() -> software.get() == 2);
+        showFirst();
     }
 
     /** 読み上げの設定はサーバーが決める（サーバーにこのMODがあれば、入った人はサーバーの設定に合わせる）。 */

@@ -80,6 +80,7 @@
     "chat.ChatDrawFocusedMixin",
     "chat.ChatClickAccessMixin",
 //#endif
+    "ClipboardMixin",
     "ChatScreenMixin"
   ],
   "injectors": {

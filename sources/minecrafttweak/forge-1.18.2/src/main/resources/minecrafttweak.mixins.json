@@ -11,6 +11,7 @@
     "compat.CaramelWrapperMixin",
     "dice.DiceTickMixin",
     "ChatComponentMixin",
+    "ClipboardMixin",
     "ChatScreenMixin"
   ],
   "injectors": {

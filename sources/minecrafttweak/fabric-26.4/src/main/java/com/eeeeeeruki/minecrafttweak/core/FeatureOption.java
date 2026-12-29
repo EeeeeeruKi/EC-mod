@@ -17,6 +17,9 @@ public final class FeatureOption {
     private java.util.function.BooleanSupplier shownWhen;
     private boolean secret;
     private boolean local;
+    private boolean deviceOnly;
+    private int choices;
+    private boolean first;
 
     FeatureOption(Feature feature, String id, Type type, ModConfigSpec.ConfigValue<?> value, double min, double max) {
         this.feature = feature;
@@ -61,6 +64,41 @@ public final class FeatureOption {
 
     void setLocal() {
         this.local = true;
+    }
+
+    /**
+     * パソコンの中のプログラムの場所など、自分の手でしか変えられない設定か。
+     * ほかの人の設定コードで変えられると危ないので、設定コードには出さず、読み込んでも変えない。
+     */
+    public boolean deviceOnly() {
+        return deviceOnly;
+    }
+
+    void setDeviceOnly() {
+        this.deviceOnly = true;
+        this.local = true;
+    }
+
+    /** 0 から順に選ぶ設定の、選べる数（0 なら数字で入れる設定）。名前は lang の「<名前>.choice.<番号>」。 */
+    public int choices() {
+        return choices;
+    }
+
+    void setChoices(int count) {
+        this.choices = count;
+    }
+
+    public Component choiceName(String value) {
+        return Component.translatable(nameKey() + ".choice." + value);
+    }
+
+    /** 詳細設定の画面で、いちばん上に出すか（番号は変わらない）。 */
+    public boolean first() {
+        return first;
+    }
+
+    void setFirst() {
+        this.first = true;
     }
 
     void setVisible(java.util.function.BooleanSupplier visible) {
@@ -206,6 +244,9 @@ public final class FeatureOption {
             }
             return Component.literal(t.length() > 40 ? t.substring(0, 37) + "..." : t);
         }
+        if (choices > 0 && loaded()) {
+            return choiceName(textValue());
+        }
         return Component.literal(textValue());
     }
 
@@ -214,6 +255,9 @@ public final class FeatureOption {
     public Component apply(String raw) {
         if (!loaded()) {
             return Component.translatable("minecrafttweak.text.error.not_loaded");
+        }
+        if (deviceOnly) {
+            return Component.translatable("minecrafttweak.text.error.device_only", number());
         }
         switch (type) {
             case STRING -> {
