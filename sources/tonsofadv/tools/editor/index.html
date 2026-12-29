@@ -1,0 +1,777 @@
+<title>進捗どっさりエディター</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+1p:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a working tool in three panes — tabs (the in-game advancement tabs), the advancements of the chosen tab, and the editor — stacking to one column on a phone. */
+:root {
+  --bg: #eef0ec;
+  --panel: #ffffff;
+  --sunk: #f5f6f3;
+  --fg: #1c221e;
+  --muted: #5f6a63;
+  --line: #d6dbd5;
+  --accent: #2c7a57;
+  --accent-fg: #ffffff;
+  --accent-soft: #e1f0e8;
+  --task: #6b7a72;
+  --goal: #b07a16;
+  --challenge: #8a3fa8;
+  --warn-bg: #fff2d8;
+  --warn-fg: #7a5410;
+  --off-bg: #fbe6e3;
+  --off-fg: #9b2f22;
+  --font-display: "DotGothic16", "M PLUS 1p", system-ui, sans-serif;
+  --font-body: "M PLUS 1p", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141916; --panel: #1c231f; --sunk: #171d1a; --fg: #e5ebe7; --muted: #9aa69f; --line: #2e3833;
+    --accent: #5cc493; --accent-fg: #0f1a14; --accent-soft: #1f3a2d; --task: #9aa69f; --goal: #e2b04a; --challenge: #c98ae6;
+    --warn-bg: #3a2f17; --warn-fg: #f2cd83; --off-bg: #3d1f1b; --off-fg: #f0a093;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141916; --panel: #1c231f; --sunk: #171d1a; --fg: #e5ebe7; --muted: #9aa69f; --line: #2e3833;
+  --accent: #5cc493; --accent-fg: #0f1a14; --accent-soft: #1f3a2d; --task: #9aa69f; --goal: #e2b04a; --challenge: #c98ae6;
+  --warn-bg: #3a2f17; --warn-fg: #f2cd83; --off-bg: #3d1f1b; --off-fg: #f0a093;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 14px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 16px 24px;
+}
+.app { max-width: 1280px; margin: 0 auto; display: grid; gap: 12px; }
+header { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: 24px; margin: 0; line-height: 1.2; }
+.grow { flex: 1 1 auto; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+select, input, textarea, button { font: inherit; color: inherit; }
+select, input[type=text], input[type=number], textarea {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; min-width: 0;
+}
+textarea { font-family: var(--font-mono); font-size: 12px; line-height: 1.5; width: 100%; resize: vertical; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+button {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 700; }
+button.danger { color: var(--off-fg); }
+button:disabled { opacity: .5; cursor: default; }
+.panes { display: grid; grid-template-columns: 230px minmax(0, 1fr) minmax(0, 1.15fr); gap: 12px; align-items: start; }
+.pane { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; min-width: 0; display: grid; }
+.pane-head { padding: 10px 12px; border-bottom: 1px solid var(--line); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.pane-head h2 { font-size: 13px; margin: 0; letter-spacing: .04em; color: var(--muted); font-weight: 500; }
+.scroll { overflow-y: auto; max-height: calc(100vh - 170px); min-height: 200px; }
+.tabs button { display: flex; width: 100%; text-align: left; border: 0; border-radius: 0; padding: 6px 12px; gap: 8px; justify-content: space-between; background: transparent; }
+.tabs button[aria-pressed=true] { background: var(--accent-soft); font-weight: 700; }
+.tabs .n, .muted { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; }
+.group-label { padding: 8px 12px 2px; font-size: 11px; color: var(--muted); letter-spacing: .08em; }
+.list { display: grid; }
+.row { display: grid; grid-template-columns: 20px 22px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px 12px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; text-align: left; background: transparent; }
+.row[aria-pressed=true] { background: var(--accent-soft); }
+.row .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .id { font-family: var(--font-mono); font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row.off .t { text-decoration: line-through; color: var(--muted); }
+.frame { width: 18px; height: 18px; border-radius: 3px; border: 2px solid var(--task); display: inline-block; }
+.frame.goal { border-color: var(--goal); border-radius: 50% 50% 4px 4px; }
+.frame.challenge { border-color: var(--challenge); transform: rotate(45deg) scale(.82); }
+.chip { font-size: 11px; padding: 0 7px; border-radius: 999px; background: var(--warn-bg); color: var(--warn-fg); white-space: nowrap; }
+.chip.off { background: var(--off-bg); color: var(--off-fg); }
+.chip.new { background: var(--accent-soft); color: var(--fg); }
+.row input[type=checkbox] { margin: 0; width: 16px; height: 16px; }
+.bulk { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: grid; gap: 8px; }
+.bulk .bar > * { min-width: 0; }
+.bulk h2 { font-size: 13px; margin: 0; color: var(--muted); font-weight: 500; letter-spacing: .04em; }
+.editor { padding: 14px; display: grid; gap: 12px; }
+.editor h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 20px; line-height: 1.25; text-wrap: balance; overflow-wrap: anywhere; }
+.fields { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 8px 10px; align-items: center; }
+.fields label { color: var(--muted); font-size: 13px; }
+.fields input, .fields select { width: 100%; }
+.checks { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.checks label { display: inline-flex; gap: 6px; align-items: center; }
+.note { font-size: 12.5px; color: var(--muted); margin: 0; }
+.status { background: var(--warn-bg); color: var(--warn-fg); border-radius: 6px; padding: 8px 10px; font-size: 13px; }
+.status.err { background: var(--off-bg); color: var(--off-fg); }
+.status.ok { background: var(--accent-soft); color: var(--fg); }
+details summary { cursor: pointer; color: var(--muted); }
+code { font-family: var(--font-mono); font-size: .9em; }
+.empty { padding: 24px 14px; color: var(--muted); }
+.changes { display: grid; gap: 4px; }
+.changes button { text-align: left; border: 0; padding: 2px 0; background: transparent; color: var(--accent); }
+@media (max-width: 900px) {
+  .panes { grid-template-columns: minmax(0, 1fr); }
+  .scroll { max-height: 50vh; }
+  .tabs-pane .scroll { max-height: 220px; }
+}
+@media (max-width: 480px) { .fields { grid-template-columns: minmax(0, 1fr); gap: 2px; } .fields label { margin-top: 6px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="app">
+  <header>
+    <h1>進捗どっさりエディター</h1>
+    <div class="bar grow">
+      <label for="ver" class="muted">バージョン</label>
+      <select id="ver">
+        <option value="all">全部のバージョン（まとめて）</option>
+        <option value="1.20.1">1.20.1（Forge）</option>
+        <option value="1.21.1">1.21.1（NeoForge・Fabric）</option>
+        <option value="26.2">26.2（NeoForge・Fabric）</option>
+      </select>
+      <input id="q" type="text" placeholder="進捗の名前かIDで探す" aria-label="進捗を探す" class="grow" style="max-width: 320px">
+    </div>
+    <div class="bar">
+      <span id="count" class="muted">変更 0件</span>
+      <span id="sync" class="chip" title="変更の保存先">保存先を確認中…</span>
+      <button id="import" type="button">データパックを読み込む</button>
+      <input id="file" type="file" accept=".zip" hidden>
+      <button id="export" type="button" class="primary">データパックを書き出す</button>
+    </div>
+  </header>
+  <div id="msg" class="status" hidden></div>
+
+  <section class="bulk" aria-labelledby="h-bulk">
+    <h2 id="h-bulk">まとめて編集</h2>
+    <div class="bar">
+      <label for="b-scope" class="muted">対象</label>
+      <select id="b-scope">
+        <option value="checked">チェックした進捗</option>
+        <option value="shown">いま一覧に出ている進捗</option>
+        <option value="all">全部の進捗</option>
+      </select>
+      <label for="b-op" class="muted">やること</label>
+      <select id="b-op">
+        <option value="xp_set">経験値を決まった数にする</option>
+        <option value="xp_mul">経験値を何倍かにする</option>
+        <option value="xp_add">経験値を足す（マイナスで引く）</option>
+        <option value="frame">枠を変える</option>
+        <option value="toast_on">トーストを出す</option>
+        <option value="toast_off">トーストを出さない</option>
+        <option value="chat_on">チャットに流す</option>
+        <option value="chat_off">チャットに流さない</option>
+        <option value="hidden_on">達成するまで隠す</option>
+        <option value="hidden_off">隠さない</option>
+        <option value="icon">アイコンを変える</option>
+        <option value="replace">名前と説明の文字を置き換える</option>
+        <option value="off">無効にする</option>
+        <option value="on">無効をやめる</option>
+        <option value="revert">変更を元に戻す</option>
+      </select>
+      <span id="b-args" class="bar"></span>
+      <button id="b-run" type="button" class="primary">実行</button>
+    </div>
+    <p id="b-info" class="note"></p>
+  </section>
+
+  <div class="panes">
+    <section class="pane tabs-pane" aria-labelledby="h-tabs">
+      <div class="pane-head"><h2 id="h-tabs">タブ</h2></div>
+      <div class="scroll tabs" id="tabs"><div class="empty">読み込み中…</div></div>
+    </section>
+    <section class="pane" aria-labelledby="h-list">
+      <div class="pane-head"><h2 id="h-list">進捗</h2><span class="grow"></span><button id="checkall" type="button">全部チェック</button><button id="uncheck" type="button">チェックを外す</button><button id="add" type="button" disabled>＋ 新しい進捗</button></div>
+      <div class="scroll list" id="list"></div>
+    </section>
+    <section class="pane" aria-labelledby="h-edit">
+      <div class="pane-head"><h2 id="h-edit">編集</h2></div>
+      <div id="editor" class="editor"><div class="empty">左の一覧から進捗を選ぶと、ここで名前・説明・アイコン・経験値などを変えられます。</div></div>
+    </section>
+  </div>
+
+  <details>
+    <summary>使い方</summary>
+    <div class="note" style="display:grid;gap:6px;margin-top:8px;max-width:70ch">
+      <p style="margin:0">1. 「全部のバージョン」なら、1回の書き換えが 1.20.1・1.21.1・26.2 のぜんぶに入って、1つのZIPでどのバージョンにも使えます。条件をJSONで変えたいときだけ、バージョンを1つ選びます。書き換えた内容はこのページ（サイト）に自動で保存されます（バージョンの選び方ごとに別々）。</p>
+      <p style="margin:0">MOD そのものに入れたいときは、Claude に「ビルドして」と頼みます。Claude がこのページに保存された変更を読んで、MOD とデータパックの進捗に入れてからビルドします。データパックを書き出す必要はありません。</p>
+      <p style="margin:0">2. 「データパックを書き出す」で ZIP を保存して、ワールドの <code>datapacks</code> フォルダに入れ、<code>/reload</code> します。このMODの進捗より、データパックの中身が優先されます。</p>
+      <p style="margin:0">3. 「無効にする」にした進捗は消えます。その先につながっていた進捗は、1つ前の進捗につなぎ直して書き出します。</p>
+      <p style="margin:0">4. 前に書き出した ZIP は「データパックを読み込む」で読み込んで、続きから直せます。</p>
+      <p style="margin:0">名前や説明を書き換えると、その進捗はゲームの言語に関係なく書いた文字のまま出ます。</p>
+    </div>
+  </details>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const NS = "tonsofadv";
+const VERS = { "1.20.1": { folder: "advancements", newFmt: false }, "1.21.1": { folder: "advancement", newFmt: true }, "26.2": { folder: "advancement", newFmt: true } };
+const $ = id => document.getElementById(id);
+const ALLV = ["1.20.1", "1.21.1", "26.2"];
+const activeVers = () => state.ver === "all" ? ALLV : [state.ver];
+const allMode = () => state.ver === "all";
+const state = { ver: "all", datas: {}, data: null, tab: null, sel: null, edits: {}, query: "", checked: new Set(), shown: [] };
+const cache = {};
+
+function msg(text, kind) { const m = $("msg"); m.hidden = !text; m.textContent = text || ""; m.className = "status" + (kind ? " " + kind : ""); }
+function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function load(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+
+async function fetchData(v) {
+  if (cache[v]) return cache[v];
+  const res = await fetch("data-" + v + ".gz.b64.txt");
+  if (!res.ok) throw new Error("データを読み込めませんでした（" + res.status + "）");
+  const bin = atob((await res.text()).trim());
+  const buf = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+  let text;
+  if (buf[0] === 0x1f && buf[1] === 0x8b) {
+    const ds = new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"));
+    text = await new Response(ds).text();
+  } else text = new TextDecoder().decode(buf);
+  const d = JSON.parse(text);
+  d.tabs = {};
+  for (const p of Object.keys(d.advs)) {
+    const tab = p.split("/")[0];
+    (d.tabs[tab] = d.tabs[tab] || []).push(p);
+  }
+  return (cache[v] = d);
+}
+
+function tabRoot(tab) { const d = state.data; return d.advs[tab + "/root"] ? tab + "/root" : (d.advs[tab + "/_root"] ? tab + "/_root" : null); }
+function tabTitle(tab) { const r = tabRoot(tab); const e = r && state.edits[r]; return (e && e.title) || (r ? state.data.advs[r].t : tab).replace(/^どっさり：/, ""); }
+function isMod(tab) { return tab.startsWith("mod_"); }
+
+// ---------- the advancement as it will be written ----------
+function dispVer(p) { for (const v of activeVers()) if (state.datas[v] && state.datas[v].advs[p]) return v; return activeVers()[0]; }
+function base(p, v) {
+  v = v || dispVer(p);
+  const a = state.datas[v] && state.datas[v].advs[p];
+  if (a) return a.j;
+  const e = state.edits[p];
+  if (!e) return null;
+  return (e.jsonByVer ? e.jsonByVer[v] : e.json) || null;
+}
+function finalJson(p, v) {
+  v = v || dispVer(p);
+  const e = state.edits[p] || {};
+  if (e.raw && !allMode()) { try { return JSON.parse(e.raw); } catch (err) { return null; } }
+  const b = base(p, v);
+  if (!b) return null;
+  const j = JSON.parse(JSON.stringify(b));
+  const d = j.display = j.display || {};
+  const nf = VERS[v].newFmt;
+  if (e.title != null) d.title = { text: e.title };
+  if (e.desc != null) d.description = { text: e.desc };
+  if (e.icon) d.icon = nf ? { id: e.icon } : { item: e.icon };
+  if (e.frame) d.frame = e.frame;
+  if (e.toast != null) d.show_toast = e.toast;
+  if (e.chat != null) d.announce_to_chat = e.chat;
+  if (e.hidden != null) d.hidden = e.hidden;
+  if (e.xp != null) { j.rewards = j.rewards || {}; j.rewards.experience = e.xp; }
+  if (e.parent != null) { if (e.parent) j.parent = e.parent.includes(":") ? e.parent : NS + ":" + e.parent; else delete j.parent; }
+  return j;
+}
+function view(p) {
+  const a = state.data.advs[p], e = state.edits[p] || {};
+  const j = finalJson(p) || base(p) || {};
+  const d = j.display || {};
+  const icon = d.icon ? (d.icon.id || d.icon.item || "") : "";
+  return {
+    t: e.title != null && !e.raw ? e.title : (e.raw || !a ? textOf(d.title, a ? a.t : p) : a.t),
+    d: e.desc != null && !e.raw ? e.desc : (e.raw || !a ? textOf(d.description, a ? a.d : "") : a.d),
+    frame: d.frame || "task", xp: (j.rewards && j.rewards.experience) || 0, icon,
+    toast: d.show_toast !== false, chat: d.announce_to_chat !== false, hidden: !!d.hidden,
+    parent: j.parent ? j.parent.replace(NS + ":", "") : "", off: !!e.off, isNew: !!e.isNew, edited: !!state.edits[p],
+    vers: a && a.vers ? a.vers : activeVers()
+  };
+}
+function textOf(c, fb) { return c && typeof c === "object" && "text" in c ? c.text : fb; }
+
+// ---------- render ----------
+function renderTabs() {
+  const d = state.data, box = $("tabs");
+  box.textContent = "";
+  const tabs = Object.keys(d.tabs);
+  const VAN = ["woods", "stone", "colors", "minerals", "equip", "redstone", "nature", "food", "misc", "eat", "kill", "killn", "animals", "explore", "structures", "mining", "stats", "craft", "use", "deaths", "make", "place", "mineall", "exp", "small", "fun"];
+  const vkey = t => { const m = t.match(/^(.*?)(\d*)$/); const i = VAN.indexOf(m[1]); return [i < 0 ? 99 : i, Number(m[2] || 1)]; };
+  const order = [...tabs.filter(t => !isMod(t)).sort((a, b) => { const x = vkey(a), y = vkey(b); return x[0] - y[0] || x[1] - y[1]; }),
+                 ...tabs.filter(isMod).sort((a, b) => tabTitle(a).localeCompare(tabTitle(b), "ja"))];
+  let lastMod = null;
+  for (const t of order) {
+    const mod = isMod(t);
+    if (mod !== lastMod) {
+      const g = document.createElement("div"); g.className = "group-label"; g.textContent = mod ? "MODのタブ（そのMODが入っているときだけ出ます）" : "バニラのタブ"; box.append(g); lastMod = mod;
+    }
+    const b = document.createElement("button");
+    b.type = "button"; b.setAttribute("aria-pressed", String(t === state.tab));
+    const name = document.createElement("span"); name.textContent = tabTitle(t);
+    const ch = d.tabs[t].filter(p => state.edits[p]).length;
+    const n = document.createElement("span"); n.className = "n"; n.textContent = (ch ? ch + " / " : "") + d.tabs[t].length;
+    b.append(name, n);
+    b.onclick = () => { state.tab = t; state.query = ""; $("q").value = ""; state.sel = null; store("toa.tab." + state.ver, t); render(); };
+    box.append(b);
+  }
+}
+function rowFor(p) {
+  const v = view(p);
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "row" + (v.off ? " off" : ""); b.setAttribute("aria-pressed", String(p === state.sel));
+  const ck = document.createElement("input"); ck.type = "checkbox"; ck.checked = state.checked.has(p); ck.setAttribute("aria-label", "まとめて編集に入れる");
+  ck.onclick = ev => { ev.stopPropagation(); if (ck.checked) state.checked.add(p); else state.checked.delete(p); bulkInfo(); };
+  const f = document.createElement("span"); f.className = "frame " + v.frame; f.title = { task: "ふつう", goal: "目標", challenge: "挑戦" }[v.frame];
+  const mid = document.createElement("span"); mid.style.minWidth = "0"; mid.style.display = "grid";
+  const t = document.createElement("span"); t.className = "t"; t.textContent = v.t || p;
+  const id = document.createElement("span"); id.className = "id"; id.textContent = NS + ":" + p;
+  mid.append(t, id);
+  const right = document.createElement("span"); right.className = "bar"; right.style.gap = "4px";
+  if (v.isNew) { const c = document.createElement("span"); c.className = "chip new"; c.textContent = "新規"; right.append(c); }
+  else if (v.off) { const c = document.createElement("span"); c.className = "chip off"; c.textContent = "無効"; right.append(c); }
+  else if (v.edited) { const c = document.createElement("span"); c.className = "chip"; c.textContent = "変更"; right.append(c); }
+  if (allMode() && v.vers.length < ALLV.length) { const c = document.createElement("span"); c.className = "chip new"; c.textContent = v.vers.join("・") + "だけ"; right.append(c); }
+  const xp = document.createElement("span"); xp.className = "muted"; xp.textContent = v.xp + " XP"; right.append(xp);
+  b.append(ck, f, mid, right);
+  b.onclick = () => { state.sel = p; render(); };
+  return b;
+}
+function renderList() {
+  const box = $("list"), d = state.data;
+  box.textContent = "";
+  let items;
+  const q = state.query.trim().toLowerCase();
+  if (q) {
+    items = [];
+    for (const p of Object.keys(d.advs).concat(Object.keys(state.edits).filter(p => !d.advs[p]))) {
+      const v = view(p);
+      if ((v.t || "").toLowerCase().includes(q) || p.includes(q)) { items.push(p); if (items.length >= 300) break; }
+    }
+    $("h-list").textContent = "検索の結果（" + (items.length >= 300 ? "300件まで表示" : items.length + "件") + "）";
+  } else {
+    items = (d.tabs[state.tab] || []).slice();
+    for (const p of Object.keys(state.edits)) if (state.edits[p].isNew && p.split("/")[0] === state.tab && !items.includes(p)) items.push(p);
+    $("h-list").textContent = "進捗（" + items.length + "）";
+  }
+  state.shown = items;
+  bulkInfo();
+  if (!items.length) { const e = document.createElement("div"); e.className = "empty"; e.textContent = "見つかりませんでした。"; box.append(e); }
+  const frag = document.createDocumentFragment();
+  for (const p of items) frag.append(rowFor(p));
+  box.append(frag);
+  $("add").disabled = !!q || !state.tab;
+}
+function field(label, input) {
+  const l = document.createElement("label"); l.textContent = label; l.htmlFor = input.id;
+  return [l, input];
+}
+function inp(id, type, value, attrs) { const i = document.createElement(type === "select" ? "select" : "input"); if (type !== "select") i.type = type; i.id = id; if (value != null) i.value = value; Object.assign(i, attrs || {}); return i; }
+
+function edit(p, patch) {
+  const e = state.edits[p] = Object.assign(state.edits[p] || {}, patch);
+  for (const k of Object.keys(e)) if (e[k] === undefined) delete e[k];
+  if (!Object.keys(e).length) delete state.edits[p];
+  save(); renderTabs(); refreshRow(p); updateCount(); refreshJson(p);
+}
+function refreshRow(p) {
+  const rows = $("list").querySelectorAll(".row");
+  for (const r of rows) if (r.querySelector(".id").textContent === NS + ":" + p) { r.replaceWith(rowFor(p)); break; }
+}
+function refreshJson(p) {
+  const ta = $("f-json"); if (!ta || document.activeElement === ta) return;
+  const e = state.edits[p] || {};
+  ta.value = e.off ? "（無効にした進捗は書き出されません）" : JSON.stringify(finalJson(p), null, 2);
+}
+
+function renderEditor() {
+  const box = $("editor"); box.textContent = "";
+  const p = state.sel;
+  if (!p) { const e = document.createElement("div"); e.className = "empty"; e.textContent = "左の一覧から進捗を選ぶと、ここで名前・説明・アイコン・経験値などを変えられます。"; box.append(e); return; }
+  const v = view(p), e = state.edits[p] || {};
+  const isRoot = /\/_?root$/.test(p);
+  const h = document.createElement("h3"); h.textContent = v.t || p;
+  const id = document.createElement("div"); id.className = "muted"; id.style.fontFamily = "var(--font-mono)"; id.style.overflowWrap = "anywhere"; id.textContent = NS + ":" + p;
+  box.append(h, id);
+  if (allMode()) { const n = document.createElement("p"); n.className = "note"; n.textContent = "変えると " + v.vers.join("・") + " のぜんぶに入ります。"; box.append(n); }
+  if (e.raw) { const s = document.createElement("div"); s.className = "status"; s.textContent = "JSONを直接書き換えています。下の欄は使えません。JSONの変更を取り消すと戻ります。"; box.append(s); }
+
+  const f = document.createElement("div"); f.className = "fields";
+  const title = inp("f-title", "text", v.t), desc = inp("f-desc", "text", v.d), icon = inp("f-icon", "text", v.icon, { placeholder: "例: minecraft:diamond" });
+  const frame = inp("f-frame", "select");
+  for (const [k, n] of [["task", "ふつう（四角）"], ["goal", "目標（丸）"], ["challenge", "挑戦（とげとげ）"]]) { const o = document.createElement("option"); o.value = k; o.textContent = n; frame.append(o); }
+  frame.value = v.frame;
+  const xp = inp("f-xp", "number", v.xp, { min: 0, max: 100000, step: 1 });
+  const parent = inp("f-parent", "text", v.parent, { placeholder: "例: fun/root（空にするとタブの一番上）" });
+  f.append(...field("名前", title), ...field("説明", desc), ...field("アイコン", icon), ...field("枠", frame), ...field("経験値", xp), ...field("ひとつ前", parent));
+  title.oninput = () => edit(p, { title: title.value });
+  desc.oninput = () => edit(p, { desc: desc.value });
+  icon.onchange = () => edit(p, { icon: icon.value.trim() || undefined });
+  frame.onchange = () => { edit(p, { frame: frame.value }); };
+  xp.onchange = () => { const n = Math.max(0, Math.round(Number(xp.value) || 0)); xp.value = n; edit(p, { xp: n }); };
+  parent.onchange = () => {
+    const val = parent.value.trim().replace(NS + ":", "");
+    if (val && !state.data.advs[val] && !(state.edits[val] && state.edits[val].isNew)) { msg("「" + val + "」という進捗はありません。IDは " + NS + ": の後ろの部分を書いてください。", "err"); return; }
+    if (val === p) { msg("自分自身はひとつ前にできません。", "err"); return; }
+    msg(""); edit(p, { parent: val });
+  };
+  if (e.raw) for (const el of [title, desc, icon, frame, xp, parent]) el.disabled = true;
+  if (isRoot) parent.disabled = true;
+  box.append(f);
+
+  const checks = document.createElement("div"); checks.className = "checks";
+  const mk = (idv, text, val, key) => {
+    const l = document.createElement("label"); const c = inp(idv, "checkbox"); c.checked = val; c.disabled = !!e.raw;
+    c.onchange = () => edit(p, { [key]: c.checked }); l.append(c, document.createTextNode(text)); return l;
+  };
+  checks.append(mk("f-toast", "達成したときにトーストを出す", v.toast, "toast"), mk("f-chat", "チャットに流す", v.chat, "chat"), mk("f-hidden", "達成するまで隠す", v.hidden, "hidden"));
+  box.append(checks);
+
+  const acts = document.createElement("div"); acts.className = "bar";
+  if (!v.isNew && !isRoot) {
+    const off = document.createElement("button"); off.type = "button"; off.className = "danger"; off.textContent = v.off ? "無効をやめる" : "無効にする";
+    off.onclick = () => { edit(p, { off: v.off ? undefined : true }); renderEditor(); };
+    acts.append(off);
+  }
+  const rev = document.createElement("button"); rev.type = "button"; rev.textContent = v.isNew ? "この進捗を消す" : "元に戻す"; rev.disabled = !state.edits[p];
+  rev.onclick = () => { delete state.edits[p]; save(); if (v.isNew) state.sel = null; render(); };
+  acts.append(rev);
+  box.append(acts);
+  if (isRoot) { const n = document.createElement("p"); n.className = "note"; n.textContent = "タブの一番上の進捗です。名前を変えるとタブの名前が変わります（無効にはできません）。"; box.append(n); }
+  if (v.off) { const n = document.createElement("p"); n.className = "note"; n.textContent = "書き出すと、この進捗はゲームから消えます。この先につながっている進捗は、ひとつ前の進捗につなぎ直します。"; box.append(n); }
+
+  const det = document.createElement("details");
+  const sum = document.createElement("summary"); sum.textContent = "JSONで直接書き換える（条件なども変えられます）";
+  const ta = document.createElement("textarea"); ta.id = "f-json"; ta.rows = 14; ta.spellcheck = false;
+  const jbar = document.createElement("div"); jbar.className = "bar"; jbar.style.marginTop = "6px";
+  const apply = document.createElement("button"); apply.type = "button"; apply.textContent = "JSONを使う";
+  const undo = document.createElement("button"); undo.type = "button"; undo.textContent = "JSONの変更を取り消す"; undo.disabled = !e.raw;
+  apply.onclick = () => {
+    try { const j = JSON.parse(ta.value); if (!j.criteria) throw new Error("criteria がありません"); edit(p, { raw: JSON.stringify(j) }); msg("JSONを使うようにしました。", "ok"); renderEditor(); }
+    catch (err) { msg("JSONが読めません: " + err.message, "err"); }
+  };
+  undo.onclick = () => { edit(p, { raw: undefined }); msg(""); renderEditor(); };
+  jbar.append(apply, undo);
+  det.append(sum, ta, jbar);
+  if (e.raw) det.open = true;
+  if (allMode()) {
+    const n = document.createElement("p"); n.className = "note"; n.textContent = "JSONで直接書き換える（条件を変える）のは、上でバージョンを1つ選んだときだけできます。バージョンごとにJSONの書き方がちがうためです。";
+    box.append(n);
+  } else box.append(det);
+  refreshJson(p);
+}
+function render() { renderTabs(); renderList(); renderEditor(); updateCount(); }
+function updateCount() { const n = Object.keys(state.edits).length; $("count").textContent = "変更 " + n + "件"; }
+// ---------- where the changes are kept ----------
+// The changes are kept on this page (the db capability) so Claude can read them when asked to build.
+// The browser keeps a copy too, for when the page store is not available.
+let db = null, dbReady = null, pushTimer = null, pushing = false, pushAgain = false;
+const modeKey = m => m === "all" ? "all" : "v" + m.replace(/\./g, "");
+function syncLabel(text, kind) { const c = $("sync"); c.textContent = text; c.className = "chip" + (kind ? " " + kind : ""); }
+function save() {
+  store("toa.edits." + state.ver, state.edits);
+  if (!db) return;
+  syncLabel("サイトに保存中…");
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(pushDb, 1200);
+}
+async function pushDb() {
+  if (!db) return;
+  if (pushing) { pushAgain = true; return; }
+  pushing = true;
+  const key = modeKey(state.ver), edits = state.edits;
+  try {
+    const entries = Object.entries(edits).sort((a, b) => a[0] < b[0] ? -1 : 1);
+    const chunks = []; let cur = {}, size = 2;
+    for (const [k, v] of entries) {
+      const n = JSON.stringify(k).length + JSON.stringify(v).length + 2;
+      if (size + n > 180000 && Object.keys(cur).length) { chunks.push(cur); cur = {}; size = 2; }
+      cur[k] = v; size += n;
+    }
+    if (Object.keys(cur).length || !chunks.length) chunks.push(cur);
+    const metaRef = db.doc("staging/" + key);
+    const old = await metaRef.get();
+    const oldN = old.exists ? (old.data().chunks || 0) : 0;
+    for (let i = 0; i < chunks.length; i++) await db.doc("staging/" + key + "/chunks/" + i).set({ json: JSON.stringify(chunks[i]) });
+    for (let i = chunks.length; i < oldN; i++) await db.doc("staging/" + key + "/chunks/" + i).delete();
+    await metaRef.set({ mode: state.ver, chunks: chunks.length, count: entries.length, updatedAt: new Date().toISOString() });
+    syncLabel("サイトに保存済み（" + entries.length + "件）", "new");
+  } catch (err) {
+    syncLabel("サイトに保存できませんでした", "off");
+    msg("サイトに保存できませんでした（" + ((err && err.code) || "エラー") + "）。変更はこのブラウザには残っています。", "err");
+  } finally {
+    pushing = false;
+    if (pushAgain) { pushAgain = false; pushDb(); }
+  }
+}
+async function loadEdits(mode) {
+  const local = load("toa.edits." + mode, {});
+  await dbReady;
+  if (!db) { syncLabel("このブラウザだけに保存", "off"); return local; }
+  try {
+    const key = modeKey(mode);
+    const meta = await db.doc("staging/" + key).get();
+    if (!meta.exists) {
+      if (Object.keys(local).length) { state.edits = local; setTimeout(pushDb, 0); }
+      else syncLabel("サイトに保存済み（0件）", "new");
+      return local;
+    }
+    const edits = {};
+    for (let i = 0; i < (meta.data().chunks || 0); i++) {
+      const c = await db.doc("staging/" + key + "/chunks/" + i).get();
+      if (c.exists) Object.assign(edits, JSON.parse(c.data().json));
+    }
+    syncLabel("サイトに保存済み（" + Object.keys(edits).length + "件）", "new");
+    store("toa.edits." + mode, edits);
+    return edits;
+  } catch (err) {
+    syncLabel("このブラウザだけに保存", "off");
+    return local;
+  }
+}
+dbReady = (async () => { try { db = window.claude && window.claude.use ? await window.claude.use("db") : null; } catch (e) { db = null; } })();
+
+// ---------- new advancement ----------
+$("add").onclick = () => {
+  const tab = state.tab; let n = 1;
+  while (state.data.advs[tab + "/custom_" + n] || state.edits[tab + "/custom_" + n]) n++;
+  const p = tab + "/custom_" + n;
+  const parent = (state.sel && state.sel.split("/")[0] === tab) ? state.sel : tabRoot(tab);
+  const jsonByVer = {};
+  for (const v of activeVers()) {
+  if (!base(parent, v)) continue;
+  const nf = VERS[v].newFmt;
+  const j = {
+    display: { icon: nf ? { id: "minecraft:diamond" } : { item: "minecraft:diamond" }, title: { text: "新しい進捗" }, description: { text: "ダイヤモンドを手に入れよう" }, frame: "task", show_toast: true, announce_to_chat: false, hidden: false },
+    criteria: { get: { trigger: "minecraft:inventory_changed", conditions: { items: [nf ? { items: "minecraft:diamond" } : { items: ["minecraft:diamond"] }] } } },
+    requirements: [["get"]], parent: NS + ":" + parent, rewards: { experience: 5 }
+  };
+  const src = base(parent, v);
+  for (const k of ["conditions", "neoforge:conditions", "fabric:load_conditions"]) if (src && src[k]) j[k] = src[k];
+  jsonByVer[v] = j;
+  }
+  state.edits[p] = { isNew: true, jsonByVer };
+  save(); state.sel = p; render();
+  msg("「" + p + "」を作りました（" + Object.keys(jsonByVer).join("・") + "）。条件はダイヤモンドを手に入れることです。" + (allMode() ? "条件を変えるときは、バージョンを1つ選んで「JSONで直接書き換える」を使ってください。" : "変えるときは下の「JSONで直接書き換える」を使ってください。"), "ok");
+};
+
+// ---------- export ----------
+function disabledJson(v) {
+  if (v === "1.20.1") return { conditions: [{ type: "forge:false" }] };
+  return { "neoforge:conditions": [{ type: "neoforge:false" }], "fabric:load_conditions": [{ condition: "fabric:not", value: { condition: "fabric:all_mods_loaded", values: ["minecraft"] } }] };
+}
+function withFabric(j, v) {
+  if (v === "1.20.1" || !j || j["fabric:load_conditions"]) return j;
+  const c = j["neoforge:conditions"];
+  if (c && c.length === 1 && c[0].type === "neoforge:mod_loaded") j["fabric:load_conditions"] = [{ condition: "fabric:all_mods_loaded", values: [c[0].modid] }];
+  return j;
+}
+function packMeta() {
+  if (allMode()) return {
+    pack: { description: "進捗どっさりの進捗を書き換えたデータパック（1.20.1 / 1.21.1 / 26.2）", pack_format: 15, supported_formats: [15, 107], min_format: 15, max_format: 107 },
+    overlays: { entries: [{ directory: "ov_1211", formats: [48, 48] }, { directory: "ov_262", formats: [81, 107], min_format: 81, max_format: 107 }] }
+  };
+  const desc = "進捗どっさりの進捗を書き換えたデータパック（" + state.ver + "）";
+  if (state.ver === "1.20.1") return { pack: { pack_format: 15, description: desc } };
+  if (state.ver === "1.21.1") return { pack: { pack_format: 48, description: desc } };
+  return { pack: { pack_format: 81, supported_formats: [81, 107], min_format: 81, max_format: 107, description: desc } };
+}
+function buildFiles(v) {
+  const advs = state.datas[v].advs;
+  const has = p => !!advs[p] || !!base(p, v);
+  const out = {}, off = new Set(Object.keys(state.edits).filter(p => state.edits[p].off && has(p)));
+  const parentOf = p => { const j = finalJson(p, v) || base(p, v); return j && j.parent ? j.parent.replace(NS + ":", "") : null; };
+  const up = p => { let q = parentOf(p); while (q && off.has(q)) q = parentOf(q); return q; };
+  for (const p of Object.keys(state.edits)) {
+    if (!has(p)) continue;
+    if (off.has(p)) { out[p] = disabledJson(v); continue; }
+    const j = finalJson(p, v);
+    if (!j) throw new Error("「" + p + "」のJSONが読めません。");
+    out[p] = withFabric(j, v);
+  }
+  if (off.size) {
+    for (const p of Object.keys(advs)) {
+      if (off.has(p) || out[p]) continue;
+      const par = parentOf(p);
+      if (par && off.has(par)) { const j = JSON.parse(JSON.stringify(base(p, v))); const np = up(p); if (np) j.parent = NS + ":" + np; else delete j.parent; out[p] = withFabric(j, v); }
+    }
+    for (const p of Object.keys(out)) {
+      if (off.has(p)) continue;
+      const par = out[p].parent && out[p].parent.replace(NS + ":", "");
+      if (par && off.has(par)) { let q = par; while (q && off.has(q)) q = parentOf(q); if (q) out[p].parent = NS + ":" + q; else delete out[p].parent; }
+    }
+  }
+  return out;
+}
+const ROOTS = { "1.20.1": "", "1.21.1": "ov_1211/", "26.2": "ov_262/" };
+async function makeZip() {
+  const zip = new JSZip();
+  zip.file("pack.mcmeta", JSON.stringify(packMeta(), null, 2));
+  zip.file("tonsofadv-editor.json", JSON.stringify({ mode: state.ver, edits: state.edits }));
+  let count = 0;
+  for (const v of activeVers()) {
+    const files = buildFiles(v);
+    const folder = (allMode() ? ROOTS[v] : "") + "data/" + NS + "/" + VERS[v].folder + "/";
+    for (const [p, j] of Object.entries(files)) { zip.file(folder + p + ".json", JSON.stringify(j, null, 2)); count++; }
+  }
+  return { blob: await zip.generateAsync({ type: "blob", compression: "DEFLATE" }), count };
+}
+$("export").onclick = async () => {
+  if (!Object.keys(state.edits).length) { msg("まだ何も変えていません。進捗を選んで書き換えてから書き出してください。", "err"); return; }
+  let res;
+  try { msg("ZIPを作っています…"); res = await makeZip(); } catch (err) { msg(err.message, "err"); return; }
+  const name = "tonsofadv-edits-" + (allMode() ? "all" : state.ver) + ".zip";
+  const dl = await (window.claude && window.claude.use ? window.claude.use("downloads") : null);
+  if (!dl) { msg("この画面ではファイルを保存できません。claude.ai でこのページを開いてください。", "err"); return; }
+  try { await dl.save({ filename: name, data: res.blob }); msg(name + " を保存しました（ファイル " + res.count.toLocaleString() + " 個）。ワールドの datapacks フォルダに入れて /reload してください。" + (allMode() ? "1つのZIPで 1.20.1・1.21.1・26.2 のどれにも使えます。" : ""), "ok"); }
+  catch (err) {
+    if (err && err.code === "declined") msg("保存をやめました。", "");
+    else if (err && err.code === "rate_limited") msg("保存の確認がもう開いています。そちらで選んでください。", "");
+    else msg("保存できませんでした（" + ((err && err.code) || "エラー") + "）。", "err");
+  }
+};
+
+// ---------- import ----------
+$("import").onclick = () => $("file").click();
+$("file").onchange = async () => {
+  const f = $("file").files[0]; $("file").value = ""; if (!f) return;
+  try {
+    const zip = await JSZip.loadAsync(f);
+    const saved = zip.file("tonsofadv-editor.json");
+    if (saved) {
+      const st = JSON.parse(await saved.async("string"));
+      if (st.mode !== state.ver) { $("ver").value = st.mode; await switchVer(st.mode); }
+      state.edits = st.edits || {}; save(); render();
+      msg(Object.keys(state.edits).length + "個の変更を読み込みました。", "ok"); return;
+    }
+    if (allMode()) { msg("「全部のバージョン」では、このエディターで書き出したZIPだけ読み込めます。バージョンを1つ選んでから読み込んでください。", "err"); return; }
+    const re = new RegExp("^(?:.*/)?data/" + NS + "/advancements?/(.+)\\.json$");
+    let n = 0;
+    for (const name of Object.keys(zip.files)) {
+      const m = name.match(re); if (!m) continue;
+      const p = m[1], j = JSON.parse(await zip.files[name].async("string"));
+      const dis = (j.conditions && j.conditions.some(c => c.type === "forge:false")) || (j["neoforge:conditions"] && j["neoforge:conditions"].some(c => c.type === "neoforge:false"));
+      if (dis) state.edits[p] = { off: true };
+      else if (state.data.advs[p]) {
+        if (JSON.stringify(j) === JSON.stringify(withFabric(JSON.parse(JSON.stringify(state.data.advs[p].j)), state.ver))) continue;
+        state.edits[p] = { raw: JSON.stringify(j) };
+      } else state.edits[p] = { isNew: true, json: j, raw: JSON.stringify(j) };
+      n++;
+    }
+    save(); render();
+    msg(n ? n + "個の進捗を読み込みました。" : "このZIPには進捗どっさりの進捗が入っていませんでした。", n ? "ok" : "err");
+  } catch (err) { msg("ZIPを読めませんでした: " + err.message, "err"); }
+};
+
+// ---------- edit many at once ----------
+const isRootPath = p => /\/_?root$/.test(p);
+function bulkTargets() {
+  const sc = $("b-scope").value;
+  if (sc === "checked") return [...state.checked];
+  if (sc === "shown") return state.shown.slice();
+  return Object.keys(state.data.advs).concat(Object.keys(state.edits).filter(p => !state.data.advs[p]));
+}
+function bulkInfo() {
+  if (!state.data) return;
+  const n = bulkTargets().length;
+  $("b-info").textContent = "対象は " + n.toLocaleString() + " 個です。" + (state.checked.size ? "（チェックしている進捗: " + state.checked.size.toLocaleString() + " 個）" : "") + " タブの一番上の進捗は、無効にする・枠を変える対象から外します。";
+  $("b-run").disabled = n === 0;
+}
+function bulkArgs() {
+  const box = $("b-args"); box.textContent = "";
+  const op = $("b-op").value;
+  const add = (id, type, ph, val) => { const i = document.createElement("input"); i.type = type; i.id = id; i.placeholder = ph; if (val != null) i.value = val; i.style.width = type === "number" ? "7em" : "12em"; box.append(i); return i; };
+  if (op === "xp_set") add("b-n", "number", "経験値", 5);
+  if (op === "xp_mul") add("b-n", "number", "倍", 2).step = "0.1";
+  if (op === "xp_add") add("b-n", "number", "足す数", 10);
+  if (op === "icon") add("b-s", "text", "例: minecraft:diamond");
+  if (op === "replace") { add("b-s", "text", "探す文字"); add("b-t", "text", "置き換える文字"); }
+  if (op === "frame") {
+    const sel = document.createElement("select"); sel.id = "b-f";
+    for (const [k, n] of [["task", "ふつう"], ["goal", "目標"], ["challenge", "挑戦"]]) { const o = document.createElement("option"); o.value = k; o.textContent = n; sel.append(o); }
+    box.append(sel);
+  }
+}
+function bulkRun() {
+  const op = $("b-op").value, targets = bulkTargets();
+  const num = () => Number(($("b-n") || {}).value);
+  if (op.startsWith("xp") && !Number.isFinite(num())) { msg("数を入れてください。", "err"); return; }
+  if (op === "icon" && !$("b-s").value.trim()) { msg("アイコンのIDを入れてください（例: minecraft:diamond）。", "err"); return; }
+  if (op === "replace" && !$("b-s").value) { msg("探す文字を入れてください。", "err"); return; }
+  let changed = 0, skipped = 0;
+  const put = (p, patch) => {
+    const e = state.edits[p] = Object.assign(state.edits[p] || {}, patch);
+    for (const k of Object.keys(e)) if (e[k] === undefined) delete e[k];
+    if (!Object.keys(e).length) delete state.edits[p];
+    changed++;
+  };
+  for (const p of targets) {
+    const e = state.edits[p] || {};
+    if (op === "revert") { if (state.edits[p] && !e.isNew) { delete state.edits[p]; changed++; } continue; }
+    if (e.raw && op !== "off" && op !== "on") { skipped++; continue; }
+    const v = view(p);
+    switch (op) {
+      case "xp_set": put(p, { xp: Math.max(0, Math.round(num())) }); break;
+      case "xp_mul": put(p, { xp: Math.max(0, Math.round(v.xp * num())) }); break;
+      case "xp_add": put(p, { xp: Math.max(0, Math.round(v.xp + num())) }); break;
+      case "frame": if (isRootPath(p)) skipped++; else put(p, { frame: $("b-f").value }); break;
+      case "toast_on": put(p, { toast: true }); break;
+      case "toast_off": put(p, { toast: false }); break;
+      case "chat_on": put(p, { chat: true }); break;
+      case "chat_off": put(p, { chat: false }); break;
+      case "hidden_on": put(p, { hidden: true }); break;
+      case "hidden_off": put(p, { hidden: false }); break;
+      case "icon": put(p, { icon: $("b-s").value.trim() }); break;
+      case "off": if (isRootPath(p) || e.isNew) skipped++; else put(p, { off: true }); break;
+      case "on": if (e.off) put(p, { off: undefined }); break;
+      case "replace": {
+        const a = $("b-s").value, b = $("b-t").value;
+        const t = v.t || "", d = v.d || "";
+        if (t.includes(a) || d.includes(a)) {
+          const patch = {};
+          if (t.includes(a)) patch.title = t.split(a).join(b);
+          if (d.includes(a)) patch.desc = d.split(a).join(b);
+          put(p, patch);
+        }
+        break;
+      }
+    }
+  }
+  save(); render();
+  msg(changed.toLocaleString() + " 個を変えました。" + (skipped ? skipped.toLocaleString() + " 個は変えられないので飛ばしました（JSONを直接書き換えた進捗・タブの一番上など）。" : ""), changed ? "ok" : "");
+}
+$("b-op").onchange = bulkArgs;
+$("b-scope").onchange = bulkInfo;
+$("b-run").onclick = bulkRun;
+$("checkall").onclick = () => { for (const p of state.shown) state.checked.add(p); $("b-scope").value = "checked"; renderList(); };
+$("uncheck").onclick = () => { state.checked.clear(); renderList(); };
+bulkArgs();
+
+// ---------- start ----------
+let timer;
+$("q").oninput = () => { clearTimeout(timer); timer = setTimeout(() => { state.query = $("q").value; renderList(); }, 200); };
+async function switchVer(v) {
+  state.ver = v; store("toa.ver", v);
+  $("tabs").innerHTML = '<div class="empty">読み込み中…</div>'; $("list").textContent = ""; msg("");
+  try {
+    for (const x of activeVers()) state.datas[x] = await fetchData(x);
+    if (allMode()) {
+      const advs = {};
+      for (const x of ALLV) for (const [p, a] of Object.entries(state.datas[x].advs)) {
+        if (!advs[p]) advs[p] = { t: a.t, d: a.d, j: a.j, vers: [] };
+        advs[p].vers.push(x);
+      }
+      const tabs = {};
+      for (const p of Object.keys(advs)) { const t = p.split("/")[0]; (tabs[t] = tabs[t] || []).push(p); }
+      state.data = { advs, tabs };
+    } else state.data = state.datas[v];
+  }
+  catch (err) { msg(err.message, "err"); return; }
+  state.edits = await loadEdits(v);
+  state.checked = new Set();
+  const saved = load("toa.tab." + v, null);
+  state.tab = saved && state.data.tabs[saved] ? saved : (state.data.tabs.fun ? "fun" : Object.keys(state.data.tabs)[0]);
+  state.sel = null; state.query = ""; $("q").value = "";
+  const first = state.data.tabs[state.tab].find(p => !/\/_?root$/.test(p));
+  state.sel = first || null;
+  render();
+}
+$("ver").onchange = () => switchVer($("ver").value);
+const v0 = load("toa.ver", "all");
+$("ver").value = VERS[v0] || v0 === "all" ? v0 : "all";
+switchVer($("ver").value);
+</script>

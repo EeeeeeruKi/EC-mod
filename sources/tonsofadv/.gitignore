@@ -1,0 +1,19 @@
+# Gradle と IDE
+build/
+.gradle/
+run/
+runs/
+out/
+bin/
+logs/
+.idea/
+.vscode/
+*.iml
+.DS_Store
+__MACOSX/
+
+# tools/regen.sh が作るもの（ビルドの前に作り直す）
+*/src/main/resources/data/tonsofadv/
+datapack/data/
+datapack/ov_1211/
+datapack/ov_262/

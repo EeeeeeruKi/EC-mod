@@ -397,8 +397,10 @@ class Gen:
         return vtr(key)
 
     def add(self, path, parent, icon, title, desc, criteria, frame="task", xp=None, chat=None, bg=None, hidden=False):
+        # チャットに流す: タブの一番上（bg あり）と「ちょっとした行動」タブ以外は全部（ふつう・目標・挑戦）
+        announce = bg is None and not path.startswith("small")
         disp = {"icon": self.icon(icon), "title": title, "description": desc, "frame": frame,
-                "show_toast": bg is None, "announce_to_chat": (frame != "task") if chat is None else chat,
+                "show_toast": bg is None, "announce_to_chat": announce,
                 "hidden": hidden}
         if bg:
             disp["background"] = bg
@@ -1010,6 +1012,15 @@ def _one(v):
     return v
 
 
+def _old_entity(e):
+    """26.2 の書き方の「この種類のモブ」を、古い書き方 {"type": ...} にそろえる"""
+    if isinstance(e, list) and len(e) == 1 and e[0].get("condition") == "minecraft:entity_properties":
+        pr = e[0].get("predicate") or {}
+        if set(pr) == {"minecraft:entity_type"}:
+            return {"type": pr["minecraft:entity_type"]}
+    return e
+
+
 def meaning(a):
     """what an advancement asks for, so that two advancements asking for the same first-time thing compare equal"""
     crit = list(a["criteria"].values())
@@ -1018,6 +1029,14 @@ def meaning(a):
     c = crit[0]
     t = c["trigger"]
     cond = c.get("conditions") or {}
+    if t == "minecraft:inventory_changed" and set(cond) == {"items"} and isinstance(cond["items"], list) and len(cond["items"]) == 1:
+        pr = cond["items"][0]
+        if isinstance(pr, dict) and set(pr) == {"items"}:
+            it = _one(pr["items"])
+            if isinstance(it, str) and not it.startswith("#"):
+                return ("obtain", it)
+    if t == "minecraft:player_killed_entity" and set(cond) == {"entity"}:
+        cond = {"entity": _old_entity(cond["entity"])}
     if t in ("minecraft:location", "minecraft:tick"):
         pl = cond.get("player") or {}
         if not pl:
@@ -1056,14 +1075,37 @@ def meaning(a):
     return ("same", json.dumps(c, sort_keys=True))
 
 
+def vanilla_meanings(ver):
+    """Minecraft 本体の進捗が求めること -> その進捗のID（条件が1つだけの進捗だけ）"""
+    fp = os.path.join(REG, f"vanilla-adv-{ver}.json")
+    if not os.path.exists(fp):
+        return {}
+    out = {}
+    for p, a in json.load(open(fp, encoding="utf-8")).items():
+        if "display" not in a or not a.get("criteria"):
+            continue
+        try:
+            k = meaning(a)
+        except (KeyError, TypeError, AttributeError):
+            continue
+        if k is not None:
+            out.setdefault(k, "minecraft:" + p)
+    return out
+
+
 def dedupe(self):
-    """drop an advancement when another one already asks for the same thing (for example 「おやすみ」 and 「すやすや」)"""
+    """drop an advancement when another one already asks for the same thing (for example 「おやすみ」 and 「すやすや」).
+    Minecraft 本体に同じ進捗があるときは、本体のほうを残してこちらを消す"""
     seen, drop = {}, {}
+    vanilla = vanilla_meanings(self.v)
     for p, a in self.advs.items():
         if "display" not in a or p.endswith("root"):
             continue
         k = meaning(a)
         if k is None:
+            continue
+        if k in vanilla:
+            drop[p] = vanilla[k]
             continue
         if k not in seen:
             seen[k] = p

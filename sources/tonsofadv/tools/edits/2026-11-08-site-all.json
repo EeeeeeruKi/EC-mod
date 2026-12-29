@@ -1,0 +1,76 @@
+{
+ "mode": "all",
+ "edits": {
+  "fun/allay": {
+   "title": "おてつだいさん"
+  },
+  "fun/break_pick": {
+   "title": "作業厨..?"
+  },
+  "fun/enchant30": {
+   "title": "最大パワー！"
+  },
+  "fun/full_leather": {
+   "title": "おしゃれ！"
+  },
+  "fun/iron_golem": {
+   "title": "歩く鉄"
+  },
+  "fun/lightning": {
+   "title": "雷か？"
+  },
+  "fun/on_fire": {
+   "desc": "燃える",
+   "title": "炎上"
+  },
+  "fun/sculk_kill": {
+   "title": "寝食"
+  },
+  "fun/snow_golem": {
+   "title": "雪だるまつくーろー！"
+  },
+  "fun/wither": {
+   "title": "中間素材"
+  },
+  "small/first_boat_one_cm": {
+   "title": "すーいすい！"
+  },
+  "small/first_damage_dealt": {
+   "title": "ぱーんち！"
+  },
+  "small/first_drop": {
+   "title": "不法投棄"
+  },
+  "small/first_happy_ghast_one_cm": {
+   "title": "楽しいけど遅くない..?"
+  },
+  "small/first_mob_kills": {
+   "title": "サツイ"
+  },
+  "small/first_nautilus_one_cm": {
+   "title": "コノ空気クサイ…"
+  },
+  "small/first_open_barrel": {
+   "title": "珍しい物ないかな？",
+   "desc": "たるを開けよう"
+  },
+  "small/first_open_enderchest": {
+   "title": "4次元チェスト"
+  },
+  "small/first_trigger_trapped_chest": {
+   "title": "粉バナナ！"
+  },
+  "small/g_crab": {
+   "frame": "task"
+  },
+  "small/g_moved_backward_3": {
+   "frame": "task"
+  },
+  "small/g_nod": {
+   "title": "うんうん"
+  },
+  "small/g_sneak_presses_3": {
+   "frame": "challenge"
+  }
+ }
+}

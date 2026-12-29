@@ -1,12 +1,43 @@
 # Tons of Advancements（進捗どっさり）
 
-進捗を1700個以上追加するmod／データパック。
+Minecraft に進捗をどっさり追加する MOD とデータパックです。バニラのアイテム集め・モブ討伐・探検・やり込み・ちょっとした行動に加えて、入っている MOD（約150個）の進捗も追加します。報酬は経験値です。
+
+## 対応している版
+
+| Minecraft | ローダー | フォルダ |
+|---|---|---|
+| 1.20.1 | Forge 47.x | `forge/` |
+| 1.21.1 | NeoForge 21.1.x | `neoforge/` |
+| 1.21.1 | Fabric（Fabric API が必要） | `fabric-1.21.1/` |
+| 26.2 | NeoForge 26.2.0.x | `neoforge-26.2/` |
+| 26.2 | Fabric（Fabric API が必要） | `fabric-26.2/` |
+| 1.20.1・1.21.1・26.2 | データパック | `datapack/` |
+
+いちばん新しいビルド済みのファイルは `builds/latest/` にあります。
+
+## 入れ方
+
+- MOD 版: jar を `.minecraft/mods` に入れます。マルチプレイではサーバーにも入れます。
+- データパック版: ZIP をワールドの `datapacks` フォルダに入れて、`/reload` します。
+
+## ビルドのしかた
+
+`BUILD.md` を見てください。進捗の JSON はソースに入れず、`tools/regen.sh` で作り直してからビルドします。
+ビルド前の変更は `staging/` にためておきます。
+
+## ライセンス
+
+MIT ライセンスです（`LICENSE`）。
+
+---
+
+## 開発メモ
 
 - `forge/` … Forge 1.20.1 版（`data/tonsofadv/advancements`）
 - `neoforge/` … NeoForge 1.21.1 版（`data/tonsofadv/advancement`）
 - `datapack/` … データパック版（1つのZIPで1.20.1と1.21.1に対応。1.21.1用は `ov_1211` オーバーレイ）
 - `tools/gen.py` … 進捗JSONと言語ファイルを生成するスクリプト  
-  `python3 tools/gen.py <レジストリのフォルダ> <出力先>`（レジストリは misode/mcmeta の `<版>-summary/registries/data.min.json` を `reg-<版>.json` として置く）
+  `python3 tools/gen.py tools/mcdata <出力先>`（`tools/mcdata` に misode/mcmeta の `<版>-summary/registries/data.min.json` を `reg-<版>.json` として置いています）
 
 ## MOD連携（v1.1.0〜）
 
