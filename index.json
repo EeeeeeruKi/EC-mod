@@ -2568,6 +2568,26 @@
       "summary": "ゲームの中でレシピをGUIで作り変えられるMOD。データパックやJSONを書かずに、作業台に材料を置く感覚でレシピを編集・追加・削除できます。",
       "versions": [
         {
+          "version": "26.12.29",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/recipecraft/1.21.1-neoforge/recipecrafter-26.12.29.jar",
+          "fileName": "recipecrafter-26.12.29.jar",
+          "sha256": "c96034f90287383eb08d3ca7cec4cea11081991bd743523f81fe535d4cea36d9",
+          "changelog": "バックアップを読み込むと、ほかの人の反映待ちの編集が黙って消えることがある不具合を直しました。ほかの人の反映待ちがあるときは、件数と名前を出してもう一度確認します。26.12.25 以前のクライアントから読み込んだときは、消える前の状態を新しいバックアップに残します。通信番号は変わっていないので、前の版とも接続できます。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/recipecraft/1.20.1-forge/recipecrafter-26.12.29.jar",
+          "fileName": "recipecrafter-26.12.29.jar",
+          "sha256": "6f114b14e348b71dbb62f5e46b3f00444c9cc37fae95d2c0c14fdf549c399932",
+          "changelog": "バックアップを読み込むと、ほかの人の反映待ちの編集が黙って消えることがある不具合を直しました。ほかの人の反映待ちがあるときは、件数と名前を出してもう一度確認します。26.12.25 以前のクライアントから読み込んだときは、消える前の状態を新しいバックアップに残します。通信番号は変わっていないので、前の版とも接続できます。",
+          "released": "2026-12-29"
+        },
+        {
           "version": "26.12.25",
           "mc": "1.21.1",
           "loader": "neoforge",

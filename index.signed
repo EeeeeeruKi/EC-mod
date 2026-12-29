@@ -1,4 +1,4 @@
-TzJ67f3OmTW2oV3XrIjqKBxNo0HkEDX1NPDRQMWsq/N48ZEy2A/PiVONq2hqthygseHvV4bcf0WFuxBR6WpVImP0BoioeWq8Iu7pmXh9jmLxN66/+QieISYus5ix0fD7HezWLWNqZcgg1HZM+seV5AqiqRynu1pHMwBaEGqLqcq7Iaeb22BdNpMdHAVW2idHJr2IhvM8JXE4wQ+oPzyEWqLmLHvyfknT8c8bEVdBvqUUOGK9qioyxPHo8H0fe67EpdVnbiU1Ojf7kYi2ggLME5IEgi0aNuqZ/nmQCZ7m7/ACPEURwbiArZvxBibZshmbUgIFvPehgviQ7hWjj5pASYF/Tlo+QqvahZTZNEL75TAG0fsEtxzdIIIgOKhdme7/1BqH1ycq8R6Mss4MVPQfEdsiNfbZPkxucsmaYgm1PNQehjgj3Zt2CaoL54GxmQ9FiQ0NVnsOekKCEjBkFDCkUprjnklvginATDiqGDyje7ge09KRAwlzqZk669Z3Gz9K
+FB4A4bVXN26Ew6l9f9LVW88D/tA/7IfErzER1OOhUUuC1lqG60Tp9mjJPOB+r60Y0pEVynW1lwOm/UtM7cdduIjvHRv82EPV+pDZT766j+L5uCcVJ05GzCaMHPJQlhn1aw9e/LdO2wXrZoRDyZNtf+1tXD9pZ+hoZJHQ3Do7piW3F+bjxSjoNzHLtjm/lXOfOlspAOeXpeLdP5wEpAiUMPaR5PLN1LMYhaaKp0rGitAabi8mpIPoYfKaHHiubmjIlRB1U5ryKyGKl6VDMQ7ufp+0YFLtWjxs7laWCrWKDLBF1j3cZwDNEvUTwQhFPmrsuqaunswe03kKiHhoDdz/y2Maru2FeoACxSfIJDVd8lZpQGbzRLSxgiT3lqRlpiFuwLKFH0Nni5nqzMHi28Hwo0DTq32IcIn0G57AyUZZVGgnZrfDm4rVejqJaXfOH7oQR4p7Ac8aRVlY++sY02b4LbKnOZaKoEM6rbmkYV/SUsgRl1J7w7GlJlNSHvGiyTI8
 {
   "format": 1,
   "mods": {
@@ -2568,6 +2568,26 @@ TzJ67f3OmTW2oV3XrIjqKBxNo0HkEDX1NPDRQMWsq/N48ZEy2A/PiVONq2hqthygseHvV4bcf0WFuxBR
       "name": "RecipeCrafter",
       "summary": "ゲームの中でレシピをGUIで作り変えられるMOD。データパックやJSONを書かずに、作業台に材料を置く感覚でレシピを編集・追加・削除できます。",
       "versions": [
+        {
+          "version": "26.12.29",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/recipecraft/1.21.1-neoforge/recipecrafter-26.12.29.jar",
+          "fileName": "recipecrafter-26.12.29.jar",
+          "sha256": "c96034f90287383eb08d3ca7cec4cea11081991bd743523f81fe535d4cea36d9",
+          "changelog": "バックアップを読み込むと、ほかの人の反映待ちの編集が黙って消えることがある不具合を直しました。ほかの人の反映待ちがあるときは、件数と名前を出してもう一度確認します。26.12.25 以前のクライアントから読み込んだときは、消える前の状態を新しいバックアップに残します。通信番号は変わっていないので、前の版とも接続できます。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/recipecraft/1.20.1-forge/recipecrafter-26.12.29.jar",
+          "fileName": "recipecrafter-26.12.29.jar",
+          "sha256": "6f114b14e348b71dbb62f5e46b3f00444c9cc37fae95d2c0c14fdf549c399932",
+          "changelog": "バックアップを読み込むと、ほかの人の反映待ちの編集が黙って消えることがある不具合を直しました。ほかの人の反映待ちがあるときは、件数と名前を出してもう一度確認します。26.12.25 以前のクライアントから読み込んだときは、消える前の状態を新しいバックアップに残します。通信番号は変わっていないので、前の版とも接続できます。",
+          "released": "2026-12-29"
+        },
         {
           "version": "26.12.25",
           "mc": "1.21.1",

@@ -63,6 +63,8 @@ public class BackupScreen extends Screen {
     private int page = 0;
     /** 2回押しの確認待ち（"load:番号" / "delete:番号"。なければ空）。 */
     private String confirm = "";
+    /** ほかの人の反映待ちが消えることを確認したときに、サーバーへ送り返す文字。 */
+    private String loadToken = ServerActions.ASK;
     private Component status = Component.empty();
     private int statusColor = COLOR_INFO;
     private boolean requested = false;
@@ -193,11 +195,12 @@ public class BackupScreen extends Screen {
                 tr(loadKey.equals(confirm) ? "gui.recipecraft.backup_confirm" : "gui.recipecraft.backup_load"), b -> {
                     if (loadKey.equals(confirm)) {
                         confirm = "";
-                        send(ActionPacket.Action.BACKUP_LOAD, String.valueOf(e.slot()), "");
+                        send(ActionPacket.Action.BACKUP_LOAD, String.valueOf(e.slot()), loadToken);
                         setStatus(tr("msg.recipecraft.sending"), COLOR_INFO);
                         rebuildWidgets();
                     } else {
                         confirm = loadKey;
+                        loadToken = ServerActions.ASK;
                         rebuildWidgets();
                     }
                 }).tooltip(Tooltip.create(tr("gui.recipecraft.backup_load_hint"))).bounds(right - 178, y, 56, 20).build());
@@ -471,6 +474,11 @@ public class BackupScreen extends Screen {
         // detail はタブ区切りで複数の値を入れられる
         Object[] args = packet.detail().isEmpty() ? new Object[0] : packet.detail().split("\t");
         setStatus(Component.translatable(packet.messageKey(), args), packet.ok() ? COLOR_OK : COLOR_ERROR);
+        if (ServerActions.LOAD_OTHERS.equals(packet.messageKey())) {
+            confirm = "load:" + packet.id().getPath(); // もう1回押すと読み込む
+            loadToken = packet.json();
+            rebuildWidgets();
+        }
         if (!packet.ok()) {
             return;
         }
@@ -533,7 +541,7 @@ public class BackupScreen extends Screen {
 
         int by = top + per * ROW + 4;
         List<FormattedCharSequence> lines = this.font.split(status, w);
-        for (int i = 0; i < lines.size() && i < 3; i++) {
+        for (int i = 0; i < lines.size() && i < 4; i++) {
             g.drawCenteredString(this.font, lines.get(i), this.width / 2, by + 50 + i * 10, statusColor);
         }
     }

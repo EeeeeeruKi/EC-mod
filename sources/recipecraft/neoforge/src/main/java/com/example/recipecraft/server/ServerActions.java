@@ -92,18 +92,14 @@ public final class ServerActions {
     private static void backupCreate(ServerPlayer player, ActionPacket packet, MinecraftServer server) {
         try {
             RecipeStore.Data data = currentState(server);
-            AutoIds.pin(server, data);
             if (data.overrides.isEmpty() && data.removed.isEmpty()) {
                 reply(player, packet, false, "msg.recipecraft.backup_nothing", "", "");
                 return;
             }
             String name = packet.json().isBlank() ? now() : packet.json().trim();
-            BackupCodec.Snapshot snapshot = new BackupCodec.Snapshot(name, System.currentTimeMillis(),
-                    new LinkedHashMap<>(data.overrides), new LinkedHashSet<>(data.removed),
-                    new LinkedHashMap<>(data.origins));
-            int slot = RecipeBackups.create(server, snapshot);
+            int slot = createBackup(server, data, name);
             RecipeCraft.LOGGER.info("{} created recipe backup #{} ({} recipes)",
-                    player.getGameProfile().getName(), slot, snapshot.size());
+                    player.getGameProfile().getName(), slot, data.ids().size());
             reply(player, packet, true, "msg.recipecraft.backup_created", String.valueOf(slot), "");
         } catch (IOException e) {
             RecipeCraft.LOGGER.error("Failed to create backup", e);
@@ -111,9 +107,22 @@ public final class ServerActions {
         }
     }
 
+    private static int createBackup(MinecraftServer server, RecipeStore.Data data, String name) throws IOException {
+        AutoIds.pin(server, data);
+        return RecipeBackups.create(server, new BackupCodec.Snapshot(name, System.currentTimeMillis(),
+                new LinkedHashMap<>(data.overrides), new LinkedHashSet<>(data.removed),
+                new LinkedHashMap<>(data.origins)));
+    }
+
+    /** BACKUP_LOAD の json がこれなら、ほかの人の反映待ちが消えるときに確認を返してよい（26.12.29 以降のクライアント）。 */
+    public static final String ASK = "ask";
+    /** ほかの人の反映待ちが消えるときの確認。json に入れた文字を BACKUP_LOAD でそのまま送り返すと読み込む。 */
+    public static final String LOAD_OTHERS = "msg.recipecraft.backup_load_others";
+
     /**
      * バックアップの状態にする。ファイルには書くが、反映はしない（「反映する」まで反映待ち）。
      * バックアップに無いレシピは元のレシピに戻り（新規作成したものは無くなる）、あるレシピはバックアップの内容・削除状態になる。
+     * 今の反映待ちは消えるので、ほかの人の分があるときは先に確認する。
      */
     private static void backupLoad(ServerPlayer player, ActionPacket packet, MinecraftServer server) {
         int slot = slotOf(packet.id());
@@ -129,6 +138,19 @@ public final class ServerActions {
         data.origins.putAll(snapshot.get().origins());
         data = RecipeStore.fitToCurrent(server, data); // KubeJS の自動IDは、バックアップしたときと変わっていることがある
         try {
+            RecipeStore.Data now = currentState(server);
+            PendingAuthors.Others others = PendingAuthors.lost(player, now, data);
+            if (others != null && !others.token().equals(packet.json())) {
+                if (!packet.json().isEmpty()) {
+                    // 確認のあとに反映待ちが変わったときも、token が合わないのでもう一度聞く
+                    reply(player, packet, false, LOAD_OTHERS, others.count() + "\t" + others.names(), others.token());
+                    return;
+                }
+                // 古い版のクライアントには確認を出せないので、消える前の状態をバックアップに残す
+                int kept = createBackup(server, now, now() + " 読み込み前 / before loading #" + slot);
+                RecipeCraft.LOGGER.info("Kept {} pending recipe edits by {} as backup #{}",
+                        others.count(), others.names(), kept);
+            }
             RecipeStore.save(server, data);
         } catch (IOException e) {
             RecipeCraft.LOGGER.error("Failed to save recipe edits", e);
@@ -137,6 +159,7 @@ public final class ServerActions {
         }
         StagedEdits.clear(); // 溜めているだけの編集は捨てる（バックアップの状態にするため）
         Set<ResourceLocation> changed = RecipeStore.diff(RecipeStore.applied(), data); // 反映待ちになるレシピ
+        PendingAuthors.replaceAll(changed, player);
 
         RecipeCraft.LOGGER.info("{} loaded recipe backup #{} ({} recipes pending)",
                 player.getGameProfile().getName(), slot, changed.size());
@@ -320,6 +343,7 @@ public final class ServerActions {
         }
         if (packet.defer() && !packet.saveOnly()) {
             StagedEdits.put(id, new StagedEdits.StagedEdit(packet.action(), json));
+            PendingAuthors.put(id, player);
             reply(player, packet, true, "msg.recipecraft.staged", "", "");
             return;
         }
@@ -331,6 +355,7 @@ public final class ServerActions {
             RecipeStore.save(server, data);
             StagedEdits.remove(id); // 溜めていた同じレシピの編集より、あとの保存を優先する
             if (packet.saveOnly()) {
+                PendingAuthors.put(id, player);
                 RecipeCraft.LOGGER.info("{} saved recipe {} ({}, not applied yet)", who, id, packet.action());
                 reply(player, packet, true, "msg.recipecraft.saved_only", "", "");
                 return;
@@ -411,6 +436,7 @@ public final class ServerActions {
         IMPORT_BUFFERS.clear();
         IMPORT_NEXT.clear();
         StagedEdits.clear();
+        PendingAuthors.clear();
     }
 
     private static void reply(ServerPlayer player, ActionPacket request, boolean ok,
