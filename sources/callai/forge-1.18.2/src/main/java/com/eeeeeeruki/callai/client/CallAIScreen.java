@@ -83,6 +83,7 @@ public class CallAIScreen extends Screen {
             text("人のキーを借りる（名前）", "", "ai key use %s");
             action("借りるのをやめる", "やめる", "ai key use");
             cycle("画面の読み取り", self("read"), List.of("true", "false"), "ai read %s");
+            cycle("このサーバーに画面を撮らせる", String.valueOf(ScreenConsent.allowed()), List.of("true", "false"), "client:consent %s");
             cycle("自分へのAIの反応", self("reactMe"), List.of("true", "false"), "ai react me %s");
             action("AIとの会話", "リセット", "ai reset");
             text("AIに覚えさせる", "", "ai memory add %s");
@@ -115,6 +116,7 @@ public class CallAIScreen extends Screen {
             cycle("危ないコマンドの確認", server("confirmMode"), List.of("sub", "advisor", "off"), "ai confirm mode %s");
             text("認証を待つ秒数", server("confirmTimeout"), "ai confirm timeout %s");
             cycle("使った量を返事の下に出す", server("usage"), List.of("on", "off"), "ai usage %s");
+            text("1日の回数の上限（0でなし）", server("daily"), "ai daily %s");
             text("クールダウン /tell（秒）", server("cdTell"), "ai cooldown tell %s");
             text("クールダウン チャット（秒）", server("cdChat"), "ai cooldown chat %s");
             text("クールダウン コンソール（秒）", server("cdConsole"), "ai cooldown console %s");
@@ -259,6 +261,14 @@ public class CallAIScreen extends Screen {
     }
 
     private void run(String cmd) {
+        // このPCだけの設定（サーバーには送らない）
+        if (cmd.startsWith("client:consent ")) {
+            ScreenConsent.set(cmd.endsWith("true"));
+            ok = true;
+            message = net.minecraft.client.Minecraft.getInstance().hasSingleplayerServer() ? "1人用のワールドでは、いつも許可されています。" : "変更しました。";
+            refresh();
+            return;
+        }
         JsonObject o = new JsonObject();
         o.addProperty("cmd", cmd);
         message = "送っています…";

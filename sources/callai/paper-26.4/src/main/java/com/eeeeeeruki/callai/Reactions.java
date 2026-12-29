@@ -241,6 +241,7 @@ public final class Reactions {
                 if (list != null) optOut.addAll(list);
             } catch (Exception e) {
                 CallAI.LOGGER.warn("Failed to read callai-react-optout.json: {}", e.toString());
+                SafeFile.broken(file);
             }
         }
         return optOut;
@@ -250,8 +251,8 @@ public final class Reactions {
         if (optOut == null || loadedFrom == null) return;
         try {
             Files.createDirectories(loadedFrom.getParent());
-            try (Writer w = Files.newBufferedWriter(loadedFrom, StandardCharsets.UTF_8)) {
-                GSON.toJson(optOut.stream().sorted().toList(), w);
+            {
+                SafeFile.write(loadedFrom, GSON.toJson(optOut.stream().sorted().toList()));
             }
         } catch (Exception e) {
             CallAI.LOGGER.warn("Failed to save callai-react-optout.json: {}", e.toString());

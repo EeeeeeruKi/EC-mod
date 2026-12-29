@@ -26,6 +26,11 @@ public final class ScreenshotCapture {
     private ScreenshotCapture() {}
 
     public static void captureAndSend(int id) {
+        if (!ScreenConsent.allowed()) {
+            sendFailed(id);
+            ScreenConsent.ask();
+            return;
+        }
         int[] rgb;
         int w;
         int h;

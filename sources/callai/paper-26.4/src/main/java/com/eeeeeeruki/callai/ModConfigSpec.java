@@ -22,7 +22,16 @@ public final class ModConfigSpec {
     /** 設定ファイルを読み込み、足りない項目は最初の値とコメントを書き足します */
     public static synchronized void load(File f) {
         file = f;
-        yaml = YamlConfiguration.loadConfiguration(f);
+        yaml = new YamlConfiguration();
+        if (f.exists()) {
+            try {
+                yaml.load(f);
+            } catch (Exception e) {
+                CallAI.LOGGER.error("[Call AI] config.yml を読めませんでした。最初の設定で動かします: {}", e.toString());
+                yaml = new YamlConfiguration();
+                SafeFile.broken(f.toPath());
+            }
+        }
         boolean changed = !f.exists();
         for (ConfigValue<?> v : VALUES) {
             if (!yaml.contains(v.path)) {
@@ -38,7 +47,7 @@ public final class ModConfigSpec {
         if (file == null) return;
         try {
             file.getParentFile().mkdirs();
-            yaml.save(file);
+            SafeFile.write(file.toPath(), yaml.saveToString());
         } catch (Exception e) {
             CallAI.LOGGER.warn("[Call AI] 設定ファイルを保存できませんでした: {}", e.toString());
         }

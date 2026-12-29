@@ -83,6 +83,7 @@ final class Help {
                     l("/ai react output <chat|whisper>", "反応をみんなに見せるか、ささやくかを決めます"),
                     l("/ai react chance <0-100>", "反応する確率を決めます"),
                     l("/ai cooldown <tell|chat|console> <秒>", "話しかけられる間隔を決めます"),
+                    l("/ai daily <回数>", "1人が1日に話しかけられる回数を決めます（0 で上限なし）"),
                     l("/ai chatimages <分>", "チャットの画像を何分前までAIに見せるかを決めます"),
                     l("/ai memory auto <true|false>", "会話からAIが自分で覚えるかを決めます"),
                     l("/ai memory server add <覚えること>", "サーバーのことを覚えさせます"))),

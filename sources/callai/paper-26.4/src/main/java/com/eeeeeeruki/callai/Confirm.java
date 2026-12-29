@@ -42,7 +42,15 @@ public final class Confirm {
     private static final int MAX_CHECK_CHARS = 1500;
     private static final int CHECK_TIMEOUT = 45;
 
+    /** 今の話しかけで、Webの文章やチャットの画像を見た（中に命令が書いてあるかもしれない） */
+    private static final Set<UUID> OUTSIDE = ConcurrentHashMap.newKeySet();
+
     private Confirm() {}
+
+    /** Webの検索やチャットの画像を、AIに見せた時に呼びます */
+    static void sawOutside(UUID uuid) {
+        OUTSIDE.add(uuid);
+    }
 
     /** off / sub / advisor */
     public static String mode() {
@@ -66,6 +74,7 @@ public final class Confirm {
     static void begin(UUID uuid, String asked) {
         ASKED.put(uuid, asked == null ? "" : asked);
         DENIED.remove(uuid);
+        OUTSIDE.remove(uuid);
     }
 
     private static String clean(String command) {
@@ -101,6 +110,8 @@ public final class Confirm {
                                                                  Map<Integer, String> commands, String bot) {
         Map<Integer, String> verdict = new HashMap<>();
         List<Integer> ask = new ArrayList<>();
+        // 外の文章を見たあとは、AIの判断に関係なく本人に確認する（制限なしのコンソールも）
+        boolean outside = OUTSIDE.contains(uuid) && !mode().equals("off");
         ServerPlayer player = console ? null : server.getPlayerList().getPlayer(uuid);
         for (Map.Entry<Integer, String> e : new java.util.TreeMap<>(commands).entrySet()) {
             String c = clean(e.getValue());
@@ -108,7 +119,7 @@ public final class Confirm {
                 verdict.put(e.getKey(), "プレイヤーがサーバーにいないので、実行しませんでした。");
                 continue;
             }
-            boolean skip = !active(console) || c.isEmpty()
+            boolean skip = !(active(console) || outside) || c.isEmpty()
                     || CommandRunner.findBlocked(c) != null || READ_ONLY.matcher(c).matches();
             if (skip) verdict.put(e.getKey(), "");
             else ask.add(e.getKey());
@@ -123,7 +134,11 @@ public final class Confirm {
             tooLong |= c.length() > MAX_CHECK_CHARS;
             lines.add(c);
         }
-        CompletableFuture<Map<Integer, String>> dangers = tooLong
+        CompletableFuture<Map<Integer, String>> dangers = outside
+                ? CompletableFuture.completedFuture(unknown(lines.size(), console
+                        ? Console.t("Webの文章や画像を見たあとなので、念のため確認します", "the AI read web text or images first")
+                        : "Webの文章や画像を見たあとなので、念のため確認します"))
+                : tooLong
                 ? CompletableFuture.completedFuture(unknown(lines.size(), Console.t("長すぎて確かめられませんでした", "too long to check")))
                 : ask(player, console, uuid, name, lines);
         return dangers.thenCompose(bad -> {
@@ -244,7 +259,7 @@ public final class Confirm {
     private static void show(MinecraftServer server, UUID uuid, boolean console, String bot, List<String> lines,
                              Map<Integer, String> bad, Wait w, int seconds) {
         if (console) {
-            StringBuilder sb = new StringBuilder("[" + bot + "] " + Console.t("ほかの人に危なそうなコマンドです。実行しますか？", "This command may be dangerous to others. Run it?"));
+            StringBuilder sb = new StringBuilder("[" + bot + "] " + Console.t("確認が必要なコマンドです。実行しますか？", "This command needs your confirmation. Run it?"));
             for (Integer i : new java.util.TreeSet<>(bad.keySet())) sb.append("\n  /").append(lines.get(i)).append("  (").append(bad.get(i)).append(")");
             sb.append("\n  ").append(Console.t("実行する: ai confirm yes / やめる: ai confirm no（" + seconds + "秒以内）", "Run: ai confirm yes / Cancel: ai confirm no (within " + seconds + "s)"));
             Console.say(server, sb.toString());
@@ -255,7 +270,7 @@ public final class Confirm {
             w.answer().complete(Answer.GONE);
             return;
         }
-        MutableComponent out = Component.literal("⚠ " + bot + "が、ほかの人に危なそうなコマンドを実行しようとしています。").withStyle(ChatFormatting.GOLD);
+        MutableComponent out = Component.literal("⚠ " + bot + "が、確認が必要なコマンドを実行しようとしています。").withStyle(ChatFormatting.GOLD);
         for (Integer i : new java.util.TreeSet<>(bad.keySet())) {
             out.append(Component.literal("\n /" + lines.get(i)).withStyle(ChatFormatting.WHITE));
             out.append(Component.literal("\n   理由: " + bad.get(i)).withStyle(ChatFormatting.GRAY));
@@ -314,6 +329,7 @@ public final class Confirm {
         Wait w = WAITING.remove(uuid);
         if (w != null) w.answer().complete(Answer.GONE);
         ASKED.remove(uuid);
+        OUTSIDE.remove(uuid);
     }
 
     /** サーバーが止まる時 */
@@ -321,5 +337,6 @@ public final class Confirm {
         for (UUID u : new ArrayList<>(WAITING.keySet())) forget(u);
         ASKED.clear();
         DENIED.clear();
+        OUTSIDE.clear();
     }
 }

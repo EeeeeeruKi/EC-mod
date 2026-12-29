@@ -51,7 +51,8 @@ public final class ChatImageLog {
     private static final Pattern URL = Pattern.compile("https?://[^\\s<>\"]+", Pattern.CASE_INSENSITIVE);
     private static final HttpClient HTTP = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(10))
-            .followRedirects(HttpClient.Redirect.NORMAL)
+            // 転送先は、行く前に自分で確かめる
+            .followRedirects(HttpClient.Redirect.NEVER)
             .build();
 
     /** tweakId か url のどちらかが入る */
@@ -189,15 +190,23 @@ public final class ChatImageLog {
         return CompletableFuture.supplyAsync(() -> {
             try {
                 URI uri = URI.create(url);
-                if (!safeHost(uri.getHost())) return null;
-                HttpRequest req = HttpRequest.newBuilder(uri)
-                        .timeout(Duration.ofSeconds(15))
-                        .header("User-Agent", "Mozilla/5.0 (Call AI Minecraft mod)")
-                        .GET().build();
-                HttpResponse<InputStream> res = HTTP.send(req, HttpResponse.BodyHandlers.ofInputStream());
+                HttpResponse<InputStream> res = null;
+                for (int hop = 0; hop <= MAX_REDIRECTS; hop++) {
+                    if (!safe(uri)) return null;
+                    HttpRequest req = HttpRequest.newBuilder(uri)
+                            .timeout(Duration.ofSeconds(15))
+                            .header("User-Agent", "Mozilla/5.0 (Call AI Minecraft mod)")
+                            .GET().build();
+                    res = HTTP.send(req, HttpResponse.BodyHandlers.ofInputStream());
+                    int code = res.statusCode();
+                    if (code != 301 && code != 302 && code != 303 && code != 307 && code != 308) break;
+                    String to = res.headers().firstValue("Location").orElse("");
+                    res.body().close();
+                    if (to.isBlank()) return null;
+                    uri = uri.resolve(to);
+                }
                 try (InputStream in = res.body()) {
                     if (res.statusCode() != 200) return null;
-                    if (!safeHost(res.uri().getHost())) return null; // 転送された先も確かめる
                     String type = res.headers().firstValue("Content-Type").orElse("").toLowerCase(Locale.ROOT);
                     if (!type.isEmpty() && !type.startsWith("image/") && !type.startsWith("application/octet-stream")) return null;
                     ByteArrayOutputStream out = new ByteArrayOutputStream();
@@ -213,6 +222,14 @@ public final class ChatImageLog {
                 return null;
             }
         });
+    }
+
+    private static final int MAX_REDIRECTS = 5;
+
+    /** http・https で、外のサーバーを指しているか */
+    static boolean safe(URI uri) {
+        String s = uri.getScheme();
+        return s != null && (s.equalsIgnoreCase("http") || s.equalsIgnoreCase("https")) && safeHost(uri.getHost());
     }
 
     /** 自分のPCや家のネットワーク（ルーターなど）には取りに行かない */
@@ -233,10 +250,35 @@ public final class ChatImageLog {
         }
     }
 
+    /** 広げる前の大きさの上限（画素数） */
+    private static final long MAX_PIXELS = 50_000_000L;
+
+    /** 先に幅と高さだけを読んで、大きすぎる画像は広げない。大きめの画像は間引いて読む。読めなければ null */
+    static BufferedImage decode(byte[] raw) throws java.io.IOException {
+        try (javax.imageio.stream.ImageInputStream in = ImageIO.createImageInputStream(new ByteArrayInputStream(raw))) {
+            if (in == null) return null;
+            Iterator<javax.imageio.ImageReader> readers = ImageIO.getImageReaders(in);
+            if (!readers.hasNext()) return null;
+            javax.imageio.ImageReader reader = readers.next();
+            try {
+                reader.setInput(in, true, true);
+                int w = reader.getWidth(0);
+                int h = reader.getHeight(0);
+                if (w <= 0 || h <= 0 || (long) w * h > MAX_PIXELS) return null;
+                javax.imageio.ImageReadParam param = reader.getDefaultReadParam();
+                int step = Math.max(1, Math.max(w, h) / (MAX_SIDE * 2));
+                if (step > 1) param.setSourceSubsampling(step, step, 0, 0);
+                return reader.read(0, param);
+            } finally {
+                reader.dispose();
+            }
+        }
+    }
+
     /** PNG・JPEG・GIF（最初のコマ）・BMP を、縮めたJPEGにする。読めなければ null */
     private static Picture toPicture(byte[] raw, String note) {
         try {
-            BufferedImage src = ImageIO.read(new ByteArrayInputStream(raw));
+            BufferedImage src = decode(raw);
             if (src == null) return null;
             int w = src.getWidth();
             int h = src.getHeight();

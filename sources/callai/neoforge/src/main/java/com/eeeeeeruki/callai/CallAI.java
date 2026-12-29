@@ -412,6 +412,25 @@ public class CallAI {
                                 .then(Commands.literal("sub")
                                         .then(Commands.argument("apiKey", StringArgumentType.word())
                                                 .executes(ctx -> setServerKey(ctx, "sub"))))))
+                // OP: 1日の回数の上限
+                .then(Commands.literal("daily")
+                        .requires(s -> s.hasPermission(2))
+                        .executes(ctx -> {
+                            int v = GeminiConfig.DAILY_LIMIT.get();
+                            String msg = Console.isAdmin(ctx.getSource()) ? Console.t("1人が1日に話しかけられる回数: " + (v == 0 ? "上限なし" : v + "回"), "Messages per player per day: " + (v == 0 ? "unlimited" : v))
+                                    : "1人が1日に話しかけられる回数: " + (v == 0 ? "上限なし" : v + "回") + "（/ai daily <回数> で変えられます。0 で上限なし）";
+                            ctx.getSource().sendSuccess(() -> Component.literal(msg), false);
+                            return 1;
+                        })
+                        .then(Commands.argument("count", IntegerArgumentType.integer(0, 100000)).executes(ctx -> {
+                            int v = IntegerArgumentType.getInteger(ctx, "count");
+                            GeminiConfig.DAILY_LIMIT.set(v);
+                            GeminiConfig.DAILY_LIMIT.save();
+                            String ja = v == 0 ? "1日の回数の上限をなくしました。" : "1人が1日に話しかけられる回数を " + v + "回にしました。";
+                            String msg = Console.isAdmin(ctx.getSource()) ? Console.t(ja, "Daily limit set to " + (v == 0 ? "unlimited" : v)) : ja;
+                            ctx.getSource().sendSuccess(() -> Component.literal(msg), true);
+                            return 1;
+                        })))
                 // OP: 返事の下に、使った量を出すか
                 .then(Commands.literal("usage")
                         .requires(s -> s.hasPermission(2))
@@ -737,7 +756,9 @@ public class CallAI {
                                     ctx.getSource().sendSuccess(() -> Component.literal("サブのモデルを " + v + " にしました。"), true);
                                     return 1;
                                 })))
+                        // 接続先を変えるとキーの送り先も変わるので、権限レベル4だけ
                         .then(Commands.literal("url")
+                                .requires(s -> s.hasPermission(4))
                                 .then(Commands.literal("clear").executes(ctx -> {
                                     GeminiConfig.SUB_URL.set("");
                                     GeminiConfig.SUB_URL.save();
@@ -778,7 +799,9 @@ public class CallAI {
                 // OP: OpenAI互換APIの設定
                 .then(Commands.literal("openai")
                         .requires(s -> s.hasPermission(2))
+                        // 接続先を変えるとキーの送り先も変わるので、権限レベル4だけ
                         .then(Commands.literal("url")
+                                .requires(s -> s.hasPermission(4))
                                 .then(Commands.argument("url", StringArgumentType.greedyString())
                                         .executes(ctx -> {
                                             String url = StringArgumentType.getString(ctx, "url").trim();
@@ -1025,7 +1048,9 @@ public class CallAI {
         String note = shared
                 ? "（みんなに貸しています：/ai key use " + p.getGameProfile().getName() + " で借りられます。やめる時は /ai key share false）"
                 : "（自分だけで使います。貸す時は /ai key share true）";
-        ctx.getSource().sendSuccess(() -> Component.literal("あなたの" + KeyStore.kindName(kind) + "のキーを設定しました（" + mask(key) + "）" + note), false);
+        note += "\n※チャットに打ったキーは、あなたのMinecraftの入力の履歴に残ることがあります。設定画面（操作設定で Call AI のキーを決めると開けます）から入れると残りません。";
+        String shown = note;
+        ctx.getSource().sendSuccess(() -> Component.literal("あなたの" + KeyStore.kindName(kind) + "のキーを設定しました（" + mask(key) + "）" + shown), false);
         return 1;
     }
 

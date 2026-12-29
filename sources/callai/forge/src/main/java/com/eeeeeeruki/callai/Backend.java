@@ -56,6 +56,18 @@ public record Backend(String kind, String url, String key, String model, boolean
         return player != null ? KeyStore.keyFor(player, kind) : KeyStore.serverKey(kind);
     }
 
+    /** 同じサーバー（http/https・ホスト・ポート）を指しているか */
+    static boolean sameServer(String a, String b) {
+        try {
+            java.net.URI x = java.net.URI.create(a.trim());
+            java.net.URI y = java.net.URI.create(b.trim());
+            return x.getHost() != null && x.getHost().equalsIgnoreCase(y.getHost())
+                    && x.getScheme().equalsIgnoreCase(y.getScheme()) && x.getPort() == y.getPort();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     /** サブのモデル。設定されていなければ null */
     public static Backend sub(ServerPlayer player) {
         String p = GeminiConfig.SUB_PROVIDER.get().trim().toLowerCase(Locale.ROOT);
@@ -63,6 +75,9 @@ public record Backend(String kind, String url, String key, String model, boolean
         String model = GeminiConfig.SUB_MODEL.get().trim();
         String subKey = Secrets.dec(GeminiConfig.SUB_API_KEY.get()).trim();
         String url = GeminiConfig.SUB_URL.get().trim();
+        // メインと違うサーバーにつなぐ時は、メインや人のキーを送らない（サブのキーだけ使う）
+        boolean other = !url.isEmpty() && !p.equals("gemini")
+                && !sameServer(url, p.equals("claude") ? ClaudeClient.DEFAULT_URL : GeminiConfig.OPENAI_BASE_URL.get().trim());
         String key;
         if (p.equals("openai")) {
             if (url.isEmpty()) url = GeminiConfig.OPENAI_BASE_URL.get().trim();
@@ -70,7 +85,7 @@ public record Backend(String kind, String url, String key, String model, boolean
             if (url.isEmpty()) url = ClaudeClient.DEFAULT_URL;
         }
         // サブのキーが無ければ、メインと同じ順番（借りているキー → 自分のキー → サーバーのキー）で探す
-        key = !subKey.isEmpty() ? subKey : keyOf(player, p);
+        key = !subKey.isEmpty() ? subKey : other ? "" : keyOf(player, p);
         Backend b = new Backend(p, url, key, model, true);
         return b.usable() ? b : null;
     }

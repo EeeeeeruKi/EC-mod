@@ -189,9 +189,10 @@ public final class Memory {
             while (m.find()) {
                 String body = m.group(2) == null ? "" : m.group(2).trim();
                 if (NOTHING.matcher(body).matches()) continue;
-                String saved = add(player, m.group(1) != null, body);
+                boolean shared = m.group(1) != null && player.hasPermissions(2);
+                String saved = add(player, shared, body);
                 if (!saved.isEmpty()) {
-                    player.sendSystemMessage(Component.literal("📝 " + botName + "が覚えました" + (m.group(1) != null ? "（サーバー）" : "") + ": " + saved)
+                    player.sendSystemMessage(Component.literal("📝 " + botName + "が覚えました" + (shared ? "（サーバー）" : "") + ": " + saved)
                             .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
                 }
             }
@@ -232,6 +233,9 @@ public final class Memory {
         JsonObject r = new JsonObject();
         String text = args.has("text") ? args.get("text").getAsString() : "";
         boolean shared = args.has("scope") && "server".equalsIgnoreCase(args.get("scope").getAsString());
+        // サーバーのみんなに効く記憶は OP だけ。ほかの人の分は、その人のこととして覚える
+        boolean refused = shared && !player.hasPermissions(2);
+        if (refused) shared = false;
         String saved = add(player, shared, text);
         if (saved.isEmpty()) {
             r.addProperty("success", false);
@@ -241,7 +245,7 @@ public final class Memory {
         player.sendSystemMessage(Component.literal("📝 " + botName + "が覚えました" + (shared ? "（サーバー）" : "") + ": " + saved)
                 .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
         r.addProperty("success", true);
-        r.addProperty("output", "覚えました。");
+        r.addProperty("output", refused ? "サーバーのこととして覚えさせられるのはOPだけなので、このプレイヤーのこととして覚えました。" : "覚えました。");
         return r;
     }
 
@@ -352,6 +356,7 @@ public final class Memory {
                 }
             } catch (Exception e) {
                 CallAI.LOGGER.warn("Failed to read callai-memory.json: {}", e.toString());
+                SafeFile.broken(file);
             }
         }
         // 読み込んだリストは変更できるものにしておく
@@ -363,8 +368,8 @@ public final class Memory {
         if (data == null || loadedFrom == null) return;
         try {
             Files.createDirectories(loadedFrom.getParent());
-            try (Writer w = Files.newBufferedWriter(loadedFrom, StandardCharsets.UTF_8)) {
-                GSON.toJson(data, w);
+            {
+                SafeFile.write(loadedFrom, GSON.toJson(data));
             }
         } catch (Exception e) {
             CallAI.LOGGER.warn("Failed to save callai-memory.json: {}", e.toString());

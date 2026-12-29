@@ -295,7 +295,9 @@ public final class KeyStore {
             }
         } catch (Exception e) {
             CallAI.LOGGER.warn("Failed to read API keys: {}", e.toString());
+            SafeFile.broken(file);
         }
+        entries.values().removeIf(java.util.Objects::isNull);
         boolean plain = false;
         for (Entry e : entries.values()) {
             if (e.name == null) e.name = "";
@@ -319,7 +321,7 @@ public final class KeyStore {
         if (entries == null || loadedFrom == null) return;
         try {
             Files.createDirectories(loadedFrom.getParent());
-            try (Writer w = Files.newBufferedWriter(loadedFrom, StandardCharsets.UTF_8)) {
+            {
                 Map<String, Entry> out = new LinkedHashMap<>();
                 for (Map.Entry<String, Entry> me : entries.entrySet()) {
                     Entry src = me.getValue();
@@ -333,7 +335,7 @@ public final class KeyStore {
                     e.use = src.use;
                     out.put(me.getKey(), e);
                 }
-                GSON.toJson(out, w);
+                SafeFile.write(loadedFrom, GSON.toJson(out));
             }
         } catch (Exception e) {
             CallAI.LOGGER.warn("Failed to save API keys: {}", e.toString());

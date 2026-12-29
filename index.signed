@@ -1,4 +1,4 @@
-a9S9i9uow5Y+eeQq71c5wJegtL9bma/oE1YXRbtkhbcRbCjJ2DKt69K/poIkSroWiKrGducG9Sf+ALnGyO0qrJ1BadFKYAgdEwWPexDq0y++1yf6jKBkgRRo60Q6xEZFdkDakEqrMLB+D8ocZGTRlb0Ms6wR6P5x5MkwOJEoNss8P6OnKefcjHg2OQ0PzZbvfkUuvzqK3vg13j/M4K2EMRbwjXfQTcDHkPw+7sVlle0sCiqODwyiUmv+awpfzMX0yx3z79ig0Vg2bQlBoB0/Rn/fNui8XmsD3qO0VsW1CMTCkz8QWPRhIxjOhUNPjPRxQeaomPk7BH4zcXxgr9pRzwO17R5+HRkz+8kU72AvTAs1crsyT5bDcr6ZeN2Dq/4s41HwULpAPGJy/KBodCL7TR0uFdcDC3TGbciV0nEiREDYcmccZSXr7j6Ap7r/nX7SXeeA3ZSlYXnYGvoElcOQFLLn9IMEM4+rcjzvL2FCz9c/LS02qMUTCJZ60chCm+zG
+TzJ67f3OmTW2oV3XrIjqKBxNo0HkEDX1NPDRQMWsq/N48ZEy2A/PiVONq2hqthygseHvV4bcf0WFuxBR6WpVImP0BoioeWq8Iu7pmXh9jmLxN66/+QieISYus5ix0fD7HezWLWNqZcgg1HZM+seV5AqiqRynu1pHMwBaEGqLqcq7Iaeb22BdNpMdHAVW2idHJr2IhvM8JXE4wQ+oPzyEWqLmLHvyfknT8c8bEVdBvqUUOGK9qioyxPHo8H0fe67EpdVnbiU1Ojf7kYi2ggLME5IEgi0aNuqZ/nmQCZ7m7/ACPEURwbiArZvxBibZshmbUgIFvPehgviQ7hWjj5pASYF/Tlo+QqvahZTZNEL75TAG0fsEtxzdIIIgOKhdme7/1BqH1ycq8R6Mss4MVPQfEdsiNfbZPkxucsmaYgm1PNQehjgj3Zt2CaoL54GxmQ9FiQ0NVnsOekKCEjBkFDCkUprjnklvginATDiqGDyje7ge09KRAwlzqZk669Z3Gz9K
 {
   "format": 1,
   "mods": {
@@ -2897,6 +2897,56 @@ a9S9i9uow5Y+eeQq71c5wJegtL9bma/oE1YXRbtkhbcRbCjJ2DKt69K/poIkSroWiKrGducG9Sf+ALnG
       "summary": "/tell @ai でささやくと、AI（Google の Gemini か、OpenAI・Ollama・LM Studio などの OpenAI互換API）がささやき返してくれるMOD。頼めばコマンドも実行してくれます。",
       "versions": [
         {
+          "version": "26.12.29.5",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.21.1-neoforge/callai-neoforge-1.21.1-26.12.29.5.jar",
+          "fileName": "callai-neoforge-1.21.1-26.12.29.5.jar",
+          "sha256": "bdfa048885aa3396cdf13a97dea4635a527737c1f554a031e35b6810278cad55",
+          "changelog": "安全のための修正です。早めの更新をおすすめします。Paper 版で、OPでない人のコマンドを本人の権限で動かすようにしました。Webの文章やチャットの画像を見たあとのコマンドは、必ず本人に確認します。サーバーの記憶に書けるのはOPだけにし、画面を撮る前に本人の許可を聞くようにしました。大きすぎる画像で重くなる問題と、読めない設定や記憶のファイルを空で上書きする問題も直しました。1人が1日に話しかけられる回数の上限（最初は200回、/ai daily で変更）を足しました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29.5",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.20.1-forge/callai-26.12.29.5.jar",
+          "fileName": "callai-26.12.29.5.jar",
+          "sha256": "81522308428586327494efbb196fa3b1ae7d09bcde5423048a8daa7cb2d39bdd",
+          "changelog": "安全のための修正です。早めの更新をおすすめします。Paper 版で、OPでない人のコマンドを本人の権限で動かすようにしました。Webの文章やチャットの画像を見たあとのコマンドは、必ず本人に確認します。サーバーの記憶に書けるのはOPだけにし、画面を撮る前に本人の許可を聞くようにしました。大きすぎる画像で重くなる問題と、読めない設定や記憶のファイルを空で上書きする問題も直しました。1人が1日に話しかけられる回数の上限（最初は200回、/ai daily で変更）を足しました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29.5",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.18.2-forge/callai-26.12.29.5.jar",
+          "fileName": "callai-26.12.29.5.jar",
+          "sha256": "b452e08581c9a61d93374ae15accb0e40fe0836887a05d058c7b053fd053a34c",
+          "changelog": "安全のための修正です。早めの更新をおすすめします。Paper 版で、OPでない人のコマンドを本人の権限で動かすようにしました。Webの文章やチャットの画像を見たあとのコマンドは、必ず本人に確認します。サーバーの記憶に書けるのはOPだけにし、画面を撮る前に本人の許可を聞くようにしました。大きすぎる画像で重くなる問題と、読めない設定や記憶のファイルを空で上書きする問題も直しました。1人が1日に話しかけられる回数の上限（最初は200回、/ai daily で変更）を足しました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29.5",
+          "mc": "26.4",
+          "loader": "paper",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/26.4-paper/callai-paper-26.4-26.12.29.5.jar",
+          "fileName": "callai-paper-26.4-26.12.29.5.jar",
+          "sha256": "834945f9bfbcf3c46c97222ebf7167fbbc97a48ef7dcdc46982ae515d2143138",
+          "changelog": "安全のための修正です。早めの更新をおすすめします。Paper 版で、OPでない人のコマンドを本人の権限で動かすようにしました。Webの文章やチャットの画像を見たあとのコマンドは、必ず本人に確認します。サーバーの記憶に書けるのはOPだけにし、画面を撮る前に本人の許可を聞くようにしました。大きすぎる画像で重くなる問題と、読めない設定や記憶のファイルを空で上書きする問題も直しました。1人が1日に話しかけられる回数の上限（最初は200回、/ai daily で変更）を足しました。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29.5",
+          "mc": "26.4.1",
+          "loader": "paper",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/26.4.1-paper/callai-paper-26.4.1-26.12.29.5.jar",
+          "fileName": "callai-paper-26.4.1-26.12.29.5.jar",
+          "sha256": "834945f9bfbcf3c46c97222ebf7167fbbc97a48ef7dcdc46982ae515d2143138",
+          "changelog": "安全のための修正です。早めの更新をおすすめします。Paper 版で、OPでない人のコマンドを本人の権限で動かすようにしました。Webの文章やチャットの画像を見たあとのコマンドは、必ず本人に確認します。サーバーの記憶に書けるのはOPだけにし、画面を撮る前に本人の許可を聞くようにしました。大きすぎる画像で重くなる問題と、読めない設定や記憶のファイルを空で上書きする問題も直しました。1人が1日に話しかけられる回数の上限（最初は200回、/ai daily で変更）を足しました。",
+          "released": "2026-12-29"
+        },
+        {
           "version": "26.12.29.4",
           "mc": "1.21.1",
           "loader": "neoforge",
@@ -4002,6 +4052,16 @@ a9S9i9uow5Y+eeQq71c5wJegtL9bma/oE1YXRbtkhbcRbCjJ2DKt69K/poIkSroWiKrGducG9Sf+ALnG
       "name": "Call AI（旧 Gemini Tell）",
       "installable": false,
       "versions": [
+        {
+          "version": "26.12.29.5",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.20.1-forge/callai-26.12.29.5.jar",
+          "fileName": "callai-26.12.29.5.jar",
+          "sha256": "81522308428586327494efbb196fa3b1ae7d09bcde5423048a8daa7cb2d39bdd",
+          "changelog": "Gemini Tell は Call AI に名前が変わりました。更新すると古い jar は消えます。設定ファイルが新しくなるので、もう一度 /gemini key set でAPIキーを設定してください。",
+          "released": "2026-12-29"
+        },
         {
           "version": "26.12.29.4",
           "mc": "1.20.1",

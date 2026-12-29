@@ -433,6 +433,7 @@ public final class GeminiChat {
         String q = m.group(1).trim();
         notifySearch(server, uuid, q);
         Usage.search(uuid);
+                Confirm.sawOutside(uuid);
         int left = limit - used - 1;
         return Search.run(q, searchKey(uuid)).thenCompose(res -> {
             JsonArray contents = body.getAsJsonArray("contents");
@@ -504,6 +505,10 @@ public final class GeminiChat {
                                     new net.minecraft.network.chat.TextComponent(GeminiConfig.BOT_NAME.get()), new net.minecraft.network.chat.TextComponent("クールダウン中です。"))
                             .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
                 }
+                return null;
+            }
+            if (!Daily.use(player)) {
+                com.eeeeeeruki.callai.Compat.send(player, new net.minecraft.network.chat.TextComponent("今日AIに話しかけられる回数（" + GeminiConfig.DAILY_LIMIT.get() + "回）を使い切りました。明日また話せます。自分のAPIキー（/ai key set）を使う時は、上限はありません。").withStyle(ChatFormatting.YELLOW));
                 return null;
             }
             s.busy = true;
@@ -625,6 +630,7 @@ public final class GeminiChat {
             }
             for (ChatImageLog.Picture pic : pics) {
                 images.add(pic.jpeg());
+                Confirm.sawOutside(uuid);
                 n++;
                 note.append("\n").append(n).append("枚目: ").append(pic.note());
             }
@@ -922,15 +928,15 @@ public final class GeminiChat {
                 String q = call.args().has("query") ? call.args().get("query").getAsString() : "";
                 notifySearch(server, uuid, q);
                 Usage.search(uuid);
+                Confirm.sawOutside(uuid);
                 // あと何回調べられるかもAIに伝えて、見つからなかった時にすぐあきらめないようにする
                 final int left = GeminiConfig.SEARCH_MAX_PER_MESSAGE.get() - commandsRun[1];
                 searches.put(i, Search.run(q, searchKey(uuid)).thenApply(res -> {
                     JsonObject r = res.deepCopy();
                     String out = r.has("output") ? r.get("output").getAsString() : "";
                     boolean found = r.has("success") && r.get("success").getAsBoolean();
-                    String shortOut = out.replace("\n", " / ");
-                    logAction(uuid, "Web検索「" + q + "」 → " + (found ? "成功" : "失敗") + ": "
-                            + (shortOut.length() > 300 ? shortOut.substring(0, 300) + "…" : shortOut));
+                    // 検索の文章は残さない（中に書かれた命令が、次の話しかけに残らないように）
+                    logAction(uuid, "Web検索「" + q + "」 → " + (found ? "成功" : "失敗"));
                     if (!found) out += "\n\n（検索そのものが失敗しています。同じ理由で失敗するので、くり返さずに、調べられなかったことを伝えてください）";
                     else out += left > 0
                             ? "\n\n（この話しかけで、あと" + left + "回調べられます。目的のことが見つからなかったら、あきらめずに、言葉を変えたり、もっと具体的にしたり、英語にしたりして、もう一度調べてください）"

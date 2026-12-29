@@ -16,6 +16,7 @@ public final class GeminiConfig {
     public static final ForgeConfigSpec.IntValue COOLDOWN_TELL;
     public static final ForgeConfigSpec.IntValue COOLDOWN_CHAT;
     public static final ForgeConfigSpec.IntValue COOLDOWN_CONSOLE;
+    public static final ForgeConfigSpec.IntValue DAILY_LIMIT;
     public static final ForgeConfigSpec.IntValue MAX_REPLY_CHARS;
     public static final ForgeConfigSpec.IntValue TIMEOUT_SECONDS;
     public static final ForgeConfigSpec.ConfigValue<String> THINKING_LEVEL;
@@ -148,6 +149,8 @@ public final class GeminiConfig {
                 .defineInRange("chatSeconds", 5, 0, 3600);
         COOLDOWN_CONSOLE = b.comment("コンソール・コマンドブロック・ファンクションから /tell @ai した時に、次に話しかけられるまでの秒数です（呼んだところごと）。クールダウン中は何も返しません。/ai cooldown console <秒> でも変えられます。")
                 .defineInRange("consoleSeconds", 0, 0, 3600);
+        DAILY_LIMIT = b.comment("1人が1日にAIに話しかけられる回数の上限です（APIの使いすぎを防ぎます）。0 にすると上限なしです。自分のAPIキーを使っている人とコンソールは数えません。/ai daily <回数> でも変えられます。")
+                .defineInRange("dailyMessages", 200, 0, 100000);
 
         b.pop();
         b.push("reactions");
