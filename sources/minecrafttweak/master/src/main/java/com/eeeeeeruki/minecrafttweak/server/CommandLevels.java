@@ -67,6 +67,7 @@ public final class CommandLevels {
 
     /** サーバーの毎 tick（mixin/command/CommandLevelMixin）。 */
     public static void tick(MinecraftServer server) {
+//#if MC<260400
         if (broken || server.getTickCount() % 20 != 0) {
             return;
         }
@@ -80,6 +81,7 @@ public final class CommandLevels {
             broken = true;
             MinecraftTweak.LOGGER.warn("[twEEk] could not change command permission levels", e);
         }
+//#endif
     }
 
     /** 指定に合わせる。何か変えたら true。 */

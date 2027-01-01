@@ -21,7 +21,11 @@ public abstract class SectionSignMixin {
 
     @Inject(method = "handleSignUpdate", at = @At("HEAD"))
     private void minecrafttweak$sign(ServerboundSignUpdatePacket packet, CallbackInfo ci) {
+//#if MC>=260300
+        minecrafttweak$signLines = SectionCodesFeature.on() ? packet.lines().toArray(new String[0]) : null;
+//#else
         minecrafttweak$signLines = SectionCodesFeature.on() ? packet.getLines() : null;
+//#endif
     }
 
 //#if MC>=11800

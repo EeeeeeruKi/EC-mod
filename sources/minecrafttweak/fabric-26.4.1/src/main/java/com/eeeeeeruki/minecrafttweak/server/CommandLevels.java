@@ -57,19 +57,6 @@ public final class CommandLevels {
 
     /** サーバーの毎 tick（mixin/command/CommandLevelMixin）。 */
     public static void tick(MinecraftServer server) {
-        if (broken || server.getTickCount() % 20 != 0) {
-            return;
-        }
-        try {
-            if (apply(server.getCommands().getDispatcher().getRoot())) {
-                for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-                    server.getCommands().sendCommands(p); // 入力の候補も変える
-                }
-            }
-        } catch (ReflectiveOperationException | RuntimeException e) {
-            broken = true;
-            MinecraftTweak.LOGGER.warn("[twEEk] could not change command permission levels", e);
-        }
     }
 
     /** 指定に合わせる。何か変えたら true。 */

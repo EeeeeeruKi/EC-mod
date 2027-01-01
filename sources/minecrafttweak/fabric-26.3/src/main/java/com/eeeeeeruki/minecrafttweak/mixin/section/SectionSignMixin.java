@@ -21,7 +21,7 @@ public abstract class SectionSignMixin {
 
     @Inject(method = "handleSignUpdate", at = @At("HEAD"))
     private void minecrafttweak$sign(ServerboundSignUpdatePacket packet, CallbackInfo ci) {
-        minecrafttweak$signLines = SectionCodesFeature.on() ? packet.getLines() : null;
+        minecrafttweak$signLines = SectionCodesFeature.on() ? packet.lines().toArray(new String[0]) : null;
     }
 
     @ModifyArg(method = "handleSignUpdate", at = @At(value = "INVOKE",

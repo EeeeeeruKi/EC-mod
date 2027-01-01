@@ -24,7 +24,11 @@ public final class HeldKeys {
         InputConstants.Key key = InputConstants.getKey(mapping.saveString());
         int code = key.getValue();
         if (key.getType() == InputConstants.Type.MOUSE) {
-//#if MC>=260300
+//#if MC>=260400
+            // 26.4 からは SDL の状態を見る（ボタンの番号は 左=1・中=2・右=3）
+            return (org.lwjgl.sdl.SDLMouse.SDL_GetMouseState((java.nio.FloatBuffer) null, (java.nio.FloatBuffer) null)
+                    & (1 << (code - 1))) != 0;
+//#elif MC>=260300
             return code == InputConstants.MOUSE_BUTTON_LEFT ? mc.mouseHandler.isLeftPressed()
                     : code == InputConstants.MOUSE_BUTTON_RIGHT ? mc.mouseHandler.isRightPressed()
                     : code == InputConstants.MOUSE_BUTTON_MIDDLE && mc.mouseHandler.isMiddlePressed();

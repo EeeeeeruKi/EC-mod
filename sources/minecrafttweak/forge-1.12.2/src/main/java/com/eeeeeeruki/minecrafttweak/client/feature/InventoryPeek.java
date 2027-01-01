@@ -122,7 +122,7 @@ public final class InventoryPeek {
             return !((GuiInventory) screen).func_194310_f().isVisible(); // レシピ本には検索欄がある
         }
         return !(screen instanceof GuiContainerCreative)
-                || ((GuiContainerCreative) screen).getSelectedTabIndex() != CreativeTabs.SEARCH.getTabIndex();
+                || ((GuiContainerCreative) screen).getSelectedTabIndex() != CreativeTabs.SEARCH.getIndex();
     }
 
     private static float alpha() {

@@ -26,6 +26,12 @@ public class CommandLevelFeature extends Feature {
         rules = stringOption(builder, "rules", "Server: command=level separated by commas, e.g. gamemode=0,tp=1,give=4. Levels 0-4 (0 = everyone). /op and /deop can only be made stricter.", "");
     }
 
+    /** 26.4 でコマンドの仕組みが作り直されたので、この版ではまだ使えない。 */
+    @Override
+    public boolean available() {
+        return false;
+    }
+
     @Override
     public boolean hostControlled() {
         return true;

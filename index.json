@@ -5567,6 +5567,406 @@
       "versions": [
         {
           "version": "27.1.1",
+          "mc": "26.4.1",
+          "loader": "paper",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.4.1-paper/minecrafttweak-paper-26.4.1-27.1.1.jar",
+          "fileName": "minecrafttweak-paper-26.4.1-27.1.1.jar",
+          "sha256": "39a66617d735fd77d82b0b18387d9b6a5c35a83bec4142ac44f3382f37c14a38",
+          "changelog": "チャットのファイル添付の中継・倒れたモブの当たり判定をなくす・スケルトンの矢を拾う・セクションの有効化（チャットとコマンド）・コマンドの権限レベルを加えました。ほかのプレイヤーが使う機能を禁止する設定と上限も config.yml に加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "26.4.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.4.1-fabric/minecrafttweak-fabric-26.4.1-27.1.1.jar",
+          "fileName": "minecrafttweak-fabric-26.4.1-27.1.1.jar",
+          "sha256": "3de9a3611628244b7d68bc31f6d94f9f6e559cbd59dc7b53776713a659c05c32",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。この版では、コマンドの権限レベルは使えません。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "26.3",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-neoforge/minecrafttweak-neoforge-26.3-27.1.1.jar",
+          "fileName": "minecrafttweak-neoforge-26.3-27.1.1.jar",
+          "sha256": "de05cfa5290113cc231d4dc121db3a1bceb554707bde4b07a29f5dac8c19cea1",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "26.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-neoforge/minecrafttweak-neoforge-26.2-27.1.1.jar",
+          "fileName": "minecrafttweak-neoforge-26.2-27.1.1.jar",
+          "sha256": "e453c0a410c08745ef618a78e9cc7f6aadc953b028630818e6395487d5dafca5",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "26.1.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-neoforge/minecrafttweak-neoforge-26.1.2-27.1.1.jar",
+          "fileName": "minecrafttweak-neoforge-26.1.2-27.1.1.jar",
+          "sha256": "30861f48579bb77e56f4da20dc46a4af5b456b9dd87cd71218a8def6d6df152a",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.21.8",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-neoforge/minecrafttweak-neoforge-1.21.8-27.1.1.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.8-27.1.1.jar",
+          "sha256": "c7351e0a263f412c87d87a39495c634e0be1b1600bd366ea8dcbae3d6aa2b0ff",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.21.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-neoforge/minecrafttweak-neoforge-1.21.4-27.1.1.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.4-27.1.1.jar",
+          "sha256": "e09bec687fb3c0aab77c10496fe61e3572472675a98e2bf66dd3b70edef6ac62",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.21.11",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-neoforge/minecrafttweak-neoforge-1.21.11-27.1.1.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.11-27.1.1.jar",
+          "sha256": "22a39b9750393f0ce7ad3318ef18f8bda8065172803fa63f0a83ac8dccd30f57",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.20.6",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-neoforge/minecrafttweak-neoforge-1.20.6-27.1.1.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.6-27.1.1.jar",
+          "sha256": "0129c2f58f59faf99785d6ed8738043bdbc02abd2ba137f3fe6a7314b19b5ec8",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.20.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-neoforge/minecrafttweak-neoforge-1.20.4-27.1.1.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.4-27.1.1.jar",
+          "sha256": "4565a296cc893ae5ac49761eae1304e1d654a5778c50537e0020d0617cbb00f0",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "26.3",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-forge/minecrafttweak-forge-26.3-27.1.1.jar",
+          "fileName": "minecrafttweak-forge-26.3-27.1.1.jar",
+          "sha256": "a0b9618ba3c6e23c732ac56c138b6f82c27eec38749237919273a826ca0b2b3c",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "26.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-forge/minecrafttweak-forge-26.2-27.1.1.jar",
+          "fileName": "minecrafttweak-forge-26.2-27.1.1.jar",
+          "sha256": "3e155fcdd0f21023908db97dfc493d23899a460a0b6316f8a6a5660a993dcc53",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "26.1.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-forge/minecrafttweak-forge-26.1.2-27.1.1.jar",
+          "fileName": "minecrafttweak-forge-26.1.2-27.1.1.jar",
+          "sha256": "1ddfe7b8821e1d0aa9892e3dbca7c5a8f22e4a7bd754087d3f888179698df771",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.21.8",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-forge/minecrafttweak-forge-1.21.8-27.1.1.jar",
+          "fileName": "minecrafttweak-forge-1.21.8-27.1.1.jar",
+          "sha256": "04c22dcf6b629b3dc67070170a8b6d6890da03f7318fcc61f8cf6dfb7236ce0d",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.21.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-forge/minecrafttweak-forge-1.21.4-27.1.1.jar",
+          "fileName": "minecrafttweak-forge-1.21.4-27.1.1.jar",
+          "sha256": "19696bd75ec21afb4fb27e55cad677c4d80a790374d1f36fb51b28abbd2e9a68",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.21.11",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-forge/minecrafttweak-forge-1.21.11-27.1.1.jar",
+          "fileName": "minecrafttweak-forge-1.21.11-27.1.1.jar",
+          "sha256": "d6fb0e4285efbfb31958049a77350fd1559642204bb546da40de7df438c62da4",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.21.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-forge/minecrafttweak-forge-1.21.1-27.1.1.jar",
+          "fileName": "minecrafttweak-forge-1.21.1-27.1.1.jar",
+          "sha256": "7dd4b6f91bc89860893c2b0e98fe2cd50e832c6f0e33b7e862200633ea8fee85",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.20.6",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-forge/minecrafttweak-forge-1.20.6-27.1.1.jar",
+          "fileName": "minecrafttweak-forge-1.20.6-27.1.1.jar",
+          "sha256": "7ea797f65a9fa5c90e6dbefc2db30261b7fb549f69fa78511a8fe4ba61009c53",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.20.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-forge/minecrafttweak-forge-1.20.4-27.1.1.jar",
+          "fileName": "minecrafttweak-forge-1.20.4-27.1.1.jar",
+          "sha256": "1882ae83d45dc72222b39bb3d76f87a02c4dc29f8f9cbd8a478ff6a8ff7ca313",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.19.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.4-forge/minecrafttweak-forge-1.19.4-27.1.1.jar",
+          "fileName": "minecrafttweak-forge-1.19.4-27.1.1.jar",
+          "sha256": "0dbaee3cbc44c16c47d5a51a1ce0eaf821763e3254eaca71bb2422fa57716723",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.19.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.2-forge/minecrafttweak-forge-1.19.2-27.1.1.jar",
+          "fileName": "minecrafttweak-forge-1.19.2-27.1.1.jar",
+          "sha256": "cc0f1aa9979f7c415b47a6ca685a0876f80cf38a59b6e839c9abdb1137b9bf16",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-forge/minecrafttweak-forge-1.18.2-27.1.1.jar",
+          "fileName": "minecrafttweak-forge-1.18.2-27.1.1.jar",
+          "sha256": "7f26c5a8c606094923af500fa5bb2670c8d2b9e1bc4126cefbeea2cefea1dd02",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.16.5",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.16.5-forge/minecrafttweak-forge-1.16.5-27.1.1.jar",
+          "fileName": "minecrafttweak-forge-1.16.5-27.1.1.jar",
+          "sha256": "68e3da575e80c114da4e6ade4a393933298179e9efc2068d43f96edcc1c94b11",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.12.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.12.2-forge/minecrafttweak-forge-1.12.2-27.1.1.jar",
+          "fileName": "minecrafttweak-forge-1.12.2-27.1.1.jar",
+          "sha256": "85447dc0488edc63c9e5ac53ce49971a9a82a8b967b2657bbd986929128f1025",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "26.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.4-fabric/minecrafttweak-fabric-26.4-27.1.1.jar",
+          "fileName": "minecrafttweak-fabric-26.4-27.1.1.jar",
+          "sha256": "9b34aecc90b210bd1feafb5c3bdb1d36b34270d6984bb20d47652bf744cf7804",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。この版では、コマンドの権限レベルは使えません。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "26.3",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-fabric/minecrafttweak-fabric-26.3-27.1.1.jar",
+          "fileName": "minecrafttweak-fabric-26.3-27.1.1.jar",
+          "sha256": "7aec0e82760b6286a48536b9867c0d2c79aa2831a98f2705640b6036837526ab",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "26.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-fabric/minecrafttweak-fabric-26.2-27.1.1.jar",
+          "fileName": "minecrafttweak-fabric-26.2-27.1.1.jar",
+          "sha256": "10f6228bde89dc5c09feacc75981352d435a5a40c8b39e275a8eb93b10cd281b",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "26.1.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-fabric/minecrafttweak-fabric-26.1.2-27.1.1.jar",
+          "fileName": "minecrafttweak-fabric-26.1.2-27.1.1.jar",
+          "sha256": "50561355e9610414b8afb183cc6b5202951617bd24d6fb955568f9beb068ecf7",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.21.8",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-fabric/minecrafttweak-fabric-1.21.8-27.1.1.jar",
+          "fileName": "minecrafttweak-fabric-1.21.8-27.1.1.jar",
+          "sha256": "115cb195e6cfeb2ceaf0d5a6235915274829df75987b45cff54c31990959d990",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.21.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-fabric/minecrafttweak-fabric-1.21.4-27.1.1.jar",
+          "fileName": "minecrafttweak-fabric-1.21.4-27.1.1.jar",
+          "sha256": "0070954371c02440547585fd5c9589038fd1dc671b03d029f8a07ca09f13f46f",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.21.11",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-fabric/minecrafttweak-fabric-1.21.11-27.1.1.jar",
+          "fileName": "minecrafttweak-fabric-1.21.11-27.1.1.jar",
+          "sha256": "ffce0b0d0b49881a24d44fa3e7b220ddcf7bc4e7e3b63b5f1f8b252a0465e935",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.21.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-fabric/minecrafttweak-fabric-1.21.1-27.1.1.jar",
+          "fileName": "minecrafttweak-fabric-1.21.1-27.1.1.jar",
+          "sha256": "5939e313dffad999622e9e715e8f720243f92826685bb2d03313d21eb7661b31",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.20.6",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-fabric/minecrafttweak-fabric-1.20.6-27.1.1.jar",
+          "fileName": "minecrafttweak-fabric-1.20.6-27.1.1.jar",
+          "sha256": "380bfc72c7e27fe92c62c5d42ae6b35aac585f37e5d934ed498c3b13da293c26",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.20.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-fabric/minecrafttweak-fabric-1.20.4-27.1.1.jar",
+          "fileName": "minecrafttweak-fabric-1.20.4-27.1.1.jar",
+          "sha256": "9ae86d9c0ec925a6f2603bf46c3677324e293a6d4e45bdd04e05f8b8d5e61af7",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.20.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-fabric/minecrafttweak-fabric-1.20.1-27.1.1.jar",
+          "fileName": "minecrafttweak-fabric-1.20.1-27.1.1.jar",
+          "sha256": "bed87b4c195e41c0506c0d23b1a991bffda54543c6a47976f1518b201218f797",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.19.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.4-fabric/minecrafttweak-fabric-1.19.4-27.1.1.jar",
+          "fileName": "minecrafttweak-fabric-1.19.4-27.1.1.jar",
+          "sha256": "0f5c13b5ce6f009e453a0fc01c0f6b0b08dcf5de9f05bbe8c8c69cd272831934",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.19.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.2-fabric/minecrafttweak-fabric-1.19.2-27.1.1.jar",
+          "fileName": "minecrafttweak-fabric-1.19.2-27.1.1.jar",
+          "sha256": "82b7d3dff8902b1452d7925d4d3ad473de1f002154230126e0c252c4ae02848a",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.18.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-fabric/minecrafttweak-fabric-1.18.2-27.1.1.jar",
+          "fileName": "minecrafttweak-fabric-1.18.2-27.1.1.jar",
+          "sha256": "a9f526e208fbe0d6b184fbb5a1f23f88c9d779d858090d53b18b997f2486e14f",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.16.5",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.16.5-fabric/minecrafttweak-fabric-1.16.5-27.1.1.jar",
+          "fileName": "minecrafttweak-fabric-1.16.5-27.1.1.jar",
+          "sha256": "13d29c8cc0d5b57d4d87dbfef0da6d7fe3c040dcb1ce00a041175372c94fc514",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-forge/minecrafttweak-forge-1.20.1-27.1.1.jar",
+          "fileName": "minecrafttweak-forge-1.20.1-27.1.1.jar",
+          "sha256": "a4bd00c8dbda4771334e3ace32641bd8485f56c1d0b1f56901919f2dce55c839",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
+          "version": "27.1.1",
           "mc": "1.21.1",
           "loader": "neoforge",
           "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-neoforge/minecrafttweak-neoforge-1.21.1-27.1.1.jar",
