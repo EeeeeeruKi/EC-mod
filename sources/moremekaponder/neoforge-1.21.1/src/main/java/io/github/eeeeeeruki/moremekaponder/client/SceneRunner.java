@@ -822,7 +822,7 @@ final class SceneRunner {
     private static boolean secondSlot(String machine, ItemStack s) {
         String id = key(s).toString(), p = key(s).getPath();
         if ("mekanism:metallurgic_infuser".equals(machine))
-            return p.startsWith("enriched_") || p.equals("redstone") || p.equals("coal") || p.equals("charcoal") || p.equals("diamond")
+            return (p.startsWith("enriched_") && !p.equals("enriched_iron")) || p.equals("redstone") || p.equals("coal") || p.equals("charcoal") || p.equals("diamond")
                     || p.equals("dust_diamond") || p.equals("bio_fuel") || p.equals("red_mushroom") || p.equals("brown_mushroom");
         if ("mekanism:osmium_compressor".equals(machine)) return id.equals("mekanism:ingot_osmium");
         return false;
@@ -854,7 +854,8 @@ final class SceneRunner {
         int main = 0;
         for (int i = 0; i < ins.size(); i++) {
             if (fill || (energySlot && i == 0)) inRole[i] = -1;
-            else if (secondSlot(machine, ins.get(i))) inRole[i] = 1;
+            // an item that is turned into something by itself is always the one being worked on, never the infusing material
+            else if (!(ins.size() == 1 && !outs.isEmpty()) && secondSlot(machine, ins.get(i))) inRole[i] = 1;
             else inRole[i] = main++ == 0 ? 0 : 1;
         }
         ui.in = new int[ins.size()];

@@ -5430,6 +5430,16 @@
       "summary": "Mekanism の機械・ケーブル・アイテム・道具・防具の使い方を、思案画面（Ponder）で解説するMODです。公式アドオン（Generators・Additions・Tools）と Mekanism Extras にも対応しています。",
       "versions": [
         {
+          "version": "27.1.1",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/moremekaponder/1.21.1-neoforge/moremekaponder-neoforge-1.21.1-27.1.1.jar",
+          "fileName": "moremekaponder-neoforge-1.21.1-27.1.1.jar",
+          "sha256": "f90da28bf757a5f146449d2099f253830420249e39831f0ed8125cc57aed2ff5",
+          "changelog": "冶金吹込機の画面で、加工する濃縮鉄が左の「吹き込む素材」のスロットに入って表示される間違いを直しました（濃縮炭素と鋼鉄インゴットの思案画面）。正しい入力スロットに入り、鋼鉄の粉ができる様子が表示されます。",
+          "released": "2027-01-01"
+        },
+        {
           "version": "1.0.11",
           "mc": "1.21.1",
           "loader": "neoforge",
