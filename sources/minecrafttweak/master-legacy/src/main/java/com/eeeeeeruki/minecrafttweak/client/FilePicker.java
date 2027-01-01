@@ -49,7 +49,9 @@ public final class FilePicker {
                 for (int i = 0; i < patterns.length; i++) {
                     exts[i] = patterns[i].replace("*.", "");
                 }
-                chooser.setFileFilter(new FileNameExtensionFilter(description, exts));
+                if (exts.length > 0) {
+                    chooser.setFileFilter(new FileNameExtensionFilter(description, exts));
+                } // 空なら、どんなファイルでも選べる
                 if (chooser.showOpenDialog(null) == JFileChooser.APPROVE_OPTION && chooser.getSelectedFile() != null) {
                     String result = chooser.getSelectedFile().getAbsolutePath();
                     Minecraft.getMinecraft().addScheduledTask(() -> onPicked.accept(result));
@@ -60,6 +62,41 @@ public final class FilePicker {
                 open = false;
             }
         }, "minEcraft twEEk file dialog");
+        thread.setDaemon(true);
+        thread.start();
+    }
+
+    /** 「フォルダを選ぶ」画面を出す。 */
+    public static void chooseFolder(String current, Consumer<String> onPicked) {
+        if (open) {
+            return;
+        }
+        open = true;
+        String title = I18n.format("minecrafttweak.config.browse.folder_title");
+        String start = current == null || current.trim().isEmpty() ? System.getProperty("user.home") : current.trim();
+        Thread thread = new Thread(() -> {
+            try {
+                try {
+                    UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+                } catch (Throwable ignored) {
+                }
+                JFileChooser chooser = new JFileChooser();
+                chooser.setDialogTitle(title);
+                chooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
+                File startFile = new File(start);
+                if (startFile.isDirectory()) {
+                    chooser.setCurrentDirectory(startFile);
+                }
+                if (chooser.showOpenDialog(null) == JFileChooser.APPROVE_OPTION && chooser.getSelectedFile() != null) {
+                    String result = chooser.getSelectedFile().getAbsolutePath();
+                    Minecraft.getMinecraft().addScheduledTask(() -> onPicked.accept(result));
+                }
+            } catch (Throwable t) {
+                MinecraftTweak.LOGGER.warn("minEcraft twEEk: could not open the folder dialog", t);
+            } finally {
+                open = false;
+            }
+        }, "minEcraft twEEk folder dialog");
         thread.setDaemon(true);
         thread.start();
     }

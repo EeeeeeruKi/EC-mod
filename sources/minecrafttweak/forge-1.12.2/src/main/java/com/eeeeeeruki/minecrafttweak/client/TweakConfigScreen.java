@@ -15,6 +15,7 @@ import org.lwjgl.input.Keyboard;
 import com.eeeeeeruki.minecrafttweak.core.Feature;
 import com.eeeeeeruki.minecrafttweak.core.FeatureCategory;
 import com.eeeeeeruki.minecrafttweak.core.Features;
+import com.eeeeeeruki.minecrafttweak.core.OtherSection;
 import com.eeeeeeruki.minecrafttweak.compat.Tooltip;
 
 import java.util.ArrayList;
@@ -49,9 +50,20 @@ public class TweakConfigScreen extends LScreen {
         };
     }
 
+    public static ItemStack icon(OtherSection section) {
+        return switch (section) {
+            case FIXES -> new ItemStack(Blocks.ANVIL);
+            case FEATURES -> new ItemStack(Items.REDSTONE);
+            case SERVER -> new ItemStack(Items.IRON_DOOR);
+        };
+    }
+
     @Override
     protected void init() {
-        int count = 1 + FeatureCategory.values().length;
+        // 「ほかのmodの修正」は、右下の「その他の設定」の中に出す
+        FeatureCategory[] categories = java.util.Arrays.stream(FeatureCategory.values())
+                .filter(c -> c != FeatureCategory.FIXES).toArray(FeatureCategory[]::new);
+        int count = 1 + categories.length;
         List<Integer> xs = new ArrayList<>();
         for (int i = 0; i < count; i += 3) {
             xs.addAll(centeredRow(width / 2, Math.min(3, count - i)));
@@ -65,7 +77,6 @@ public class TweakConfigScreen extends LScreen {
         com.eeeeeeruki.minecrafttweak.compat.Buttons.setTooltip(codeButton, Tooltip.create(Component.translatable("minecrafttweak.config.code_screen.tooltip")));
 
         // 分類
-        FeatureCategory[] categories = FeatureCategory.values();
         for (int i = 0; i < categories.length; i++) {
             FeatureCategory c = categories[i];
             int slot = i + 1;
@@ -88,6 +99,13 @@ public class TweakConfigScreen extends LScreen {
 
         addButton(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(Component.translatable("gui.done"), b -> onClose())
                 .bounds(width / 2 - 100, height - 30, 200, 20).build());
+
+        // 右下: その他の設定（画面が狭くて「完了」と重なるときは、1段上に置く）
+        addButton(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(Component.translatable("minecrafttweak.other"),
+                        b -> open(new OtherSettingsScreen(this)))
+                .bounds(width - 94, width / 2 - 104 >= 94 ? height - 30 : height - 54, 90, 20)
+                .tooltip(Tooltip.create(Component.translatable("minecrafttweak.other.tooltip")))
+                .build());
     }
 
     /** n 個のボタンを、中心 center のまわりに等しい間隔で並べたときの左端（Zeta と同じ計算）。 */

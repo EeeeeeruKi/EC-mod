@@ -3,6 +3,8 @@ package com.eeeeeeruki.minecrafttweak.client;
 import com.eeeeeeruki.minecrafttweak.core.Feature;
 import com.eeeeeeruki.minecrafttweak.core.FeatureSide;
 import com.eeeeeeruki.minecrafttweak.core.Features;
+import com.eeeeeeruki.minecrafttweak.core.HostSettings;
+import com.eeeeeeruki.minecrafttweak.core.OtherSection;
 import com.eeeeeeruki.minecrafttweak.core.TextSettings;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -23,7 +25,9 @@ public class CategoryScreen extends Screen {
     private static final int ROW_HEIGHT = 24, LIST_TOP = 40;
 
     private final Screen parent;
+    /** ふつうの一覧なら side、「その他の設定」の中の一覧なら section が入る。 */
     private final FeatureSide side;
+    private final OtherSection section;
     private final List<Row> rows = new ArrayList<>();
     private int page, pageCount = 1;
 
@@ -34,12 +38,21 @@ public class CategoryScreen extends Screen {
         super(Component.translatable(side.translationKey()));
         this.parent = parent;
         this.side = side;
+        this.section = null;
+    }
+
+    public CategoryScreen(Screen parent, OtherSection section) {
+        super(Component.translatable(section.translationKey()));
+        this.parent = parent;
+        this.side = null;
+        this.section = section;
     }
 
     @Override
     protected void init() {
         rows.clear();
-        List<Feature> all = Features.visibleOnSide(side);
+        boolean policy = section == OtherSection.SERVER; // 禁止するかと上限を決める一覧
+        List<Feature> all = section != null ? Features.visibleInOther(section) : Features.visibleOnSide(side);
         int rowWidth = Math.min(340, width - 40);
         int rowLeft = (width - rowWidth) / 2;
         int listBottom = height - 64;
@@ -51,6 +64,10 @@ public class CategoryScreen extends Screen {
             Feature feature = all.get(i);
             int y = LIST_TOP + (i - start) * ROW_HEIGHT;
             rows.add(new Row(feature, rowLeft, y, rowWidth));
+            if (policy) {
+                addPolicyRow(feature, rowLeft + rowWidth, y);
+                continue;
+            }
             // ほかの人のサーバーでホストの設定に合わせている機能は、ここでは変えられない（ホストのオン/オフを出す）
             boolean host = feature.followingHost();
             // OP（レベル3以上）なら、ここでサーバーの設定として変えられる
@@ -64,9 +81,9 @@ public class CategoryScreen extends Screen {
                         rebuildWidgets();
                     }).bounds(rowLeft + rowWidth - 60, y, 60, 20)
                     .tooltip(Tooltip.create(Component.translatable(hostEdit ? "minecrafttweak.config.host_editable"
-                            : host ? feature.hostLockKey() : feature.descriptionKey())))
+                            : host ? feature.hostLockKey() : feature.blockedByServer() ? "minecrafttweak.other.blocked" : feature.descriptionKey())))
                     .build());
-            toggle.active = !host || hostEdit;
+            toggle.active = (!host || hostEdit) && !feature.blockedByServer();
             if (!feature.options().isEmpty()) {
                 addRenderableWidget(Button.builder(Component.translatable("minecrafttweak.config.details"), b -> {
                             if (minecraft != null) {
@@ -91,23 +108,64 @@ public class CategoryScreen extends Screen {
         }
         addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> onClose())
                 .bounds(width / 2 - 100, height - 30, 200, 20).build());
+        if (side == FeatureSide.SERVER) {
+            // 右下: その他の設定（画面が狭くて「完了」と重なるときは、1段上に置く）
+            int y = width / 2 - 104 >= 94 ? height - 30 : height - 54;
+            addRenderableWidget(Button.builder(Component.translatable("minecrafttweak.other"), b -> {
+                        if (minecraft != null) {
+                            minecraft.gui.setScreen(new OtherSettingsScreen(this));
+                        }
+                    }).bounds(width - 94, y, 90, 20)
+                    .tooltip(Tooltip.create(Component.translatable("minecrafttweak.other.tooltip")))
+                    .build());
+        }
+    }
+
+    /** サーバー設定の1行: 「禁止する」のオン/オフと「上限」。ほかの人のサーバーでは、そのサーバーの値を出す。 */
+    private void addPolicyRow(Feature feature, int right, int y) {
+        boolean remote = HostSettings.onRemoteServer();
+        boolean edit = remote && HostEditClient.limitEditable(feature);
+        boolean ban = remote ? feature.bannedByServer() : feature.serverBanLocally();
+        Button toggle = addRenderableWidget(Button.builder(TextSettings.onOff(ban), b -> {
+                    if (edit) {
+                        HostEditClient.toggleLimit(feature);
+                    } else {
+                        feature.setServerBan(!ban);
+                    }
+                    rebuildWidgets();
+                }).bounds(right - 60, y, 60, 20)
+                .tooltip(Tooltip.create(Component.translatable(edit ? "minecrafttweak.config.host_editable"
+                        : remote ? "minecrafttweak.other.server.locked"
+                        : feature.partialBan() ? feature.banNameKey() + ".desc" : "minecrafttweak.other.server.row")))
+                .build());
+        toggle.active = !remote || edit;
+        if (!feature.limits().isEmpty()) {
+            addRenderableWidget(Button.builder(Component.translatable("minecrafttweak.other.limits"), b -> {
+                        if (minecraft != null) {
+                            minecraft.gui.setScreen(new FeatureDetailScreen(this, feature, true));
+                        }
+                    }).bounds(right - 124, y, 62, 20)
+                    .tooltip(Tooltip.create(Component.translatable("minecrafttweak.other.limits.tooltip")))
+                    .build());
+        }
     }
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
-        graphics.item(TweakConfigScreen.icon(side), width / 2 - font.width(title) / 2 - 20, 10);
+        graphics.item(section != null ? TweakConfigScreen.icon(section) : TweakConfigScreen.icon(side), width / 2 - font.width(title) / 2 - 20, 10);
         com.eeeeeeruki.minecrafttweak.compat.Draw.drawCenteredString(graphics, font, title, width / 2, 15, 0xFFFFFF);
         for (Row row : rows) {
             Component label = Component.literal(row.feature().number() + ". ").withStyle(ChatFormatting.YELLOW)
-                    .append(Component.translatable(row.feature().nameKey()).withStyle(ChatFormatting.WHITE));
+                    .append((section == OtherSection.SERVER ? Component.translatable("minecrafttweak.other.server.ban_row", Component.translatable(row.feature().banNameKey()))
+                            : Component.translatable(row.feature().nameKey())).withStyle(ChatFormatting.WHITE));
             if (!row.feature().available()) {
                 label = label.copy().append(Component.translatable("minecrafttweak.feature.unavailable").withStyle(ChatFormatting.DARK_GRAY));
             }
             com.eeeeeeruki.minecrafttweak.compat.Draw.drawString(graphics, font, label, row.x(), row.y() + 6, 0xFFFFFF);
         }
         if (rows.isEmpty()) {
-            com.eeeeeeruki.minecrafttweak.compat.Draw.drawCenteredString(graphics, font, Component.translatable("minecrafttweak.config.empty"), width / 2, LIST_TOP + 10, 0xAAAAAA);
+            com.eeeeeeruki.minecrafttweak.compat.Draw.drawCenteredString(graphics, font, Component.translatable(section != null ? section.translationKey() + ".empty" : "minecrafttweak.config.empty"), width / 2, LIST_TOP + 10, 0xAAAAAA);
         }
         if (pageCount > 1) {
             com.eeeeeeruki.minecrafttweak.compat.Draw.drawCenteredString(graphics, font, (page + 1) + " / " + pageCount, width / 2, height - 50, 0xFFFFFF);

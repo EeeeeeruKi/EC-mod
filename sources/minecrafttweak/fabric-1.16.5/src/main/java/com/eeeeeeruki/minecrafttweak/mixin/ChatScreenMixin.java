@@ -14,6 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /**
  * チャット画面。
  * - チャットの画像: 画像を添付しているときは、送信で画像を送る。
+ * - セクションの有効化: 「§」の入った文も、このmodの送り方で送る。
  * - チャットの文字数を増やす: 入力欄の上限を変え、256文字を超えた文はこのmodの送り方で送る。
  */
 @Mixin(ChatScreen.class)
@@ -28,7 +29,7 @@ public abstract class ChatScreenMixin {
         if (LongChat.onSend(StringUtils.normalizeSpace(message.trim()), true)) {
             return;
         }
-        screen.sendMessage(message);
+        screen.sendMessage(LongChat.outgoing(message));
     }
 
     @ModifyConstant(method = "init", constant = @Constant(intValue = 256))

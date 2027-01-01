@@ -57,6 +57,12 @@ public class StreamerModeFeature extends Feature {
         hideIp = boolOption(builder, "hide_ip", "Hide server addresses on the screen and in the server address boxes.", true);
     }
 
+    /** サーバーは、これを禁止できる（その他の設定 → サーバー設定）。 */
+    @Override
+    public boolean bannable() {
+        return true;
+    }
+
     /** この機能がいま動くか。 */
     public static boolean on() {
         return INSTANCE != null && INSTANCE.available() && INSTANCE.isEnabled();

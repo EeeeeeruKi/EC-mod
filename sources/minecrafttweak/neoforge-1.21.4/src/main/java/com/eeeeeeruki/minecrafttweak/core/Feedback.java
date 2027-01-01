@@ -140,12 +140,12 @@ public final class Feedback {
     /** ほかの自作MODの報告のときは、そのMODの名前と版を先頭に付ける */
     public static String environment(AuthorMods.Mod mod) {
         return mod == null || mod.id.equals("minecrafttweak") ? environment()
-                : mod.name + " " + mod.version + " / " + loader() + " 1.21.4 / minEcraft twEEk 26.12.29";
+                : mod.name + " " + mod.version + " / " + loader() + " 1.21.4 / minEcraft twEEk 27.1.1";
     }
 
     /** 送るときに一緒に付ける版の情報 */
     public static String environment() {
-        return "minEcraft twEEk 26.12.29 / " + loader() + " 1.21.4";
+        return "minEcraft twEEk 27.1.1 / " + loader() + " 1.21.4";
     }
 
     private static String loader() {
@@ -158,7 +158,7 @@ public final class Feedback {
         return configDir().resolve("minecrafttweak").resolve("feedback");
     }
 
-    static Path configDir() {
+    public static Path configDir() {
         Path config = net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get();
         return config;
     }

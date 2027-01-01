@@ -62,6 +62,11 @@ public final class ChatImageServer {
     }
 
     public static void onUpload(EntityPlayerMP player, int index, int total, String caption, byte[] data) {
+        if (caption.startsWith(ChatFileFormat.CAPTION)) {
+            // 画像ではなく、添付ファイル
+            ChatFileServer.onUpload(player, index, total, caption, data);
+            return;
+        }
         UUID uuid = player.getUniqueID();
         if (!enabled()) {
             if (index == 0) {
@@ -181,6 +186,10 @@ public final class ChatImageServer {
             ChatImageNetwork.sendData(player, id, 0, 1, com.eeeeeeruki.minecrafttweak.core.HostSettings.build());
             return;
         }
+        if (id.startsWith(ChatFileFormat.REQUEST_PREFIX)) {
+            ChatFileServer.onRequest(player, id);
+            return;
+        }
         if (!ChatImageFormat.validId(id)) {
             return;
         }
@@ -199,6 +208,7 @@ public final class ChatImageServer {
     }
 
     public static void onLogout(UUID uuid) {
+        ChatFileServer.onLogout(uuid);
         PENDING.remove(uuid);
     }
 }

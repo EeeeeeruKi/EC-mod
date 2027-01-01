@@ -9,7 +9,10 @@ import java.nio.charset.StandardCharsets;
 /** config.yml の読み書きと、twEEk（mod 版）へ送る「ホストの設定」。 */
 final class Settings {
     /** twEEk で「サーバーの設定に合わせる」機能（mod 版の hostControlled と同じ） */
-    private static final String[] HOST_CONTROLLED = {"xp_pickup", "custom_cooldown", "custom_spawn", "longer_chat", "chat_images", "dice_bot", "chat_extras"};
+    private static final String[] HOST_CONTROLLED = {"xp_pickup", "custom_cooldown", "custom_spawn", "longer_chat", "chat_images", "dice_bot", "chat_extras",
+            "dying_mob_no_hitbox", "skeleton_arrow_pickup", "section_codes", "command_level", "chat_files"};
+    /** サーバーが禁止できる機能（mod 版の bannable と同じ）と、上限を決められる設定・その最大。 */
+    private static final String[][] LIMITS = {{"streamer_mode"}, {"compact_toasts"}, {"inventory_peek"}, {"bright_gamma", "gamma", "1500"}, {"freecam", "distance", "256", "speed", "60"}};
 
     private final FileConfiguration config;
 
@@ -74,6 +77,22 @@ final class Settings {
             o.add("o", opts);
             root.add(id, o);
         }
+        for (String[] limit : LIMITS) {
+            JsonObject o = new JsonObject();
+            o.addProperty("on", !bool(limit[0], "server_ban", false));
+            JsonObject caps = new JsonObject();
+            for (int i = 1; i < limit.length; i += 2) {
+                String key = "server_max_" + limit[i];
+                int max = Integer.parseInt(limit[i + 1]);
+                caps.addProperty(key, String.valueOf(integer(limit[0], key, max, 1, max)));
+            }
+            o.add("o", caps);
+            root.add(limit[0] + "@limit", o);
+        }
+        // 効能付き矢の回収の禁止（mod 版の ArrowPickupFeature の partialBan と同じ）
+        JsonObject arrows = new JsonObject();
+        arrows.addProperty("on", !bool("skeleton_arrow_pickup", "ban_effect_arrows", false));
+        root.add("skeleton_arrow_pickup@limit", arrows);
         return root.toString().getBytes(StandardCharsets.UTF_8);
     }
 }

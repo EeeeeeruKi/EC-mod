@@ -4,6 +4,7 @@ import com.eeeeeeruki.minecrafttweak.core.Feature;
 import com.eeeeeeruki.minecrafttweak.core.FeatureCategory;
 import com.eeeeeeruki.minecrafttweak.core.FeatureSide;
 import com.eeeeeeruki.minecrafttweak.core.Features;
+import com.eeeeeeruki.minecrafttweak.core.OtherSection;
 import net.minecraft.ChatFormatting;
 import com.eeeeeeruki.minecrafttweak.compat.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -35,6 +36,14 @@ public class TweakConfigScreen extends Screen {
 
     public static ItemStack icon(FeatureSide side) {
         return IconButton.stack(side == FeatureSide.SERVER ? Items.COMMAND_BLOCK : Items.ENDER_EYE);
+    }
+
+    public static ItemStack icon(OtherSection section) {
+        return IconButton.stack(switch (section) {
+            case FIXES -> Items.ANVIL;
+            case FEATURES -> Items.CHEST;
+            case SERVER -> Items.IRON_DOOR;
+        });
     }
 
     public static ItemStack icon(FeatureCategory category) {

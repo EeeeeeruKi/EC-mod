@@ -1,0 +1,33 @@
+package com.eeeeeeruki.minecrafttweak.client.feature;
+
+import com.eeeeeeruki.minecrafttweak.client.QuickChatScreen;
+import com.eeeeeeruki.minecrafttweak.feature.client.QuickChatFeature;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraftforge.common.MinecraftForge;
+
+/** クイックチャットを開くキー（登録は InventoryPeek と一緒にする）。 */
+public final class QuickChat {
+    public static final KeyMapping KEY = new KeyMapping("key.minecrafttweak.quick_chat",
+            InputConstants.Type.KEYSYM, 89, "key.categories.minecrafttweak");
+
+    private static boolean wasHeld;
+
+    private QuickChat() {
+    }
+
+    public static void register() {
+        net.minecraftforge.event.TickEvent.ClientTickEvent.Post.BUS.addListener(e -> onTick());
+    }
+
+    private static void onTick() {
+        Minecraft mc = Minecraft.getInstance();
+        boolean held = mc.player != null && HeldKeys.held(KEY);
+        boolean pressed = held && !wasHeld;
+        wasHeld = held;
+        if (pressed && mc.screen == null && mc.isWindowActive() && QuickChatFeature.on()) {
+            mc.setScreen(new QuickChatScreen());
+        }
+    }
+}

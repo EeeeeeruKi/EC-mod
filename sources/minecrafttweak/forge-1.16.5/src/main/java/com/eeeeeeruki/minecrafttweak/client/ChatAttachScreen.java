@@ -1,5 +1,6 @@
 package com.eeeeeeruki.minecrafttweak.client;
 
+import com.eeeeeeruki.minecrafttweak.client.feature.ChatFiles;
 import com.eeeeeeruki.minecrafttweak.client.feature.ChatImages;
 import net.minecraft.ChatFormatting;
 import com.eeeeeeruki.minecrafttweak.compat.GuiGraphics;
@@ -31,25 +32,37 @@ public class ChatAttachScreen extends Screen {
         int y = height / 2 - 62;
 
         Button file = com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.chat_images.attach.file"), b -> pickFile())
-                .bounds(x, y, 200, 20).build();
+                .bounds(x, y, ChatFiles.enabled() ? 98 : 200, 20).build();
         if (!ChatImages.serverSupportsFiles()) {
             file.active = false;
             com.eeeeeeruki.minecrafttweak.compat.Buttons.setTooltip(file, Tooltip.create(new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.chat_images.attach.file_unavailable")));
         }
+        file.active &= ChatImages.enabled();
         addButton(file);
+        if (ChatFiles.enabled()) {
+            // ファイルの添付（zip など）
+            Button any = com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.chat_files.attach"), b -> pickAny())
+                    .bounds(x + 102, y, 98, 20).build();
+            if (!ChatImages.serverSupportsFiles()) {
+                any.active = false;
+                com.eeeeeeruki.minecrafttweak.compat.Buttons.setTooltip(any, Tooltip.create(new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.chat_files.error.unavailable")));
+            }
+            addButton(any);
+        }
 
         link = new EditBox(font, x, y + 34, 200, 20, new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.chat_images.attach.link_hint"));
         link.setMaxLength(256);
         
         addButton(link);
-        addButton(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.chat_images.attach.link"), b -> addLink())
+        Button attachLink = addButton(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.chat_images.attach.link"), b -> addLink())
                 .bounds(x, y + 56, 200, 20).build());
+        attachLink.active = ChatImages.enabled();
 
         Button remove = com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.chat_images.attach.remove"), b -> {
             ChatImages.clearPending();
             back(chatText);
         }).bounds(x, y + 88, 98, 20).build();
-        remove.active = ChatImages.hasPending();
+        remove.active = ChatImages.hasPending() || ChatFiles.pending() != null;
         addButton(remove);
         addButton(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.chat_images.attach.back"), b -> back(chatText))
                 .bounds(x + 102, y + 88, 98, 20).build());
@@ -67,6 +80,23 @@ public class ChatAttachScreen extends Screen {
                 return;
             }
             ChatImages.setPendingFile(path);
+            if (minecraft != null && minecraft.screen == this) {
+                back(chatText);
+            }
+        });
+    }
+
+    private void pickAny() {
+        String home = System.getProperty("user.home") + File.separator;
+        FilePicker.openIn(new String[0], home, picked -> {
+            Path path = Path.of(picked);
+            String error = ChatFiles.checkFile(path);
+            if (error != null) {
+                message = new net.minecraft.network.chat.TranslatableComponent(error, com.eeeeeeruki.minecrafttweak.server.ChatFileFormat.size(ChatFiles.maxBytes()));
+                messageColor = 0xFF7070;
+                return;
+            }
+            ChatFiles.setPending(path);
             if (minecraft != null && minecraft.screen == this) {
                 back(chatText);
             }

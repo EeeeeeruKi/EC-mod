@@ -46,6 +46,13 @@ public final class TextSettings {
                 : new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.config.off").withStyle(ChatFormatting.RED);
     }
 
+    /** 「サーバー設定」の、許可する / 許可しない。 */
+    public static Component allowed(boolean value) {
+        return value
+                ? new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.other.allow").withStyle(ChatFormatting.GREEN)
+                : new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.other.deny").withStyle(ChatFormatting.RED);
+    }
+
     public static Boolean parseBool(String raw) {
         return switch (raw.toLowerCase(Locale.ROOT)) {
             case "t", "true", "on", "y", "yes", "1", "o" -> Boolean.TRUE;
@@ -69,8 +76,8 @@ public final class TextSettings {
         StringBuilder sb = new StringBuilder();
         if (group == Group.MOD) {
             for (Feature feature : Features.all()) {
-                if (feature.hiddenFeature()) {
-                    continue; // 表示しない機能は設定コードに出さない
+                if (feature.hiddenFeature() || !feature.inTextSettings()) {
+                    continue; // 表示しない機能などは設定コードに出さない
                 }
                 if (!diffOnly || feature.isEnabledLocally()) {
                     append(sb, String.valueOf(feature.number()), feature.isEnabledLocally() ? "t" : "f");
@@ -236,8 +243,8 @@ public final class TextSettings {
         }
         if (mod && TweakConfig.SPEC.isLoaded()) {
             for (Feature feature : Features.all()) {
-                if (feature.hiddenFeature()) {
-                    continue; // 表示しない機能は、コードを入れても変えない
+                if (feature.hiddenFeature() || !feature.inTextSettings()) {
+                    continue; // 表示しない機能などは、コードを入れても変えない
                 }
                 feature.setEnabled(false);
                 for (FeatureOption option : feature.options()) {
@@ -308,6 +315,10 @@ public final class TextSettings {
         }
         Feature feature = all.get(featureNo - 1);
         Component name = new net.minecraft.network.chat.TranslatableComponent(feature.nameKey());
+
+        if (!feature.inTextSettings()) {
+            return new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.text.error.not_by_code", key);
+        }
 
         if (optionNo == 0) {
             Boolean b = parseBool(raw);

@@ -2,6 +2,7 @@ package com.eeeeeeruki.minecrafttweak.server;
 
 import com.eeeeeeruki.minecrafttweak.MinecraftTweak;
 import com.eeeeeeruki.minecrafttweak.feature.client.LongChatFeature;
+import com.eeeeeeruki.minecrafttweak.feature.client.SectionCodesFeature;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -34,12 +35,16 @@ public final class LongChatServer {
         if (server == null) {
             return;
         }
-        if (LongChatFeature.INSTANCE == null || !LongChatFeature.INSTANCE.isEnabled()) {
+        // 「§」の入った文は、長いチャットがオフでも256文字までなら受け取る（セクションの有効化）
+        boolean longChat = LongChatFeature.INSTANCE != null && LongChatFeature.INSTANCE.isEnabled();
+        boolean section = SectionCodesFeature.on() && SectionCodesFeature.has(text);
+        int max = longChat ? maxLength() : 256;
+        if (!longChat && !section) {
             player.sendSystemMessage(Component.translatable("minecrafttweak.longer_chat.server_off").withStyle(ChatFormatting.RED));
             return;
         }
-        if (text.length() > maxLength()) {
-            player.sendSystemMessage(Component.translatable("minecrafttweak.longer_chat.too_long", maxLength()).withStyle(ChatFormatting.RED));
+        if (text.length() > max) {
+            player.sendSystemMessage(Component.translatable("minecrafttweak.longer_chat.too_long", max).withStyle(ChatFormatting.RED));
             return;
         }
         long now = System.currentTimeMillis();
@@ -51,6 +56,9 @@ public final class LongChatServer {
         LAST.put(player.getUUID(), now);
         if (command) {
             String cmd = text.startsWith("/") ? text.substring(1) : text;
+            if (!SectionCodesFeature.on()) {
+                cmd = SectionCodesFeature.strip(cmd);
+            }
             MinecraftTweak.LOGGER.info("minEcraft twEEk: {} issued a long command ({} characters)", player.getName().getString(), cmd.length());
             server.getCommands().performPrefixedCommand(player.createCommandSourceStack(), cmd);
             return;
@@ -66,12 +74,13 @@ public final class LongChatServer {
         server.getPlayerList().broadcastSystemMessage(message, false);
     }
 
-    /** バニラのチャットで使えない文字（制御文字と「§」）を取る。 */
+    /** バニラのチャットで使えない文字（制御文字と、セクションの有効化がオフなら「§」）を取る。 */
     private static String clean(String text) {
+        boolean section = SectionCodesFeature.on();
         StringBuilder sb = new StringBuilder(text.length());
         for (int i = 0; i < text.length(); i++) {
             char c = text.charAt(i);
-            if (c >= ' ' && c != 127 && c != '§') {
+            if (c >= ' ' && c != 127 && (c != '§' || section)) {
                 sb.append(c);
             }
         }

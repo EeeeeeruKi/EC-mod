@@ -33,6 +33,10 @@ public abstract class Feature {
     private final boolean enabledByDefault;
     private final List<FeatureOption> options = new ArrayList<>();
     private ModConfigSpec.BooleanValue enabled;
+    /** {@link #bannable()} の機能を、サーバーが禁止するか。 */
+    private ModConfigSpec.BooleanValue serverBan;
+    /** {@link #advantage()} の機能の、数字の設定の上限（サーバーが決める）。 */
+    private final List<FeatureOption> limits = new ArrayList<>();
 
     protected Feature(String id, FeatureCategory category, String comment) {
         this(id, category, false, comment);
@@ -60,6 +64,76 @@ public abstract class Feature {
      */
     public FeatureSide side() {
         return category == FeatureCategory.CLIENT ? FeatureSide.CLIENT : FeatureSide.SERVER;
+    }
+
+    /**
+     * 「その他の設定」（サーバーの画面の右下）に出すなら、その場所。null ならふつうの一覧に出す。
+     * ほかのmodの修正は「修正」に入る。「機能」に入れたい機能は、上書きして OtherSection.FEATURES を返す。
+     */
+    public OtherSection otherSection() {
+        return category == FeatureCategory.FIXES ? OtherSection.FIXES : null;
+    }
+
+    /**
+     * 自分の画面だけで動くけれど、ほかの人より有利になるかもしれない機能か。
+     * true にすると、「その他の設定」の「サーバー設定」に、「禁止する」と、数字の設定の上限が自動で並ぶ
+     * （数字が大きいほど有利、という決まりにする）。オン/オフと値は、その範囲でプレイヤーが自分で決める。
+     * 数字は値を直接読まず、{@link #limited} で読むこと。hostControlled（サーバーが全部決める機能）とは一緒に使わない。
+     */
+    public boolean advantage() {
+        return false;
+    }
+
+    /**
+     * サーバーが禁止できる機能か。true にすると、「その他の設定」の「サーバー設定」に「禁止する」（最初はオフ）が並ぶ。
+     * 上限も決められるようにするなら、代わりに {@link #advantage()} を true にする。
+     */
+    public boolean bannable() {
+        return advantage();
+    }
+
+    /**
+     * 機能の全部ではなく一部だけを、サーバーが禁止できるか。true にすると「サーバー設定」に「禁止する」が並ぶけれど、
+     * 機能は止まらない（禁止した分は、サーバー側で {@link #serverBanLocally()} を見て止める）。bannable とは違って hostControlled でも使える。
+     */
+    public boolean partialBan() {
+        return false;
+    }
+
+    /** 「サーバー設定」に行が並ぶか。 */
+    public final boolean hasServerRule() {
+        return bannable() || partialBan();
+    }
+
+    /** 「サーバー設定」の行の「〜を禁止する」に入れる名前と、{@link #partialBan()} の行の説明の lang キー。 */
+    public final String banNameKey() {
+        return partialBan() ? nameKey() + ".ban" : nameKey();
+    }
+
+    /** 禁止するかを保存する、コンフィグの中の名前と説明。 */
+    protected String serverBanKey() {
+        return "server_ban";
+    }
+
+    protected String serverBanComment() {
+        return "Server: do not let players use this feature on this server.\n"
+                + "サーバー用: このサーバーで、プレイヤーがこの機能を使うことを禁止します。";
+    }
+
+    /** ほかの人のサーバーに入っていて、そのサーバーの「サーバー設定」で禁止になっている。 */
+    public final boolean bannedByServer() {
+        return hasServerRule() && HostSettings.onRemoteServer()
+                && Boolean.FALSE.equals(HostSettings.enabled(id + HostSettings.LIMIT));
+    }
+
+    /** 設定画面からサーバーの値を変えるのに要る OP レベル。 */
+    public int editLevel() {
+        return 3;
+    }
+
+    /** 設定コード（/minecrafttweak import など）で読み書きするか。レベル3の人に変えさせない機能は false。 */
+    public boolean inTextSettings() {
+        return true;
     }
 
     public final String nameKey() {
@@ -101,6 +175,62 @@ public abstract class Feature {
     final void buildConfig(ModConfigSpec.Builder builder) {
         enabled = builder.comment(comment).define(enabledKey(), enabledByDefault);
         addOptions(builder);
+        if (bannable()) {
+            if (hostControlled()) {
+                throw new IllegalStateException("bannable() and hostControlled() cannot be used together: " + id);
+            }
+        }
+        if (hasServerRule()) {
+            serverBan = builder.comment(serverBanComment()).define(serverBanKey(), false);
+        }
+        if (advantage()) {
+            for (FeatureOption o : new ArrayList<>(options)) {
+                if (o.canLimit()) {
+                    limits.add(o.createLimit(builder));
+                }
+            }
+        }
+    }
+
+    /** サーバーが決める上限の一覧（{@link #advantage()} の機能だけ）。 */
+    public final List<FeatureOption> limits() {
+        return Collections.unmodifiableList(limits);
+    }
+
+    /** 自分の設定ファイルで、サーバーとして禁止しているか。 */
+    public final boolean serverBanLocally() {
+        return serverBan != null && TweakConfig.SPEC.isLoaded() && serverBan.get();
+    }
+
+    public final void setServerBan(boolean value) {
+        if (serverBan != null && TweakConfig.SPEC.isLoaded()) {
+            serverBan.set(value);
+            serverBan.save();
+        }
+    }
+
+    /** ほかの人のサーバーに入っていて、そのサーバーが禁止している（このMODがないサーバーは、禁止していないものとする）。 */
+    public final boolean blockedByServer() {
+        return bannable() && bannedByServer();
+    }
+
+    /** 数字の設定の、いま使う値（設定の id で探す）。 */
+    public final double limited(String optionId) {
+        for (FeatureOption o : options) {
+            if (o.id().equals(optionId)) {
+                return limited(o);
+            }
+        }
+        throw new IllegalArgumentException(id + "." + optionId);
+    }
+
+    /** 数字の設定の、いま使う値。ほかの人のサーバーでは、サーバーの上限までにする。 */
+    public final double limited(FeatureOption option) {
+        double own = option.numberValue();
+        if (!advantage() || !HostSettings.onRemoteServer()) {
+            return own;
+        }
+        return Math.min(own, HostSettings.number(id + HostSettings.LIMIT, option.limitId(), own));
     }
 
     /** 機能ごとの追加設定を作る（必要なときだけ上書き）。 */
@@ -177,6 +307,19 @@ public abstract class Feature {
         return value;
     }
 
+    /** 文字の設定で、詳細設定の画面に「参照」ボタン（フォルダを選ぶ）を付けるもの。空欄はいつもの場所。 */
+    protected final ModConfigSpec.ConfigValue<String> folderOption(ModConfigSpec.Builder builder, String optionId,
+                                                                   String comment) {
+        ModConfigSpec.ConfigValue<String> value = stringOption(builder, optionId, comment, "");
+        options.get(options.size() - 1).setFolder();
+        return value;
+    }
+
+    /** 直前に作った大きさ（KB）の設定を、詳細設定の画面ではボタンで順に選べるようにする。 */
+    protected final void presetOption(int... values) {
+        options.get(options.size() - 1).setPresets(values);
+    }
+
     /** イベントの登録など（必要なときだけ上書き）。 */
     public void register(IEventBus modBus) {
     }
@@ -198,6 +341,9 @@ public abstract class Feature {
      * いまこの機能が動くか。ほかの人のサーバーに入っている間は、{@link #hostControlled()} の機能はホストの設定に合わせる。
      */
     public final boolean isEnabled() {
+        if (blockedByServer()) {
+            return false;
+        }
         if (serverDecides() && HostSettings.onRemoteServer()) {
             if (!HostSettings.active()) {
                 return false; // サーバーにこのMODがないので、サーバーが決められない → 動かさない

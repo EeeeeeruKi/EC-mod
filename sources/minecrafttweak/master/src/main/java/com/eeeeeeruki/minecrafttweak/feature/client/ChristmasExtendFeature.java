@@ -13,8 +13,10 @@ public final class ChristmasExtendFeature extends Feature {
     public ChristmasExtendFeature() {
         super(ID, FeatureCategory.CLIENT, true,
                 "[#1] Christmas easter eggs last from 12/24 to 12/31 (vanilla chests and splash, Mekanism, Forestry Merry Bee).\n"
+                        + "Mekanism's New Year greeting and Christmas machine sounds last until 1/3.\n"
                         + "NeoForge 1.21.1 only.\n"
                         + "クリスマスのイースターエッグを 12/24〜12/31 までのばします（バニラのチェストとタイトルの文字、Mekanism、Forestry の Merry Bee）。\n"
+                        + "Mekanism のお正月のあいさつと、クリスマスの機械の音は 1/3 までです。\n"
                         + "NeoForge 1.21.1 だけで動きます。");
     }
 

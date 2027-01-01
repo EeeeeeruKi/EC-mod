@@ -95,6 +95,24 @@ public final class Features {
         add(new com.eeeeeeruki.minecrafttweak.feature.world.EasySettingsFeature());
         // 31
         add(new com.eeeeeeruki.minecrafttweak.feature.client.TextraTranslateFeature());
+        // 32
+        add(new com.eeeeeeruki.minecrafttweak.feature.world.DyingHitboxFeature());
+        // 33
+        add(new com.eeeeeeruki.minecrafttweak.feature.client.InventoryPeekFeature());
+        // 34
+        add(new com.eeeeeeruki.minecrafttweak.feature.world.ArrowPickupFeature());
+        // 35
+        add(new com.eeeeeeruki.minecrafttweak.feature.client.BrightGammaFeature());
+        // 36
+        add(new com.eeeeeeruki.minecrafttweak.feature.client.FreecamFeature());
+        // 37
+        add(new com.eeeeeeruki.minecrafttweak.feature.client.SectionCodesFeature());
+        // 38
+        add(new com.eeeeeeruki.minecrafttweak.feature.client.QuickChatFeature());
+        // 39
+        add(new com.eeeeeeruki.minecrafttweak.feature.world.CommandLevelFeature());
+        // 40
+        add(new com.eeeeeeruki.minecrafttweak.feature.client.ChatFileFeature());
 
         // ここから下は表示しない機能（コンフィグだけ）。番号は #1 から別に数える。
         // #1
@@ -165,7 +183,7 @@ public final class Features {
     public static List<Feature> visibleInCategory(FeatureCategory category) {
         List<Feature> list = new ArrayList<>();
         for (Feature f : inCategory(category)) {
-            if (f.available() && !f.hiddenFeature()) {
+            if (f.otherSection() == null && f.available() && !f.hiddenFeature()) {
                 list.add(f);
             }
         }
@@ -176,7 +194,19 @@ public final class Features {
     public static List<Feature> visibleOnSide(FeatureSide side) {
         List<Feature> list = new ArrayList<>();
         for (Feature f : all()) {
-            if (f.side() == side && f.available() && !f.hiddenFeature()) {
+            if (f.side() == side && f.otherSection() == null && f.available() && !f.hiddenFeature()) {
+                list.add(f);
+            }
+        }
+        return list;
+    }
+
+    /** 「その他の設定」の、それぞれの場所に出す機能（表示しない機能は、ここにも出さない） */
+    public static List<Feature> visibleInOther(OtherSection section) {
+        List<Feature> list = new ArrayList<>();
+        for (Feature f : all()) {
+            boolean here = section == OtherSection.SERVER ? f.hasServerRule() : f.otherSection() == section;
+            if (here && f.available() && !f.hiddenFeature()) {
                 list.add(f);
             }
         }

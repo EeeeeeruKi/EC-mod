@@ -24,6 +24,8 @@ public final class HostSettings {
     public static final String REQUEST_ID = "@host";
     /** OP（レベル3以上）がクライアントからサーバーの設定を変えるときの印（チャットの画像の送り道を借りる）。 */
     public static final String EDIT_CAPTION = "@hostset";
+    /** 機能の id の後ろに付けると、「サーバーが許可するか・上限」の側になる（{@link Feature#bannable()}。on が false なら禁止）。 */
+    public static final String LIMIT = "@limit";
     /** たずねる間（tick）。 */
     private static final int INTERVAL = 20 * 60;
 
@@ -86,6 +88,16 @@ public final class HostSettings {
     public static byte[] build() {
         JsonObject root = new JsonObject();
         for (Feature f : Features.all()) {
+            if (f.hasServerRule() && f.available()) {
+                JsonObject limit = new JsonObject();
+                limit.addProperty("on", !f.serverBanLocally());
+                JsonObject caps = new JsonObject();
+                for (FeatureOption opt : f.limits()) {
+                    caps.addProperty(opt.id(), opt.textValue());
+                }
+                limit.add("o", caps);
+                root.add(f.id() + LIMIT, limit);
+            }
             if (!f.hostControlled() || !f.available()) {
                 continue;
             }

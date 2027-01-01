@@ -12,6 +12,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.util.text.TextFormatting;
 import org.lwjgl.input.Keyboard;
 
+import com.eeeeeeruki.minecrafttweak.client.feature.ChatFiles;
 import com.eeeeeeruki.minecrafttweak.client.feature.ChatImages;
 import com.eeeeeeruki.minecrafttweak.compat.Tooltip;
 
@@ -36,25 +37,38 @@ public class ChatAttachScreen extends LScreen {
         int y = height / 2 - 62;
 
         LButton file = com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(Component.translatable("minecrafttweak.chat_images.attach.file"), b -> pickFile())
-                .bounds(x, y, 200, 20).build();
+                .bounds(x, y, ChatFiles.enabled() ? 98 : 200, 20).build();
         if (!ChatImages.serverSupportsFiles()) {
             file.enabled = false;
             com.eeeeeeruki.minecrafttweak.compat.Buttons.setTooltip(file, Tooltip.create(Component.translatable("minecrafttweak.chat_images.attach.file_unavailable")));
         }
+        file.enabled &= ChatImages.enabled();
         addButton(file);
+        if (ChatFiles.enabled()) {
+            // ファイルの添付（zip など）
+            LButton any = com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(Component.translatable("minecrafttweak.chat_files.attach"), b -> pickAny())
+                    .bounds(x + 102, y, 98, 20).build();
+            if (!ChatImages.serverSupportsFiles()) {
+                any.enabled = false;
+                com.eeeeeeruki.minecrafttweak.compat.Buttons.setTooltip(any, Tooltip.create(Component.translatable("minecrafttweak.chat_files.error.unavailable")));
+            }
+            addButton(any);
+        }
 
         link = new LTextBox(fontRenderer, x, y + 34, 200, 20);
         link.setMaxLength(256);
         
         addButton(link);
-        addButton(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(Component.translatable("minecrafttweak.chat_images.attach.link"), b -> addLink())
-                .bounds(x, y + 56, 200, 20).build());
+        LButton attachLink = com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(Component.translatable("minecrafttweak.chat_images.attach.link"), b -> addLink())
+                .bounds(x, y + 56, 200, 20).build();
+        attachLink.enabled = ChatImages.enabled();
+        addButton(attachLink);
 
         LButton remove = com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(Component.translatable("minecrafttweak.chat_images.attach.remove"), b -> {
             ChatImages.clearPending();
             back(chatText);
         }).bounds(x, y + 88, 98, 20).build();
-        remove.enabled = ChatImages.hasPending();
+        remove.enabled = ChatImages.hasPending() || ChatFiles.pending() != null;
         addButton(remove);
         addButton(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(Component.translatable("minecrafttweak.chat_images.attach.back"), b -> back(chatText))
                 .bounds(x + 102, y + 88, 98, 20).build());
@@ -72,6 +86,23 @@ public class ChatAttachScreen extends LScreen {
                 return;
             }
             ChatImages.setPendingFile(path);
+            if (mc != null && mc.currentScreen == this) {
+                back(chatText);
+            }
+        });
+    }
+
+    private void pickAny() {
+        String home = System.getProperty("user.home") + File.separator;
+        FilePicker.openIn(new String[0], home, picked -> {
+            Path path = java.nio.file.Paths.get(picked);
+            String error = ChatFiles.checkFile(path);
+            if (error != null) {
+                message = Component.translatable(error, com.eeeeeeruki.minecrafttweak.server.ChatFileFormat.size(ChatFiles.maxBytes()));
+                messageColor = 0xFF7070;
+                return;
+            }
+            ChatFiles.setPending(path);
             if (mc != null && mc.currentScreen == this) {
                 back(chatText);
             }

@@ -33,27 +33,40 @@ public final class HostEditClient {
 
     /** この詳細設定を、ここでサーバーの設定として変えられるか（文字の設定はサーバーから届かないので変えない）。 */
     public static boolean editable(FeatureOption option) {
-        return !option.local() && !option.secret() && editable(option.feature())
-                && HostSettings.text(option.feature().id(), option.id()) != null;
+        return !option.local() && !option.secret() && (option.isLimit() ? canEdit() : editable(option.feature()))
+                && HostSettings.text(option.hostId(), option.id()) != null;
+    }
+
+    /** サーバーが許可するかを、ここで変えられるか。 */
+    public static boolean limitEditable(Feature feature) {
+        return canEdit() && HostSettings.enabled(feature.id() + HostSettings.LIMIT) != null;
     }
 
     public static void toggle(Feature feature) {
-        Boolean now = HostSettings.enabled(feature.id());
+        toggle(feature.id());
+    }
+
+    public static void toggleLimit(Feature feature) {
+        toggle(feature.id() + HostSettings.LIMIT);
+    }
+
+    private static void toggle(String id) {
+        Boolean now = HostSettings.enabled(id);
         boolean next = now == null || !now;
         JsonObject o = new JsonObject();
-        o.addProperty("f", feature.id());
+        o.addProperty("f", id);
         o.addProperty("on", next);
         send(o);
-        HostSettings.localSet(feature.id(), next);
+        HostSettings.localSet(id, next);
     }
 
     public static void setOption(FeatureOption option, String value) {
         JsonObject o = new JsonObject();
-        o.addProperty("f", option.feature().id());
+        o.addProperty("f", option.hostId());
         o.addProperty("o", option.id());
         o.addProperty("v", value);
         send(o);
-        HostSettings.localSetOption(option.feature().id(), option.id(), value);
+        HostSettings.localSetOption(option.hostId(), option.id(), value);
     }
 
     private static void send(JsonObject o) {

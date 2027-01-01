@@ -4,6 +4,7 @@ import com.eeeeeeruki.minecrafttweak.MinecraftTweak;
 import com.eeeeeeruki.minecrafttweak.client.ChatAttachScreen;
 import com.eeeeeeruki.minecrafttweak.core.NetGuard;
 import com.eeeeeeruki.minecrafttweak.core.SafeImage;
+import com.eeeeeeruki.minecrafttweak.core.ImageShrink;
 import com.eeeeeeruki.minecrafttweak.feature.client.ChatImageFeature;
 import com.eeeeeeruki.minecrafttweak.network.ChatImageNetwork;
 import com.eeeeeeruki.minecrafttweak.server.ChatImageFormat;
@@ -229,7 +230,8 @@ public final class ChatImages {
         ClientPacketListener connection = Minecraft.getInstance().getConnection();
 //#endif
 //#if NEO21 and MC>=12005
-        return connection != null && connection.hasChannel(ChatImageNetwork.Upload.TYPE);
+        return connection != null
+                && ((net.neoforged.neoforge.common.extensions.ICommonPacketListener) connection).hasChannel(ChatImageNetwork.Upload.TYPE);
 //#elif NEOFORGE
         return connection != null && net.neoforged.neoforge.network.registration.NetworkRegistry.getInstance().isConnected(connection, ChatImageNetwork.UPLOAD);
 //#elif FORGELIKE
@@ -330,6 +332,9 @@ public final class ChatImages {
 
     /** クリックでコピーされる文字（ClipboardMixin から）。「画像を表示」なら読み込んで true（コピーはしない）。 */
     public static boolean onClipboard(String value) {
+        if (value != null && ChatFiles.onClipboard(value)) {
+            return true;
+        }
         if (value == null || !value.startsWith(LOAD_PREFIX)) {
             return false;
         }
@@ -670,6 +675,11 @@ public final class ChatImages {
             com.eeeeeeruki.minecrafttweak.core.HostSettings.apply(data);
             return;
         }
+        if (id.startsWith(com.eeeeeeruki.minecrafttweak.server.ChatFileFormat.REQUEST_PREFIX)) {
+            // 画像ではなく、添付ファイル
+            ChatFiles.onServerData(id, index, total, data);
+            return;
+        }
 //#if CHATX
         if (com.eeeeeeruki.minecrafttweak.chat.ChatExtras.DATA_ID.equals(id)) {
             com.eeeeeeruki.minecrafttweak.chat.ChatExtras.onServerData(data);
@@ -872,6 +882,7 @@ public final class ChatImages {
     }
 
     public static void setPendingFile(Path file) {
+        ChatFiles.clear(); // 添付は一度に1つ
         pendingFile = file;
         pendingUrl = null;
     }
@@ -881,6 +892,7 @@ public final class ChatImages {
     }
 
     public static void setPendingUrl(String url) {
+        ChatFiles.clear();
         pendingUrl = url;
         pendingFile = null;
     }
@@ -890,6 +902,7 @@ public final class ChatImages {
     }
 
     public static void clearPending() {
+        ChatFiles.clear();
         pendingFile = null;
         pendingUrl = null;
     }
@@ -898,7 +911,7 @@ public final class ChatImages {
     public static String checkFile(Path file) {
         try {
             long size = Files.size(file);
-            if (size > maxUploadBytes()) {
+            if (size > maxUploadBytes() && (compressTarget() <= 0 || size > ImageShrink.MAX_SOURCE)) {
                 return "minecrafttweak.chat_images.error.too_big";
             }
             byte[] head = new byte[12];
@@ -914,6 +927,30 @@ public final class ChatImages {
         }
     }
 
+    /** 送る前に圧縮する大きさ（バイト。サーバーの上限も超えない）。圧縮しない設定なら 0。 */
+    private static int compressTarget() {
+        try {
+            return ChatImageFeature.INSTANCE.compress.get()
+                    ? Math.min(ChatImageFeature.INSTANCE.compressKb.get() * 1024, maxUploadBytes()) : 0;
+        } catch (Exception e) {
+            return 0;
+        }
+    }
+
+    /** 圧縮する設定で大きすぎる画像なら、圧縮する（別のスレッドで呼ぶ）。 */
+    private static byte[] compressed(byte[] bytes, int target) {
+        if (target <= 0 || bytes.length <= target) {
+            return bytes;
+        }
+        byte[] small = ImageShrink.shrink(bytes, target);
+        if (small != bytes) {
+            Minecraft mc = Minecraft.getInstance();
+            mc.execute(() -> mc.gui.getChat().addMessage(Component.translatable("minecrafttweak.chat_images.compressed",
+                    (bytes.length + 1023) / 1024, (small.length + 1023) / 1024)));
+        }
+        return small;
+    }
+
     public static int maxUploadBytes() {
         try {
             // ほかの人のサーバーでは、ホストの上限に合わせる（それより大きいとサーバーに断られる）
@@ -926,6 +963,9 @@ public final class ChatImages {
 
     /** チャットを送るとき（ChatScreenMixin から）。添付があれば画像として送り、ふつうのチャットは送らない。 */
     public static boolean onSend(String message) {
+        if (ChatFiles.onSend(message)) {
+            return true;
+        }
         if (!hasPending() || !enabled()) {
             return false;
         }
@@ -947,10 +987,11 @@ public final class ChatImages {
         if (url != null) {
             // リンクの画像は、自分が読み込んでから、ファイルと同じようにサーバーへ送る（見る人はリンク先につながらない）
             String caption = text;
+            int target = compressTarget();
             mc.gui.getChat().addMessage(Component.translatable("minecrafttweak.chat_images.sending_link"));
             POOL.submit(() -> {
                 try {
-                    byte[] data = download(url);
+                    byte[] data = compressed(download(url), target);
                     mc.execute(() -> sendBytes(caption, data));
                 } catch (LoadException e) {
                     mc.execute(() -> mc.gui.getChat().addMessage(Component.translatable("minecrafttweak.chat_images.error.link_failed",
@@ -972,7 +1013,16 @@ public final class ChatImages {
             mc.gui.getChat().addMessage(Component.translatable("minecrafttweak.chat_images.error.read"));
             return true;
         }
-        sendBytes(text, bytes);
+        int target = compressTarget();
+        if (target > 0 && bytes.length > target) {
+            String caption = text;
+            POOL.submit(() -> {
+                byte[] small = compressed(bytes, target);
+                mc.execute(() -> sendBytes(caption, small));
+            });
+        } else {
+            sendBytes(text, bytes);
+        }
         if (!text.isEmpty()) {
             mc.gui.getChat().addRecentChat(text);
         }
@@ -1014,10 +1064,10 @@ public final class ChatImages {
 
 //#if not FABRIC
     private static void onScreenInit(ScreenEvent.Init.Post event) {
-        if (!(event.getScreen() instanceof ChatScreen screen) || !enabled()) {
+        if (!(event.getScreen() instanceof ChatScreen screen) || !enabled() && !ChatFiles.enabled()) {
 //#else
     private static void onScreenInit(Screen s) {
-        if (!(s instanceof ChatScreen screen) || !enabled()) {
+        if (!(s instanceof ChatScreen screen) || !enabled() && !ChatFiles.enabled()) {
 //#endif
             return;
         }
@@ -1054,15 +1104,16 @@ public final class ChatImages {
 
 //#if not FABRIC
     private static void onScreenRender(ScreenEvent.Render.Post event) {
-        if (!(event.getScreen() instanceof ChatScreen screen) || !hasPending() || !enabled()) {
+        if (!(event.getScreen() instanceof ChatScreen screen) || !(hasPending() && enabled() || ChatFiles.pending() != null)) {
 //#else
     private static void onScreenRender(Screen s, GuiGraphics g) {
-        if (!(s instanceof ChatScreen screen) || !hasPending() || !enabled()) {
+        if (!(s instanceof ChatScreen screen) || !(hasPending() && enabled() || ChatFiles.pending() != null)) {
 //#endif
             return;
         }
         Minecraft mc = Minecraft.getInstance();
-        String name = pendingFile != null ? pendingFile.getFileName().toString() : shorten(pendingUrl);
+        Path file = ChatFiles.pending() != null ? ChatFiles.pending() : pendingFile;
+        String name = file != null ? com.eeeeeeruki.minecrafttweak.server.ChatFileFormat.safeName(file.getFileName().toString()) : shorten(pendingUrl);
         String text = I18n.get("minecrafttweak.chat_images.attached", name);
         int w = mc.font.width(text);
 //#if not FABRIC
@@ -1094,6 +1145,7 @@ public final class ChatImages {
 //#endif
         clearAll();
         clearPending();
+        ChatFiles.reset();
     }
 
     // ---------------------------------------------------------------- PicPop 連携

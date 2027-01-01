@@ -5566,6 +5566,16 @@
       "summary": "Quark にない小さな改善をたくさん詰め込んでいくためのMODです（Quark があれば連携します。なくても動きます）。機能は最初はすべてオフで、ひとつずつオンにできます。このMOD・Quark・バニラ・Sodium の設定を、短い設定コードでまとめてやりとりできます。",
       "versions": [
         {
+          "version": "27.1.1",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-neoforge/minecrafttweak-neoforge-1.21.1-27.1.1.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.1-27.1.1.jar",
+          "sha256": "5ac1e135dcb99530db56ecad485ca1effba9c82fbf390698cf705f5c6d68b7fe",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
+        {
           "version": "26.12.29",
           "mc": "26.4.1",
           "loader": "paper",

@@ -19,11 +19,13 @@ public final class TweakPlugin extends JavaPlugin implements Listener {
     Settings settings;
     Net net;
     ChatImages chatImages;
+    ChatFiles chatFiles;
     LongChat longChat;
     DiceBot diceBot;
     ChatExtras chatExtras;
     Cooldowns cooldowns;
     Spawns spawns;
+    CommandLevels commandLevels;
 
     @Override
     public void onEnable() {
@@ -31,11 +33,14 @@ public final class TweakPlugin extends JavaPlugin implements Listener {
         settings = new Settings(getConfig());
         net = new Net(this);
         chatImages = new ChatImages(this);
+        chatFiles = new ChatFiles(this);
         longChat = new LongChat(this);
         diceBot = new DiceBot(this);
         chatExtras = new ChatExtras(this);
         cooldowns = new Cooldowns(this);
         spawns = new Spawns(this);
+        commandLevels = new CommandLevels(this);
+        getServer().getScheduler().runTaskTimer(this, commandLevels::applyAll, 100L, 100L);
         net.register();
         var pm = getServer().getPluginManager();
         pm.registerEvents(this, this);
@@ -45,6 +50,7 @@ public final class TweakPlugin extends JavaPlugin implements Listener {
         pm.registerEvents(cooldowns, this);
         pm.registerEvents(spawns, this);
         pm.registerEvents(new XpPickup(this), this);
+        pm.registerEvents(new MobTweaks(this), this);
         applySettings();
         getLogger().info("minEcraft twEEk (Paper) を読み込みました");
     }
@@ -54,12 +60,14 @@ public final class TweakPlugin extends JavaPlugin implements Listener {
         cooldowns.clearAll();
         spawns.restore();
         diceBot.shutdown();
+        chatFiles.shutdown();
     }
 
     /** 設定が変わったとき、ワールドやプレイヤーに合わせる。 */
     void applySettings() {
         cooldowns.applyAll();
         spawns.apply();
+        commandLevels.applyAll();
     }
 
     @Override
@@ -84,13 +92,16 @@ public final class TweakPlugin extends JavaPlugin implements Listener {
     @EventHandler
     public void onJoin(PlayerJoinEvent e) {
         cooldowns.apply(e.getPlayer());
+        commandLevels.apply(e.getPlayer());
     }
 
     @EventHandler
     public void onQuit(PlayerQuitEvent e) {
+        commandLevels.forget(e.getPlayer());
         var id = e.getPlayer().getUniqueId();
         Net.MODDED.remove(id);
         chatImages.onLogout(id);
+        chatFiles.onLogout(id);
         longChat.onLogout(id);
     }
 }

@@ -24,6 +24,22 @@
     "chatx.ChatxScreenAccess",
     "chatx.ChatxScreenMixin",
 //#endif
+    "freecam.FreecamCameraMixin",
+    "freecam.FreecamTurnMixin",
+//#if MC>=11900
+    "gamma.GammaOptionMixin",
+    "gamma.GammaSaveMixin",
+//#else
+    "gamma.GammaLightMixin",
+//#endif
+    "peek.KeyDownMixin",
+    "peek.PeekBlitMixin",
+    "peek.PeekDimMixin",
+    "peek.PeekListMixin",
+    "peek.PeekPanelMixin",
+    "peek.PeekRecipeBookMixin",
+    "peek.PeekScreenMixin",
+    "peek.PeekTextFieldMixin",
 //#if DICE_FX
     "dice.DiceTickMixin",
 //#endif
@@ -90,6 +106,19 @@
 //#if XMAS
     "xmas.XmasForestryMixin",
 //#endif
+//#if not LEGACY
+    "command.CommandLevelMixin",
+//#endif
+    "arrow.ArrowSpawnMixin",
+    "section.SectionCharMixin",
+    "section.SectionSignMixin",
+//#if MC>=12005
+    "arrow.ArrowItemMixin",
+//#endif
+    "dying.DyingDragonPartMixin",
+    "dying.DyingEntityMixin",
+    "dying.DyingLivingMixin",
+    "dying.DyingTouchMixin",
 //#if EASYSET
     "easy.EasyPlayersAccess",
     "easy.EasyServerAccess",

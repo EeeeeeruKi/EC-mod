@@ -19,12 +19,15 @@ final class LongChat {
     }
 
     void onMessage(Player player, boolean command, String text) {
-        if (!plugin.settings.on("longer_chat")) {
+        // 「§」の入った文は、長いチャットがオフでも256文字までなら受け取る（セクションの有効化）
+        boolean longChat = plugin.settings.on("longer_chat");
+        boolean section = plugin.settings.on("section_codes");
+        if (!longChat && !(section && text.indexOf('§') >= 0)) {
             player.sendMessage(Msg.t("minecrafttweak.longer_chat.server_off",
                     "このサーバーでは長いチャットがオフになっています。", NamedTextColor.RED));
             return;
         }
-        int max = plugin.settings.integer("longer_chat", "max_length", 2048, 256, 8000);
+        int max = longChat ? plugin.settings.integer("longer_chat", "max_length", 2048, 256, 8000) : 256;
         if (text.length() > max) {
             player.sendMessage(Msg.t("minecrafttweak.longer_chat.too_long",
                     "長すぎます（このサーバーでは " + max + " 文字まで）。", NamedTextColor.RED, Component.text(max)));
@@ -39,11 +42,14 @@ final class LongChat {
         last.put(player.getUniqueId(), now);
         if (command) {
             String cmd = text.startsWith("/") ? text.substring(1) : text;
+            if (!section) {
+                cmd = cmd.replaceAll("§.?", "");
+            }
             plugin.getLogger().info(player.getName() + " が長いコマンドを実行しました（" + cmd.length() + " 文字）");
             player.performCommand(cmd);
             return;
         }
-        String clean = clean(text);
+        String clean = clean(text, section);
         if (clean.isBlank()) {
             return;
         }
@@ -53,11 +59,11 @@ final class LongChat {
         }
     }
 
-    private static String clean(String text) {
+    private static String clean(String text, boolean section) {
         StringBuilder sb = new StringBuilder(text.length());
         for (int i = 0; i < text.length(); i++) {
             char c = text.charAt(i);
-            if (c >= ' ' && c != 127 && c != '§') {
+            if (c >= ' ' && c != 127 && (c != '§' || section)) {
                 sb.append(c);
             }
         }

@@ -14,12 +14,16 @@ public final class FeatureOption {
     private final double min;
     private final double max;
     private String[] filePatterns;
+    private boolean folder;
+    private int[] presets;
     private java.util.function.BooleanSupplier shownWhen;
     private boolean secret;
     private boolean local;
     private boolean deviceOnly;
     private int choices;
     private boolean first;
+    /** サーバーが決める上限なら、もとの設定。 */
+    private FeatureOption limitOf;
 
     FeatureOption(Feature feature, String id, Type type, ModConfigSpec.ConfigValue<?> value, double min, double max) {
         this.feature = feature;
@@ -37,6 +41,51 @@ public final class FeatureOption {
 
     void setFilePatterns(String[] patterns) {
         this.filePatterns = patterns;
+    }
+
+    /** 「参照」ボタンでフォルダを選ぶ設定か。 */
+    public boolean folder() {
+        return folder;
+    }
+
+    void setFolder() {
+        this.folder = true;
+        this.filePatterns = new String[0];
+    }
+
+    /** 大きさ（KB）の設定で、ボタンを押して順に選ぶ値。null なら数字で入れる。 */
+    public int[] presets() {
+        return presets;
+    }
+
+    void setPresets(int[] values) {
+        this.presets = values;
+    }
+
+    /** いまの値より大きい、次の候補（いちばん大きければ最初に戻る）。 */
+    public int nextPreset(String now) {
+        try {
+            int current = Integer.parseInt(now);
+            for (int v : presets) {
+                if (v > current) {
+                    return v;
+                }
+            }
+        } catch (NumberFormatException ignored) {
+        }
+        return presets[0];
+    }
+
+    public static Component sizeName(String kb) {
+        try {
+            int v = Integer.parseInt(kb);
+            if (v >= 1024 * 1024 && v % (1024 * 1024) == 0) {
+                return Component.literal(v / (1024 * 1024) + " GB");
+            }
+            return Component.literal(v >= 1024 && v % 1024 == 0 ? v / 1024 + " MB" : v + " KB");
+        } catch (NumberFormatException e) {
+            return Component.literal(kb);
+        }
     }
 
     /** 詳細設定の画面に出すか（ほかのmodが入っているときだけ出す設定など）。 */
@@ -117,16 +166,58 @@ public final class FeatureOption {
         return type;
     }
 
+    /** サーバーが上限を決められる設定か（自分の画面だけの数字の設定）。 */
+    boolean canLimit() {
+        return (type == Type.INT || type == Type.DOUBLE) && choices == 0 && !local && !secret;
+    }
+
+    String limitId() {
+        return "server_max_" + id;
+    }
+
+    /** この設定の、サーバーが決める上限を作る（初期値は、入れられるいちばん大きい値）。 */
+    FeatureOption createLimit(ModConfigSpec.Builder builder) {
+        String comment = "Server: the highest value of \"" + id + "\" players may use on this server.\n"
+                + "サーバー用: このサーバーで、プレイヤーが使える " + id + " の上限です。";
+        ModConfigSpec.ConfigValue<?> v = type == Type.INT
+                ? builder.comment(comment).defineInRange(limitId(), (int) max, (int) min, (int) max)
+                : builder.comment(comment).defineInRange(limitId(), max, min, max);
+        FeatureOption limit = new FeatureOption(feature, limitId(), type, v, min, max);
+        limit.limitOf = this;
+        return limit;
+    }
+
+    public boolean isLimit() {
+        return limitOf != null;
+    }
+
+    /** サーバーとやり取りするときの、機能の側の名前。 */
+    public String hostId() {
+        return isLimit() ? feature.id() + HostSettings.LIMIT : feature.id();
+    }
+
+    double numberValue() {
+        return loaded() && value.get() instanceof Number n ? n.doubleValue() : min;
+    }
+
+    /** 画面に出す名前。 */
+    public Component name() {
+        return isLimit() ? Component.translatable("minecrafttweak.other.limit", limitOf.name()) : Component.translatable(nameKey());
+    }
+
     public String nameKey() {
         return feature.nameKey() + "." + id;
     }
 
     public String descriptionKey() {
-        return nameKey() + ".desc";
+        return isLimit() ? "minecrafttweak.other.limit.desc" : nameKey() + ".desc";
     }
 
     /** 「機能番号＋英字」の形の番号（1a, 1b, …, 1z, 1aa, …）。 */
     public String number() {
+        if (isLimit()) {
+            return feature.number(); // 上限は設定コードに出さないので、英字は付けない
+        }
         return feature.number() + letters(feature.options().indexOf(this));
     }
 
@@ -246,6 +337,9 @@ public final class FeatureOption {
         }
         if (choices > 0 && loaded()) {
             return choiceName(textValue());
+        }
+        if (presets != null && loaded()) {
+            return sizeName(textValue());
         }
         return Component.literal(textValue());
     }

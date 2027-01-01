@@ -32,6 +32,11 @@ features:
     max_height: 60
     max_upload_kb: 1024
     load_links: true
+  # チャットのファイル添付（送られたファイルは plugins/<このプラグイン>/files に置いて中継します。止めると消えます）
+  chat_files:
+    enabled: false
+    # 送れるファイルの大きさの上限（KB。64〜4194304。2GBなら2097152）
+    max_file_kb: 2048
   # BCDice（チャットのダイスコマンドを BCDice-API で振ります）
   dice_bot:
     enabled: false
@@ -56,3 +61,41 @@ features:
     links: true
     commands: true
     markdown: true
+  # 倒れてから消えるまでのモブの当たり判定をなくす（畑を荒らさない・感圧板を押さない・押し合わない）。
+  # モブがブロックを壊す動きや爆発は止めません。
+  dying_mob_no_hitbox:
+    enabled: false
+  # スケルトンやその仲間が撃った矢を拾えるようにする
+  skeleton_arrow_pickup:
+    enabled: false
+    # 禁止設定: true にすると、効能付きの矢（ストレイ・ボグド・パーチドが撃った矢）は拾えないままにします
+    ban_effect_arrows: false
+  # セクションの有効化。twEEk を入れているプレイヤーが、チャットとコマンドで「§」を使って、色や難読化を付けられます
+  # （Paper 版では、金床と看板の「§」はサーバーが取るので使えません）。
+  section_codes:
+    enabled: false
+  # コマンドの権限レベル。コマンドごとに、使える OP レベル（0〜4。0 は全員）を変えます。例: "gamemode=0,tp=1"
+  # op と deop は、厳しくする指定だけ効きます。
+  command_level:
+    enabled: false
+    rules: ""
+  # ここから下は、twEEk を入れているプレイヤーが自分の画面で使う機能です。
+  # server_ban を true にすると、このサーバーでは使えなくなります。server_max_… は使える上限です。
+  # 配信者モード
+  streamer_mode:
+    server_ban: false
+  # コンパクトなトースト
+  compact_toasts:
+    server_ban: false
+  # 押している間だけインベントリを開く（開いたままの移動も）
+  inventory_peek:
+    server_ban: false
+  # 明るさの上限を上げる（%）
+  bright_gamma:
+    server_ban: false
+    server_max_gamma: 1500
+  # フリーカメラ（体からの距離はブロック、速さはブロック/秒）
+  freecam:
+    server_ban: false
+    server_max_distance: 256
+    server_max_speed: 60

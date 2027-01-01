@@ -19,6 +19,12 @@ public final class ChristmasPeriod {
         return enabled(ChristmasExtendFeature.ID) && inPeriod();
     }
 
+    /** 1/1〜1/3（Mekanism のお正月のあいさつと、クリスマスの機械の音をのばす期間）。 */
+    public static boolean newYear() {
+        LocalDate date = LocalDate.now();
+        return enabled(ChristmasExtendFeature.ID) && date.getMonth() == Month.JANUARY && date.getDayOfMonth() <= 3;
+    }
+
     /** ほかのMODのチェストをクリスマスの見た目にするか。 */
     public static boolean chests() {
         return enabled(ChristmasChestsFeature.ID) && inPeriod();

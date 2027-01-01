@@ -1,6 +1,7 @@
 package com.eeeeeeruki.minecrafttweak.client.feature;
 
 import com.eeeeeeruki.minecrafttweak.feature.client.LongChatFeature;
+import com.eeeeeeruki.minecrafttweak.feature.client.SectionCodesFeature;
 import com.eeeeeeruki.minecrafttweak.legacy.ClientEvents;
 import com.eeeeeeruki.minecrafttweak.legacy.Component;
 import com.eeeeeeruki.minecrafttweak.legacy.Net;
@@ -95,13 +96,43 @@ public final class LongChat {
         Minecraft.getMinecraft().ingameGUI.getChatGUI().printChatMessage(text.toVanilla());
     }
 
-    /** 送るとき。256文字を超えていて、こちらで送ったなら true（バニラでは送らない）。 */
+    /** 「§」の入った文を、いまのサーバーに送れるか（セクションの有効化）。 */
+    private static boolean canSendSection() {
+        return SectionCodesFeature.on() && serverSupports();
+    }
+
+    /** 送る前の文。「§」を送れないサーバーなら、取っておく（ふつうのチャットで送るとキックされるため）。 */
+    public static String outgoing(String text) {
+        return SectionCodesFeature.has(text) && !canSendSection() ? SectionCodesFeature.strip(text) : text;
+    }
+
+    /** 送るとき。「§」の入った文か、256文字を超えていて、こちらで送ったなら true（バニラでは送らない）。 */
     public static boolean onSend(String text, boolean addToRecentChat) {
-        if (!enabled() || text == null || text.length() <= VANILLA) {
+        Minecraft mc = Minecraft.getMinecraft();
+        if (text == null || mc.player == null || mc.getConnection() == null) {
             return false;
         }
-        Minecraft mc = Minecraft.getMinecraft();
-        if (mc.player == null || mc.getConnection() == null) {
+        if (SectionCodesFeature.has(text)) {
+            if (canSendSection()) {
+                if (addToRecentChat) {
+                    mc.ingameGUI.getChatGUI().addToSentMessages(text);
+                }
+                boolean section = text.startsWith("/");
+                LongChatNetwork.send(section, section ? text.substring(1) : text);
+                return true;
+            }
+            text = SectionCodesFeature.strip(text);
+            if (!enabled() || text.length() <= VANILLA) {
+                if (addToRecentChat) {
+                    mc.ingameGUI.getChatGUI().addToSentMessages(text);
+                }
+                if (!text.trim().isEmpty()) {
+                    mc.player.sendChatMessage(text);
+                }
+                return true;
+            }
+        }
+        if (!enabled() || text.length() <= VANILLA) {
             return false;
         }
         if (addToRecentChat) {
@@ -131,7 +162,10 @@ public final class LongChat {
         if (mc.getConnection() == null || mc.player == null || text == null || text.trim().isEmpty()) {
             return;
         }
-        if (text.length() <= VANILLA) {
+        text = outgoing(text);
+        if (SectionCodesFeature.has(text)) {
+            LongChatNetwork.send(false, text);
+        } else if (text.length() <= VANILLA) {
             mc.player.sendChatMessage(text);
         } else if (enabled() && serverSupports()) {
             LongChatNetwork.send(false, text);

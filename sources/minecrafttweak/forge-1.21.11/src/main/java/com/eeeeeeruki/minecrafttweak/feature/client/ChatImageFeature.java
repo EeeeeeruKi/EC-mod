@@ -19,6 +19,8 @@ public class ChatImageFeature extends Feature {
     public ModConfigSpec.IntValue maxHeight;
     public ModConfigSpec.IntValue maxUploadKb;
     public ModConfigSpec.BooleanValue loadLinks;
+    public ModConfigSpec.BooleanValue compress;
+    public ModConfigSpec.IntValue compressKb;
 
     public ChatImageFeature() {
         super("chat_images", FeatureCategory.CLIENT,
@@ -42,6 +44,8 @@ public class ChatImageFeature extends Feature {
         maxHeight = intOption(builder, "max_height", "Largest height of an image in chat (GUI pixels).", 60, 20, 240);
         maxUploadKb = intOption(builder, "max_upload_kb", "Largest image file that can be sent (KB). The server uses its own value too.", 1024, 64, 4096);
         loadLinks = boolOption(builder, "load_links", "Show a \"Show image\" button for image links in chat (.png .jpg .jpeg .gif .bmp). The image is loaded only when clicked.", true);
+        compress = boolOption(builder, "compress", "Compress images larger than compress_kb before sending them. Animated GIFs are not changed.", false);
+        compressKb = intOption(builder, "compress_kb", "Images larger than this (KB) are compressed to fit in it.", 512, 32, 4096);
     }
 
     @Override

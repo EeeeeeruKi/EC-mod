@@ -14,6 +14,7 @@ import org.lwjgl.input.Keyboard;
 
 import com.eeeeeeruki.minecrafttweak.core.Feature;
 import com.eeeeeeruki.minecrafttweak.core.FeatureOption;
+import com.eeeeeeruki.minecrafttweak.core.HostSettings;
 import com.eeeeeeruki.minecrafttweak.core.TextSettings;
 import com.eeeeeeruki.minecrafttweak.compat.Tooltip;
 
@@ -31,6 +32,8 @@ public class FeatureDetailScreen extends LScreen {
 
     private final GuiScreen parent;
     private final Feature feature;
+    /** 「サーバー設定」の画面か（禁止するかと、上限を変える）。 */
+    private final boolean policy;
     private final Map<FeatureOption, LTextBox> boxes = new LinkedHashMap<>();
     private final Map<FeatureOption, String> pendingText = new LinkedHashMap<>();
     private final List<RowLabel> labels = new ArrayList<>();
@@ -44,10 +47,15 @@ public class FeatureDetailScreen extends LScreen {
     }
 
     public FeatureDetailScreen(GuiScreen parent, Feature feature) {
-        super(Component.translatable("minecrafttweak.config.details.title",
+        this(parent, feature, false);
+    }
+
+    public FeatureDetailScreen(GuiScreen parent, Feature feature, boolean policy) {
+        super(Component.translatable(policy ? "minecrafttweak.other.limits.title" : "minecrafttweak.config.details.title",
                 Component.translatable(feature.nameKey())));
         this.parent = parent;
         this.feature = feature;
+        this.policy = policy;
     }
 
     @Override
@@ -61,7 +69,7 @@ public class FeatureDetailScreen extends LScreen {
 
         int rowWidth = Math.min(320, width - 40);
         int left = (width - rowWidth) / 2;
-        description = wrap(Component.translatable(feature.descriptionKey()), rowWidth);
+        description = wrap(Component.translatable(policy ? "minecrafttweak.other.limits.tooltip" : feature.descriptionKey()), rowWidth);
         if (description.size() > 3) {
             description = description.subList(0, 3);
         }
@@ -69,20 +77,29 @@ public class FeatureDetailScreen extends LScreen {
 
         // 機能そのもののオン/オフ
         labels.add(new RowLabel(Component.literal(feature.number() + " ").withStyle(TextFormatting.YELLOW)
-                .append(Component.translatable("minecrafttweak.config.details.enabled").withStyle(TextFormatting.WHITE)),
+                .append(Component.translatable(policy ? "minecrafttweak.other.server.ban" : "minecrafttweak.config.details.enabled").withStyle(TextFormatting.WHITE)),
                 left, y + 6));
         // ほかの人のサーバーでホストの設定に合わせている機能は、オン/オフをここでは変えられない
-        boolean host = feature.followingHost();
-        LButton toggle = addButton(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(TextSettings.onOff(feature.isEnabled()), b -> {
-            feature.setEnabled(!feature.isEnabledLocally());
+        boolean host = policy ? HostSettings.onRemoteServer() : feature.followingHost();
+        boolean ban = host ? feature.blockedByServer() : feature.serverBanLocally();
+        LButton toggle = addButton(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(
+                TextSettings.onOff(policy ? ban : feature.isEnabled()), b -> {
+            saveBoxes();
+            if (policy) {
+                feature.setServerBan(!ban);
+            } else {
+                feature.setEnabled(!feature.isEnabledLocally());
+            }
             rebuild();
         }).bounds(left + rowWidth - 80, y, 80, 20)
-                .tooltip(Tooltip.create(Component.translatable(host ? "minecrafttweak.config.host_controlled" : "minecrafttweak.config.details.enabled")))
+                .tooltip(Tooltip.create(Component.translatable(policy ? host ? "minecrafttweak.other.server.locked" : "minecrafttweak.other.server.row"
+                        : host ? "minecrafttweak.config.host_controlled" : feature.blockedByServer() ? "minecrafttweak.other.blocked"
+                        : "minecrafttweak.config.details.enabled")))
                 .build());
-        toggle.enabled = !host;
+        toggle.enabled = !host && (policy || !feature.blockedByServer());
         listTop = y + ROW_HEIGHT + 4;
 
-        List<FeatureOption> options = feature.options();
+        List<FeatureOption> options = policy ? feature.limits() : feature.options();
         int listBottom = height - 52;
         int perPage = Math.max(1, (listBottom - listTop) / ROW_HEIGHT);
         pageCount = Math.max(1, (options.size() + perPage - 1) / perPage);
@@ -94,10 +111,11 @@ public class FeatureDetailScreen extends LScreen {
             FeatureOption option = options.get(i);
             int rowY = listTop + (i - start) * ROW_HEIGHT;
             labels.add(new RowLabel(Component.literal(option.number() + " ").withStyle(TextFormatting.GOLD)
-                    .append(Component.translatable(option.nameKey()).withStyle(TextFormatting.WHITE)),
+                    .append(option.name().copy().withStyle(TextFormatting.WHITE)),
                     left, rowY + 6));
             Component tooltip = Tooltip.create(I18n.hasKey(option.descriptionKey())
-                    ? Component.translatable(option.descriptionKey()).append("\n").append(rangeLine(option))
+                    ? option.presets() != null ? Component.translatable(option.descriptionKey())
+                    : Component.translatable(option.descriptionKey()).append("\n").append(rangeLine(option))
                     : rangeLine(option));
 
             if (option.type() == FeatureOption.Type.BOOLEAN) {
@@ -105,6 +123,14 @@ public class FeatureDetailScreen extends LScreen {
                     option.apply(option.booleanValue() ? "f" : "t");
                     rebuild();
                 }).bounds(left + rowWidth - 80, rowY, 80, 20).tooltip(tooltip).build());
+            } else if (option.presets() != null) {
+                String now = option.textValue();
+                LButton preset = addButton(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(FeatureOption.sizeName(now), b -> {
+                    saveBoxes();
+                    option.apply(String.valueOf(option.nextPreset(now)));
+                    rebuild();
+                }).bounds(left + rowWidth - 80, rowY, 80, 20).tooltip(tooltip).build());
+                preset.enabled = !(policy && host);
             } else {
                 boolean text = option.type() == FeatureOption.Type.STRING;
                 boolean browse = text && option.filePatterns() != null;
@@ -113,22 +139,35 @@ public class FeatureDetailScreen extends LScreen {
                 int boxRight = left + rowWidth - (browse ? 46 : 0);
                 LTextBox box = new LTextBox(fontRenderer, boxRight - boxWidth - 1, rowY + 1, boxWidth, 18);
                 box.setMaxLength(text ? 2048 : 32);
-                box.setValue(pendingText.getOrDefault(option, option.editText()));
+                String hostValue = policy && host ? HostSettings.text(option.hostId(), option.id()) : null;
+                box.setValue(hostValue != null ? hostValue : pendingText.getOrDefault(option, option.editText()));
                 com.eeeeeeruki.minecrafttweak.compat.Buttons.setTooltip(box, tooltip);
                 addButton(box);
-                boxes.put(option, box);
+                if (policy && host) {
+                    box.setEnabled(false);
+                } else {
+                    boxes.put(option, box);
+                }
                 if (browse) {
                     addButton(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(Component.translatable("minecrafttweak.config.browse"),
-                                    b -> FilePicker.open(option.filePatterns(), box.getValue(), path -> {
-                                        if (mc != null && mc.currentScreen == this) {
-                                            LTextBox current = boxes.get(option);
-                                            if (current != null) {
-                                                current.setValue(path);
+                                    b -> {
+                                        java.util.function.Consumer<String> picked = path -> {
+                                            if (mc != null && mc.currentScreen == this) {
+                                                LTextBox current = boxes.get(option);
+                                                if (current != null) {
+                                                    current.setValue(path);
+                                                }
                                             }
+                                        };
+                                        if (option.folder()) {
+                                            FilePicker.chooseFolder(box.getValue(), picked);
+                                        } else {
+                                            FilePicker.open(option.filePatterns(), box.getValue(), picked);
                                         }
-                                    }))
+                                    })
                             .bounds(left + rowWidth - 44, rowY, 44, 20)
-                            .tooltip(Tooltip.create(Component.translatable("minecrafttweak.config.browse.tooltip")))
+                            .tooltip(Tooltip.create(Component.translatable(option.folder()
+                                    ? "minecrafttweak.config.browse.folder_tooltip" : "minecrafttweak.config.browse.tooltip")))
                             .build());
                 }
             }
@@ -153,7 +192,7 @@ public class FeatureDetailScreen extends LScreen {
         }
 
         addButton(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(Component.translatable("minecrafttweak.config.details.reset"), b -> {
-            for (FeatureOption option : feature.options()) {
+            for (FeatureOption option : policy ? feature.limits() : feature.options()) {
                 option.reset();
             }
             boxes.clear();

@@ -30,14 +30,17 @@ public final class FilePicker {
         }
         open = true;
         String title = I18n.get("minecrafttweak.config.browse.title");
-        String description = I18n.get("minecrafttweak.config.browse.filter", String.join(", ", patterns));
+        String description = patterns.length == 0 ? null : I18n.get("minecrafttweak.config.browse.filter", String.join(", ", patterns));
         Thread thread = new Thread(() -> {
             try (MemoryStack stack = MemoryStack.stackPush()) {
-                PointerBuffer filters = stack.mallocPointer(patterns.length);
+                // patterns が空なら、どんなファイルでも選べる
+                PointerBuffer filters = patterns.length == 0 ? null : stack.mallocPointer(patterns.length);
                 for (String p : patterns) {
                     filters.put(stack.UTF8(p));
                 }
-                filters.flip();
+                if (filters != null) {
+                    filters.flip();
+                }
 //#if MC>=260100
                 // 26.1 からは LWJGL の tinyfd がコンパイルのときに見えないので、あるときだけリフレクションで呼ぶ
                 Class<?> dialogs = Class.forName("org.lwjgl.util.tinyfd.TinyFileDialogs");
@@ -55,6 +58,37 @@ public final class FilePicker {
                 open = false;
             }
         }, "minEcraft twEEk file dialog");
+        thread.setDaemon(true);
+        thread.start();
+    }
+
+    /** 「フォルダを選ぶ」画面を出す。 */
+    public static void chooseFolder(String current, Consumer<String> onPicked) {
+        if (open) {
+            return;
+        }
+        open = true;
+        String title = I18n.get("minecrafttweak.config.browse.folder_title");
+        File now = current == null || current.isBlank() ? null : new File(current.trim());
+        String start = now != null && now.isDirectory() ? now.getAbsolutePath() : System.getProperty("user.home");
+        Thread thread = new Thread(() -> {
+            try {
+//#if MC>=260100
+                Class<?> dialogs = Class.forName("org.lwjgl.util.tinyfd.TinyFileDialogs");
+                String result = (String) dialogs.getMethod("tinyfd_selectFolderDialog", CharSequence.class, CharSequence.class)
+                        .invoke(null, title, start);
+//#else
+                String result = TinyFileDialogs.tinyfd_selectFolderDialog(title, start);
+//#endif
+                if (result != null && !result.isEmpty()) {
+                    Minecraft.getInstance().execute(() -> onPicked.accept(result));
+                }
+            } catch (Throwable t) {
+                MinecraftTweak.LOGGER.warn("minEcraft twEEk: could not open the folder dialog", t);
+            } finally {
+                open = false;
+            }
+        }, "minEcraft twEEk folder dialog");
         thread.setDaemon(true);
         thread.start();
     }

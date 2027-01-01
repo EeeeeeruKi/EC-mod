@@ -55,6 +55,10 @@ final class ChatImages {
         if ("@feedback".equals(caption)) {
             return; // 意見箱は Paper 版では受け取らない
         }
+        if (caption.startsWith(ChatFiles.CAPTION)) {
+            plugin.chatFiles.onUpload(player, index, total, caption, data);
+            return;
+        }
         UUID uuid = player.getUniqueId();
         if (!plugin.settings.on("chat_images")) {
             if (index == 0) {
@@ -147,6 +151,10 @@ final class ChatImages {
             // 画像ではなく、ホストの設定をたずねられた（この人は twEEk を入れている）
             Net.MODDED.add(player.getUniqueId());
             plugin.net.sendData(player, id, 0, 1, plugin.settings.hostSettings());
+            return;
+        }
+        if (id.startsWith(ChatFiles.REQUEST_PREFIX)) {
+            plugin.chatFiles.onRequest(player, id);
             return;
         }
         if (!validId(id)) {

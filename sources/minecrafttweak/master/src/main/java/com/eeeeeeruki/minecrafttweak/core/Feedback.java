@@ -164,7 +164,7 @@ public final class Feedback {
         return configDir().resolve("minecrafttweak").resolve("feedback");
     }
 
-    static Path configDir() {
+    public static Path configDir() {
 //#if FABRIC
         Path config = com.eeeeeeruki.minecrafttweak.platform.Platform.configDir();
 //#elif LEGACY

@@ -15,10 +15,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /**
  * チャット画面。
  * - チャットの画像: 画像を添付しているときは、送信で画像を送る。
+ * - セクションの有効化: 「§」の入った文も、このmodの送り方で送る。
  * - チャットの文字数を増やす: 入力欄の上限を変え、256文字を超えた文はこのmodの送り方で送る。
  */
 @Mixin(ChatScreen.class)
 public abstract class ChatScreenMixin {
+    /** セクションの有効化: 使えないサーバーに「§」を送るとキックされるので、履歴から呼び出した文などから取っておく。 */
+    @org.spongepowered.asm.mixin.injection.ModifyVariable(method = "handleChatInput", at = @At("HEAD"), argsOnly = true, ordinal = 0)
+    private String minecrafttweak$section(String message) {
+        return LongChat.outgoing(message);
+    }
+
     @Inject(method = "handleChatInput", at = @At("HEAD"), cancellable = true)
     private void minecrafttweak$send(String message, boolean addToRecentChat, CallbackInfo ci) {
         if (ChatImages.onSend(message)) {

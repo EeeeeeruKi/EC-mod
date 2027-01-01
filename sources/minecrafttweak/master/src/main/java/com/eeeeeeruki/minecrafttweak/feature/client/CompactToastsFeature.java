@@ -43,6 +43,12 @@ public class CompactToastsFeature extends Feature {
         headerMode = intOption(builder, "header_mode", "In compact rows, show the heading (\"Advancement made!\" etc.) for the first 2 seconds: 0 = always, 1 = except advancements, 2 = never.", 1, 0, 2);
     }
 
+    /** サーバーは、これを禁止できる（その他の設定 → サーバー設定）。 */
+    @Override
+    public boolean bannable() {
+        return true;
+    }
+
     public static boolean on() {
         return INSTANCE != null && INSTANCE.available() && INSTANCE.isEnabled();
     }

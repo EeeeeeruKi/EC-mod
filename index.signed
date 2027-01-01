@@ -1,4 +1,4 @@
-ezn5bl2z7vujZkX+RjDB6/fEz0vpwA87Cmdh0aNzjhhYDGMeL5jn1phhcRpARLSV5Uvc/MktK8LYldWccvqvJBlRAuLhV7BMGFTNig2F5ZrMvNAsiSwgp+Wx2ke06SiI1gi+SOubw+KxF5fJ6c7PKsti9QDPLb03u4kePxn7e3E4wX/+Wjcz6S/Y1x6YkpiWIdVdCotNl3MnF7iPFliN7KtaO21Vyl7bHJbZplD6a3V4c7iQhpuXxfpzPbxx7LUuTFLgvSNktLgHIR/fXAaPgkPGvfqs6yxst3EIhOFgeAn224gMQFhmEJHxadX9ltFJDzE30OFi7PpLcnDpFrD77cU49lE2S6WL8VzIELtdS1OS2tvK3R6MZVllnAl8nDNRhmch4scDz9aJaGxBE7J7lOrsf/Kvmg75aobUERqHAz++gVdRmWnkHMLI8BLL0Z+dMcXqGSBsk6gB7q7wkJCb/hUM43QHyKkLxVYowZfy7fVbSn8GZ8RBi/00L6eqzuVI
+dpmlZpzR7tuqdaOSfV3YL1AqUlVnY5Uy4PEH/xO5FF+F+0FZPwiIXqcm6vSkmCQKZtf2SLCoOqB8QGPugV17NchdXFuMmpTHkaX3xx9+aSJktjWMOIwPunRDhD4LUC6EE9e29kynsqJaABisfFTtcESiLCbhoKHnD18jUe7qIMVwwFRAwIOhCcNuLTD8yTWMIa5g94kyWXf7yp1gU2EgiJTM+AgamWL2MhYUEkZpD5POJlCFK7JP1FH2cPszpTaNv36YNeLnmB/JQmJp4cH3I9BgCo6eEUbZsA9AG2Gd9ByvSepvXymffV4gtl5IOvASFIOZh7jxzuLbsfEDLSLKcEmpCQm/S/V8UJCLUXFYJa7iV0i2KMugHT+q1pRXzA7ZQ03qL2t90USJUOyEiHaXADZwkTC6m7dV4pxkOlaP6HH84093FHNwrbZUXQXT65EHNJCpfcUaOwhihtEP4or/R/qANz29fYKdxC48icWhuEGKakZdsNQ2njh+tk2EE8li
 {
   "format": 1,
   "mods": {
@@ -5566,6 +5566,16 @@ ezn5bl2z7vujZkX+RjDB6/fEz0vpwA87Cmdh0aNzjhhYDGMeL5jn1phhcRpARLSV5Uvc/MktK8LYldWc
       "name": "minEcraft twEEk",
       "summary": "Quark にない小さな改善をたくさん詰め込んでいくためのMODです（Quark があれば連携します。なくても動きます）。機能は最初はすべてオフで、ひとつずつオンにできます。このMOD・Quark・バニラ・Sodium の設定を、短い設定コードでまとめてやりとりできます。",
       "versions": [
+        {
+          "version": "27.1.1",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-neoforge/minecrafttweak-neoforge-1.21.1-27.1.1.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.1-27.1.1.jar",
+          "sha256": "5ac1e135dcb99530db56ecad485ca1effba9c82fbf390698cf705f5c6d68b7fe",
+          "changelog": "設定画面に「その他の設定」を加え、ほかのプレイヤーが使うことを禁止する設定をまとめました。倒れたモブの当たり判定をなくす・押している間だけインベントリを開く（Tab）・スケルトンの矢を拾う・明るさの上限を上げる・フリーカメラ（F6）・セクションの有効化・クイックチャット（Y）・コマンドの権限レベル・チャットのファイル添付（最大4GB）と、チャットの大きい画像を圧縮する設定を加えました。新しい機能は最初はオフです。",
+          "released": "2027-01-01"
+        },
         {
           "version": "26.12.29",
           "mc": "26.4.1",

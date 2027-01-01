@@ -2,6 +2,7 @@ package com.eeeeeeruki.minecrafttweak.client;
 
 import com.eeeeeeruki.minecrafttweak.core.Feature;
 import com.eeeeeeruki.minecrafttweak.core.FeatureOption;
+import com.eeeeeeruki.minecrafttweak.core.HostSettings;
 import com.eeeeeeruki.minecrafttweak.core.TextSettings;
 import net.minecraft.ChatFormatting;
 import com.eeeeeeruki.minecrafttweak.compat.GuiGraphics;
@@ -33,6 +34,8 @@ public class FeatureDetailScreen extends Screen {
 
     private final Screen parent;
     private final Feature feature;
+    /** 「サーバー設定」の画面か（禁止するかと、上限を変える）。 */
+    private final boolean policy;
     private final Map<FeatureOption, EditBox> boxes = new LinkedHashMap<>();
     /** サーバーの設定として変える入力欄（OP レベル3以上のとき） */
     private final Map<FeatureOption, EditBox> hostBoxes = new LinkedHashMap<>();
@@ -48,10 +51,15 @@ public class FeatureDetailScreen extends Screen {
     }
 
     public FeatureDetailScreen(Screen parent, Feature feature) {
-        super(Component.translatable("minecrafttweak.config.details.title",
+        this(parent, feature, false);
+    }
+
+    public FeatureDetailScreen(Screen parent, Feature feature, boolean policy) {
+        super(Component.translatable(policy ? "minecrafttweak.other.limits.title" : "minecrafttweak.config.details.title",
                 Component.translatable(feature.nameKey())));
         this.parent = parent;
         this.feature = feature;
+        this.policy = policy;
     }
 
     @Override
@@ -66,7 +74,7 @@ public class FeatureDetailScreen extends Screen {
 
         int rowWidth = Math.min(320, width - 40);
         int left = (width - rowWidth) / 2;
-        description = font.split(Component.translatable(feature.descriptionKey()), rowWidth);
+        description = font.split(Component.translatable(policy ? "minecrafttweak.other.limits.tooltip" : feature.descriptionKey()), rowWidth);
         if (description.size() > 3) {
             description = description.subList(0, 3);
         }
@@ -74,14 +82,22 @@ public class FeatureDetailScreen extends Screen {
 
         // 機能そのもののオン/オフ
         labels.add(new RowLabel(Component.literal(feature.number() + " ").withStyle(ChatFormatting.YELLOW)
-                .append(Component.translatable("minecrafttweak.config.details.enabled").withStyle(ChatFormatting.WHITE)),
+                .append(Component.translatable(policy ? "minecrafttweak.other.server.ban" : "minecrafttweak.config.details.enabled").withStyle(ChatFormatting.WHITE)),
                 left, y + 6));
         // ほかの人のサーバーでホストの設定に合わせている機能は、オン/オフをここでは変えられない
-        boolean host = feature.followingHost();
+        boolean host = policy ? HostSettings.onRemoteServer() : feature.followingHost();
         // OP（レベル3以上）なら、ここでサーバーの設定として変えられる
-        boolean hostEdit = host && HostEditClient.editable(feature);
-        Button toggle = addRenderableWidget(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(TextSettings.onOff(feature.isEnabled()), b -> {
-            if (hostEdit) {
+        boolean hostEdit = host && (policy ? HostEditClient.limitEditable(feature) : HostEditClient.editable(feature));
+        boolean blocked = !policy && feature.blockedByServer();
+        String lockKey = policy ? "minecrafttweak.other.server.locked" : feature.hostLockKey();
+        boolean ban = host ? feature.blockedByServer() : feature.serverBanLocally();
+        Button toggle = addRenderableWidget(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(TextSettings.onOff(policy ? ban : feature.isEnabled()), b -> {
+            saveBoxes();
+            if (policy && hostEdit) {
+                HostEditClient.toggleLimit(feature);
+            } else if (policy) {
+                feature.setServerBan(!ban);
+            } else if (hostEdit) {
                 HostEditClient.toggle(feature);
             } else {
                 feature.setEnabled(!feature.isEnabledLocally());
@@ -89,11 +105,12 @@ public class FeatureDetailScreen extends Screen {
             rebuildWidgets();
         }).bounds(left + rowWidth - 80, y, 80, 20)
                 .tooltip(Tooltip.create(Component.translatable(hostEdit ? "minecrafttweak.config.host_editable"
-                        : host ? feature.hostLockKey() : "minecrafttweak.config.details.enabled")))
+                        : host ? lockKey : blocked ? "minecrafttweak.other.blocked"
+                        : policy ? "minecrafttweak.other.server.row" : "minecrafttweak.config.details.enabled")))
                 .build());
-        toggle.active = !host || hostEdit;
+        toggle.active = (!host || hostEdit) && !blocked;
         java.util.function.Function<Screen, Screen> extra = EXTRA.get(feature.id());
-        if (extra != null && EXTRA_WHEN.getOrDefault(feature.id(), () -> true).getAsBoolean()) {
+        if (!policy && extra != null && EXTRA_WHEN.getOrDefault(feature.id(), () -> true).getAsBoolean()) {
             addRenderableWidget(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(Component.translatable(feature.nameKey() + ".screen"), b -> {
                 saveBoxes();
                 if (minecraft != null) {
@@ -104,7 +121,7 @@ public class FeatureDetailScreen extends Screen {
         listTop = y + ROW_HEIGHT + 4;
 
         List<FeatureOption> options = new java.util.ArrayList<>();
-        for (FeatureOption o : feature.options()) {
+        for (FeatureOption o : policy ? feature.limits() : feature.options()) {
             if (o.shown()) {
                 options.add(o);
             }
@@ -121,17 +138,17 @@ public class FeatureDetailScreen extends Screen {
             FeatureOption option = options.get(i);
             int rowY = listTop + (i - start) * ROW_HEIGHT;
             labels.add(new RowLabel(Component.literal(option.number() + " ").withStyle(ChatFormatting.GOLD)
-                    .append(Component.translatable(option.nameKey()).withStyle(ChatFormatting.WHITE)),
+                    .append(option.name().copy().withStyle(ChatFormatting.WHITE)),
                     left, rowY + 6));
             // ホスト（サーバー）が決めている間は、詳細設定もここでは変えられない（ホストの値を出す）
             boolean optHost = host && !option.local();
             boolean optionEdit = optHost && HostEditClient.editable(option);
-            Tooltip tooltip = optHost && !optionEdit ? Tooltip.create(Component.translatable(feature.hostLockKey()))
+            Tooltip tooltip = optHost && !optionEdit ? Tooltip.create(Component.translatable(lockKey))
                     : Tooltip.create(I18n.exists(option.descriptionKey())
-                    ? option.choices() > 0 ? Component.translatable(option.descriptionKey())
+                    ? option.choices() > 0 || option.presets() != null ? Component.translatable(option.descriptionKey())
                     : Component.translatable(option.descriptionKey()).append("\n").append(rangeLine(option))
                     : rangeLine(option));
-            String hostValue = optHost ? com.eeeeeeruki.minecrafttweak.core.HostSettings.text(feature.id(), option.id()) : null;
+            String hostValue = optHost ? HostSettings.text(option.hostId(), option.id()) : null;
 
             if (option.type() == FeatureOption.Type.BOOLEAN) {
                 boolean shown = hostValue != null ? "t".equals(hostValue) : option.booleanValue();
@@ -163,6 +180,19 @@ public class FeatureDetailScreen extends Screen {
                     rebuildWidgets();
                 }).bounds(left + rowWidth - 120, rowY, 120, 20).tooltip(tooltip).build());
                 choice.active = !optHost || optionEdit;
+            } else if (option.presets() != null) {
+                String now = hostValue != null ? hostValue : option.textValue();
+                Button preset = addRenderableWidget(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(FeatureOption.sizeName(now), b -> {
+                    String next = String.valueOf(option.nextPreset(now));
+                    saveBoxes();
+                    if (optionEdit) {
+                        HostEditClient.setOption(option, next);
+                    } else {
+                        option.apply(next);
+                    }
+                    rebuildWidgets();
+                }).bounds(left + rowWidth - 80, rowY, 80, 20).tooltip(tooltip).build());
+                preset.active = !optHost || optionEdit;
             } else {
                 boolean text = option.type() == FeatureOption.Type.STRING;
                 boolean browse = text && option.filePatterns() != null;
@@ -170,7 +200,7 @@ public class FeatureDetailScreen extends Screen {
                 int boxWidth = text ? Math.max(120, rowWidth - labelWidth - 10 - (browse ? 46 : 0)) : 78;
                 int boxRight = left + rowWidth - (browse ? 46 : 0);
                 EditBox box = new EditBox(font, boxRight - boxWidth - 1, rowY + 1, boxWidth, 18,
-                        Component.translatable(option.nameKey()));
+                        option.name());
                 box.setMaxLength(text ? 2048 : 32);
                 box.setValue(hostValue != null ? hostValue : pendingText.getOrDefault(option, option.editText()));
                 com.eeeeeeruki.minecrafttweak.compat.Buttons.setTooltip(box, tooltip);
@@ -184,16 +214,24 @@ public class FeatureDetailScreen extends Screen {
                 }
                 if (browse) {
                     addRenderableWidget(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(Component.translatable("minecrafttweak.config.browse"),
-                                    b -> FilePicker.open(option.filePatterns(), box.getValue(), path -> {
-                                        if (minecraft != null && minecraft.screen == this) {
-                                            EditBox current = boxes.get(option);
-                                            if (current != null) {
-                                                current.setValue(path);
+                                    b -> {
+                                        java.util.function.Consumer<String> picked = path -> {
+                                            if (minecraft != null && minecraft.screen == this) {
+                                                EditBox current = boxes.get(option);
+                                                if (current != null) {
+                                                    current.setValue(path);
+                                                }
                                             }
+                                        };
+                                        if (option.folder()) {
+                                            FilePicker.chooseFolder(box.getValue(), picked);
+                                        } else {
+                                            FilePicker.open(option.filePatterns(), box.getValue(), picked);
                                         }
-                                    }))
+                                    })
                             .bounds(left + rowWidth - 44, rowY, 44, 20)
-                            .tooltip(Tooltip.create(Component.translatable("minecrafttweak.config.browse.tooltip")))
+                            .tooltip(Tooltip.create(Component.translatable(option.folder()
+                                    ? "minecrafttweak.config.browse.folder_tooltip" : "minecrafttweak.config.browse.tooltip")))
                             .build());
                 }
             }
@@ -217,14 +255,15 @@ public class FeatureDetailScreen extends Screen {
             addRenderableWidget(next);
         }
 
-        addRenderableWidget(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(Component.translatable("minecrafttweak.config.details.reset"), b -> {
-            for (FeatureOption option : feature.options()) {
+        Button reset = addRenderableWidget(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(Component.translatable("minecrafttweak.config.details.reset"), b -> {
+            for (FeatureOption option : policy ? feature.limits() : feature.options()) {
                 option.reset();
             }
             boxes.clear();
             message = Component.translatable("minecrafttweak.config.details.reset_done").withStyle(ChatFormatting.GREEN);
             rebuildWidgets();
         }).bounds(width / 2 - 154, height - 26, 150, 20).build());
+        reset.active = !(policy && host); // サーバーの上限は、自分の設定を初期値に戻しても変わらない
         addRenderableWidget(com.eeeeeeruki.minecrafttweak.compat.Buttons.builder(CommonComponents.GUI_DONE, b -> {
             if (saveBoxes()) {
                 onClose();
@@ -245,7 +284,7 @@ public class FeatureDetailScreen extends Screen {
         // サーバーの設定は、変わったものだけサーバーへ送る（だめならサーバーから理由が届く）
         for (Map.Entry<FeatureOption, EditBox> e : hostBoxes.entrySet()) {
             String text = e.getValue().getValue().trim();
-            String now = com.eeeeeeruki.minecrafttweak.core.HostSettings.text(feature.id(), e.getKey().id());
+            String now = HostSettings.text(e.getKey().hostId(), e.getKey().id());
             if (!text.isEmpty() && !text.equals(now)) {
                 HostEditClient.setOption(e.getKey(), text);
             }
