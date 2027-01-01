@@ -21,7 +21,7 @@ def make_env(t):
     env['DICE_FX'] = (not env['LEGACY']) and 11802 <= env['MC'] <= 12108 and not (env['FABRIC'] and env['MC'] < 11900)
     # caramelChat の入力の手当て（NeoForge 1.21.1 だけ。caramelChat の中身に合わせているため）
     env['CARAMEL_NEO'] = env['NEOFORGE'] and env['MC'] == 12101
-    # CHATX: チャットの追加機能（右クリックメニュー・選んでコピー・削除・リンク・コマンド・太字など。今は NeoForge 1.21.1 だけの beta）
+    # CHATX: チャットの追加機能（右クリックメニュー・選んでコピー・削除・リンク・コマンド・太字など。MC 1.19.2〜1.21.8 と Fabric 26.4 以降）
     # 26.4 の Fabric にも入れた（26.x は入力イベントの形・描く仕組み・権限の書き方が変わったので、master に 26.x 用の分かれ道がある）
     env['CHATX'] = ((not env['LEGACY']) and 11902 <= env['MC'] <= 12108) or (env['FABRIC'] and env['MC'] >= 260400)
     # STREAMER: 配信者モード（名前・スキンの置きかえ、IP を隠す）。1.19.2〜1.21.8 で作って beta で試している
@@ -49,6 +49,8 @@ def make_env(t):
     env['XMAS'] = env['NEO21'] and env['MC'] == 12101
     # EXITFIX: 停止後に残るサーバーのプロセスを終了させる（表示しない機能 #4。まず NeoForge 1.21.1 だけ）
     env['EXITFIX'] = env['NEO21'] and env['MC'] == 12101
+    # AUTOTPS: TPSの自動調整。速さを変える仕組み（/tick rate）がある 1.20.3 以降
+    env['AUTOTPS'] = env['MC'] >= 12004
     return env
 
 def ev(expr, env, where):

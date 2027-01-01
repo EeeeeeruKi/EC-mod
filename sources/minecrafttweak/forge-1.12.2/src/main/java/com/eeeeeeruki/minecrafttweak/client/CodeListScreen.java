@@ -73,6 +73,9 @@ public class CodeListScreen extends LScreen {
                                 .append(Component.translatable(feature.nameKey()).withStyle(TextFormatting.WHITE)),
                         TextSettings.onOff(feature.isEnabled())});
                 for (FeatureOption option : feature.options()) {
+                    if (option.absent()) {
+                        continue;
+                    }
                     all.add(new Component[]{
                             Component.literal("  " + option.number() + " ").withStyle(TextFormatting.GOLD)
                                     .append(Component.translatable(option.nameKey()).withStyle(TextFormatting.GRAY)),

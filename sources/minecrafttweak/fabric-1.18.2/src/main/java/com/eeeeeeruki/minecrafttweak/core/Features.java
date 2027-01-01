@@ -1,6 +1,5 @@
 package com.eeeeeeruki.minecrafttweak.core;
 
-import com.eeeeeeruki.minecrafttweak.feature.client.ChatImageFeature;
 import com.eeeeeeruki.minecrafttweak.feature.client.LongChatFeature;
 import com.eeeeeeruki.minecrafttweak.feature.client.DiceBotFeature;
 import com.eeeeeeruki.minecrafttweak.feature.client.McreatorFinderFeature;
@@ -50,7 +49,7 @@ public final class Features {
         // 8
         add(new ModSafetyFeature());
         // 9
-        add(new ChatImageFeature());
+        add(new RetiredFeature(ChatMerge.OLD_IMAGES)); // 20 にまとめた
         // 10
         add(new LongChatFeature());
         // 11
@@ -112,7 +111,9 @@ public final class Features {
         // 39
         add(new com.eeeeeeruki.minecrafttweak.feature.world.CommandLevelFeature());
         // 40
-        add(new com.eeeeeeruki.minecrafttweak.feature.client.ChatFileFeature());
+        add(new RetiredFeature(ChatMerge.OLD_FILES)); // 20 にまとめた
+        // 41
+        add(new com.eeeeeeruki.minecrafttweak.feature.world.AutoTpsFeature());
 
         // ここから下は表示しない機能（コンフィグだけ）。番号は #1 から別に数える。
         // #1

@@ -65,7 +65,7 @@ final class ChatExtras implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onChat(AsyncChatEvent event) {
-        if (!plugin.settings.on(F)) {
+        if (!plugin.settings.menu()) {
             return;
         }
         SignedMessage m = event.signedMessage();
@@ -96,7 +96,7 @@ final class ChatExtras implements Listener {
 
     /** twEEk を入れている人から「消して」が届いた（メインスレッド）。 */
     void onRequest(Player player, byte[] data) {
-        if (!plugin.settings.on(F)) {
+        if (!plugin.settings.menu()) {
             return;
         }
         JsonObject in;

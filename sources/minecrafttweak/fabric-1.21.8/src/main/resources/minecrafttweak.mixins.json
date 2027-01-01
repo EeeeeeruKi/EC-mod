@@ -41,6 +41,9 @@
     "defaultRequire": 0
   },
   "mixins": [
+    "tps.AutoTpsServerMixin",
+    "tps.AutoTpsPacketMixin",
+    "tps.AutoTpsAttackAccessor",
     "command.CommandLevelMixin",
     "arrow.ArrowSpawnMixin",
     "section.SectionCharMixin",

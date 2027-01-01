@@ -1,5 +1,6 @@
 package com.eeeeeeruki.minecrafttweak.core;
 
+import com.eeeeeeruki.minecrafttweak.feature.client.ChatExtrasFeature;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 
@@ -27,7 +28,7 @@ import java.util.regex.Pattern;
  */
 public final class TextSettings {
     private static final List<CodeProvider> PROVIDERS = new ArrayList<>();
-    private static final Pattern KEY = Pattern.compile("([a-z]*)(\\d+)(?:([a-z]+)|\\.(\\d+))?");
+    static final Pattern KEY = Pattern.compile("([a-z]*)(\\d+)(?:([a-z]+)|\\.(\\d+))?");
 
     private TextSettings() {
     }
@@ -76,7 +77,7 @@ public final class TextSettings {
         StringBuilder sb = new StringBuilder();
         if (group == Group.MOD) {
             for (Feature feature : Features.all()) {
-                if (feature.hiddenFeature() || !feature.inTextSettings()) {
+                if (feature.hiddenFeature() || feature.retired() || !feature.inTextSettings()) {
                     continue; // 表示しない機能などは設定コードに出さない
                 }
                 if (!diffOnly || feature.isEnabledLocally()) {
@@ -177,6 +178,10 @@ public final class TextSettings {
                 errors.add(new net.minecraft.network.chat.TranslatableComponent("minecrafttweak.text.error.empty"));
             }
             return new Result(0, messages, errors);
+        }
+        if (TweakConfig.SPEC.isLoaded()) {
+            // 「チャットの画像」「チャットのファイル添付」だったころの番号を、新しい番号に直す
+            text = ChatMerge.translate(text, resetFirst, ChatExtrasFeature.INSTANCE.isEnabledLocally());
         }
         Set<CodeProvider> touched = new LinkedHashSet<>();
         if (resetFirst) {
@@ -397,7 +402,7 @@ public final class TextSettings {
     public static List<Component> listLines() {
         List<Component> lines = new ArrayList<>();
         for (Feature feature : Features.numbered(false)) {
-            if (feature.hiddenFeature()) {
+            if (feature.hiddenFeature() || feature.retired()) {
                 continue;
             }
             lines.add(new net.minecraft.network.chat.TextComponent(feature.number() + ". ").withStyle(ChatFormatting.YELLOW)
@@ -405,6 +410,9 @@ public final class TextSettings {
                     .append(new net.minecraft.network.chat.TextComponent(" : ").withStyle(ChatFormatting.GRAY))
                     .append(onOff(feature.isEnabledLocally())));
             for (FeatureOption option : feature.options()) {
+                if (option.absent()) {
+                    continue;
+                }
                 lines.add(new net.minecraft.network.chat.TextComponent("   " + option.number() + " ").withStyle(ChatFormatting.GOLD)
                         .append(new net.minecraft.network.chat.TranslatableComponent(option.nameKey()).withStyle(ChatFormatting.GRAY))
                         .append(new net.minecraft.network.chat.TextComponent(" : ").withStyle(ChatFormatting.GRAY))

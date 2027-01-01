@@ -442,7 +442,7 @@ public final class ChatExtras {
         if (!HostSettings.onRemoteServer()) {
             return true;
         }
-        return Boolean.TRUE.equals(HostSettings.enabled("chat_extras"));
+        return Boolean.TRUE.equals(HostSettings.enabled("chat_extras")) && !"f".equals(HostSettings.text("chat_extras", "menu"));
     }
 
     private static void send(JsonObject o) {

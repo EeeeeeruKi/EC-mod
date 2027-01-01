@@ -26,17 +26,6 @@ features:
   longer_chat:
     enabled: false
     max_length: 2048
-  # チャットの画像（twEEk を入れているプレイヤーが送ったものを、ほかのプレイヤーに中継します）
-  chat_images:
-    enabled: false
-    max_height: 60
-    max_upload_kb: 1024
-    load_links: true
-  # チャットのファイル添付（送られたファイルは plugins/<このプラグイン>/files に置いて中継します。止めると消えます）
-  chat_files:
-    enabled: false
-    # 送れるファイルの大きさの上限（KB。64〜4194304。2GBなら2097152）
-    max_file_kb: 2048
   # BCDice（チャットのダイスコマンドを BCDice-API で振ります）
   dice_bot:
     enabled: false
@@ -48,7 +37,10 @@ features:
   # メンション（@プレイヤー・@OP・@everyone）
   mention:
     enabled: false
-  # チャットの追加機能
+  # チャットの追加機能（前の「チャットの画像」「チャットのファイル添付」もここにまとめました。古い設定は自動で引き継ぎます）
+  # images: twEEk を入れているプレイヤーが送った画像を、ほかのプレイヤーに中継します。
+  # files: ファイル添付の中継（送られたファイルは plugins/<このプラグイン>/files に置きます。止めると消えます）。
+  # max_file_kb は送れるファイルの大きさの上限（KB。64〜4194304。2GBなら2097152）です。
   # メッセージの削除（右クリックメニューから。twEEk を入れていない人の画面でも、署名付きなら消えます）と、
   # links（URL をクリックで開く）・markdown（**太字**・*斜体*・行の頭の「-# 」の灰色）は、サーバーで文を書きかえるので、
   # twEEk を入れていない人の画面にも出ます。
@@ -61,6 +53,12 @@ features:
     links: true
     commands: true
     markdown: true
+    images: true
+    max_height: 60
+    max_upload_kb: 1024
+    load_links: true
+    files: true
+    max_file_kb: 2048
   # 倒れてから消えるまでのモブの当たり判定をなくす（畑を荒らさない・感圧板を押さない・押し合わない）。
   # モブがブロックを壊す動きや爆発は止めません。
   dying_mob_no_hitbox:

@@ -103,6 +103,11 @@
     "defaultRequire": 0
   },
   "mixins": [
+//#if AUTOTPS
+    "tps.AutoTpsServerMixin",
+    "tps.AutoTpsPacketMixin",
+    "tps.AutoTpsAttackAccessor",
+//#endif
 //#if XMAS
     "xmas.XmasForestryMixin",
 //#endif

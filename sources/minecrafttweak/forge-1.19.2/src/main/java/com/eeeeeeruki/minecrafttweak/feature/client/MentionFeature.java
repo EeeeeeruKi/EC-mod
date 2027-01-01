@@ -32,6 +32,12 @@ public class MentionFeature extends Feature {
         return com.eeeeeeruki.minecrafttweak.core.FeatureSide.SERVER; // メンションはサーバーとプレイヤーの両方に要る
     }
 
+    /** オン/オフはサーバーが決める。OP（レベル3以上）は、クライアントの画面からサーバーの設定を変えられる。 */
+    @Override
+    public boolean hostControlled() {
+        return true;
+    }
+
     @Override
     public boolean available() {
         return false;
@@ -40,9 +46,13 @@ public class MentionFeature extends Feature {
     @Override
     protected void addOptions(ModConfigSpec.Builder builder) {
         sound = boolOption(builder, "sound", "Play a sound when you are mentioned.", true);
+        localOption();
         desktopNotify = boolOption(builder, "desktop_notify", "When Minecraft is in the background, show a Windows notification and flash the taskbar.", false);
+        localOption();
         suggestions = boolOption(builder, "suggestions", "Show suggestions (players, @OP, @everyone, @ai) when you type @ in chat.", true);
+        localOption();
         reply = boolOption(builder, "reply", "Right-click a chat message to reply to it.", true);
+        localOption();
     }
 
     /** この機能がいま動くか。 */

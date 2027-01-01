@@ -23,6 +23,7 @@ public final class ModConfigSpec {
     private final Map<String, String> sectionComments;
     private Path file;
     private boolean loaded;
+    private java.util.function.Consumer<Map<String, String>> upgrade;
 
     private ModConfigSpec(List<ConfigValue<?>> values, Map<String, String> sectionComments) {
         this.values = values;
@@ -34,6 +35,11 @@ public final class ModConfigSpec {
 
     public boolean isLoaded() {
         return loaded;
+    }
+
+    /** 前の版の形の設定を、読み込むときに新しい形に直す処理。 */
+    public void upgrade(java.util.function.Consumer<Map<String, String>> upgrade) {
+        this.upgrade = upgrade;
     }
 
     /** ファイルを読む（なければ初期値で作る）。足りない値は初期値で書き足す。 */
@@ -49,6 +55,9 @@ public final class ModConfigSpec {
                 MinecraftTweak.LOGGER.warn("minEcraft twEEk: could not read {}", file, e);
                 backup(file);
             }
+        }
+        if (upgrade != null) {
+            upgrade.accept(raw);
         }
         boolean missing = false;
         for (ConfigValue<?> v : values) {

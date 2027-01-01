@@ -20,6 +20,7 @@ public final class FeatureOption {
     private boolean secret;
     private boolean local;
     private boolean deviceOnly;
+    private boolean absent;
     private int choices;
     private boolean first;
     /** サーバーが決める上限なら、もとの設定。 */
@@ -90,11 +91,23 @@ public final class FeatureOption {
 
     /** 詳細設定の画面に出すか（ほかのmodが入っているときだけ出す設定など）。 */
     public boolean shown() {
+        if (absent) {
+            return false;
+        }
         try {
             return shownWhen == null || shownWhen.getAsBoolean();
         } catch (RuntimeException e) {
             return true;
         }
+    }
+
+    /** この版にはない設定か（番号をそろえるために残しているだけ）。 */
+    public boolean absent() {
+        return absent;
+    }
+
+    void setAbsent() {
+        this.absent = true;
     }
 
     /** APIキーなど人に見せない設定か（設定コードに入れず、画面では伏せ字にする）。 */

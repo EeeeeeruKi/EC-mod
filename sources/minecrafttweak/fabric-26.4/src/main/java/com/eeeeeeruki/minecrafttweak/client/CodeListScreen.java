@@ -66,6 +66,9 @@ public class CodeListScreen extends Screen {
                                 .append(Component.translatable(feature.nameKey()).withStyle(ChatFormatting.WHITE)),
                         TextSettings.onOff(feature.isEnabled())});
                 for (FeatureOption option : feature.options()) {
+                    if (option.absent()) {
+                        continue;
+                    }
                     all.add(new Component[]{
                             Component.literal("  " + option.number() + " ").withStyle(ChatFormatting.GOLD)
                                     .append(Component.translatable(option.nameKey()).withStyle(ChatFormatting.GRAY)),

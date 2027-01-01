@@ -60,6 +60,9 @@
     "defaultRequire": 0
   },
   "mixins": [
+    "tps.AutoTpsServerMixin",
+    "tps.AutoTpsPacketMixin",
+    "tps.AutoTpsAttackAccessor",
     "xmas.XmasForestryMixin",
     "command.CommandLevelMixin",
     "arrow.ArrowSpawnMixin",

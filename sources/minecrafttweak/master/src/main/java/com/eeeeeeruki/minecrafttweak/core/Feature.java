@@ -153,6 +153,11 @@ public abstract class Feature {
         return false;
     }
 
+    /** ほかの機能にまとめて、なくした機能（番号の場所だけ残す）。 */
+    public boolean retired() {
+        return false;
+    }
+
     /** あとから表示しないようにした機能は、もとの番号の場所を空けておく。 */
     public boolean keepsNumber() {
         return false;
@@ -293,6 +298,11 @@ public abstract class Feature {
     /** 直前に作った設定を、詳細設定の画面で上のほう（選ぶ設定のすぐ下）に出す。番号は変わらない。 */
     protected final void showFirst() {
         options.get(options.size() - 1).setFirst();
+    }
+
+    /** 直前に作った設定は、この版にはないもの（画面や一覧に出さない。番号はそろえるために残す）。 */
+    protected final void absentOption() {
+        options.get(options.size() - 1).setAbsent();
     }
 
     protected final void onlyShowWhen(java.util.function.BooleanSupplier visible) {

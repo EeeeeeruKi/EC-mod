@@ -60,14 +60,14 @@ final class ChatImages {
             return;
         }
         UUID uuid = player.getUniqueId();
-        if (!plugin.settings.on("chat_images")) {
+        if (!plugin.settings.images()) {
             if (index == 0) {
                 player.sendMessage(Msg.t("minecrafttweak.chat_images.server_off",
-                        "このサーバーではチャットの画像がオフになっています。", NamedTextColor.RED));
+                        "このサーバーでは画像の送信がオフになっています。", NamedTextColor.RED));
             }
             return;
         }
-        int max = plugin.settings.integer("chat_images", "max_upload_kb", 1024, 64, 4096) * 1024;
+        int max = plugin.settings.integer("chat_extras", "max_upload_kb", 1024, 64, 4096) * 1024;
         if (index == 0) {
             pending.remove(uuid);
             if (total <= 0 || (long) (total - 1) * Net.UPLOAD_CHUNK > max) {

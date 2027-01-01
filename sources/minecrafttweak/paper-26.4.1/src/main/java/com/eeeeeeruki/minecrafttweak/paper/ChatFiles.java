@@ -36,7 +36,7 @@ final class ChatFiles {
     }
 
     private long maxBytes() {
-        return plugin.settings.integer("chat_files", "max_file_kb", 2048, 64, ChatFileFormat.MAX_KB) * 1024L;
+        return plugin.settings.integer("chat_extras", "max_file_kb", 2048, 64, ChatFileFormat.MAX_KB) * 1024L;
     }
 
     private void ack(Player player, int next, int total) {
@@ -50,11 +50,11 @@ final class ChatFiles {
             return;
         }
         boolean begin = ChatFileFormat.BEGIN.equals(caption);
-        if (!plugin.settings.on("chat_files")) {
+        if (!plugin.settings.files()) {
             store().abort(uuid);
             if (begin) {
                 player.sendMessage(Msg.t("minecrafttweak.chat_files.server_off",
-                        "このサーバーではチャットのファイル添付がオフになっています。", NamedTextColor.RED));
+                        "このサーバーではファイルの添付がオフになっています。", NamedTextColor.RED));
                 ack(player, -1, total);
             }
             return;
@@ -111,7 +111,7 @@ final class ChatFiles {
         String rest = request.substring(ChatFileFormat.REQUEST_PREFIX.length());
         int colon = rest.indexOf(':');
         String id = colon < 0 ? rest : rest.substring(0, colon);
-        if (!plugin.settings.on("chat_files") || !ChatImages.validId(id)) {
+        if (!plugin.settings.files() || !ChatImages.validId(id)) {
             return;
         }
         ChatFileStore.Entry entry = store().find(id);

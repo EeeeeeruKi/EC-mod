@@ -1,7 +1,7 @@
 package com.eeeeeeruki.minecrafttweak.server;
 
 import com.eeeeeeruki.minecrafttweak.MinecraftTweak;
-import com.eeeeeeruki.minecrafttweak.feature.client.ChatImageFeature;
+import com.eeeeeeruki.minecrafttweak.feature.client.ChatExtrasFeature;
 import com.eeeeeeruki.minecrafttweak.network.ChatImageNetwork;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.ClickEvent;
@@ -50,13 +50,13 @@ public final class ChatImageServer {
     }
 
     private static boolean enabled() {
-        return ChatImageFeature.INSTANCE != null && ChatImageFeature.INSTANCE.isEnabled();
+        return ChatExtrasFeature.imagesOn();
     }
 
     private static int maxBytes() {
         int kb = 1024;
         try {
-            kb = ChatImageFeature.INSTANCE.maxUploadKb.get();
+            kb = ChatExtrasFeature.INSTANCE.maxUploadKb.get();
         } catch (Exception ignored) {
         }
         return kb * 1024;

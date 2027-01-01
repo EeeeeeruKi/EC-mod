@@ -140,12 +140,12 @@ public final class Feedback {
     /** ほかの自作MODの報告のときは、そのMODの名前と版を先頭に付ける */
     public static String environment(AuthorMods.Mod mod) {
         return mod == null || mod.id.equals("minecrafttweak") ? environment()
-                : mod.name + " " + mod.version + " / " + loader() + " 1.12.2 / minEcraft twEEk 27.1.1";
+                : mod.name + " " + mod.version + " / " + loader() + " 1.12.2 / minEcraft twEEk 27.1.2";
     }
 
     /** 送るときに一緒に付ける版の情報 */
     public static String environment() {
-        return "minEcraft twEEk 27.1.1 / " + loader() + " 1.12.2";
+        return "minEcraft twEEk 27.1.2 / " + loader() + " 1.12.2";
     }
 
     private static String loader() {

@@ -41,7 +41,8 @@ public final class MentionSetup {
     }
 
     private static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer sp && com.eeeeeeruki.minecrafttweak.feature.client.MentionFeature.on()) {
+        // 途中でオンにしても @ai の候補が出るように、オフでも伝える（オフの間はクライアント側で何も出ない）
+        if (event.getEntity() instanceof ServerPlayer sp) {
             MentionNetwork.sendFeatures(sp, CallAiBridge.available());
         }
     }

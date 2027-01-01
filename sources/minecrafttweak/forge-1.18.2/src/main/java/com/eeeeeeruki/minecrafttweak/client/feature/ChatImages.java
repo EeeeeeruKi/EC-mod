@@ -5,7 +5,7 @@ import com.eeeeeeruki.minecrafttweak.client.ChatAttachScreen;
 import com.eeeeeeruki.minecrafttweak.core.NetGuard;
 import com.eeeeeeruki.minecrafttweak.core.SafeImage;
 import com.eeeeeeruki.minecrafttweak.core.ImageShrink;
-import com.eeeeeeruki.minecrafttweak.feature.client.ChatImageFeature;
+import com.eeeeeeruki.minecrafttweak.feature.client.ChatExtrasFeature;
 import com.eeeeeeruki.minecrafttweak.network.ChatImageNetwork;
 import com.eeeeeeruki.minecrafttweak.server.ChatImageFormat;
 import com.mojang.blaze3d.platform.NativeImage;
@@ -174,8 +174,8 @@ public final class ChatImages {
         }
         registered = true;
         // メモリの方針: オフにしたら、持っている画像を捨てる
-        if (ChatImageFeature.INSTANCE != null) {
-            ChatImageFeature.INSTANCE.onDisable(ChatImages::clearAll);
+        if (ChatExtrasFeature.INSTANCE != null) {
+            ChatExtrasFeature.INSTANCE.onDisable(ChatImages::clearAll);
         }
         MinecraftForge.EVENT_BUS.addListener(ChatImages::onScreenInit);
         MinecraftForge.EVENT_BUS.addListener(ChatImages::onScreenRender);
@@ -184,7 +184,7 @@ public final class ChatImages {
     }
 
     public static boolean enabled() {
-        return ChatImageFeature.INSTANCE != null && ChatImageFeature.INSTANCE.isEnabled();
+        return ChatExtrasFeature.imagesOn();
     }
 
     private static ResourceLocation texture(String path) {
@@ -202,6 +202,9 @@ public final class ChatImages {
     /** メッセージの下に足す画像の行（ChatComponentMixin から呼ぶ）。 */
     public static List<FormattedCharSequence> linesFor(Component content, ChatComponent chat) {
         if (!enabled() || content == null) {
+            if (!enabled() && !CACHE.isEmpty()) {
+                clearAll();
+            }
             return List.of();
         }
         List<String> keys = findKeys(content);
@@ -214,7 +217,7 @@ public final class ChatImages {
         int maxWidth = Math.max(16, (int) Math.floor(chat.getWidth() / (scale <= 0 ? 1.0 : scale)) - 4);
         int maxHeight = 60;
         try {
-            maxHeight = ChatImageFeature.INSTANCE.maxHeight.get();
+            maxHeight = ChatExtrasFeature.INSTANCE.maxHeight.get();
         } catch (Exception ignored) {
         }
         List<FormattedCharSequence> lines = new ArrayList<>();
@@ -315,7 +318,7 @@ public final class ChatImages {
         }, Style.EMPTY);
         boolean links = true;
         try {
-            links = ChatImageFeature.INSTANCE.loadLinks.get();
+            links = ChatExtrasFeature.INSTANCE.loadLinks.get();
         } catch (Exception ignored) {
         }
         if (links) {
@@ -866,8 +869,8 @@ public final class ChatImages {
     /** 送る前に圧縮する大きさ（バイト。サーバーの上限も超えない）。圧縮しない設定なら 0。 */
     private static int compressTarget() {
         try {
-            return ChatImageFeature.INSTANCE.compress.get()
-                    ? Math.min(ChatImageFeature.INSTANCE.compressKb.get() * 1024, maxUploadBytes()) : 0;
+            return ChatExtrasFeature.INSTANCE.compress.get()
+                    ? Math.min(ChatExtrasFeature.INSTANCE.compressKb.get() * 1024, maxUploadBytes()) : 0;
         } catch (Exception e) {
             return 0;
         }
@@ -890,8 +893,8 @@ public final class ChatImages {
     public static int maxUploadBytes() {
         try {
             // ほかの人のサーバーでは、ホストの上限に合わせる（それより大きいとサーバーに断られる）
-            return (int) com.eeeeeeruki.minecrafttweak.core.HostSettings.number(ChatImageFeature.INSTANCE.id(), "max_upload_kb",
-                    ChatImageFeature.INSTANCE.maxUploadKb.get()) * 1024;
+            return (int) com.eeeeeeruki.minecrafttweak.core.HostSettings.number(ChatExtrasFeature.INSTANCE.id(), "max_upload_kb",
+                    ChatExtrasFeature.INSTANCE.maxUploadKb.get()) * 1024;
         } catch (Exception e) {
             return 1024 * 1024;
         }
@@ -1102,7 +1105,7 @@ public final class ChatImages {
             return false;
         }
         try {
-            return ChatImageFeature.INSTANCE.loadLinks.get();
+            return ChatExtrasFeature.INSTANCE.loadLinks.get();
         } catch (Exception e) {
             return true;
         }

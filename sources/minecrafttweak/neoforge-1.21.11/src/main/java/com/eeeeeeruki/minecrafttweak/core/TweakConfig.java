@@ -21,6 +21,9 @@ public final class TweakConfig {
             }
             builder.push(category.id());
             for (Feature feature : features) {
+                if (feature.retired()) {
+                    continue;
+                }
                 builder.push(feature.id());
                 feature.buildConfig(builder);
                 builder.pop();
@@ -28,6 +31,7 @@ public final class TweakConfig {
             builder.pop();
         }
         SPEC = builder.build();
+        SPEC.upgrade(ChatMerge::migrate);
     }
 
     private TweakConfig() {

@@ -66,6 +66,9 @@ public class CodeListScreen extends Screen {
                                 .append(new net.minecraft.network.chat.TranslatableComponent(feature.nameKey()).withStyle(ChatFormatting.WHITE)),
                         TextSettings.onOff(feature.isEnabled())});
                 for (FeatureOption option : feature.options()) {
+                    if (option.absent()) {
+                        continue;
+                    }
                     all.add(new Component[]{
                             new net.minecraft.network.chat.TextComponent("  " + option.number() + " ").withStyle(ChatFormatting.GOLD)
                                     .append(new net.minecraft.network.chat.TranslatableComponent(option.nameKey()).withStyle(ChatFormatting.GRAY)),

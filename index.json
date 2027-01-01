@@ -5626,6 +5626,16 @@
       "summary": "Quark にない小さな改善をたくさん詰め込んでいくためのMODです（Quark があれば連携します。なくても動きます）。機能は最初はすべてオフで、ひとつずつオンにできます。このMOD・Quark・バニラ・Sodium の設定を、短い設定コードでまとめてやりとりできます。",
       "versions": [
         {
+          "version": "27.1.2",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-neoforge/minecrafttweak-neoforge-1.21.1-27.1.2.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.1-27.1.2.jar",
+          "sha256": "ddea8e3c00ace8e51ff45def51d1deaa0b98af090f4d5a2b7e5af8fef753596e",
+          "changelog": "TPSの自動調整を追加しました（重い時にTPSを少し下げ、軽くなると20に戻します。TT20がある時は、食べる速さなどは変わりません。最初はオフです）。チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。メンションがサーバーの設定どおりに動くように直し、OPが画面から切り替えられるようにしました。簡単サーバー設定変更の項目名と返事を、バニラに合わせました。",
+          "released": "2027-01-02"
+        },
+        {
           "version": "27.1.1",
           "mc": "26.4.1",
           "loader": "paper",

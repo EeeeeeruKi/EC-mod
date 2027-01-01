@@ -113,6 +113,7 @@ public final class HostSettings {
             o.add("o", opts);
             root.add(f.id(), o);
         }
+        ChatMerge.writeHost(root);
         return root.toString().getBytes(StandardCharsets.UTF_8);
     }
 
@@ -133,6 +134,7 @@ public final class HostSettings {
                     }
                 }
             }
+            ChatMerge.readHost(on, opts);
             options = opts;
             enabled = on;
         } catch (RuntimeException ignored) {

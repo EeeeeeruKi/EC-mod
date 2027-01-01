@@ -32,10 +32,16 @@ import java.util.function.BiConsumer;
 /**
  * /gamerule に、server.properties の設定を足す（専用サーバーだけ・OPレベル3以上）。
  * 変えるとすぐに効いて、server.properties にも残る。名前は server.properties と同じ。
+ * ただし、バニラ 1.21.9 からゲームルールになった4つは、そのゲームルールと同じ名前と返事の文にする。
  * 入れるのは、動いたまま変えても安全なものだけ（ポート・online-mode・rcon などは入れない）。
  */
 public final class EasySettingsCommand {
-    private record Setting(ArgumentType<?> type, BiConsumer<DedicatedServer, Object> apply) {
+    /**
+     * property は server.properties の名前。gamerule は、バニラではゲームルール（1人プレイでも変えられる）の項目で、
+     * コマンドの名前と返事の文をバニラに揃える。label は、バニラの設定画面にある項目の翻訳キー。
+     */
+    private record Setting(String property, ArgumentType<?> type, BiConsumer<DedicatedServer, Object> apply,
+                           boolean gamerule, String label) {
     }
 
     private static final Map<String, Setting> SETTINGS = new LinkedHashMap<>();
@@ -43,37 +49,49 @@ public final class EasySettingsCommand {
 
     static {
         // 何もしないものは、ゲームが使うたびに server.properties の値を見ている
-        bool("pvp", (s, v) -> s.setPvpAllowed((Boolean) v));
+        gamerule("pvp", "pvp", (s, v) -> s.setPvpAllowed((Boolean) v));
         bool("allow-flight", (s, v) -> s.setFlightAllowed((Boolean) v));
-        bool("allow-nether", (s, v) -> { });
-        bool("enable-command-block", (s, v) -> { });
+        gamerule("allowEnteringNetherUsingPortals", "allow-nether", (s, v) -> { });
+        gamerule("commandBlocksEnabled", "enable-command-block", (s, v) -> { });
         bool("enforce-whitelist", (s, v) -> s.setEnforceWhitelist((Boolean) v));
         bool("force-gamemode", (s, v) -> { });
         bool("hide-online-players", (s, v) -> s.invalidateStatus());
         bool("spawn-animals", (s, v) -> ((EasySpawnAccess) s).minecrafttweak$updateSpawning());
-        bool("spawn-monsters", (s, v) -> ((EasySpawnAccess) s).minecrafttweak$updateSpawning());
+        gamerule("spawnMonsters", "spawn-monsters", (s, v) -> ((EasySpawnAccess) s).minecrafttweak$updateSpawning());
         bool("spawn-npcs", (s, v) -> { });
         number("spawn-protection", 0, 1000, (s, v) -> { });
         number("max-players", 1, 1000, (s, v) -> {
             ((EasyPlayersAccess) s.getPlayerList()).minecrafttweak$setMaxPlayers((Integer) v);
             s.invalidateStatus();
         });
-        number("view-distance", 3, 32, (s, v) -> s.getPlayerList().setViewDistance((Integer) v));
-        number("simulation-distance", 3, 32, (s, v) -> s.getPlayerList().setSimulationDistance((Integer) v));
+        number("view-distance", 3, 32, "options.renderDistance", (s, v) -> s.getPlayerList().setViewDistance((Integer) v));
+        number("simulation-distance", 3, 32, "options.simulationDistance", (s, v) -> s.getPlayerList().setSimulationDistance((Integer) v));
         number("player-idle-timeout", 0, 1440, (s, v) -> s.setPlayerIdleTimeout((Integer) v));
         number("entity-broadcast-range-percentage", 10, 1000, (s, v) -> { });
-        SETTINGS.put("motd", new Setting(StringArgumentType.greedyString(), (s, v) -> {
+        add("motd", StringArgumentType.greedyString(), (s, v) -> {
             s.setMotd((String) v);
             s.invalidateStatus();
-        }));
+        });
     }
 
     private static void bool(String name, BiConsumer<DedicatedServer, Object> apply) {
-        SETTINGS.put(name, new Setting(BoolArgumentType.bool(), apply));
+        add(name, BoolArgumentType.bool(), apply);
+    }
+
+    private static void gamerule(String name, String property, BiConsumer<DedicatedServer, Object> apply) {
+        SETTINGS.put(name, new Setting(property, BoolArgumentType.bool(), apply, true, null));
     }
 
     private static void number(String name, int min, int max, BiConsumer<DedicatedServer, Object> apply) {
-        SETTINGS.put(name, new Setting(IntegerArgumentType.integer(min, max), apply));
+        add(name, IntegerArgumentType.integer(min, max), apply);
+    }
+
+    private static void number(String name, int min, int max, String label, BiConsumer<DedicatedServer, Object> apply) {
+        SETTINGS.put(name, new Setting(name, IntegerArgumentType.integer(min, max), apply, false, label));
+    }
+
+    private static void add(String name, ArgumentType<?> type, BiConsumer<DedicatedServer, Object> apply) {
+        SETTINGS.put(name, new Setting(name, type, apply, false, null));
     }
 
     private EasySettingsCommand() {
@@ -106,7 +124,7 @@ public final class EasySettingsCommand {
             rule.then(Commands.literal(name)
                     // ふつうのゲームルールはレベル2。サーバーの設定なのでレベル3から
                     .requires(s -> EasySettingsFeature.on() && s.hasPermission(3))
-                    .executes(ctx -> query(ctx.getSource(), name))
+                    .executes(ctx -> query(ctx.getSource(), name, setting))
                     .then(Commands.argument("value", setting.type())
                             .executes(ctx -> set(ctx.getSource(), name, setting, ctx.getArgument("value", Object.class)))));
         });
@@ -117,13 +135,15 @@ public final class EasySettingsCommand {
         return ((EasySettingsAccess) server.getProperties()).minecrafttweak$copy();
     }
 
-    private static int query(CommandSourceStack source, String name) {
+    private static int query(CommandSourceStack source, String name, Setting setting) {
         if (!(source.getServer() instanceof DedicatedServer server)) {
             return 0;
         }
-        String value = current(server).getProperty(name, "");
-        source.sendSuccess(() -> Component.translatableWithFallback("minecrafttweak.easy_settings.query",
-                "Server setting %s is currently: %s", name, value), false);
+        String value = current(server).getProperty(setting.property(), "");
+        source.sendSuccess(() -> setting.gamerule()
+                ? Component.translatable("commands.gamerule.query", name, value)
+                : Component.translatableWithFallback("minecrafttweak.easy_settings.query",
+                        "Server setting %s is currently: %s", shownName(name, setting), value), false);
         return 1;
     }
 
@@ -132,11 +152,19 @@ public final class EasySettingsCommand {
             return 0;
         }
         Properties next = current(server);
-        next.setProperty(name, String.valueOf(value));
+        next.setProperty(setting.property(), String.valueOf(value));
         ((EasyServerAccess) server).minecrafttweak$settings().update(p -> new DedicatedServerProperties(next)); // ファイルにも保存される
         setting.apply().accept(server, value);
-        source.sendSuccess(() -> Component.translatableWithFallback("minecrafttweak.easy_settings.set",
-                "Server setting %s is now set to: %s (saved to server.properties)", name, String.valueOf(value)), true);
+        source.sendSuccess(() -> setting.gamerule()
+                ? Component.translatable("commands.gamerule.set", name, String.valueOf(value))
+                : Component.translatableWithFallback("minecrafttweak.easy_settings.set",
+                        "Server setting %s is now set to: %s (saved to server.properties)", shownName(name, setting),
+                        String.valueOf(value)), true);
         return 1;
+    }
+
+    /** バニラの設定画面に同じ項目があれば、その表記。なければ名前のまま。 */
+    private static Object shownName(String name, Setting setting) {
+        return setting.label() == null ? name : Component.translatable(setting.label());
     }
 }

@@ -30,6 +30,9 @@ public final class TweakPlugin extends JavaPlugin implements Listener {
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        if (Settings.migrate(getConfig())) {
+            saveConfig();
+        }
         settings = new Settings(getConfig());
         net = new Net(this);
         chatImages = new ChatImages(this);
@@ -74,6 +77,9 @@ public final class TweakPlugin extends JavaPlugin implements Listener {
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 1 && args[0].equalsIgnoreCase("reload")) {
             reloadConfig();
+            if (Settings.migrate(getConfig())) {
+                saveConfig();
+            }
             settings = new Settings(getConfig());
             applySettings();
             // twEEk を入れているプレイヤーには、新しい設定をすぐ送る

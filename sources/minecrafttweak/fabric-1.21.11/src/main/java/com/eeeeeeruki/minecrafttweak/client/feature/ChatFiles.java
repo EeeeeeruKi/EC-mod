@@ -2,7 +2,7 @@ package com.eeeeeeruki.minecrafttweak.client.feature;
 
 import com.eeeeeeruki.minecrafttweak.MinecraftTweak;
 import com.eeeeeeruki.minecrafttweak.core.VirusScan;
-import com.eeeeeeruki.minecrafttweak.feature.client.ChatFileFeature;
+import com.eeeeeeruki.minecrafttweak.feature.client.ChatExtrasFeature;
 import com.eeeeeeruki.minecrafttweak.network.ChatImageNetwork;
 import com.eeeeeeruki.minecrafttweak.server.ChatFileFormat;
 import com.eeeeeeruki.minecrafttweak.server.ChatImageFormat;
@@ -81,14 +81,14 @@ public final class ChatFiles {
     }
 
     public static boolean enabled() {
-        return ChatFileFeature.INSTANCE != null && ChatFileFeature.INSTANCE.isEnabled();
+        return ChatExtrasFeature.filesOn();
     }
 
     public static long maxBytes() {
         try {
             // ほかの人のサーバーでは、ホストの上限に合わせる
-            return (long) com.eeeeeeruki.minecrafttweak.core.HostSettings.number(ChatFileFeature.INSTANCE.id(), "max_file_kb",
-                    ChatFileFeature.INSTANCE.maxFileKb.get()) * 1024L;
+            return (long) com.eeeeeeruki.minecrafttweak.core.HostSettings.number(ChatExtrasFeature.INSTANCE.id(), "max_file_kb",
+                    ChatExtrasFeature.INSTANCE.maxFileKb.get()) * 1024L;
         } catch (Exception e) {
             return 2048 * 1024L;
         }
@@ -489,7 +489,7 @@ public final class ChatFiles {
     private static File chosenFolder() {
         String setting = "";
         try {
-            setting = ChatFileFeature.INSTANCE.folder.get();
+            setting = ChatExtrasFeature.INSTANCE.folder.get();
         } catch (Exception ignored) {
         }
         return ChatFileFormat.downloadFolder(Minecraft.getInstance().gameDirectory, setting);
@@ -546,7 +546,7 @@ public final class ChatFiles {
                 .append(openButton()));
         boolean scan = true;
         try {
-            scan = ChatFileFeature.INSTANCE.scan.get();
+            scan = ChatExtrasFeature.INSTANCE.scan.get();
         } catch (Exception ignored) {
         }
         String name = target.getName();

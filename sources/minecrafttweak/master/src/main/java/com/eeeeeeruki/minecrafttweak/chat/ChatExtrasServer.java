@@ -41,7 +41,9 @@ public final class ChatExtrasServer {
     });
 
     private static boolean enabled() {
-        return ChatExtrasFeature.INSTANCE != null && ChatExtrasFeature.INSTANCE.isEnabledLocally();
+        // メニューをオフにしているサーバーでは、削除も受け付けない（画像やファイルだけを使う時に、削除まで増えないように）
+        return ChatExtrasFeature.INSTANCE != null && ChatExtrasFeature.INSTANCE.isEnabledLocally()
+                && ChatExtrasFeature.INSTANCE.menu.get();
     }
 
     public static void remember(PlayerChatMessage message, ServerPlayer sender, ChatType.Bound bound) {

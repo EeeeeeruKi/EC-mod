@@ -1,7 +1,7 @@
 package com.eeeeeeruki.minecrafttweak.server;
 
 import com.eeeeeeruki.minecrafttweak.MinecraftTweak;
-import com.eeeeeeruki.minecrafttweak.feature.client.ChatFileFeature;
+import com.eeeeeeruki.minecrafttweak.feature.client.ChatExtrasFeature;
 import com.eeeeeeruki.minecrafttweak.network.ChatImageNetwork;
 import com.eeeeeeruki.minecrafttweak.compat.Texts;
 import com.eeeeeeruki.minecrafttweak.legacy.Component;
@@ -26,13 +26,13 @@ public final class ChatFileServer {
     }
 
     private static boolean enabled() {
-        return ChatFileFeature.INSTANCE != null && ChatFileFeature.INSTANCE.isEnabled();
+        return ChatExtrasFeature.filesOn();
     }
 
     private static long maxBytes() {
         int kb = 2048;
         try {
-            kb = ChatFileFeature.INSTANCE.maxFileKb.get();
+            kb = ChatExtrasFeature.INSTANCE.maxFileKb.get();
         } catch (Exception ignored) {
         }
         return kb * 1024L;
