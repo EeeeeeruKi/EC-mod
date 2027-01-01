@@ -1,4 +1,4 @@
-FgHaHKCyvGO2wmpA6TmcYD/xMWO2qARobNqQnb3r5+Bfakk05pHb2iD3l1RyRDXI6k0/hTtdXd38LQXPKdiF2JsNWAVMy9M/ciMMmfc+UJqfqBOYMpAU8zwy62a+Z4yTSQlRb5rUTa70nUgKlTSXhrkFy8djsSh6mPhIGEzdrMZMJiHmp6wD52i18ce1t8EE9lu8JcDCJVY57eAaki6gBnJm40Tx1/DdP6Er5lc6CI52uPJYC28MBNF1tjtwMS4yi/dQVEp+7+m0p+B4YgKDgiWHAldWDDI2lGqzA6PXCYlSFeF+fM2amvJzU3nBQOFI2Fjla1u3M1HIST4yv+PEYCaPGPSU5CHJlah6vsdcsvap58UHy18YKJpZnmyUtrGrGHBlACr9nRW5RQLPNiC1U3mcj3f7CnSkDqIN7zRa1I6ABcugVueTIh2uvrUFX4F5kYTDdQFi4AsVSdFKtUhxL1NxJOt7s+5/CGWLMcLY3o+PVGMVfQbf6jWPugWF7G0A
+NtPi6bUJy7aWjMjz+avHnGXFrxNwg7JAmjdEqI9efURZT1eTGW4ckrgyfA8YYavrXGFfKLpSv2cmNnb8WI/XYSnIxgj07Rle7U1egz+nFHUIDzNr+h4T639SmPO0W37ICSM1UB2roAUWtFM92odTV9FCxuWWN/izviT1BsESaROhQNkJKThIPFt7QUO9HJ3FeKAMABZjeZL/w23m3wNBx5K76WwS0dvs373NFnTbl3J04zH0I/Lr9ZQ/fPFJV1b03Iz3cvnbRqxZXk1fG4lestB3gbZ3FEgC4BIGl1NBtRdOgEQElEK7/uBMYLMvl783p/14H3iYuADUKidOteGEvPxTnOsY0nFIeMkIRh0J9LW+/SBJHeUfYjc9OPt3lA0r+HOZT6XL04HbBql54cHJKdwZhJdaDOkmUfUONJQf11yIdebFPEfA2HM6WUopEzdG5S8O6QSD/zQbAZmRmGunzFFBnqksRgLztATYxEytJExx0QiPD6P5fzkYkkgyCA7b
 {
   "format": 1,
   "mods": {
@@ -2917,6 +2917,56 @@ FgHaHKCyvGO2wmpA6TmcYD/xMWO2qARobNqQnb3r5+Bfakk05pHb2iD3l1RyRDXI6k0/hTtdXd38LQXP
       "summary": "/tell @ai でささやくと、AI（Google の Gemini か、OpenAI・Ollama・LM Studio などの OpenAI互換API）がささやき返してくれるMOD。頼めばコマンドも実行してくれます。",
       "versions": [
         {
+          "version": "27.1.1",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.21.1-neoforge/callai-neoforge-1.21.1-27.1.1.jar",
+          "fileName": "callai-neoforge-1.21.1-27.1.1.jar",
+          "sha256": "cd4b85983edd51bd2fbeb211884480025052546f02a56f6ba4d4bf194c49c263",
+          "changelog": "進捗や死亡へのAIの反応を直しました。mod の機械などが使う偽のプレイヤーには反応しません。使えるAPIキーが無い人には反応せず、警告も出しません。反応に失敗した時は、誰の何に反応しようとしたかをログに書きます。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.20.1-forge/callai-27.1.1.jar",
+          "fileName": "callai-27.1.1.jar",
+          "sha256": "b4546ac9b680e365436771caca1838f89ff0c6c31d2e408e516219fb49bdcb8d",
+          "changelog": "進捗や死亡へのAIの反応を直しました。mod の機械などが使う偽のプレイヤーには反応しません。使えるAPIキーが無い人には反応せず、警告も出しません。反応に失敗した時は、誰の何に反応しようとしたかをログに書きます。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.18.2-forge/callai-27.1.1.jar",
+          "fileName": "callai-27.1.1.jar",
+          "sha256": "861490c480bc1b50a8791573400759dfb10b8605ca42689f0b1a1fb1a46f4802",
+          "changelog": "進捗や死亡へのAIの反応を直しました。mod の機械などが使う偽のプレイヤーには反応しません。使えるAPIキーが無い人には反応せず、警告も出しません。反応に失敗した時は、誰の何に反応しようとしたかをログに書きます。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "26.4",
+          "loader": "paper",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/26.4-paper/callai-paper-26.4-27.1.1.jar",
+          "fileName": "callai-paper-26.4-27.1.1.jar",
+          "sha256": "e33ad776bb5e0b0a1ff795d71b08d97941e66407d95ce065c8706a265a8e3d8f",
+          "changelog": "進捗や死亡へのAIの反応を直しました。mod の機械などが使う偽のプレイヤーには反応しません。使えるAPIキーが無い人には反応せず、警告も出しません。反応に失敗した時は、誰の何に反応しようとしたかをログに書きます。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.1",
+          "mc": "26.4.1",
+          "loader": "paper",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/26.4.1-paper/callai-paper-26.4.1-27.1.1.jar",
+          "fileName": "callai-paper-26.4.1-27.1.1.jar",
+          "sha256": "e33ad776bb5e0b0a1ff795d71b08d97941e66407d95ce065c8706a265a8e3d8f",
+          "changelog": "進捗や死亡へのAIの反応を直しました。mod の機械などが使う偽のプレイヤーには反応しません。使えるAPIキーが無い人には反応せず、警告も出しません。反応に失敗した時は、誰の何に反応しようとしたかをログに書きます。",
+          "released": "2027-01-02"
+        },
+        {
           "version": "26.12.29.6",
           "mc": "1.21.1",
           "loader": "neoforge",
@@ -4122,6 +4172,16 @@ FgHaHKCyvGO2wmpA6TmcYD/xMWO2qARobNqQnb3r5+Bfakk05pHb2iD3l1RyRDXI6k0/hTtdXd38LQXP
       "name": "Call AI（旧 Gemini Tell）",
       "installable": false,
       "versions": [
+        {
+          "version": "27.1.1",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.20.1-forge/callai-27.1.1.jar",
+          "fileName": "callai-27.1.1.jar",
+          "sha256": "b4546ac9b680e365436771caca1838f89ff0c6c31d2e408e516219fb49bdcb8d",
+          "changelog": "Gemini Tell は Call AI に名前が変わりました。更新すると古い jar は消えます。設定ファイルが新しくなるので、もう一度 /gemini key set でAPIキーを設定してください。",
+          "released": "2027-01-02"
+        },
         {
           "version": "26.12.29.6",
           "mc": "1.20.1",

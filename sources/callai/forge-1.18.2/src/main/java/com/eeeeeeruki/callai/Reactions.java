@@ -60,7 +60,7 @@ public final class Reactions {
         String msg = "プレイヤー「" + player.getGameProfile().getName() + "」が、" + kind + "「" + title + "」を達成しました。"
                 + (description.isBlank() ? "" : "（説明: " + description + "）")
                 + "\nこのことについて、" + style;
-        react(player, msg);
+        react(player, msg, "進捗「" + title + "」");
     }
 
     public static void onDeath(ServerPlayer player, String deathMessage) {
@@ -72,11 +72,31 @@ public final class Reactions {
                 : "死に方をネタに、軽く煽ってください（冗談っぽく、本気で傷つけない程度に）。";
         String msg = "プレイヤー「" + player.getGameProfile().getName() + "」が死にました。死亡メッセージ: 「" + deathMessage + "」"
                 + "\nこのことについて、" + style;
-        react(player, msg);
+        react(player, msg, "死亡「" + deathMessage + "」");
     }
 
-    private static void react(ServerPlayer player, String message) {
-        if (isOptedOut(player)) return;
+    /** キーが無くて反応しなかったことを、もうログに出した人 */
+    private static final Set<UUID> NO_KEY = ConcurrentHashMap.newKeySet();
+
+    /** 本当にサーバーに入っているプレイヤーか（mod の機械などが使う偽のプレイヤーや NPC には反応しない） */
+    private static boolean isReal(ServerPlayer player) {
+        MinecraftServer server = player.getServer();
+        return server != null && server.getPlayerList().getPlayer(player.getUUID()) == player;
+    }
+
+    /** what は、ログに出す「何に反応したか」 */
+    private static void react(ServerPlayer player, String message, String what) {
+        if (!isReal(player) || isOptedOut(player)) return;
+        String name = player.getGameProfile().getName();
+        if (Backend.sub(player) == null && !Backend.main(player).usable()) {
+            // キーが無いのはよくあることなので、警告にはせず、1人につき1回だけ知らせる
+            if (NO_KEY.add(player.getUUID())) {
+                CallAI.LOGGER.info("[Call AI] {}", Console.t(name + " が使えるAPIキーが無いので、AIの反応（" + what + "）はしません。",
+                        "No API key is available for " + name + ", so AI reactions are skipped."));
+            }
+            return;
+        }
+        NO_KEY.remove(player.getUUID());
         int chance = GeminiConfig.REACT_CHANCE.get();
         if (chance <= 0 || ThreadLocalRandom.current().nextInt(100) >= chance) return;
         long now = System.currentTimeMillis();
@@ -98,7 +118,7 @@ public final class Reactions {
         UUID uuid = player.getUUID();
         GeminiChat.oneShot(player, system, message).whenComplete((text, err) -> server.execute(() -> {
             if (err != null || text == null || text.isBlank()) {
-                if (err != null) CallAI.LOGGER.warn("Call AI reaction failed: {}", err.toString());
+                if (err != null) CallAI.LOGGER.warn("Call AI reaction failed ({} / {}): {}", name, what, err.toString());
                 return;
             }
             if (norm(GeminiConfig.REACT_OUTPUT.get()).equals("whisper")) {
@@ -232,6 +252,7 @@ public final class Reactions {
     }
 
     public static synchronized void unload() {
+        NO_KEY.clear();
         optOut = null;
         loadedFrom = null;
         LAST.clear();
