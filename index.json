@@ -5627,6 +5627,406 @@
       "versions": [
         {
           "version": "27.1.2",
+          "mc": "26.4.1",
+          "loader": "paper",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.4.1-paper/minecrafttweak-paper-26.4.1-27.1.2.jar",
+          "fileName": "minecrafttweak-paper-26.4.1-27.1.2.jar",
+          "sha256": "b7c34eddc603bf2eba5aff959b6bc6be86b795f8b4d2e3ccf4f78d868e805e94",
+          "changelog": "チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "26.4.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.4.1-fabric/minecrafttweak-fabric-26.4.1-27.1.2.jar",
+          "fileName": "minecrafttweak-fabric-26.4.1-27.1.2.jar",
+          "sha256": "ddb0e20c388b97d7ff86763efa8905f5a0db586e2f719409f71222e0c8790866",
+          "changelog": "TPSの自動調整を追加しました（重い時にTPSを少し下げ、軽くなると20に戻します。TT20がある時は、食べる速さなどは変わりません。最初はオフです）。チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "26.3",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-neoforge/minecrafttweak-neoforge-26.3-27.1.2.jar",
+          "fileName": "minecrafttweak-neoforge-26.3-27.1.2.jar",
+          "sha256": "26e47aede737e751d6b23b89205ff76e117fef48b5a873f5c0d468ce211b772a",
+          "changelog": "TPSの自動調整を追加しました（重い時にTPSを少し下げ、軽くなると20に戻します。TT20がある時は、食べる速さなどは変わりません。最初はオフです）。チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "26.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-neoforge/minecrafttweak-neoforge-26.2-27.1.2.jar",
+          "fileName": "minecrafttweak-neoforge-26.2-27.1.2.jar",
+          "sha256": "656e83243dbfdb36a9347dade34ae829940b2a973c4f642a1fddd0c77b5477b6",
+          "changelog": "TPSの自動調整を追加しました（重い時にTPSを少し下げ、軽くなると20に戻します。TT20がある時は、食べる速さなどは変わりません。最初はオフです）。チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "26.1.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-neoforge/minecrafttweak-neoforge-26.1.2-27.1.2.jar",
+          "fileName": "minecrafttweak-neoforge-26.1.2-27.1.2.jar",
+          "sha256": "669e3dadb4e6d87fd834b4b0b980367639c925e625c04a033319c446d1007912",
+          "changelog": "TPSの自動調整を追加しました（重い時にTPSを少し下げ、軽くなると20に戻します。TT20がある時は、食べる速さなどは変わりません。最初はオフです）。チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.21.8",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-neoforge/minecrafttweak-neoforge-1.21.8-27.1.2.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.8-27.1.2.jar",
+          "sha256": "c445a7b8425caffe685a4836b64bec11d837cb1cc1c229bd5dd923dd40594599",
+          "changelog": "TPSの自動調整を追加しました（重い時にTPSを少し下げ、軽くなると20に戻します。TT20がある時は、食べる速さなどは変わりません。最初はオフです）。チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.21.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-neoforge/minecrafttweak-neoforge-1.21.4-27.1.2.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.4-27.1.2.jar",
+          "sha256": "069c1a0dad0b115224a334fe652c4eef974afe8e6c402f672224f7e2908a6696",
+          "changelog": "TPSの自動調整を追加しました（重い時にTPSを少し下げ、軽くなると20に戻します。TT20がある時は、食べる速さなどは変わりません。最初はオフです）。チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.21.11",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-neoforge/minecrafttweak-neoforge-1.21.11-27.1.2.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.11-27.1.2.jar",
+          "sha256": "37e879ab0cfdd2cd4beb34b6c7b563159f3560ccb37f9ea3fc9c01d0f161e7c9",
+          "changelog": "TPSの自動調整を追加しました（重い時にTPSを少し下げ、軽くなると20に戻します。TT20がある時は、食べる速さなどは変わりません。最初はオフです）。チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.20.6",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-neoforge/minecrafttweak-neoforge-1.20.6-27.1.2.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.6-27.1.2.jar",
+          "sha256": "c3d3d6de99c0a2a9f388d45c52c999a4e9c528c813fdeba02fa72c641cd18c40",
+          "changelog": "TPSの自動調整を追加しました（重い時にTPSを少し下げ、軽くなると20に戻します。TT20がある時は、食べる速さなどは変わりません。最初はオフです）。チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.20.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-neoforge/minecrafttweak-neoforge-1.20.4-27.1.2.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.4-27.1.2.jar",
+          "sha256": "9bebfa972b817316b5e19052ff6e79d1e6740e98a8b03b004d859f4d79afcc57",
+          "changelog": "TPSの自動調整を追加しました（重い時にTPSを少し下げ、軽くなると20に戻します。TT20がある時は、食べる速さなどは変わりません。最初はオフです）。チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "26.3",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-forge/minecrafttweak-forge-26.3-27.1.2.jar",
+          "fileName": "minecrafttweak-forge-26.3-27.1.2.jar",
+          "sha256": "f69e94002c590e731804c261ed5e4b2d20c3509f234a693b5cbb5fe277eb197a",
+          "changelog": "TPSの自動調整を追加しました（重い時にTPSを少し下げ、軽くなると20に戻します。TT20がある時は、食べる速さなどは変わりません。最初はオフです）。チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "26.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-forge/minecrafttweak-forge-26.2-27.1.2.jar",
+          "fileName": "minecrafttweak-forge-26.2-27.1.2.jar",
+          "sha256": "77339238d10ca614b0e9397361e718efa1101b4b2e834e53d7f37917d11991e1",
+          "changelog": "TPSの自動調整を追加しました（重い時にTPSを少し下げ、軽くなると20に戻します。TT20がある時は、食べる速さなどは変わりません。最初はオフです）。チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "26.1.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-forge/minecrafttweak-forge-26.1.2-27.1.2.jar",
+          "fileName": "minecrafttweak-forge-26.1.2-27.1.2.jar",
+          "sha256": "7899bb508cd60e63fe77775b3acdbe609ed9af40d76ddc08bf18f4b48e073121",
+          "changelog": "TPSの自動調整を追加しました（重い時にTPSを少し下げ、軽くなると20に戻します。TT20がある時は、食べる速さなどは変わりません。最初はオフです）。チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.21.8",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-forge/minecrafttweak-forge-1.21.8-27.1.2.jar",
+          "fileName": "minecrafttweak-forge-1.21.8-27.1.2.jar",
+          "sha256": "8f7c02e900f93d13cd080b1ba7631c9ac3cdb0913ab7c1d0ec17bc13094dba1b",
+          "changelog": "TPSの自動調整を追加しました（重い時にTPSを少し下げ、軽くなると20に戻します。TT20がある時は、食べる速さなどは変わりません。最初はオフです）。チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.21.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-forge/minecrafttweak-forge-1.21.4-27.1.2.jar",
+          "fileName": "minecrafttweak-forge-1.21.4-27.1.2.jar",
+          "sha256": "9f913b14ad7097e344057df3fef0694f1399712f77ac7fb47c77babc301081d6",
+          "changelog": "TPSの自動調整を追加しました（重い時にTPSを少し下げ、軽くなると20に戻します。TT20がある時は、食べる速さなどは変わりません。最初はオフです）。チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.21.11",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-forge/minecrafttweak-forge-1.21.11-27.1.2.jar",
+          "fileName": "minecrafttweak-forge-1.21.11-27.1.2.jar",
+          "sha256": "e57b811d1b464835e8ab5ab10d91e238f3dd396ed5e03bae0f91ecbc80ba5050",
+          "changelog": "TPSの自動調整を追加しました（重い時にTPSを少し下げ、軽くなると20に戻します。TT20がある時は、食べる速さなどは変わりません。最初はオフです）。チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.21.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-forge/minecrafttweak-forge-1.21.1-27.1.2.jar",
+          "fileName": "minecrafttweak-forge-1.21.1-27.1.2.jar",
+          "sha256": "c97e71120cd1aa9e9595dc3ef9424ead128b57f2d0076f0d9731efe7e0c4f9ba",
+          "changelog": "TPSの自動調整を追加しました（重い時にTPSを少し下げ、軽くなると20に戻します。TT20がある時は、食べる速さなどは変わりません。最初はオフです）。チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.20.6",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-forge/minecrafttweak-forge-1.20.6-27.1.2.jar",
+          "fileName": "minecrafttweak-forge-1.20.6-27.1.2.jar",
+          "sha256": "13b95476d92d6191b73aafbb8bd1055f5d6f7fdec4ad7a9c62a17ac5a4ecd717",
+          "changelog": "TPSの自動調整を追加しました（重い時にTPSを少し下げ、軽くなると20に戻します。TT20がある時は、食べる速さなどは変わりません。最初はオフです）。チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.20.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-forge/minecrafttweak-forge-1.20.4-27.1.2.jar",
+          "fileName": "minecrafttweak-forge-1.20.4-27.1.2.jar",
+          "sha256": "a742406d9c1b3db2607d516164a134c35fb7d15ff4ec84577cd1bcd35fc2789e",
+          "changelog": "TPSの自動調整を追加しました（重い時にTPSを少し下げ、軽くなると20に戻します。TT20がある時は、食べる速さなどは変わりません。最初はオフです）。チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.19.4",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.4-forge/minecrafttweak-forge-1.19.4-27.1.2.jar",
+          "fileName": "minecrafttweak-forge-1.19.4-27.1.2.jar",
+          "sha256": "81caadfb6eae9a57ddc4f3f6fdaf6fa9adc8a292d2d1be9c539ec4f2119dcb02",
+          "changelog": "チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.19.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.2-forge/minecrafttweak-forge-1.19.2-27.1.2.jar",
+          "fileName": "minecrafttweak-forge-1.19.2-27.1.2.jar",
+          "sha256": "7483ae2c9560454c5a1c99b80108d8ed3f9e668af43dca7ba039c75d35443102",
+          "changelog": "チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-forge/minecrafttweak-forge-1.18.2-27.1.2.jar",
+          "fileName": "minecrafttweak-forge-1.18.2-27.1.2.jar",
+          "sha256": "12ec221f0a128aeed50071f022a239123bf820165ab59bc4183050f2b1b8a09c",
+          "changelog": "チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。メンションがサーバーの設定どおりに動くように直し、OPが画面から切り替えられるようにしました。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.16.5",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.16.5-forge/minecrafttweak-forge-1.16.5-27.1.2.jar",
+          "fileName": "minecrafttweak-forge-1.16.5-27.1.2.jar",
+          "sha256": "6ca17ebba823202b3754d3ed974935c411677ab43e92e6cc3fb805faf06d8df1",
+          "changelog": "チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.12.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.12.2-forge/minecrafttweak-forge-1.12.2-27.1.2.jar",
+          "fileName": "minecrafttweak-forge-1.12.2-27.1.2.jar",
+          "sha256": "bbdd47507d73c7628cf9dcfbd8b159ccf84a05cb1334fb7f45f5d3c91cb7214c",
+          "changelog": "チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "26.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.4-fabric/minecrafttweak-fabric-26.4-27.1.2.jar",
+          "fileName": "minecrafttweak-fabric-26.4-27.1.2.jar",
+          "sha256": "e0ce36f733a91a5f05a6f0c50be24421a75bf81a4db7e64f77566a50bbdaa250",
+          "changelog": "TPSの自動調整を追加しました（重い時にTPSを少し下げ、軽くなると20に戻します。TT20がある時は、食べる速さなどは変わりません。最初はオフです）。チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "26.3",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-fabric/minecrafttweak-fabric-26.3-27.1.2.jar",
+          "fileName": "minecrafttweak-fabric-26.3-27.1.2.jar",
+          "sha256": "6a551b44245008b48bb0e79f6db7a03efab30ddc468cf23a7094d925dc4b5c67",
+          "changelog": "TPSの自動調整を追加しました（重い時にTPSを少し下げ、軽くなると20に戻します。TT20がある時は、食べる速さなどは変わりません。最初はオフです）。チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "26.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-fabric/minecrafttweak-fabric-26.2-27.1.2.jar",
+          "fileName": "minecrafttweak-fabric-26.2-27.1.2.jar",
+          "sha256": "54a4461d35090f1b8d79c4929c684cb4c23029a88d17db567cec39397f4854d2",
+          "changelog": "TPSの自動調整を追加しました（重い時にTPSを少し下げ、軽くなると20に戻します。TT20がある時は、食べる速さなどは変わりません。最初はオフです）。チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "26.1.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-fabric/minecrafttweak-fabric-26.1.2-27.1.2.jar",
+          "fileName": "minecrafttweak-fabric-26.1.2-27.1.2.jar",
+          "sha256": "957aaf51eddf9407b6719a778e35abf9473fe7af7c1eae2c469257ebdfe4bc77",
+          "changelog": "TPSの自動調整を追加しました（重い時にTPSを少し下げ、軽くなると20に戻します。TT20がある時は、食べる速さなどは変わりません。最初はオフです）。チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.21.8",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-fabric/minecrafttweak-fabric-1.21.8-27.1.2.jar",
+          "fileName": "minecrafttweak-fabric-1.21.8-27.1.2.jar",
+          "sha256": "98c74544d5415e3212c4050477789c36dcb517f5bb1697b9cea76439f5afb482",
+          "changelog": "TPSの自動調整を追加しました（重い時にTPSを少し下げ、軽くなると20に戻します。TT20がある時は、食べる速さなどは変わりません。最初はオフです）。チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.21.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-fabric/minecrafttweak-fabric-1.21.4-27.1.2.jar",
+          "fileName": "minecrafttweak-fabric-1.21.4-27.1.2.jar",
+          "sha256": "40425847d2c2a09e0250cb5ad1c9b5dce95831e31c98c0664bf8652c82b20457",
+          "changelog": "TPSの自動調整を追加しました（重い時にTPSを少し下げ、軽くなると20に戻します。TT20がある時は、食べる速さなどは変わりません。最初はオフです）。チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.21.11",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-fabric/minecrafttweak-fabric-1.21.11-27.1.2.jar",
+          "fileName": "minecrafttweak-fabric-1.21.11-27.1.2.jar",
+          "sha256": "ba39e46b319ff1c0132fa9d3396c0c497682ac2ea82e4c39561fb0da2d01a0c6",
+          "changelog": "TPSの自動調整を追加しました（重い時にTPSを少し下げ、軽くなると20に戻します。TT20がある時は、食べる速さなどは変わりません。最初はオフです）。チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.21.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-fabric/minecrafttweak-fabric-1.21.1-27.1.2.jar",
+          "fileName": "minecrafttweak-fabric-1.21.1-27.1.2.jar",
+          "sha256": "3793c56e9f28ce596eaf542c1671a5551b48ae75bce896e1587bb1e140bba6ec",
+          "changelog": "TPSの自動調整を追加しました（重い時にTPSを少し下げ、軽くなると20に戻します。TT20がある時は、食べる速さなどは変わりません。最初はオフです）。チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.20.6",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-fabric/minecrafttweak-fabric-1.20.6-27.1.2.jar",
+          "fileName": "minecrafttweak-fabric-1.20.6-27.1.2.jar",
+          "sha256": "6a5dd1e7af476ed53f227629589e3f6d2fc521a0d559d4a59d4454b65e24477b",
+          "changelog": "TPSの自動調整を追加しました（重い時にTPSを少し下げ、軽くなると20に戻します。TT20がある時は、食べる速さなどは変わりません。最初はオフです）。チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.20.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-fabric/minecrafttweak-fabric-1.20.4-27.1.2.jar",
+          "fileName": "minecrafttweak-fabric-1.20.4-27.1.2.jar",
+          "sha256": "3566059cfc100f7603097f06eb5bc63bf981c73c8e2803cf990d21d42d32acd9",
+          "changelog": "TPSの自動調整を追加しました（重い時にTPSを少し下げ、軽くなると20に戻します。TT20がある時は、食べる速さなどは変わりません。最初はオフです）。チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.20.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-fabric/minecrafttweak-fabric-1.20.1-27.1.2.jar",
+          "fileName": "minecrafttweak-fabric-1.20.1-27.1.2.jar",
+          "sha256": "693147b741e1b97a9dd00b23e39438f93b8fe21b0a4c0dcfb3e0229e542fc901",
+          "changelog": "チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.19.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.4-fabric/minecrafttweak-fabric-1.19.4-27.1.2.jar",
+          "fileName": "minecrafttweak-fabric-1.19.4-27.1.2.jar",
+          "sha256": "b24c03caaedecc199f1c181d218e466296cb314eb85de6de398f0f6d159eb354",
+          "changelog": "チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.19.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.2-fabric/minecrafttweak-fabric-1.19.2-27.1.2.jar",
+          "fileName": "minecrafttweak-fabric-1.19.2-27.1.2.jar",
+          "sha256": "7869aa79a471a4bd9be7ecc99bdc9c036eecb52e558bd2bc5c85b204b66f0cf3",
+          "changelog": "チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.18.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-fabric/minecrafttweak-fabric-1.18.2-27.1.2.jar",
+          "fileName": "minecrafttweak-fabric-1.18.2-27.1.2.jar",
+          "sha256": "a21f9af391d08c2dadc776a12efa5f3c82c124e2b9caea032fb82da9abf3c481",
+          "changelog": "チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.16.5",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.16.5-fabric/minecrafttweak-fabric-1.16.5-27.1.2.jar",
+          "fileName": "minecrafttweak-fabric-1.16.5-27.1.2.jar",
+          "sha256": "95a74a38ccc3f50a35f15be625ab0538c40541cfe5c4a2332a2fe11851ac18e9",
+          "changelog": "チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-forge/minecrafttweak-forge-1.20.1-27.1.2.jar",
+          "fileName": "minecrafttweak-forge-1.20.1-27.1.2.jar",
+          "sha256": "7d0ea78e300ec5b302cf990f38722c0e9c6a51317d668068610bee867e85d15b",
+          "changelog": "チャットの画像とファイル添付を「チャットの追加機能」にまとめました（今までの設定は引き継ぎます）。メンションがサーバーの設定どおりに動くように直し、OPが画面から切り替えられるようにしました。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
           "mc": "1.21.1",
           "loader": "neoforge",
           "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-neoforge/minecrafttweak-neoforge-1.21.1-27.1.2.jar",
