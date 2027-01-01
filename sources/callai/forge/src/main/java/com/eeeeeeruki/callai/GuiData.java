@@ -103,6 +103,7 @@ public final class GuiData {
             s.addProperty("cmdLevel", String.valueOf(GeminiConfig.COMMAND_MAX_LEVEL.get()));
             s.addProperty("confirmMode", Confirm.mode());
             s.addProperty("confirmTimeout", String.valueOf(GeminiConfig.CONFIRM_TIMEOUT.get()));
+            s.addProperty("save", Saver.on() ? "on" : "off");
             s.addProperty("usage", GeminiConfig.USAGE_SHOW.get() ? "on" : "off");
             s.addProperty("daily", String.valueOf(GeminiConfig.DAILY_LIMIT.get()));
             s.addProperty("cdTell", String.valueOf(GeminiConfig.COOLDOWN_TELL.get()));

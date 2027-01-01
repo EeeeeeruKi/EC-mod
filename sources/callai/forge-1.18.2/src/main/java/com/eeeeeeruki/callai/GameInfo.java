@@ -58,6 +58,7 @@ public final class GameInfo {
 
     /** AIが実行できるコマンドの一覧（あまり変わらないので、AIへの指示の前のほうに置く） */
     public static String commandList(ServerPlayer player) {
+        if (Saver.on()) return "";
         return "\n\n【使えるコマンドの一覧】\n" + commands(player);
     }
 
@@ -70,7 +71,8 @@ public final class GameInfo {
         List<String> names = new ArrayList<>();
         player.getServer().getCommands().getDispatcher().getRoot().getChildren().forEach(node -> {
             String n = node.getName();
-            if (n.contains(":") || blocked.contains(n)) return;
+            // 同じコマンドの別名（tell と msg など）は送らない
+            if (n.contains(":") || blocked.contains(n) || node.getRedirect() != null) return;
             if (node.canUse(src)) names.add(n);
         });
         names.sort(String::compareTo);
@@ -161,12 +163,13 @@ public final class GameInfo {
 
     /** コンソールとしてAIが実行できるコマンドの名前 */
     public static String commandListServer(MinecraftServer server) {
+        if (Saver.on()) return "";
         Set<String> blocked = Console.unlimited() ? Set.of() : CommandRunner.blocked();
         CommandSourceStack src = server.createCommandSourceStack().withPermission(CommandRunner.consoleLevel()).withSuppressedOutput();
         Set<String> names = new java.util.TreeSet<>();
         server.getCommands().getDispatcher().getRoot().getChildren().forEach(node -> {
             String n = node.getName();
-            if (!n.contains(":") && !blocked.contains(n) && node.canUse(src)) names.add(n);
+            if (!n.contains(":") && !blocked.contains(n) && node.getRedirect() == null && node.canUse(src)) names.add(n);
         });
         return "\n\n【使えるコマンドの一覧】\n" + String.join(", ", names);
     }

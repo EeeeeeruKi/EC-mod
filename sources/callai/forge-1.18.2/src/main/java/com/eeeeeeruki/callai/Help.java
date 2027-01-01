@@ -53,6 +53,7 @@ final class Help {
                     l("/ai thinking <default|minimal|low|medium|high>", "AIが考える量を決めます"),
                     l("/ai lite <auto|on|off>", "小さいモデル向けの、かんたんモードを決めます"),
                     l("/ai timeout <秒>", "返事を待つ最大秒数を決めます"),
+                    l("/ai save <on|off>", "トークンの節約モードを切り替えます（送る会話や検索結果を減らします）"),
                     l("/ai usage <on|off>", "返事の下に、検索の回数・トークン・時間を出すかを決めます"),
                     l("/ai name <名前>", "AIの名前を変えます"))),
             new Topic("sub", "サブのモデル", true, List.of(

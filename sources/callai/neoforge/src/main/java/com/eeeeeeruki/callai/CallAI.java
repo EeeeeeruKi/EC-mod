@@ -431,6 +431,30 @@ public class CallAI {
                             ctx.getSource().sendSuccess(() -> Component.literal(msg), true);
                             return 1;
                         })))
+                // OP: トークンの節約モード
+                .then(Commands.literal("save")
+                        .requires(s -> s.hasPermission(2))
+                        .executes(ctx -> {
+                            String now = Saver.on() ? "on" : "off";
+                            String ja = "トークンの節約モード: " + now + "（/ai save <on|off> で変えられます）";
+                            String msg = Console.isAdmin(ctx.getSource()) ? Console.t(ja, "Token saver: " + now) : ja;
+                            ctx.getSource().sendSuccess(() -> Component.literal(msg), false);
+                            return 1;
+                        })
+                        .then(Commands.literal("on").executes(ctx -> {
+                            GeminiConfig.SAVE_TOKENS.set(true);
+                            GeminiConfig.SAVE_TOKENS.save();
+                            String msg = Console.isAdmin(ctx.getSource()) ? Console.t("節約モードをオンにしました。AIに送る会話は最近の4往復、検索は2回・3件までになります。", "Token saver is on: last 4 exchanges, up to 2 searches with 3 results.") : "節約モードをオンにしました。AIに送る会話は最近の4往復、検索は2回・3件までになります。";
+                            ctx.getSource().sendSuccess(() -> Component.literal(msg), true);
+                            return 1;
+                        }))
+                        .then(Commands.literal("off").executes(ctx -> {
+                            GeminiConfig.SAVE_TOKENS.set(false);
+                            GeminiConfig.SAVE_TOKENS.save();
+                            String msg = Console.isAdmin(ctx.getSource()) ? Console.t("節約モードをオフにしました。", "Token saver is off.") : "節約モードをオフにしました。";
+                            ctx.getSource().sendSuccess(() -> Component.literal(msg), true);
+                            return 1;
+                        })))
                 // OP: 返事の下に、使った量を出すか
                 .then(Commands.literal("usage")
                         .requires(s -> s.hasPermission(2))

@@ -57,9 +57,8 @@ public final class Search {
                 ? "あいさつや雑談だけは調べなくていいです。迷ったら調べてください。"
                 : "マイクラの基本的な遊び方など、知っていることは調べなくていいです。";
         return "\n\n【調べる】" + when + "、web_search ツールで調べてから答えてください。" + skip
-                + "1回で目的のことが見つからなかった時は、すぐにあきらめずに、言葉を変えたり、もっと具体的にしたり、英語にしたりして、"
-                + "もう一度 web_search で調べてください（1回の話しかけで調べられる回数の上限までは続けてかまいません）。"
-                + "調べた時は、何を見て答えたか（サイトの名前）を短く添えてください。";
+                + "見つからなかった時は、言葉や言語を変えてもう一度調べてください。答えが見つかったら、それ以上は調べないでください。"
+                + "調べた時は、見たサイトの名前を短く添えてください。";
     }
 
     public static String tagAddendum() {
@@ -105,7 +104,7 @@ public final class Search {
         JsonObject body = new JsonObject();
         body.addProperty("query", q);
         body.addProperty("search_depth", "basic");
-        body.addProperty("max_results", GeminiConfig.SEARCH_MAX_RESULTS.get());
+        body.addProperty("max_results", Saver.searchResults());
         body.addProperty("topic", "general");
         HttpRequest req = HttpRequest.newBuilder(URI.create(ENDPOINT))
                 .timeout(Duration.ofSeconds(30))
@@ -120,6 +119,16 @@ public final class Search {
                     CallAI.LOGGER.warn("Tavily search failed: {}", err.toString());
                     return result(false, "検索サーバーにつながりませんでした。");
                 });
+    }
+
+    /** URL は長いので、サイトの名前だけをAIに渡す */
+    static String site(String url) {
+        try {
+            String h = URI.create(url).getHost();
+            return h == null ? "" : h.startsWith("www.") ? h.substring(4) : h;
+        } catch (Exception e) {
+            return "";
+        }
     }
 
     private static JsonObject parse(String query, HttpResponse<String> res) {
@@ -148,9 +157,9 @@ public final class Search {
                     String title = r.has("title") ? r.get("title").getAsString() : "";
                     String url = r.has("url") ? r.get("url").getAsString() : "";
                     String content = r.has("content") ? r.get("content").getAsString().replace("\n", " ") : "";
-                    if (content.length() > 400) content = content.substring(0, 400) + "…";
+                    if (content.length() > Saver.snippet()) content = content.substring(0, Saver.snippet()) + "…";
                     n++;
-                    sb.append("\n").append(n).append(". ").append(title).append("（").append(url).append("）\n   ").append(content);
+                    sb.append("\n").append(n).append(". ").append(title).append("（").append(site(url)).append("）\n   ").append(content);
                 }
             }
             if (n == 0) sb.append("\n見つかりませんでした。別の言葉や英語で、もう一度調べてみてください。");

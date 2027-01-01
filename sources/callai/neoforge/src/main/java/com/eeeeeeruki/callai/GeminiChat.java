@@ -58,11 +58,8 @@ public final class GeminiChat {
     /** AIへの指示に付ける、実行したことの記録（システムプロンプトに入れるので、AIは本物の記録だと分かる） */
     private static String recordsPrompt(List<String> records) {
         if (records.isEmpty()) return "";
-        return "\n\n【あなたが実行したことの記録】\n"
-                + "これまでの話しかけで、あなたがツールで実際に実行したことと、その結果です（古い順）。サーバーが自動で付けた本物の記録です。\n"
-                + String.join("\n", records)
-                + "\n前に何をしたかを聞かれたら、この記録をもとに答えてください。ここに書いてあることを「実行していない」と言わないでください。"
-                + "この記録は確かめるためのもので、もう終わっています。頼まれていないのに、もう一度実行したり、自分から話題にしたりしないでください。";
+        return "\n\n【あなたが実行したことの記録】（古い順。サーバーが付けた本物の記録）\n" + Saver.records(records)
+                + "\n前に何をしたか聞かれたら、これをもとに答えてください。もう終わったことなので、頼まれていないのに実行し直したり、話題にしたりしないでください。";
     }
 
     /** 検索や相談など、コマンド以外で実行したことを残します */
@@ -296,6 +293,7 @@ public final class GeminiChat {
         Usage.begin(uuid);
         Compact.begin(uuid);
         while (lite && turns.size() > Lite.HISTORY_TURNS * 2) turns.remove(0);
+        Saver.trim(turns);
         turns.addAll(0, Compact.summaryTurns(summary));
         turns.add(new GeminiClient.Turn(true, message));
 
@@ -428,7 +426,7 @@ public final class GeminiChat {
     private static CompletableFuture<String> liteSearch(Backend backend, JsonObject body, String reply,
                                                        MinecraftServer server, UUID uuid, String botName, int used) {
         java.util.regex.Matcher m = Search.TAG.matcher(reply);
-        int limit = GeminiConfig.SEARCH_MAX_PER_MESSAGE.get();
+        int limit = Saver.searchLimit();
         if (!Search.available(searchKey(uuid)) || used >= limit || !m.find()) {
             return CompletableFuture.completedFuture(used == 0 ? reply : Search.TAG.matcher(reply).replaceAll("").trim());
         }
@@ -550,6 +548,7 @@ public final class GeminiChat {
         boolean[] liteRan = {false};
         // かんたんモードでは、古い会話は短めに
         while (lite && turns.size() > Lite.HISTORY_TURNS * 2) turns.remove(0);
+        Saver.trim(turns);
         // 古い会話の要約があれば、会話の先頭に入れる
         turns.addAll(0, Compact.summaryTurns(summary));
         turns.add(new GeminiClient.Turn(true, message));
@@ -921,7 +920,7 @@ public final class GeminiChat {
             for (int i = 0; i < calls.size(); i++) {
                 GeminiClient.FunctionCall call = calls.get(i);
                 if (!Search.TOOL_NAME.equals(call.name())) continue;
-                if (commandsRun[1] >= GeminiConfig.SEARCH_MAX_PER_MESSAGE.get()) {
+                if (commandsRun[1] >= Saver.searchLimit()) {
                     JsonObject r = new JsonObject();
                     r.addProperty("success", false);
                     r.addProperty("output", "1回の話しかけで検索できる回数を超えたので、検索しませんでした。");
@@ -934,7 +933,7 @@ public final class GeminiChat {
                 Usage.search(uuid);
                 Confirm.sawOutside(uuid);
                 // あと何回調べられるかもAIに伝えて、見つからなかった時にすぐあきらめないようにする
-                final int left = GeminiConfig.SEARCH_MAX_PER_MESSAGE.get() - commandsRun[1];
+                final int left = Saver.searchLimit() - commandsRun[1];
                 searches.put(i, Search.run(q, searchKey(uuid)).thenApply(res -> {
                     JsonObject r = res.deepCopy();
                     String out = r.has("output") ? r.get("output").getAsString() : "";
@@ -943,7 +942,7 @@ public final class GeminiChat {
                     logAction(uuid, "Web検索「" + q + "」 → " + (found ? "成功" : "失敗"));
                     if (!found) out += "\n\n（検索そのものが失敗しています。同じ理由で失敗するので、くり返さずに、調べられなかったことを伝えてください）";
                     else out += left > 0
-                            ? "\n\n（この話しかけで、あと" + left + "回調べられます。目的のことが見つからなかったら、あきらめずに、言葉を変えたり、もっと具体的にしたり、英語にしたりして、もう一度調べてください）"
+                            ? "\n\n（あと" + left + "回調べられます。答えが見つかっていたら、もう調べずに答えてください。見つからなかったら、言葉や言語を変えて調べてください）"
                             : "\n\n（この話しかけでは、もう調べられません。分かったことだけで答えてください）";
                     r.addProperty("output", out);
                     return r;

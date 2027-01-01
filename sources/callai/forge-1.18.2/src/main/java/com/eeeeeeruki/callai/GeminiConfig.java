@@ -97,6 +97,7 @@ public final class GeminiConfig {
     public static final ForgeConfigSpec.ConfigValue<String> CONFIRM_MODE;
     public static final ForgeConfigSpec.IntValue CONFIRM_TIMEOUT;
     public static final ForgeConfigSpec.BooleanValue USAGE_SHOW;
+    public static final ForgeConfigSpec.BooleanValue SAVE_TOKENS;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -267,6 +268,8 @@ public final class GeminiConfig {
 
         USAGE_SHOW = b.comment("AIの返事のいちばん下に、返事までに使った検索の回数・トークン・時間を出すかどうかです。/ai usage <on|off> でも変えられます。")
                 .define("show", true);
+        SAVE_TOKENS = b.comment("トークンの節約モードです。オンにすると、AIに送る会話を最近の4往復、検索の結果を3件・1回の話しかけで2回まで、実行の記録を2回分に減らし、使えるコマンドの一覧を送りません。/ai save <on|off> でも変えられます。")
+                .define("saveTokens", false);
 
         b.pop();
         SPEC = b.build();

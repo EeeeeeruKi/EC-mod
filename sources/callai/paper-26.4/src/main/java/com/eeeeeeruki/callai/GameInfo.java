@@ -54,6 +54,7 @@ public final class GameInfo {
 
     /** AIが実行できるコマンドの一覧（あまり変わらないので、AIへの指示の前のほうに置く） */
     public static String commandList(ServerPlayer player) {
+        if (Saver.on()) return "";
         return "\n\n【使えるコマンドの一覧】\n" + commands(player);
     }
 
@@ -65,6 +66,8 @@ public final class GameInfo {
         for (Map.Entry<String, Command> e : Bukkit.getCommandMap().getKnownCommands().entrySet()) {
             String n = e.getKey();
             if (n.contains(":") || blocked.contains(n)) continue;
+            // 同じコマンドの別名は送らない
+            if (!n.equalsIgnoreCase(e.getValue().getName())) continue;
             if (usable(player, e.getValue(), level)) names.add(n);
         }
         return (canRun ? "あなたが実行できるコマンド（権限レベル " + level + "）: "
@@ -154,10 +157,12 @@ public final class GameInfo {
 
     /** コンソールとしてAIが実行できるコマンドの名前 */
     public static String commandListServer(MinecraftServer server) {
+        if (Saver.on()) return "";
         Set<String> blocked = Console.unlimited() ? Set.of() : CommandRunner.blocked();
         Set<String> names = new TreeSet<>();
-        for (String n : Bukkit.getCommandMap().getKnownCommands().keySet()) {
-            if (!n.contains(":") && !blocked.contains(n)) names.add(n);
+        for (Map.Entry<String, Command> e : Bukkit.getCommandMap().getKnownCommands().entrySet()) {
+            String n = e.getKey();
+            if (!n.contains(":") && !blocked.contains(n) && n.equalsIgnoreCase(e.getValue().getName())) names.add(n);
         }
         return "\n\n【使えるコマンドの一覧】\n" + String.join(", ", names);
     }

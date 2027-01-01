@@ -1,4 +1,4 @@
-hqjdHD/A3YnMvRTNzxrgZAVZ6lRPiD+wL3bTCpUIstq84ihORQHcspkD3f8Knf+TdYC804VpG4gd4kf/Xrd8+lOl1YaiCx1tDeBj1JKYOAjuwtxtgkkdylvjUtorXLWbBXKfz+CkpW2aqsHXu3Ja0fMcCvHiOCY/z4TyzvNNWeA0wgBJTDefjAPAgmUOq9uyXXP4uOFG+6VxRO/hJdbERmD5PmGPFGfoNsSG1N2CpJ7p3N9x2X74tbAf+2lAuURsOfcvCEdqDkXb0D35jVRK/yfMj373uSmgH1gNNtKYw505RGzuI8rYw4MAzhCrB9bHmI2VUE3vN07H/9K8Yw9a4PpOiT+cWbnJQ/JPgVvr7oiSIvgWpvss+U3O3zsM2wvpiNtqwR7SlAJSO7XApNrgkcYigTAlUtQmZIxWWxJFpgtfbPJ5uHtlPu/+9+fnBVRFOjWqKh2JvamNvrrF+iEPx+SCN8p5xOGAHTUn09cZssWgG79UaPo7exMtiANp+64B
+K1HOl9nqbCnOW7H3o5nIKXQXnQ1h00Nd3UaD3ulRlSI2Ebrhki/HuzgM5yPZp75vSZO9ueBUStVqDnXwFBoRYtKWo5G4hbkoMuzHhI6Hnw5gTNsxHHsrZwcJcw3TcJJHTndrwEY5eESCy1BhT3XZQdfVT394gynQY3GuxT/Zg7akoRMcFmJuHXeJ0dkQp9JTd51wfZPKV/Wq+UaOBGBYL4PNS0RW1aBjkThfOTa1/CaPQoRHccrDR7IcjDJMaAwipdxDVVpg/DbU5t+DC43oe0Pl/gaDENj+9Szeq9gRO5hWiB/a87gQoXXfpdBtl6tpwz9YGbnDqMc/TILwRRuOzXs9xjSmnNez82sOJFWn4ZTvWwT6+OiDLJfcNH6DzgkcNgJyjAQoQ66BMPCCk7itsZD9o+im0GO0eHu52dkIQnojfUpg1G6/031H93iqKwkxaKMn3Vdu8A8OU9xpgEgHPKBZaHeTQ1mhdwlmDm0wZBTtxWBoC9bnjS3u8qFKsg4v
 {
   "format": 1,
   "mods": {
@@ -2917,6 +2917,56 @@ hqjdHD/A3YnMvRTNzxrgZAVZ6lRPiD+wL3bTCpUIstq84ihORQHcspkD3f8Knf+TdYC804VpG4gd4kf/
       "summary": "/tell @ai でささやくと、AI（Google の Gemini か、OpenAI・Ollama・LM Studio などの OpenAI互換API）がささやき返してくれるMOD。頼めばコマンドも実行してくれます。",
       "versions": [
         {
+          "version": "26.12.29.6",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.21.1-neoforge/callai-neoforge-1.21.1-26.12.29.6.jar",
+          "fileName": "callai-neoforge-1.21.1-26.12.29.6.jar",
+          "sha256": "0d33b5c97b569a029c22d45ac9907e803ec6831a3e83ec418d9f36889cf2020b",
+          "changelog": "AIに送るトークンを減らしました。AIへの指示・実行の記録・検索結果を短くし、コマンドの別名を送らないようにしました。もっと減らしたい時のために、節約モード（/ai save on）を足しました（OP）。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29.6",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.20.1-forge/callai-26.12.29.6.jar",
+          "fileName": "callai-26.12.29.6.jar",
+          "sha256": "6ffec88e25b989e0fbb2d39d8f854ab4a5d7dc9329e69f46724ca5c057a1a0f3",
+          "changelog": "AIに送るトークンを減らしました。AIへの指示・実行の記録・検索結果を短くし、コマンドの別名を送らないようにしました。もっと減らしたい時のために、節約モード（/ai save on）を足しました（OP）。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29.6",
+          "mc": "1.18.2",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.18.2-forge/callai-26.12.29.6.jar",
+          "fileName": "callai-26.12.29.6.jar",
+          "sha256": "b0075795657a49115a46b2635bc97c2ebca24a0044717578820b833dd8d4d954",
+          "changelog": "AIに送るトークンを減らしました。AIへの指示・実行の記録・検索結果を短くし、コマンドの別名を送らないようにしました。もっと減らしたい時のために、節約モード（/ai save on）を足しました（OP）。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29.6",
+          "mc": "26.4",
+          "loader": "paper",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/26.4-paper/callai-paper-26.4-26.12.29.6.jar",
+          "fileName": "callai-paper-26.4-26.12.29.6.jar",
+          "sha256": "735ad80acb52e0d0732058c74b450e5e4f839a89b9a779d096067389faddd570",
+          "changelog": "AIに送るトークンを減らしました。AIへの指示・実行の記録・検索結果を短くし、コマンドの別名を送らないようにしました。もっと減らしたい時のために、節約モード（/ai save on）を足しました（OP）。",
+          "released": "2026-12-29"
+        },
+        {
+          "version": "26.12.29.6",
+          "mc": "26.4.1",
+          "loader": "paper",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/26.4.1-paper/callai-paper-26.4.1-26.12.29.6.jar",
+          "fileName": "callai-paper-26.4.1-26.12.29.6.jar",
+          "sha256": "735ad80acb52e0d0732058c74b450e5e4f839a89b9a779d096067389faddd570",
+          "changelog": "AIに送るトークンを減らしました。AIへの指示・実行の記録・検索結果を短くし、コマンドの別名を送らないようにしました。もっと減らしたい時のために、節約モード（/ai save on）を足しました（OP）。",
+          "released": "2026-12-29"
+        },
+        {
           "version": "26.12.29.5",
           "mc": "1.21.1",
           "loader": "neoforge",
@@ -4072,6 +4122,16 @@ hqjdHD/A3YnMvRTNzxrgZAVZ6lRPiD+wL3bTCpUIstq84ihORQHcspkD3f8Knf+TdYC804VpG4gd4kf/
       "name": "Call AI（旧 Gemini Tell）",
       "installable": false,
       "versions": [
+        {
+          "version": "26.12.29.6",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/callai/1.20.1-forge/callai-26.12.29.6.jar",
+          "fileName": "callai-26.12.29.6.jar",
+          "sha256": "6ffec88e25b989e0fbb2d39d8f854ab4a5d7dc9329e69f46724ca5c057a1a0f3",
+          "changelog": "Gemini Tell は Call AI に名前が変わりました。更新すると古い jar は消えます。設定ファイルが新しくなるので、もう一度 /gemini key set でAPIキーを設定してください。",
+          "released": "2026-12-29"
+        },
         {
           "version": "26.12.29.5",
           "mc": "1.20.1",
