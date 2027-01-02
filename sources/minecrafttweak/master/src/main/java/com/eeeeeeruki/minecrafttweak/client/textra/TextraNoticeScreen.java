@@ -1,6 +1,7 @@
 //#file-if TEXTRA
 package com.eeeeeeruki.minecrafttweak.client.textra;
 
+import com.eeeeeeruki.minecrafttweak.textra.TextraClient;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.ConfirmLinkScreen;

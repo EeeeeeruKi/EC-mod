@@ -5646,6 +5646,16 @@
       "summary": "Quark にない小さな改善をたくさん詰め込んでいくためのMODです（Quark があれば連携します。なくても動きます）。機能は最初はすべてオフで、ひとつずつオンにできます。このMOD・Quark・バニラ・Sodium の設定を、短い設定コードでまとめてやりとりできます。",
       "versions": [
         {
+          "version": "27.1.2.2",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-neoforge/minecrafttweak-neoforge-1.21.1-27.1.2.2.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.1-27.1.2.2.jar",
+          "sha256": "38cd5c93ebc18c2184e35057ab306705d662a20a6b341bc10c2cf015bfff9cc2",
+          "changelog": "クイックチャットを円形のホイールに変えました（押している間だけ出て、合わせて離すと送ります）。表示名を付けられ、「\\n」で改行もできます。読み上げの中継中でも、/voicevox voice で決めた声を使うように直しました。アイテムを拾う優先（壊した人・倒した人・落とした人）と、サーバーでの自動翻訳、サーバーの日本語を受け取らない設定を追加しました（どれも最初はオフです）。",
+          "released": "2027-01-02"
+        },
+        {
           "version": "27.1.2",
           "mc": "26.4.1",
           "loader": "paper",

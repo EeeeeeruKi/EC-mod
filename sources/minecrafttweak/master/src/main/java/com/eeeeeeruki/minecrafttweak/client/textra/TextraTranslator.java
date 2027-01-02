@@ -7,6 +7,8 @@ import com.eeeeeeruki.minecrafttweak.client.FeatureDetailScreen;
 import com.eeeeeeruki.minecrafttweak.client.TweakConfigScreen;
 import com.eeeeeeruki.minecrafttweak.core.TweakConfig;
 import com.eeeeeeruki.minecrafttweak.feature.client.TextraTranslateFeature;
+import com.eeeeeeruki.minecrafttweak.textra.TextraClient;
+import com.eeeeeeruki.minecrafttweak.textra.TextraJob;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
@@ -38,10 +40,7 @@ import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -51,13 +50,8 @@ import java.util.Optional;
  * 同意していない間は、何も送らない。
  */
 public final class TextraTranslator {
-    private static final String PACK_ID = "minecrafttweak_textra";
+    static final String PACK_ID = "minecrafttweak_textra";
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
-    /** 前の版が「50% chance」の「% c」を書式とまちがえて、おかしく訳した文。 */
-    private static final java.util.regex.Pattern OLD_PERCENT = java.util.regex.Pattern.compile("% +[a-zA-Z]");
-    private static final String CACHE_VERSION = "#version";
-    private static final int BATCH_LINES = 20;
-    private static final int BATCH_CHARS = 1500;
 
     private static TextraTranslateFeature feature;
     private static Boolean consented;
@@ -153,6 +147,17 @@ public final class TextraTranslator {
         TextraLanguage.remove();
     }
 
+    /** 重ねた訳には触らずに止める（サーバーの訳が重なっているため）。 */
+    private static void pause() {
+        startedWith = null;
+        shown.clear();
+        if (scanning != null) {
+            scanning = null;
+            afterScan = null;
+            running = false;
+        }
+    }
+
     private static boolean active() {
         return feature.isEnabledLocally() && consented();
     }
@@ -185,6 +190,10 @@ public final class TextraTranslator {
         }
         if (!feature.isEnabledLocally()) {
             stop();
+            return;
+        }
+        if (ServerTranslation.suppresses()) {
+            pause(); // サーバーが翻訳している間は、自分では翻訳しない
             return;
         }
         Screen screen = mc.screen;
@@ -283,94 +292,24 @@ public final class TextraTranslator {
     }
 
     private static Path output(String namespace) {
-        return root().resolve("assets").resolve(namespace).resolve("lang").resolve("ja_jp.json");
+        return TextraJob.output(root(), namespace);
     }
 
-    /** 背景のスレッド。訳した文は cache.json にためて、同じ文は2回送らない。 */
+    /** 背景のスレッド。 */
     private static void run(TextraClient client, Map<String, Map<String, String>> targets, int limit) {
-        Map<String, String> cache = new LinkedHashMap<>();
-        int sentLines = 0;
-        String error = null;
+        TextraJob.Result result;
         try {
-            Files.createDirectories(root());
-            Path cacheFile = root().resolve("cache.json");
-            if (Files.isRegularFile(cacheFile)) {
-                try {
-                    JsonParser.parseString(Files.readString(cacheFile, StandardCharsets.UTF_8)).getAsJsonObject()
-                            .entrySet().forEach(e -> cache.put(e.getKey(), e.getValue().getAsString()));
-                } catch (RuntimeException e) {
-                    MinecraftTweak.LOGGER.warn("minEcraft twEEk: ignoring a broken TexTra cache");
-                }
-            }
-            if (!"2".equals(cache.put(CACHE_VERSION, "2"))) {
-                cache.keySet().removeIf(line -> OLD_PERCENT.matcher(line).find()); // 1回だけ訳し直す
-            }
-            write(root().resolve("pack.mcmeta"),
-                    "{\"pack\":{\"pack_format\":34,\"description\":\"Machine translation. Powered by NICT\"}}");
-
-            java.util.Set<String> unique = new java.util.LinkedHashSet<>();
-            targets.values().forEach(map -> map.values().forEach(value -> {
-                for (String line : value.split("\n", -1)) {
-                    if (translatable(line) && !cache.containsKey(line) && unique.size() < limit) {
-                        unique.add(line);
-                    }
-                }
-            }));
-            List<String> pending = new ArrayList<>(unique);
-
-            // 前の起動の途中でゲームを閉じていても、訳してある分はここで書き出す
-            show(export(targets, cache, true));
-
-            try {
-                int from = 0;
-                while (from < pending.size() && feature.isEnabledLocally()) {
-                    List<String> lines = new ArrayList<>();
-                    List<List<String>> kept = new ArrayList<>();
-                    List<String> sent = new ArrayList<>();
-                    int chars = 0;
-                    while (from < pending.size() && lines.size() < BATCH_LINES
-                            && (lines.isEmpty() || chars + pending.get(from).length() <= BATCH_CHARS)) {
-                        String line = pending.get(from++);
-                        List<String> k = new ArrayList<>();
-                        lines.add(line);
-                        sent.add(TextraClient.protect(line, k));
-                        kept.add(k);
-                        chars += line.length();
-                    }
-                    List<String> result = client.translateLines(sent);
-                    if (result == null) {
-                        result = new ArrayList<>();
-                        for (String one : sent) {
-                            Thread.sleep(1000);
-                            result.add(client.translate(one).replace("\r", "").replace('\n', ' '));
-                        }
-                    }
-                    for (int i = 0; i < lines.size(); i++) {
-                        String done = TextraClient.restore(result.get(i), kept.get(i));
-                        // 書式が壊れた訳は使わない（英語のまま。同じ文は送り直さない）
-                        cache.put(lines.get(i), done == null ? lines.get(i) : done);
-                    }
-                    write(cacheFile, GSON.toJson(cache));
-                    sentLines += lines.size();
-                    // 全部終わる前にゲームを閉じても残るように、まとまりごとに書き出す
-                    show(export(targets, cache, false));
-                    Thread.sleep(1000); // サーバーに負荷をかけない
-                }
-            } catch (IOException e) {
-                error = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
-                MinecraftTweak.LOGGER.warn("minEcraft twEEk: TexTra translation stopped: {}", error);
-            }
-
-        } catch (IOException e) {
-            error = e.getClass().getSimpleName();
-            MinecraftTweak.LOGGER.warn("minEcraft twEEk: could not write the translation: {}", e.toString());
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
+            result = TextraJob.run(client, targets, root(), limit,
+                    () -> feature.isEnabledLocally() && !ServerTranslation.suppresses(), changed -> {
+                        Map<String, String> flat = new LinkedHashMap<>();
+                        changed.values().forEach(flat::putAll);
+                        show(flat);
+                    });
         } finally {
             running = false;
         }
-        boolean translated = sentLines > 0;
-        String failed = error;
+        boolean translated = result.sentLines() > 0;
+        String failed = result.error();
         Minecraft.getInstance().execute(() -> {
             if (failed != null) {
                 toast(Component.translatable("minecrafttweak.textra.failed", failed));
@@ -387,58 +326,13 @@ public final class TextraTranslator {
         }
         Minecraft mc = Minecraft.getInstance();
         mc.execute(() -> {
-            if (active()) {
+            if (active() && !ServerTranslation.suppresses()) {
                 shown.putAll(japanese);
                 if ("ja_jp".equals(mc.getLanguageManager().getSelected())) {
                     TextraLanguage.apply(japanese);
                 }
             }
         });
-    }
-
-    /** 訳せたところまで ja_jp.json に書き出す（残りは英語）。中身が変わったファイルの文（all のときは全部）を返す。 */
-    private static Map<String, String> export(Map<String, Map<String, String>> targets, Map<String, String> cache,
-            boolean all) throws IOException {
-        Map<String, String> changed = new LinkedHashMap<>();
-        for (Map.Entry<String, Map<String, String>> target : targets.entrySet()) {
-            Map<String, String> japanese = new LinkedHashMap<>();
-            target.getValue().forEach((key, value) -> {
-                String[] lines = value.split("\n", -1);
-                boolean any = false;
-                for (int i = 0; i < lines.length; i++) {
-                    String ja = cache.get(lines[i]);
-                    if (ja != null && !ja.equals(lines[i])) {
-                        lines[i] = ja;
-                        any = true;
-                    }
-                }
-                if (any) {
-                    japanese.put(key, String.join("\n", lines));
-                }
-            });
-            if (!japanese.isEmpty()) {
-                Path file = output(target.getKey());
-                String json = GSON.toJson(japanese);
-                if (!Files.isRegularFile(file) || !Files.readString(file, StandardCharsets.UTF_8).equals(json)) {
-                    Files.createDirectories(file.getParent());
-                    write(file, json);
-                    changed.putAll(japanese);
-                } else if (all) {
-                    changed.putAll(japanese);
-                }
-            }
-        }
-        return changed;
-    }
-
-    private static boolean translatable(String line) {
-        return line.length() <= BATCH_CHARS && line.chars().anyMatch(c -> c < 128 && Character.isLetter(c));
-    }
-
-    private static void write(Path file, String text) throws IOException {
-        Path temp = file.resolveSibling(file.getFileName() + ".tmp");
-        Files.writeString(temp, text, StandardCharsets.UTF_8);
-        Files.move(temp, file, StandardCopyOption.REPLACE_EXISTING);
     }
 
     private static void toast(Component message) {

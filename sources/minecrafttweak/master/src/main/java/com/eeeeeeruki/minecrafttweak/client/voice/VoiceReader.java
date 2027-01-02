@@ -103,8 +103,8 @@ public final class VoiceReader {
         String text = event.getPlayerChatMessage().signedContent();
         String name = event.getBoundChatType().name().getString();
         String account = accountName(sender);
-        // サーバーが読み上げを中継しているときは、声はサーバーの設定だけで決める（自分の声の割り当ては使わない）
-        Integer chosen = VoiceRelay.active() && !localOnly() ? null : VoiceCommand.voiceFor(account != null ? account : name);
+        // 中継しているときは、声を作る役（担当か、サーバーに文を送る役）の人の割り当てが全員に使われる
+        Integer chosen = VoiceCommand.voiceFor(account != null ? account : name);
         int voice = chosen != null ? chosen : self ? si(f.speaker, "speaker") : playerVoice(sender);
         speak(self ? null : name, text, voice, true);
     }
@@ -151,7 +151,7 @@ public final class VoiceReader {
             if (!(self ? sb(f.self, "self") : sb(f.others, "others"))) {
                 return;
             }
-            Integer chosen = VoiceRelay.active() && !localOnly() ? null : VoiceCommand.voiceFor(split[0]);
+            Integer chosen = VoiceCommand.voiceFor(split[0]);
             net.minecraft.client.multiplayer.PlayerInfo who = Minecraft.getInstance().getConnection() == null ? null
                     : Minecraft.getInstance().getConnection().getPlayerInfo(split[0]);
             int voice = chosen != null ? chosen : who != null ? playerVoice(who.getProfile().getId()) : si(f.speaker, "speaker");

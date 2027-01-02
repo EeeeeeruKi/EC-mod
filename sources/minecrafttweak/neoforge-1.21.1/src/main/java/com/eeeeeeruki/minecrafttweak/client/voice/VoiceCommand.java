@@ -155,6 +155,10 @@ public final class VoiceCommand {
             overrides().put(player.toLowerCase(Locale.ROOT), id);
             save();
             say(Component.translatable("minecrafttweak.voice.cmd.set", player, voice, id).withStyle(ChatFormatting.YELLOW));
+            // ほかの人が声を作っている間は、チャットの声はその人の割り当てになる
+            if (!VoiceReader.localOnly() && (VoiceRelay.role() == 2 || VoiceRelay.role() == 4)) {
+                say(Component.translatable("minecrafttweak.voice.cmd.relayed").withStyle(ChatFormatting.GRAY));
+            }
             if (!VoiceReadingFeature.on()) {
                 say(Component.translatable("minecrafttweak.voice.cmd.off").withStyle(ChatFormatting.GRAY));
             }

@@ -51,6 +51,8 @@ def make_env(t):
     env['EXITFIX'] = env['NEO21'] and env['MC'] == 12101
     # AUTOTPS: TPSの自動調整。速さを変える仕組み（/tick rate）がある 1.20.3 以降
     env['AUTOTPS'] = env['MC'] >= 12004
+    # PICKPRIO: アイテムを拾う優先（まず NeoForge 1.21.1 だけ）
+    env['PICKPRIO'] = env['NEO21'] and env['MC'] == 12101
     return env
 
 def ev(expr, env, where):

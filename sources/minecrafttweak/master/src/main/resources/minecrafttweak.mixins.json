@@ -114,6 +114,12 @@
 //#if not LEGACY
     "command.CommandLevelMixin",
 //#endif
+//#if PICKPRIO
+    "pickup.PickupTouchMixin",
+    "pickup.PickupSpawnMixin",
+    "pickup.PickupBreakMixin",
+    "pickup.PickupDeathMixin",
+//#endif
     "arrow.ArrowSpawnMixin",
     "section.SectionCharMixin",
     "section.SectionSignMixin",

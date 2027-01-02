@@ -1,5 +1,5 @@
 //#file-if TEXTRA
-package com.eeeeeeruki.minecrafttweak.client.textra;
+package com.eeeeeeruki.minecrafttweak.textra;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;

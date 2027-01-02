@@ -1,7 +1,9 @@
 //#file-if not LEGACY
 package com.eeeeeeruki.minecrafttweak.client.feature;
 
+import com.eeeeeeruki.minecrafttweak.client.FeatureDetailScreen;
 import com.eeeeeeruki.minecrafttweak.client.QuickChatScreen;
+import com.eeeeeeruki.minecrafttweak.client.QuickChatWheelScreen;
 import com.eeeeeeruki.minecrafttweak.feature.client.QuickChatFeature;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
@@ -31,6 +33,8 @@ public final class QuickChat {
     }
 
     public static void register() {
+        // twEEk の詳細設定からも、編集画面を開ける
+        FeatureDetailScreen.EXTRA.put("quick_chat", QuickChatScreen::new);
 //#if NEO21
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) -> onTick());
 //#elif FORGELIKE
@@ -48,7 +52,7 @@ public final class QuickChat {
         boolean pressed = held && !wasHeld;
         wasHeld = held;
         if (pressed && mc.screen == null && mc.isWindowActive() && QuickChatFeature.on()) {
-            mc.setScreen(new QuickChatScreen());
+            mc.setScreen(new QuickChatWheelScreen());
         }
     }
 }

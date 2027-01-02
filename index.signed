@@ -1,4 +1,4 @@
-P/Ny1d5XHjlZLusHk2zEo9zDs7khr4Q7KDbIriND6YV/l9CT7Jn+5gzjRPNRFri62J+iMv/X5v25+XZ6Ce1Jk5aPSFoMdz4ACm38LvS49NxXrW/s7KITH22yw05PvqrIxkLaG6J4dYiqj6pLG+9oc9fhxLlK1Ek5J+zdUqMWlE33qhr4oqogWN8JnddTOtIWxHyEf4tgp6lokeaphue1/hVlRRez8jvIIfrdziFzjumrvcnyZXAnYmPFzOQUSmB13ALtaXvRuqTlUK3e/8sFdC2pk3RRtmfGk5ZOZHdqygogcPla/UuPNLg/R6qkIYsqP9vaclftADcxvfbJ299jtEQBFE5wekVWOyBNNVvEXjLTdlKEU5y+2OoBLuxExNGPvYcS3XYk9uD6ReRdMDQ8Sf8Dm8QjqT0X7nhKLhkG32MPX0HGaG///rvwOtzxUix+CX605ngU68sI+SG3JJcGS2RIvrYTsdzauTtGymmCp7D6jTqorsQ2FDjT7H71deut
+TiFBvSBRjOw6s2HL4t9Cfcc5Ac0IN8Mg/LU9NlTXqaUSq5WrRvaOIk7aABkCzR9zOcwabXud2XEVq83AB45BJNItxwyxUY7/jMNqj3OYKv2lbXXFna9jqYxWWOWkEn43TFSLsgIEqaJOiTSSOZUUuBA4ymMTe4YKacvysUIJONJ0FTq3O3IVEY/BV6/gj/rgcyKTaE4dTePnt4NuOWlzZEvVSVEWMzL7V/lPNtmEb7kjAYC21XYzNYrQEyEunHeLpSwKF52tlro6ClZM/z8Y0ePqQBoSLDM3K+osVGRmiRo6+RLVv5xzlPqQ5P5F48oQaConV9t4EdgMAfrK2lviMDmtouyy5oMqPsEmlHSWKbGJKnaspwJx4X9XaoE29IkXlphjdtCoGuVd5nIFFYpACofoC6F6cfE3+KU1xVhzpJlOqFfi5NzQUmXpa/9jutV3oj8RF/8BOMofauuaPoKdxQlH6Tx9UWXFE4sM3HYJNCXZaeHbczFvjHckjkDvEyzU
 {
   "format": 1,
   "mods": {
@@ -5646,6 +5646,16 @@ P/Ny1d5XHjlZLusHk2zEo9zDs7khr4Q7KDbIriND6YV/l9CT7Jn+5gzjRPNRFri62J+iMv/X5v25+XZ6
       "name": "minEcraft twEEk",
       "summary": "Quark にない小さな改善をたくさん詰め込んでいくためのMODです（Quark があれば連携します。なくても動きます）。機能は最初はすべてオフで、ひとつずつオンにできます。このMOD・Quark・バニラ・Sodium の設定を、短い設定コードでまとめてやりとりできます。",
       "versions": [
+        {
+          "version": "27.1.2.2",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-neoforge/minecrafttweak-neoforge-1.21.1-27.1.2.2.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.1-27.1.2.2.jar",
+          "sha256": "38cd5c93ebc18c2184e35057ab306705d662a20a6b341bc10c2cf015bfff9cc2",
+          "changelog": "クイックチャットを円形のホイールに変えました（押している間だけ出て、合わせて離すと送ります）。表示名を付けられ、「\\n」で改行もできます。読み上げの中継中でも、/voicevox voice で決めた声を使うように直しました。アイテムを拾う優先（壊した人・倒した人・落とした人）と、サーバーでの自動翻訳、サーバーの日本語を受け取らない設定を追加しました（どれも最初はオフです）。",
+          "released": "2027-01-02"
+        },
         {
           "version": "27.1.2",
           "mc": "26.4.1",
