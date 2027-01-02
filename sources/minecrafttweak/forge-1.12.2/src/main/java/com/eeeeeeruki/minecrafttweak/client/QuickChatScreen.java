@@ -80,13 +80,13 @@ public class QuickChatScreen extends LScreen {
                 addButton(up);
                 addButton(Buttons.builder(Component.translatable("minecrafttweak.quick_chat.edit"), b -> {
                     target = index;
-                    draft = text;
+                    draft = QuickChatList.message(text);
                     refresh();
                 }).bounds(left + w - 90, y, 44, 20).build());
                 addButton(Buttons.builder(Component.translatable("minecrafttweak.quick_chat.delete"), b -> delete(index))
                         .bounds(left + w - 44, y, 44, 20).build());
             } else {
-                addButton(Buttons.builder(Component.literal(fit((i + 1) + ".  " + text, w - 12)), b -> send(text))
+                addButton(Buttons.builder(Component.literal(fit((i + 1) + ".  " + shown(text), w - 12)), b -> send(text))
                         .bounds(left, y, w, 20).build());
             }
         }
@@ -132,9 +132,19 @@ public class QuickChatScreen extends LScreen {
         }
     }
 
-    private void send(String text) {
+    /** 一覧に出す名前（表示名の改行は空白にする）。 */
+    private static String shown(String entry) {
+        return String.join(" ", QuickChatList.lines(QuickChatList.label(entry)));
+    }
+
+    /** 編集の一覧の1行。表示名があれば前に出す。 */
+    private static String row(String entry) {
+        return entry.indexOf('\t') < 0 ? entry : "[" + QuickChatList.label(entry) + "] " + QuickChatList.message(entry);
+    }
+
+    private void send(String entry) {
         onClose();
-        LongChat.sendText(text);
+        LongChat.sendLines(QuickChatList.lines(QuickChatList.message(entry)));
     }
 
     private void submit() {
@@ -149,7 +159,8 @@ public class QuickChatScreen extends LScreen {
             return;
         }
         if (target >= 0 && target < entries.size()) {
-            entries.set(target, text);
+            String old = entries.get(target);
+            entries.set(target, QuickChatList.entry(old.indexOf('\t') < 0 ? "" : QuickChatList.label(old), text));
         } else {
             entries.add(text);
             page = Integer.MAX_VALUE; // 足した文が見えるように、最後のページへ
@@ -225,7 +236,7 @@ public class QuickChatScreen extends LScreen {
             int left = (width - w) / 2;
             int rows = perPage();
             for (int i = 0; i < rows && page * rows + i < entries.size(); i++) {
-                drawLeft(Component.literal(fit(entries.get(page * rows + i), w - 118)), left + 2, listTop() + i * ROW + 6, 0xFFFFFF);
+                drawLeft(Component.literal(fit(row(entries.get(page * rows + i)), w - 118)), left + 2, listTop() + i * ROW + 6, 0xFFFFFF);
             }
         }
         Component line = !message.getString().isEmpty() ? message : entries.isEmpty() && readable

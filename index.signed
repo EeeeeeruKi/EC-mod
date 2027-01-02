@@ -1,4 +1,4 @@
-TiFBvSBRjOw6s2HL4t9Cfcc5Ac0IN8Mg/LU9NlTXqaUSq5WrRvaOIk7aABkCzR9zOcwabXud2XEVq83AB45BJNItxwyxUY7/jMNqj3OYKv2lbXXFna9jqYxWWOWkEn43TFSLsgIEqaJOiTSSOZUUuBA4ymMTe4YKacvysUIJONJ0FTq3O3IVEY/BV6/gj/rgcyKTaE4dTePnt4NuOWlzZEvVSVEWMzL7V/lPNtmEb7kjAYC21XYzNYrQEyEunHeLpSwKF52tlro6ClZM/z8Y0ePqQBoSLDM3K+osVGRmiRo6+RLVv5xzlPqQ5P5F48oQaConV9t4EdgMAfrK2lviMDmtouyy5oMqPsEmlHSWKbGJKnaspwJx4X9XaoE29IkXlphjdtCoGuVd5nIFFYpACofoC6F6cfE3+KU1xVhzpJlOqFfi5NzQUmXpa/9jutV3oj8RF/8BOMofauuaPoKdxQlH6Tx9UWXFE4sM3HYJNCXZaeHbczFvjHckjkDvEyzU
+iPU6nzH0/0D60DbiKgFE8FrhzqJ/BjY24OiV1Dgb+G4FG6ivMY9bXJEGXTQBy7Afc3x1BxDzNpYknsHn6NeXeljs4zRwcuhC9UavQ2zz+KP7ozdXCARDF/YXr5ZNxqKLhaaIg4HmKIfrjiD4cD18JmAts4lDXzuuBPYoyLxrl52BFNmcWUKvYr6aQNt1OU/Fal31ZTw6JMw1qYS/PXiergKSZtcv4oFthQ8yW/QlFkqwu4KC+7Pwe7q7SorA9UY+lshh4twDys+/lWovKvG16dMMPimFVxwm6do25ke4mJadtZ56/1qOBqpGqs+/r+LiMMTAEQdMsz53Rnh/h2V4+BWjxop2BOtCFjlzq2XRMwfq2CLUb/rNJZV6RW5L8USHpb+IzYI9uY9EAGuGHBw2tpcVUfbxnJ3W/QV6RQOjNQa2yxJi7BG7pTx4o8dpnG03KJIPZe+bUu4Xb7HXg9XV7s1ZmNVj3f9neRcxEOsbxET8Qu2/Uzr3/Ssd62+N/AMb
 {
   "format": 1,
   "mods": {
@@ -5646,6 +5646,246 @@ TiFBvSBRjOw6s2HL4t9Cfcc5Ac0IN8Mg/LU9NlTXqaUSq5WrRvaOIk7aABkCzR9zOcwabXud2XEVq83A
       "name": "minEcraft twEEk",
       "summary": "Quark にない小さな改善をたくさん詰め込んでいくためのMODです（Quark があれば連携します。なくても動きます）。機能は最初はすべてオフで、ひとつずつオンにできます。このMOD・Quark・バニラ・Sodium の設定を、短い設定コードでまとめてやりとりできます。",
       "versions": [
+        {
+          "version": "27.1.2.2",
+          "mc": "26.4.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.4.1-fabric/minecrafttweak-fabric-26.4.1-27.1.2.2.jar",
+          "fileName": "minecrafttweak-fabric-26.4.1-27.1.2.2.jar",
+          "sha256": "8c9f24c58175c1a23859c969fe45cf5e4ac5c42388e41fc341391753b06f3223",
+          "changelog": "クイックチャットを円形のホイールに変えました（押している間だけ出て、合わせて離すと送ります）。表示名を付けられ、「\\n」で改行もできます。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2.2",
+          "mc": "26.3",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-neoforge/minecrafttweak-neoforge-26.3-27.1.2.2.jar",
+          "fileName": "minecrafttweak-neoforge-26.3-27.1.2.2.jar",
+          "sha256": "ab5580e991e265ac98ae0ee4c4253d2d7ebbc5ed5a27e683b1aa25c0e4eb7d04",
+          "changelog": "クイックチャットを円形のホイールに変えました（押している間だけ出て、合わせて離すと送ります）。表示名を付けられ、「\\n」で改行もできます。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2.2",
+          "mc": "26.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-neoforge/minecrafttweak-neoforge-26.2-27.1.2.2.jar",
+          "fileName": "minecrafttweak-neoforge-26.2-27.1.2.2.jar",
+          "sha256": "2d831d2069e8448b45a4fca9ac544b283ebf42538a02dd9cdf3360fc0a4cae67",
+          "changelog": "クイックチャットを円形のホイールに変えました（押している間だけ出て、合わせて離すと送ります）。表示名を付けられ、「\\n」で改行もできます。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2.2",
+          "mc": "26.1.2",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-neoforge/minecrafttweak-neoforge-26.1.2-27.1.2.2.jar",
+          "fileName": "minecrafttweak-neoforge-26.1.2-27.1.2.2.jar",
+          "sha256": "98cba3d897777c37b69ad63c6e170e5389f292e00980ca1f06271a51ee74e4c8",
+          "changelog": "クイックチャットを円形のホイールに変えました（押している間だけ出て、合わせて離すと送ります）。表示名を付けられ、「\\n」で改行もできます。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2.2",
+          "mc": "1.21.8",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-neoforge/minecrafttweak-neoforge-1.21.8-27.1.2.2.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.8-27.1.2.2.jar",
+          "sha256": "ba8f882972bad194282f26ff484663141358dbf82d45f52a1309b936386bc905",
+          "changelog": "クイックチャットを円形のホイールに変えました（押している間だけ出て、合わせて離すと送ります）。表示名を付けられ、「\\n」で改行もできます。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2.2",
+          "mc": "1.21.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-neoforge/minecrafttweak-neoforge-1.21.4-27.1.2.2.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.4-27.1.2.2.jar",
+          "sha256": "42a09b042c5699297657936c4ffc5d86481db4928c666acd913f215288f98378",
+          "changelog": "クイックチャットを円形のホイールに変えました（押している間だけ出て、合わせて離すと送ります）。表示名を付けられ、「\\n」で改行もできます。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2.2",
+          "mc": "1.21.11",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-neoforge/minecrafttweak-neoforge-1.21.11-27.1.2.2.jar",
+          "fileName": "minecrafttweak-neoforge-1.21.11-27.1.2.2.jar",
+          "sha256": "20d5912db5d4608e4a6431552d396990ee92939ab5df9b87a21f075792823c34",
+          "changelog": "クイックチャットを円形のホイールに変えました（押している間だけ出て、合わせて離すと送ります）。表示名を付けられ、「\\n」で改行もできます。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2.2",
+          "mc": "1.20.6",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-neoforge/minecrafttweak-neoforge-1.20.6-27.1.2.2.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.6-27.1.2.2.jar",
+          "sha256": "3cbca22c58a5e15280232407c94ce36a208584eee678c5010d47e1388181dfe5",
+          "changelog": "クイックチャットを円形のホイールに変えました（押している間だけ出て、合わせて離すと送ります）。表示名を付けられ、「\\n」で改行もできます。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2.2",
+          "mc": "1.20.4",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-neoforge/minecrafttweak-neoforge-1.20.4-27.1.2.2.jar",
+          "fileName": "minecrafttweak-neoforge-1.20.4-27.1.2.2.jar",
+          "sha256": "d84bdddd86e88f12e91b9f2847ba8c7a512b38b66c0efb7412f7bd4475315b2a",
+          "changelog": "クイックチャットを円形のホイールに変えました（押している間だけ出て、合わせて離すと送ります）。表示名を付けられ、「\\n」で改行もできます。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2.2",
+          "mc": "26.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.4-fabric/minecrafttweak-fabric-26.4-27.1.2.2.jar",
+          "fileName": "minecrafttweak-fabric-26.4-27.1.2.2.jar",
+          "sha256": "1a177ddb24f3c60ecc8bd5dd31fbfd2a7223f310d718e9010aa2170bc439ce91",
+          "changelog": "クイックチャットを円形のホイールに変えました（押している間だけ出て、合わせて離すと送ります）。表示名を付けられ、「\\n」で改行もできます。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2.2",
+          "mc": "26.3",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.3-fabric/minecrafttweak-fabric-26.3-27.1.2.2.jar",
+          "fileName": "minecrafttweak-fabric-26.3-27.1.2.2.jar",
+          "sha256": "6ea484fe654784f8fb64b6efdd121b72d9ed8f71fb04d70ead0fd03aecde743a",
+          "changelog": "クイックチャットを円形のホイールに変えました（押している間だけ出て、合わせて離すと送ります）。表示名を付けられ、「\\n」で改行もできます。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2.2",
+          "mc": "26.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.2-fabric/minecrafttweak-fabric-26.2-27.1.2.2.jar",
+          "fileName": "minecrafttweak-fabric-26.2-27.1.2.2.jar",
+          "sha256": "4b760d7a60b4eca209800125bab4eddcdb5dc14bd8c6be724624c742907fe193",
+          "changelog": "クイックチャットを円形のホイールに変えました（押している間だけ出て、合わせて離すと送ります）。表示名を付けられ、「\\n」で改行もできます。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2.2",
+          "mc": "26.1.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/26.1.2-fabric/minecrafttweak-fabric-26.1.2-27.1.2.2.jar",
+          "fileName": "minecrafttweak-fabric-26.1.2-27.1.2.2.jar",
+          "sha256": "e2e9eedfc9fbec9f1a0db90532742103023f23c52d8568ed1851db4bf75758e1",
+          "changelog": "クイックチャットを円形のホイールに変えました（押している間だけ出て、合わせて離すと送ります）。表示名を付けられ、「\\n」で改行もできます。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2.2",
+          "mc": "1.21.8",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.8-fabric/minecrafttweak-fabric-1.21.8-27.1.2.2.jar",
+          "fileName": "minecrafttweak-fabric-1.21.8-27.1.2.2.jar",
+          "sha256": "614d8dabca3c0267b0bbe1a5bbf079eb265a9d0de82c549671c61880e8964ee3",
+          "changelog": "クイックチャットを円形のホイールに変えました（押している間だけ出て、合わせて離すと送ります）。表示名を付けられ、「\\n」で改行もできます。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2.2",
+          "mc": "1.21.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.4-fabric/minecrafttweak-fabric-1.21.4-27.1.2.2.jar",
+          "fileName": "minecrafttweak-fabric-1.21.4-27.1.2.2.jar",
+          "sha256": "dd67f3a3797b09b38dc90fb793d5f54ff80e2dab09802eb9b33387fb148b75c1",
+          "changelog": "クイックチャットを円形のホイールに変えました（押している間だけ出て、合わせて離すと送ります）。表示名を付けられ、「\\n」で改行もできます。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2.2",
+          "mc": "1.21.11",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.11-fabric/minecrafttweak-fabric-1.21.11-27.1.2.2.jar",
+          "fileName": "minecrafttweak-fabric-1.21.11-27.1.2.2.jar",
+          "sha256": "dad1b9f51f0c7b4cf59418fb8b0ff7b80e9f296955d8f33f82aee1b3c500f39b",
+          "changelog": "クイックチャットを円形のホイールに変えました（押している間だけ出て、合わせて離すと送ります）。表示名を付けられ、「\\n」で改行もできます。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2.2",
+          "mc": "1.21.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.21.1-fabric/minecrafttweak-fabric-1.21.1-27.1.2.2.jar",
+          "fileName": "minecrafttweak-fabric-1.21.1-27.1.2.2.jar",
+          "sha256": "9e707f6ed467b8e95f9b1e5dc1651b9f87b504a4264821f5ec10ac46f8752822",
+          "changelog": "クイックチャットを円形のホイールに変えました（押している間だけ出て、合わせて離すと送ります）。表示名を付けられ、「\\n」で改行もできます。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2.2",
+          "mc": "1.20.6",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.6-fabric/minecrafttweak-fabric-1.20.6-27.1.2.2.jar",
+          "fileName": "minecrafttweak-fabric-1.20.6-27.1.2.2.jar",
+          "sha256": "1ca89c4cd57bb3ab171e2b0288587f2fdc86e6aa879d58fc88cd88a33cbb7ba9",
+          "changelog": "クイックチャットを円形のホイールに変えました（押している間だけ出て、合わせて離すと送ります）。表示名を付けられ、「\\n」で改行もできます。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2.2",
+          "mc": "1.20.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.4-fabric/minecrafttweak-fabric-1.20.4-27.1.2.2.jar",
+          "fileName": "minecrafttweak-fabric-1.20.4-27.1.2.2.jar",
+          "sha256": "911e6a015f09bd1e903ceaa4470d1c151bc3b50a2cfeacb6738f09b4736f7914",
+          "changelog": "クイックチャットを円形のホイールに変えました（押している間だけ出て、合わせて離すと送ります）。表示名を付けられ、「\\n」で改行もできます。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2.2",
+          "mc": "1.20.1",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.20.1-fabric/minecrafttweak-fabric-1.20.1-27.1.2.2.jar",
+          "fileName": "minecrafttweak-fabric-1.20.1-27.1.2.2.jar",
+          "sha256": "6b3c49d0ac5291490897f40578cd38d642fc091bfe9e155f8a42d2dd2a68aca0",
+          "changelog": "クイックチャットを円形のホイールに変えました（押している間だけ出て、合わせて離すと送ります）。表示名を付けられ、「\\n」で改行もできます。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2.2",
+          "mc": "1.19.4",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.4-fabric/minecrafttweak-fabric-1.19.4-27.1.2.2.jar",
+          "fileName": "minecrafttweak-fabric-1.19.4-27.1.2.2.jar",
+          "sha256": "9d5d2bea239b0c04e0ed224ebd9d5d5dda8a2313d70315e33d7356aa632b3e7c",
+          "changelog": "クイックチャットを円形のホイールに変えました（押している間だけ出て、合わせて離すと送ります）。表示名を付けられ、「\\n」で改行もできます。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2.2",
+          "mc": "1.19.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.19.2-fabric/minecrafttweak-fabric-1.19.2-27.1.2.2.jar",
+          "fileName": "minecrafttweak-fabric-1.19.2-27.1.2.2.jar",
+          "sha256": "30388db2e00f16481b8d46e7beee6caf024428f8bdd8c2694e6ce1cb4beb6eb8",
+          "changelog": "クイックチャットを円形のホイールに変えました（押している間だけ出て、合わせて離すと送ります）。表示名を付けられ、「\\n」で改行もできます。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2.2",
+          "mc": "1.18.2",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.18.2-fabric/minecrafttweak-fabric-1.18.2-27.1.2.2.jar",
+          "fileName": "minecrafttweak-fabric-1.18.2-27.1.2.2.jar",
+          "sha256": "d65eeeaff27519afb44c9743cc9c4e309800092bffe779e921e3f9b85f56b926",
+          "changelog": "クイックチャットを円形のホイールに変えました（押している間だけ出て、合わせて離すと送ります）。表示名を付けられ、「\\n」で改行もできます。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2.2",
+          "mc": "1.16.5",
+          "loader": "fabric",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/minecrafttweak/1.16.5-fabric/minecrafttweak-fabric-1.16.5-27.1.2.2.jar",
+          "fileName": "minecrafttweak-fabric-1.16.5-27.1.2.2.jar",
+          "sha256": "f7dde1cf8ce21fa805e263fdd95c046684834d1b5df3b4b4872d0f531c3a5246",
+          "changelog": "クイックチャットを円形のホイールに変えました（押している間だけ出て、合わせて離すと送ります）。表示名を付けられ、「\\n」で改行もできます。",
+          "released": "2027-01-02"
+        },
         {
           "version": "27.1.2.2",
           "mc": "1.21.1",

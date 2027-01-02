@@ -153,6 +153,21 @@ public final class LongChat {
         return true;
     }
 
+    /** 複数の行を順に送る。1行目はすぐ、残りは1秒ごと（1回のチャットには改行を入れられないため）。 */
+    public static void sendLines(java.util.List<String> lines) {
+        if (lines.isEmpty()) {
+            return;
+        }
+        if (QUEUE.isEmpty()) {
+            sendText(lines.get(0));
+            lines = lines.subList(1, lines.size());
+            cooldown = 20;
+        }
+        for (String line : lines) {
+            QUEUE.addAll(split(line));
+        }
+    }
+
     /**
      * ほかの機能からチャットに文を送る（長さはなんでもいい）。
      * 256文字以下ならそのまま、長いときはサーバーにこのmodがあればまるごと、なければ256文字ずつに分けて1秒ごとに送る。

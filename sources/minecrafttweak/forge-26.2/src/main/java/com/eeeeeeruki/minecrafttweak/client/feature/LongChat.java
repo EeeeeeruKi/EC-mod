@@ -134,6 +134,24 @@ public final class LongChat {
         }
     }
 
+    /** 複数の行を順に送る。1行目はすぐ、残りは1秒ごと（1回のチャットには改行を入れられないため）。 */
+    public static void sendLines(List<String> lines) {
+        if (lines.isEmpty()) {
+            return;
+        }
+        if (!QUEUE.isEmpty()) {
+            for (String line : lines) {
+                QUEUE.addAll(split(outgoing(line)));
+            }
+            return;
+        }
+        sendText(lines.get(0));
+        for (String line : lines.subList(1, lines.size())) {
+            QUEUE.addAll(split(outgoing(line)));
+        }
+        cooldown = 20;
+    }
+
     /** 256文字ずつに分ける（できれば空白のところで）。 */
     static List<String> split(String text) {
         List<String> parts = new ArrayList<>();
@@ -182,7 +200,12 @@ public final class LongChat {
             QUEUE.clear();
             return;
         }
-        connection.sendChat(QUEUE.poll());
+        String next = QUEUE.poll();
+        if (SectionCodesFeature.has(next)) {
+            LongChatNetwork.send(false, next);
+        } else {
+            connection.sendChat(next);
+        }
         cooldown = 20;
     }
 }

@@ -1,6 +1,5 @@
 package com.eeeeeeruki.minecrafttweak.client;
 
-import com.eeeeeeruki.minecrafttweak.client.feature.LongChat;
 import com.eeeeeeruki.minecrafttweak.client.feature.QuickChatList;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.ChatFormatting;
@@ -14,27 +13,28 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * クイックチャットの画面。登録した文をクリックするか、数字キー（1〜9）で選ぶと、すぐチャットに送って閉じる。
- * 「編集」で、足す・直す・消す・上へ動かす。
+ * クイックチャットの編集画面。文を足す・直す・消す・上へ動かす。
+ * 送るのは QuickChatWheelScreen（ホイール）。
  */
 public class QuickChatScreen extends Screen {
     private static final int ROW = 22;
-    private static final int KEYS = 9;
 
     private List<String> entries = new ArrayList<>();
     private final boolean readable;
-    private boolean editing;
+    private final Screen parent;
     private int page;
     private int pageCount = 1;
     /** 直している文の番号。新しく足すときは -1。 */
     private int target = -1;
     private String draft = "";
+    private String draftName = "";
     private EditBox box;
-    private boolean focusBox;
+    private EditBox nameBox;
     private Component message = Component.empty();
 
-    public QuickChatScreen() {
+    public QuickChatScreen(Screen parent) {
         super(Component.translatable("minecrafttweak.quick_chat.title"));
+        this.parent = parent;
         List<String> loaded = QuickChatList.load();
         readable = loaded != null; // 読めなかったファイルは、上書きしないように編集させない
         if (readable) {
@@ -44,13 +44,10 @@ public class QuickChatScreen extends Screen {
         }
     }
 
-    private int listTop() {
-        return editing ? 66 : 34;
-    }
+    private static final int TOP = 66;
 
     private int perPage() {
-        int rows = Math.max(1, (height - 46 - listTop()) / ROW);
-        return editing ? rows : Math.min(KEYS, rows);
+        return Math.max(1, (height - 46 - TOP) / ROW);
     }
 
     @Override
@@ -58,12 +55,19 @@ public class QuickChatScreen extends Screen {
         int w = Math.min(360, width - 20);
         int left = (width - w) / 2;
         box = null;
-        if (editing) {
-            box = new EditBox(font, left, 34, w - 64, 20, Component.translatable("minecrafttweak.quick_chat.input"));
+        nameBox = null;
+        if (readable) {
+            int nameW = Math.min(100, w / 4);
+            nameBox = new EditBox(font, left, 34, nameW, 20, Component.translatable("minecrafttweak.quick_chat.name"));
+            nameBox.setMaxLength(QuickChatList.MAX_LABEL);
+            nameBox.setValue(draftName);
+            nameBox.setHint(Component.translatable("minecrafttweak.quick_chat.name"));
+            addRenderableWidget(nameBox);
+            box = new EditBox(font, left + nameW + 4, 34, w - nameW - 68, 20, Component.translatable("minecrafttweak.quick_chat.input"));
             box.setMaxLength(QuickChatList.MAX_LENGTH);
             box.setValue(draft);
+            box.setHint(Component.translatable("minecrafttweak.quick_chat.input"));
             addRenderableWidget(box);
-            focusBox = true;
             addRenderableWidget(Button.builder(Component.translatable(target < 0 ? "minecrafttweak.quick_chat.add" : "minecrafttweak.quick_chat.replace"), b -> submit())
                     .bounds(left + w - 60, 34, 60, 20).build());
         }
@@ -72,48 +76,46 @@ public class QuickChatScreen extends Screen {
         page = Math.max(0, Math.min(page, pageCount - 1));
         for (int i = 0; i < rows && page * rows + i < entries.size(); i++) {
             int index = page * rows + i;
-            int y = listTop() + i * ROW;
+            int y = TOP + i * ROW;
             String text = entries.get(index);
-            if (editing) {
-                Button up = Button.builder(Component.literal("\u2191"), b -> moveUp(index)).bounds(left + w - 112, y, 20, 20).build();
-                up.active = index > 0;
-                addRenderableWidget(up);
-                addRenderableWidget(Button.builder(Component.translatable("minecrafttweak.quick_chat.edit"), b -> {
-                    target = index;
-                    draft = text;
-                    refresh();
-                }).bounds(left + w - 90, y, 44, 20).build());
-                addRenderableWidget(Button.builder(Component.translatable("minecrafttweak.quick_chat.delete"), b -> delete(index))
-                        .bounds(left + w - 44, y, 44, 20).build());
-            } else {
-                addRenderableWidget(Button.builder(Component.literal(fit((i + 1) + ".  " + text, w - 12)), b -> send(text))
-                        .bounds(left, y, w, 20).build());
-            }
+            Button up = Button.builder(Component.literal("\u2191"), b -> moveUp(index)).bounds(left + w - 112, y, 20, 20).build();
+            up.active = index > 0;
+            addRenderableWidget(up);
+            addRenderableWidget(Button.builder(Component.translatable("minecrafttweak.quick_chat.edit"), b -> {
+                target = index;
+                draft = QuickChatList.message(text);
+                String name = QuickChatList.label(text);
+                draftName = text.indexOf('\t') < 0 ? "" : name;
+                refresh();
+            }).bounds(left + w - 90, y, 44, 20).build());
+            addRenderableWidget(Button.builder(Component.translatable("minecrafttweak.quick_chat.delete"), b -> delete(index))
+                    .bounds(left + w - 44, y, 44, 20).build());
         }
         int bottom = height - 26;
         if (pageCount > 1) {
-            Button prev = Button.builder(Component.literal("<"), b -> turn(-1)).bounds(width / 2 - 128, bottom, 20, 20).build();
+            Button prev = Button.builder(Component.literal("<"), b -> turn(-1)).bounds(width / 2 - 76, bottom, 20, 20).build();
             prev.active = page > 0;
             addRenderableWidget(prev);
-            Button next = Button.builder(Component.literal(">"), b -> turn(1)).bounds(width / 2 + 108, bottom, 20, 20).build();
+            Button next = Button.builder(Component.literal(">"), b -> turn(1)).bounds(width / 2 + 56, bottom, 20, 20).build();
             next.active = page < pageCount - 1;
             addRenderableWidget(next);
         }
-        if (readable) {
-            addRenderableWidget(Button.builder(Component.translatable(editing ? "minecrafttweak.quick_chat.back" : "minecrafttweak.quick_chat.edit_list"), b -> {
-                editing = !editing;
-                page = 0;
-                target = -1;
-                draft = "";
-                message = Component.empty();
-                refresh();
-            }).bounds(width / 2 - 104, bottom, 102, 20).build());
+        addRenderableWidget(Button.builder(Component.translatable("gui.done"), b -> onClose()).bounds(width / 2 - 51, bottom, 102, 20).build());
+    }
+
+    @Override
+    public void onClose() {
+        if (minecraft != null) {
+            minecraft.gui.setScreen(parent);
         }
-        addRenderableWidget(Button.builder(Component.translatable("gui.done"), b -> onClose()).bounds(width / 2 + 2, bottom, 102, 20).build());
     }
 
     private void refresh() {
         rebuildWidgets();
+    }
+
+    private static String row(String entry) {
+        return entry.indexOf('\t') < 0 ? entry : "[" + QuickChatList.label(entry) + "] " + QuickChatList.message(entry);
     }
 
     private String fit(String text, int max) {
@@ -130,11 +132,9 @@ public class QuickChatScreen extends Screen {
         if (box != null) {
             draft = box.getValue();
         }
-    }
-
-    private void send(String text) {
-        onClose();
-        LongChat.sendText(text);
+        if (nameBox != null) {
+            draftName = nameBox.getValue();
+        }
     }
 
     private void submit() {
@@ -149,13 +149,14 @@ public class QuickChatScreen extends Screen {
             return;
         }
         if (target >= 0 && target < entries.size()) {
-            entries.set(target, text);
+            entries.set(target, QuickChatList.entry(draftName, text));
         } else {
-            entries.add(text);
+            entries.add(QuickChatList.entry(draftName, text));
             page = Integer.MAX_VALUE; // 足した文が見えるように、最後のページへ
         }
         target = -1;
         draft = "";
+        draftName = "";
         store();
     }
 
@@ -165,6 +166,7 @@ public class QuickChatScreen extends Screen {
         if (target == index) {
             target = -1;
             draft = "";
+            draftName = "";
         } else if (target > index) {
             target--;
         }
@@ -188,35 +190,12 @@ public class QuickChatScreen extends Screen {
         refresh();
     }
 
-    /** 数字キー（1〜9）で、見えているページの文を送る。 */
-    private boolean number(int digit) {
-        int index = page * perPage() + digit - 1;
-        if (editing || digit < 1 || digit > perPage() || index >= entries.size()) {
-            return false;
-        }
-        send(entries.get(index));
-        return true;
-    }
-
-    @Override
-    public void tick() {
-        super.tick();
-        if (focusBox && box != null) {
-            focusBox = false;
-            setFocused(box);
-        }
-    }
-
     @Override
     public boolean keyPressed(net.minecraft.client.input.KeyEvent keyEvent) {
         int keyCode = keyEvent.key(), scanCode = keyEvent.keycode(), modifiers = keyEvent.modifiers();
         boolean enter = keyCode == InputConstants.KEY_RETURN || keyCode == InputConstants.KEY_NUMPADENTER;
-        int digit = keyCode - InputConstants.KEY_1 + 1;
-        if (box != null && box.isFocused() && enter) {
+        if (enter && (box != null && box.isFocused() || nameBox != null && nameBox.isFocused())) {
             submit();
-            return true;
-        }
-        if (number(digit)) {
             return true;
         }
         return super.keyPressed(keyEvent);
@@ -226,17 +205,15 @@ public class QuickChatScreen extends Screen {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
         com.eeeeeeruki.minecrafttweak.compat.Draw.drawCenteredString(graphics, font, title, width / 2, 14, 0xFFFFFF);
-        if (editing) {
-            int w = Math.min(360, width - 20);
-            int left = (width - w) / 2;
-            int rows = perPage();
-            for (int i = 0; i < rows && page * rows + i < entries.size(); i++) {
-                com.eeeeeeruki.minecrafttweak.compat.Draw.drawString(graphics, font, fit(entries.get(page * rows + i), w - 118), left + 2, listTop() + i * ROW + 6, 0xFFFFFF);
-            }
+        int w = Math.min(360, width - 20);
+        int left = (width - w) / 2;
+        int rows = perPage();
+        for (int i = 0; i < rows && page * rows + i < entries.size(); i++) {
+            com.eeeeeeruki.minecrafttweak.compat.Draw.drawString(graphics, font, fit(row(entries.get(page * rows + i)), w - 118), left + 2, TOP + i * ROW + 6, 0xFFFFFF);
         }
         Component line = !message.getString().isEmpty() ? message : entries.isEmpty() && readable
                 ? Component.translatable("minecrafttweak.quick_chat.none")
-                : Component.translatable(editing ? "minecrafttweak.quick_chat.edit_help" : "minecrafttweak.quick_chat.help");
+                : Component.translatable("minecrafttweak.quick_chat.edit_help");
         com.eeeeeeruki.minecrafttweak.compat.Draw.drawCenteredString(graphics, font, line, width / 2, height - 38, 0xAAAAAA);
     }
 

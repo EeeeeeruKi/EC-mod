@@ -233,7 +233,16 @@ public class QuickChatWheelScreen extends Screen {
         if (pages() > 1) {
             graphics.drawString(font, (page + 1) + " / " + pages(), cx + radius + 4, cy - 4, 0xAAAAAA);
         }
+//#if MC>=260400
+        // 26.4 からは、マウスの位置は graphics が持っている
+        settings.extractRenderState(graphics);
+//#elif MC>=260100
+        settings.extractRenderState(graphics, mouseX, mouseY, partialTick);
+//#elif MC>=12000
         settings.render(graphics, mouseX, mouseY, partialTick);
+//#else
+        settings.render(graphics.pose(), mouseX, mouseY, partialTick);
+//#endif
         if (onSettings) {
             gauge(graphics, Math.min(width - 9, mouseAtX + 12), Math.max(9, mouseAtY - 12), progress());
         }

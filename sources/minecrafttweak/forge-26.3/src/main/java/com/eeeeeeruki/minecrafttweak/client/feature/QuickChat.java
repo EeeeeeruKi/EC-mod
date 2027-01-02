@@ -1,6 +1,8 @@
 package com.eeeeeeruki.minecrafttweak.client.feature;
 
+import com.eeeeeeruki.minecrafttweak.client.FeatureDetailScreen;
 import com.eeeeeeruki.minecrafttweak.client.QuickChatScreen;
+import com.eeeeeeruki.minecrafttweak.client.QuickChatWheelScreen;
 import com.eeeeeeruki.minecrafttweak.feature.client.QuickChatFeature;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
@@ -18,6 +20,8 @@ public final class QuickChat {
     }
 
     public static void register() {
+        // twEEk の詳細設定からも、編集画面を開ける
+        FeatureDetailScreen.EXTRA.put("quick_chat", QuickChatScreen::new);
         net.minecraftforge.event.TickEvent.ClientTickEvent.Post.BUS.addListener(e -> onTick());
     }
 
@@ -27,7 +31,7 @@ public final class QuickChat {
         boolean pressed = held && !wasHeld;
         wasHeld = held;
         if (pressed && mc.gui.screen() == null && mc.isWindowActive() && QuickChatFeature.on()) {
-            mc.gui.setScreen(new QuickChatScreen());
+            mc.gui.setScreen(new QuickChatWheelScreen());
         }
     }
 }

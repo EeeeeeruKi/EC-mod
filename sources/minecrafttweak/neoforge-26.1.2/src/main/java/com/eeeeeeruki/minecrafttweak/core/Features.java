@@ -114,6 +114,12 @@ public final class Features {
         add(new RetiredFeature(ChatMerge.OLD_FILES)); // 20 にまとめた
         // 41
         add(new com.eeeeeeruki.minecrafttweak.feature.world.AutoTpsFeature());
+        // 42
+        add(new com.eeeeeeruki.minecrafttweak.feature.world.PickupPriorityFeature());
+        // 43
+        add(new com.eeeeeeruki.minecrafttweak.feature.world.ServerTranslateFeature());
+        // 44
+        add(new com.eeeeeeruki.minecrafttweak.feature.client.RefuseServerLangFeature());
 
         // ここから下は表示しない機能（コンフィグだけ）。番号は #1 から別に数える。
         // #1
