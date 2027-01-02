@@ -216,5 +216,9 @@
   "gui.recipecraft.byproduct_hint": "左クリック: 持っているアイテムを置く / ホイール: 個数 / 右クリック: 消す",
   "msg.recipecraft.too_many_byproducts": "この種類の副産物は%s個までです。余分な副産物を消してください",
   "msg.recipecraft.chance_zero": "確率は0%%より大きくしてください",
-  "msg.recipecraft.need_byproduct": "アイテムが置かれていない副産物があります"
+  "msg.recipecraft.need_byproduct": "アイテムが置かれていない副産物があります",
+  "recipecraft.kind.fd_cooking": "FD: 料理鍋",
+  "recipecraft.slot.container": "容器",
+  "msg.recipecraft.container_item": "容器にはアイテムを指定してください（タグは使えません）",
+  "gui.recipecraft.kind_button": "種類: %s ▼"
 }

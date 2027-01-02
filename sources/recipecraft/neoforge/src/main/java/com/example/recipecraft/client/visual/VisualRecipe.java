@@ -53,6 +53,11 @@ public class VisualRecipe {
     private static final String[] INSCRIBER_KEYS = {"top", "middle", "bottom"};
     /** 枠の数（メカニカルクラフトの 9×9 が最大）。 */
     public static final int GRID_SIZE = 81;
+    /** 料理鍋の材料の枠の数と、容器の枠の番号。 */
+    public static final int POT_INPUTS = 6;
+    public static final int CONTAINER_SLOT = 6;
+    /** 料理鍋の容器の、読み込んだときの書き方。 */
+    private JsonObject containerJson;
 
     public enum Family {
         CRAFTING(9, 3), COOKING(1, 0), STONECUTTING(1, 0), SMITHING(3, 0), ANVIL(2, 0),
@@ -65,7 +70,9 @@ public class VisualRecipe {
         /** 材料2つ → 完成品（Mekanism の結合機、IE の金属プレス機、Create のデプロイヤーなど）。 */
         DUAL(2, 0),
         /** 材料いくつか（最大9、形なし）→ 完成品（Create の混合・圧縮）。 */
-        MULTI(9, 0);
+        MULTI(9, 0),
+        /** Farmer's Delight の料理鍋（材料6つ・形なし＋容器1つ）。 */
+        POT(7, 0);
 
         public final int inputs;
         /** 形のある枠の幅（形のない枠なら 0）。 */
@@ -88,6 +95,8 @@ public class VisualRecipe {
         AE2,
         /** {"ingredients": [...], "result": [...], "tool": ...} */
         FARMERS_DELIGHT,
+        /** Farmer's Delight の料理鍋: {"ingredients": [...], "result": ..., "container": ...} */
+        FD_POT,
         /** {"input": ..., "result": ..., "energy": n} */
         IMMERSIVE,
         /** {"input": ..., "output": ..., "mana": n} */
@@ -128,6 +137,7 @@ public class VisualRecipe {
         CREATE_MIXING("create:mixing", Family.MULTI, 0, "create", Style.CREATE),
         CREATE_COMPACTING("create:compacting", Family.MULTI, 0, "create", Style.CREATE),
         FD_CUTTING("farmersdelight:cutting", Family.PROCESS, 0, "farmersdelight", Style.FARMERS_DELIGHT),
+        FD_COOKING("farmersdelight:cooking", Family.POT, 200, "farmersdelight", Style.FD_POT),
         IE_CRUSHER("immersiveengineering:crusher", Family.PROCESS, 3000, "immersiveengineering", Style.IMMERSIVE),
         IE_METAL_PRESS("immersiveengineering:metal_press", Family.DUAL, 2400, "immersiveengineering", Style.IMMERSIVE),
         IE_SAWMILL("immersiveengineering:sawmill", Family.PROCESS, 800, "immersiveengineering", Style.IMMERSIVE),
@@ -175,6 +185,16 @@ public class VisualRecipe {
             };
         }
 
+        /** 経験値と調理時間を指定できる（かまど系と料理鍋）。 */
+        public boolean hasCookSettings() {
+            return family == Family.COOKING || family == Family.POT;
+        }
+
+        /** 形のない材料の枠の数（料理鍋は容器の枠を除く）。 */
+        public int materialSlots() {
+            return this == FD_COOKING ? POT_INPUTS : family.inputs;
+        }
+
         public boolean hasInputCount() {
             return countedSlots() > 0;
         }
@@ -210,6 +230,7 @@ public class VisualRecipe {
         /** 材料の枠の役割（翻訳キーの末尾）。役割が無ければ null。 */
         public String role(int index) {
             return switch (this) {
+                case FD_COOKING -> index == CONTAINER_SLOT ? "container" : null;
                 case MEK_COMBINING -> index == 0 ? "main" : "extra";
                 case IE_METAL_PRESS -> index == 0 ? "input" : "mold";
                 case CREATE_DEPLOYING, CREATE_ITEM_APPLICATION -> index == 0 ? "target" : "held";
@@ -402,15 +423,15 @@ public class VisualRecipe {
         } else if (newW == 0 || oldW == 0) {
             // 置いてある材料を前から詰め直す
             List<Ingr> placed = new ArrayList<>();
-            for (Ingr i : grid) {
-                if (i != null) {
-                    placed.add(i);
+            for (int i = 0; i < grid.length; i++) {
+                if (grid[i] != null && !(kind == Kind.FD_COOKING && i == CONTAINER_SLOT)) {
+                    placed.add(grid[i]); // 料理鍋の容器は材料ではないので持っていかない
                 }
             }
             Arrays.fill(grid, null);
             // 刻印機は中央が必須なので、中央 → 上 → 下 の順に置く
             int[] order = newKind.family == Family.INSCRIBER ? new int[]{1, 0, 2} : null;
-            for (int i = 0; i < Math.min(placed.size(), newKind.family.inputs); i++) {
+            for (int i = 0; i < Math.min(placed.size(), newKind.materialSlots()); i++) {
                 grid[order == null ? i : order[i]] = placed.get(i);
             }
         }
@@ -432,8 +453,8 @@ public class VisualRecipe {
         }
         count = Math.min(count, newKind.maxResult());
         // 時間などの数値: 同じ意味の数値（かまど系どうし、同じキーどうし）で、初期値から変えていたら引き継ぐ
-        String oldKey = kind.family == Family.COOKING ? "cookingtime" : kind.paramKey();
-        String newKey = newKind.family == Family.COOKING ? "cookingtime" : newKind.paramKey();
+        String oldKey = kind.hasCookSettings() ? "cookingtime" : kind.paramKey();
+        String newKey = newKind.hasCookSettings() ? "cookingtime" : newKind.paramKey();
         if (newKey != null && (!newKey.equals(oldKey) || cookTime == kind.defaultCookTime)) {
             cookTime = newKind.defaultCookTime;
         }
@@ -512,6 +533,7 @@ public class VisualRecipe {
                 parseResult(json.get("result"));
             }
             case PROCESS, DUAL, MULTI -> parseProcess(json);
+            case POT -> parsePot(json);
             case INSCRIBER -> {
                 JsonObject ingredients = json.has("ingredients") ? json.getAsJsonObject("ingredients") : new JsonObject();
                 for (int i = 0; i < 3; i++) {
@@ -626,6 +648,69 @@ public class VisualRecipe {
             }
             default -> throw unsupported("recipecraft.reason.format");
         }
+    }
+
+    /** 料理鍋: 材料（最大6）と完成品、容器（省略できる）。 */
+    private void parsePot(JsonObject json) throws UnsupportedRecipeException {
+        JsonArray ingredients = json.has("ingredients") ? json.getAsJsonArray("ingredients") : new JsonArray();
+        if (ingredients.size() > POT_INPUTS) {
+            throw unsupported("recipecraft.reason.size");
+        }
+        for (int i = 0; i < ingredients.size(); i++) {
+            grid[i] = parseIngr(ingredients.get(i));
+        }
+        parseResult(json.get("result"));
+        JsonElement c = json.get("container");
+        if (c != null && c.isJsonObject()) {
+            JsonObject o = c.getAsJsonObject();
+            JsonElement item = o.has(RESULT_KEY) ? o.get(RESULT_KEY) : o.get(MODERN ? "item" : "id");
+            if (item == null) {
+                throw unsupported("recipecraft.reason.format");
+            }
+            grid[CONTAINER_SLOT] = Ingr.item(rl(item.getAsString()));
+            containerJson = o.deepCopy();
+        }
+        experience = GsonHelper.getAsFloat(json, "experience", 0f);
+        cookTime = GsonHelper.getAsInt(json, "cookingtime", kind.defaultCookTime);
+    }
+
+    private void writePot(JsonObject json, boolean strict) throws InvalidRecipeException {
+        JsonArray ingredients = new JsonArray();
+        for (int i = 0; i < POT_INPUTS; i++) {
+            if (grid[i] != null) {
+                ingredients.add(grid[i].toJson());
+            }
+        }
+        if (strict && ingredients.size() == 0) {
+            throw new InvalidRecipeException("msg.recipecraft.need_input");
+        }
+        json.add("ingredients", ingredients);
+        if (result != null) {
+            json.add("result", resultObject());
+        }
+        json.remove("container");
+        Ingr container = grid[CONTAINER_SLOT];
+        if (container != null) {
+            if (container.tag()) {
+                throw new InvalidRecipeException("msg.recipecraft.container_item");
+            }
+            String id = container.id().toString();
+            // 読み込んだときと同じ容器なら、個数などもそのまま書き戻す
+            if (containerJson != null && (sameItem(containerJson, RESULT_KEY, id)
+                    || sameItem(containerJson, MODERN ? "item" : "id", id))) {
+                json.add("container", containerJson.deepCopy());
+            } else {
+                JsonObject o = new JsonObject();
+                o.addProperty(RESULT_KEY, id);
+                json.add("container", o);
+            }
+        }
+        json.addProperty("experience", experience);
+        json.addProperty("cookingtime", cookTime);
+    }
+
+    private static boolean sameItem(JsonObject o, String key, String id) {
+        return o.has(key) && o.get(key).getAsString().equals(id);
     }
 
     private String mekOutputKey() {
@@ -893,6 +978,11 @@ public class VisualRecipe {
             json.remove("category"); // 種類によってカテゴリの値が違う
         }
 
+        if (originalKind == Kind.FD_COOKING && kind != Kind.FD_COOKING) {
+            json.remove("container");
+            json.remove("recipe_book_tab");
+        }
+
         switch (kind.family) {
             case CRAFTING -> {
                 if (kind == Kind.SHAPED) {
@@ -957,6 +1047,7 @@ public class VisualRecipe {
                 json.addProperty("cost", Math.max(1, anvilCost));
             }
             case PROCESS, DUAL, MULTI -> writeProcess(json, strict);
+            case POT -> writePot(json, strict);
             case INSCRIBER -> {
                 if (strict && grid[1] == null) {
                     throw new InvalidRecipeException("msg.recipecraft.need_middle");

@@ -10,10 +10,11 @@ import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.MultiLineEditBox;
 import net.minecraft.client.gui.components.ObjectSelectionList;
@@ -187,6 +188,9 @@ public class RecipeEditorScreen extends Screen {
     private Component status = Component.empty();
     private int statusColor = COLOR_INFO;
 
+    /** 種類を選ぶ一覧。 */
+    private final KindList kindList = new KindList();
+
     // ---- ウィジェット
     private EditBox searchBox;
     private EditBox idBox;
@@ -290,6 +294,9 @@ public class RecipeEditorScreen extends Screen {
         recipeList = null;
         picker = null;
         jsonBox = null;
+        if (mode != EditMode.VISUAL) {
+            kindList.close();
+        }
 
         int m = 10;
         leftW = Math.min(166, this.width / 3);
@@ -374,13 +381,11 @@ public class RecipeEditorScreen extends Screen {
                 b -> toggleMode()).bounds(rx + rw - 100, 32, 100, 20).build());
 
         if (mode == EditMode.VISUAL) {
-            addRenderableWidget(CycleButton.<VisualRecipe.Kind>builder(k -> tr(k.translationKey()))
-                    .withValues(VisualRecipe.Kind.available(visual.kind)) // 入っているmodの種類だけ
-                    .withInitialValue(visual.kind)
-                    .create(rx, 32, rw - 104, 20, tr("gui.recipecraft.kind"), (b, k) -> {
-                        visual.setKind(k);
-                        rebuildWidgets();
-                    }));
+            // 種類はボタンの下に開く一覧から選ぶ
+            addRenderableWidget(Button.builder(Component.translatable("gui.recipecraft.kind_button",
+                    tr(visual.kind.translationKey())), b -> kindList.toggle()).bounds(rx, 32, rw - 104, 20).build());
+            kindList.layout(VisualRecipe.Kind.available(visual.kind), // 入っているmodの種類だけ
+                    visual.kind, rx, 52, rw - 104, this.height - 56);
             if (!isNarrow()) {
                 addHelpButton(rx + rw - 20, 58);
             }
@@ -566,7 +571,7 @@ public class RecipeEditorScreen extends Screen {
             }).tooltip(Tooltip.create(tr("gui.recipecraft.inscriber_mode_hint"))).bounds(vx + 120, vy + 18, Math.min(150, settingsWidth()), 20).build());
         }
 
-        if (visual.kind.family == VisualRecipe.Family.COOKING) {
+        if (visual.kind.hasCookSettings()) {
             int fx = vx + 120;
             EditBox xp = new EditBox(this.font, fx, vy + 10, 60, 16, tr("gui.recipecraft.experience"));
             xp.setFilter(s -> s.matches("[0-9]*\\.?[0-9]*"));
@@ -879,7 +884,7 @@ public class RecipeEditorScreen extends Screen {
 
     private int outputX() {
         return switch (visual.kind.family) {
-            case CRAFTING, SMITHING, MULTI -> vx + 80;
+            case CRAFTING, SMITHING, MULTI, POT -> vx + 80;
             case ANVIL, DUAL -> vx + 72;
             case MECH_CRAFTING -> vx + 9 * mechSlot() + 20;
             default -> vx + 44;
@@ -888,7 +893,7 @@ public class RecipeEditorScreen extends Screen {
 
     private int arrowX() {
         return switch (visual.kind.family) {
-            case CRAFTING, MULTI -> vx + 62;
+            case CRAFTING, MULTI, POT -> vx + 62;
             case SMITHING -> vx + 60;
             case ANVIL, DUAL -> vx + 52;
             case MECH_CRAFTING -> vx + 9 * mechSlot() + 4;
@@ -921,6 +926,13 @@ public class RecipeEditorScreen extends Screen {
                 for (int i = 0; i < 9; i++) {
                     list.add(new SlotRect(i, vx + (i % 3) * SLOT, vy + (i / 3) * SLOT, SLOT));
                 }
+            }
+            case POT -> {
+                // 料理鍋: 材料 3×2 と、その下に容器
+                for (int i = 0; i < VisualRecipe.POT_INPUTS; i++) {
+                    list.add(new SlotRect(i, vx + (i % 3) * SLOT, vy + (i / 3) * SLOT, SLOT));
+                }
+                list.add(new SlotRect(VisualRecipe.CONTAINER_SLOT, vx, vy + 46, SLOT));
             }
             case MECH_CRAFTING -> {
                 // Create のメカニカルクラフト（9×9）
@@ -1020,7 +1032,10 @@ public class RecipeEditorScreen extends Screen {
         if (button == 1) {
             visual.grid[i] = null;
         } else if (button == 0) {
-            if (hasControlDown() && visual.grid[i] != null) {
+            boolean container = visual.kind == VisualRecipe.Kind.FD_COOKING && i == VisualRecipe.CONTAINER_SLOT;
+            if (container && held != null && held.tag()) {
+                setStatus(tr("msg.recipecraft.container_item"), COLOR_ERROR);
+            } else if (!container && hasControlDown() && visual.grid[i] != null) {
                 cycleTag(i);
             } else if (held != null) {
                 visual.grid[i] = held;
@@ -1141,6 +1156,10 @@ public class RecipeEditorScreen extends Screen {
 
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
+        if (kindList.isOpen()) {
+            kindList.click(mx, my, button);
+            return true; // 一覧を開いている間は、下の画面は操作しない
+        }
         SlotRect s = slotAt(mx, my);
         if (s != null) {
             clickSlot(s, button);
@@ -1158,6 +1177,10 @@ public class RecipeEditorScreen extends Screen {
 
     @Override
     public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
+        if (kindList.isOpen()) {
+            kindList.drag(my);
+            return true;
+        }
         SlotRect s = slotAt(mx, my);
         if (s != null && s.index() >= 0) {
             if (button == 0 && held != null && !hasControlDown()) {
@@ -1174,12 +1197,20 @@ public class RecipeEditorScreen extends Screen {
 
     @Override
     public boolean mouseReleased(double mx, double my, int button) {
+        if (kindList.isOpen()) {
+            kindList.release();
+            return true;
+        }
         boolean handled = picker != null && picker.handleRelease(button);
         return super.mouseReleased(mx, my, button) || handled;
     }
 
     @Override
     public boolean mouseScrolled(double mx, double my, double scrollX, double scrollY) {
+        if (kindList.isOpen()) {
+            kindList.scrollBy(scrollY);
+            return true;
+        }
         SlotRect s = slotAt(mx, my);
         if (s != null && isByproduct(s.index())) {
             VisualRecipe.Byproduct bp = visual.byproducts.get(BYPRODUCT_BASE - s.index());
@@ -1195,6 +1226,12 @@ public class RecipeEditorScreen extends Screen {
 
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (kindList.isOpen()) {
+            if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+                kindList.close(); // Esc は一覧を閉じるだけ
+            }
+            return true;
+        }
         if (keyCode == GLFW.GLFW_KEY_ESCAPE && held != null) {
             held = null;
             return true;
@@ -1220,7 +1257,17 @@ public class RecipeEditorScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mx, int my, float partialTick) {
+        if (kindList.isOpen()) {
+            super.render(g, -1, -1, partialTick);
+            drawContents(g, -1, -1);
+            kindList.render(g, mx, my);
+            return;
+        }
         super.render(g, mx, my, partialTick); // 背景は Screen.render が描く
+        drawContents(g, mx, my);
+    }
+
+    private void drawContents(GuiGraphics g, int mx, int my) {
 
         if (!RecipeIndex.isReady() && (recipeList != null || itemFilter != ItemFilter.ALL)) {
             g.drawCenteredString(this.font, indexing(), 10 + leftW / 2, this.height / 2, 0xFFFFFF);
@@ -1327,7 +1374,7 @@ public class RecipeEditorScreen extends Screen {
             g.drawString(this.font, "→", arrowX(), vy + 23, 0xFFFFFF, true);
         }
 
-        if (visual.kind.family == VisualRecipe.Family.COOKING) {
+        if (visual.kind.hasCookSettings()) {
             g.drawString(this.font, tr("gui.recipecraft.experience"), vx + 120, vy, 0xE0E0E0, false);
             g.drawString(this.font, tr("gui.recipecraft.cook_time"), vx + 120, vy + 32, 0xE0E0E0, false);
         }
@@ -1355,6 +1402,10 @@ public class RecipeEditorScreen extends Screen {
             g.drawString(this.font, "+", vx + 21, vy + 23, 0xFFFFFF, true);
         }
         int noteY = vy + 64;
+        if (visual.kind == VisualRecipe.Kind.FD_COOKING) {
+            g.drawString(this.font, tr("recipecraft.slot.container"), vx + 22, vy + 51, 0xE0E0E0, false);
+            noteY = vy + 68;
+        }
         if (visual.kind.family == VisualRecipe.Family.MECH_CRAFTING) {
             noteY = vy + 9 * mechSlot() + 4;
         }
@@ -1473,6 +1524,131 @@ public class RecipeEditorScreen extends Screen {
             candidate = ResourceLocation.fromNamespaceAndPath(RecipeCraft.MODID, base + "_" + n++);
         }
         return candidate.toString();
+    }
+
+    // ================================================================== 種類の一覧
+
+    /** 「種類」ボタンの下に開く、スクロールできる一覧。 */
+    private class KindList {
+        private static final int ROW = 14;
+        private static final int BAR = 6;
+        private List<VisualRecipe.Kind> kinds = List.of();
+        private VisualRecipe.Kind current;
+        private int x, y, w, rows, scroll;
+        private boolean open, dragging;
+
+        boolean isOpen() {
+            return open;
+        }
+
+        void close() {
+            open = false;
+            dragging = false;
+        }
+
+        void toggle() {
+            if (open) {
+                close();
+                return;
+            }
+            open = true;
+            // 今の種類が見える位置から開く
+            scroll = Mth.clamp(kinds.indexOf(current) - rows / 2, 0, maxScroll());
+        }
+
+        void layout(List<VisualRecipe.Kind> kinds, VisualRecipe.Kind current, int x, int y, int w, int bottom) {
+            this.kinds = kinds;
+            this.current = current;
+            this.x = x;
+            this.y = y;
+            this.w = w;
+            this.rows = Mth.clamp((bottom - y - 2) / ROW, 1, Math.max(1, kinds.size()));
+            this.scroll = Mth.clamp(scroll, 0, maxScroll());
+        }
+
+        private int maxScroll() {
+            return Math.max(0, kinds.size() - rows);
+        }
+
+        private int height() {
+            return rows * ROW + 2;
+        }
+
+        private int rowAt(double mx, double my) {
+            int right = x + w - (maxScroll() > 0 ? BAR : 0);
+            if (mx < x || mx >= right || my < y + 1 || my >= y + 1 + rows * ROW) {
+                return -1;
+            }
+            return scroll + (int) (my - y - 1) / ROW;
+        }
+
+        void click(double mx, double my, int button) {
+            if (button == 0 && maxScroll() > 0 && mx >= x + w - BAR && mx < x + w && my >= y && my < y + height()) {
+                dragging = true;
+                drag(my);
+                return;
+            }
+            int row = rowAt(mx, my);
+            if (row < 0) {
+                close(); // 外を押したら閉じる
+            } else if (button == 0) {
+                close();
+                Minecraft.getInstance().getSoundManager()
+                        .play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0f));
+                if (kinds.get(row) != visual.kind) {
+                    visual.setKind(kinds.get(row));
+                    rebuildWidgets();
+                }
+            }
+        }
+
+        void drag(double my) {
+            if (dragging) {
+                int bar = barHeight();
+                double ratio = (my - y - bar / 2.0) / Math.max(1, height() - bar);
+                scroll = Mth.clamp((int) Math.round(ratio * maxScroll()), 0, maxScroll());
+            }
+        }
+
+        void release() {
+            dragging = false;
+        }
+
+        void scrollBy(double amount) {
+            scroll = Mth.clamp(scroll - (int) Math.signum(amount) * 2, 0, maxScroll());
+        }
+
+        private int barHeight() {
+            return Math.max(12, height() * rows / Math.max(1, kinds.size()));
+        }
+
+        void render(GuiGraphics g, int mx, int my) {
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 400); // アイテムの絵より手前に出す
+            g.fill(x - 1, y - 1, x + w + 1, y + height() + 1, 0xFFA0A0A0);
+            g.fill(x, y, x + w, y + height(), 0xFF101010);
+            int textW = w - 8 - (maxScroll() > 0 ? BAR : 0);
+            int hover = rowAt(mx, my);
+            for (int i = 0; i < rows && scroll + i < kinds.size(); i++) {
+                VisualRecipe.Kind k = kinds.get(scroll + i);
+                int top = y + 1 + i * ROW;
+                if (scroll + i == hover) {
+                    g.fill(x + 1, top, x + w - 1, top + ROW, 0xFF505050);
+                }
+                String name = tr(k.translationKey()).getString();
+                if (font.width(name) > textW) {
+                    name = font.plainSubstrByWidth(name, textW - font.width("…")) + "…";
+                }
+                g.drawString(font, name, x + 4, top + 3, k == current ? 0xFFFF55 : 0xFFFFFF, false);
+            }
+            if (maxScroll() > 0) {
+                int bar = barHeight();
+                int barY = y + (height() - bar) * scroll / maxScroll();
+                g.fill(x + w - BAR, y, x + w, y + height(), 0xFF000000);
+                g.fill(x + w - BAR, barY, x + w, barY + bar, 0xFFC0C0C0);
+            }
+            g.pose().popPose();
+        }
     }
 
     // ================================================================== アイテム一覧

@@ -216,5 +216,9 @@
   "gui.recipecraft.byproduct_hint": "Left-click: place held item / Scroll: amount / Right-click: remove",
   "msg.recipecraft.too_many_byproducts": "This recipe type allows up to %s byproducts. Remove the extra ones",
   "msg.recipecraft.chance_zero": "The chance must be higher than 0%%",
-  "msg.recipecraft.need_byproduct": "A byproduct has no item set"
+  "msg.recipecraft.need_byproduct": "A byproduct has no item set",
+  "recipecraft.kind.fd_cooking": "FD: Cooking Pot",
+  "recipecraft.slot.container": "Container",
+  "msg.recipecraft.container_item": "The container must be an item (tags can't be used)",
+  "gui.recipecraft.kind_button": "Type: %s ▼"
 }

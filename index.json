@@ -2568,6 +2568,26 @@
       "summary": "ゲームの中でレシピをGUIで作り変えられるMOD。データパックやJSONを書かずに、作業台に材料を置く感覚でレシピを編集・追加・削除できます。",
       "versions": [
         {
+          "version": "27.1.2",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/recipecraft/1.21.1-neoforge/recipecrafter-27.1.2.jar",
+          "fileName": "recipecrafter-27.1.2.jar",
+          "sha256": "49605d8cfd80336b98d882d9730b6d95a2b2acd1892c0c3fcfa8f72e0b2182f8",
+          "changelog": "Farmer's Delight の料理鍋のレシピを改変・作成できるようになりました（器の指定にも対応）。レシピの種類は、ボタンを押すと下にスクロールできる一覧が開いて選ぶ方式に変わりました。通信番号は変わっていないので、前の版とも接続できます。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/recipecraft/1.20.1-forge/recipecrafter-27.1.2.jar",
+          "fileName": "recipecrafter-27.1.2.jar",
+          "sha256": "2a197a85c359393ff79b00c259812b730adc14ecd003f241e63ef032adeb7ba2",
+          "changelog": "Farmer's Delight の料理鍋のレシピを改変・作成できるようになりました（器の指定にも対応）。レシピの種類は、ボタンを押すと下にスクロールできる一覧が開いて選ぶ方式に変わりました。通信番号は変わっていないので、前の版とも接続できます。",
+          "released": "2027-01-02"
+        },
+        {
           "version": "26.12.29",
           "mc": "1.21.1",
           "loader": "neoforge",

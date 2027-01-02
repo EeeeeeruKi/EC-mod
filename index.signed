@@ -1,4 +1,4 @@
-OvSfemvjzQaqnGr1wk4YXKSYuukfpRXSkh3XTatHK4MTHCQq7VVJ9xcWkt6QSL6iLskabZPY5xkmf4zVo8K2bkuxTa4kFrwMutJfg58FjGd5pYRbFOoKlXyeV4AInFRAVQjZes0l49ac0qCSCRgZv7oQVnPpQOHSalMuhGVQwtyq3+apbQhs20FmxICh2GR6UFpuazJ7Kvffc6M7YX1hg+ewQFrIfId+tD2X8wWrZhLMxqCnPQAgJruq97VupxD2nsOIdqqjnnd/Ugr7T2K90h3iEpz5sju0pQzQ9jaK85O3e2xr7jONNzf7IBhCh7OrFdHLMOyjJNCD6IgBSf0xjRBROeBFFzsJdWFlUPnFNcldZ/6bn1TWn87rWFlBFwfoC8A/RNbk8uRh2Dc3mOvRA5tFSvYRtbtvsRnvTcH87xq0HjsK0NJSfbUPeWDb2ArCppPXeToG5Gm5ifX7q5/gYtkBYPad4lylnuKYyhZiBcxL8ZY1kNoZasEj1OFYz6hT
+P/Ny1d5XHjlZLusHk2zEo9zDs7khr4Q7KDbIriND6YV/l9CT7Jn+5gzjRPNRFri62J+iMv/X5v25+XZ6Ce1Jk5aPSFoMdz4ACm38LvS49NxXrW/s7KITH22yw05PvqrIxkLaG6J4dYiqj6pLG+9oc9fhxLlK1Ek5J+zdUqMWlE33qhr4oqogWN8JnddTOtIWxHyEf4tgp6lokeaphue1/hVlRRez8jvIIfrdziFzjumrvcnyZXAnYmPFzOQUSmB13ALtaXvRuqTlUK3e/8sFdC2pk3RRtmfGk5ZOZHdqygogcPla/UuPNLg/R6qkIYsqP9vaclftADcxvfbJ299jtEQBFE5wekVWOyBNNVvEXjLTdlKEU5y+2OoBLuxExNGPvYcS3XYk9uD6ReRdMDQ8Sf8Dm8QjqT0X7nhKLhkG32MPX0HGaG///rvwOtzxUix+CX605ngU68sI+SG3JJcGS2RIvrYTsdzauTtGymmCp7D6jTqorsQ2FDjT7H71deut
 {
   "format": 1,
   "mods": {
@@ -2568,6 +2568,26 @@ OvSfemvjzQaqnGr1wk4YXKSYuukfpRXSkh3XTatHK4MTHCQq7VVJ9xcWkt6QSL6iLskabZPY5xkmf4zV
       "name": "RecipeCrafter",
       "summary": "ゲームの中でレシピをGUIで作り変えられるMOD。データパックやJSONを書かずに、作業台に材料を置く感覚でレシピを編集・追加・削除できます。",
       "versions": [
+        {
+          "version": "27.1.2",
+          "mc": "1.21.1",
+          "loader": "neoforge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/recipecraft/1.21.1-neoforge/recipecrafter-27.1.2.jar",
+          "fileName": "recipecrafter-27.1.2.jar",
+          "sha256": "49605d8cfd80336b98d882d9730b6d95a2b2acd1892c0c3fcfa8f72e0b2182f8",
+          "changelog": "Farmer's Delight の料理鍋のレシピを改変・作成できるようになりました（器の指定にも対応）。レシピの種類は、ボタンを押すと下にスクロールできる一覧が開いて選ぶ方式に変わりました。通信番号は変わっていないので、前の版とも接続できます。",
+          "released": "2027-01-02"
+        },
+        {
+          "version": "27.1.2",
+          "mc": "1.20.1",
+          "loader": "forge",
+          "url": "https://raw.githubusercontent.com/EeeeeeruKi/EC-mod/main/jars/recipecraft/1.20.1-forge/recipecrafter-27.1.2.jar",
+          "fileName": "recipecrafter-27.1.2.jar",
+          "sha256": "2a197a85c359393ff79b00c259812b730adc14ecd003f241e63ef032adeb7ba2",
+          "changelog": "Farmer's Delight の料理鍋のレシピを改変・作成できるようになりました（器の指定にも対応）。レシピの種類は、ボタンを押すと下にスクロールできる一覧が開いて選ぶ方式に変わりました。通信番号は変わっていないので、前の版とも接続できます。",
+          "released": "2027-01-02"
+        },
         {
           "version": "26.12.29",
           "mc": "1.21.1",
